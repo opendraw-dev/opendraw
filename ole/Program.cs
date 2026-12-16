@@ -2,6 +2,8 @@
 // - "opendraw-ole.exe --register <ZM Draw.exe>"  registers ZM Draw drawings as embeddable OLE objects (per user, no admin rights).
 // - "opendraw-ole.exe --unregister"               removes the registration.
 // - "opendraw-ole.exe --copy <folder>"            puts a drawing on the clipboard as an embedded object + EMF/WMF/DIB/PNG pictures.
+// - "opendraw-ole.exe --read-clip <folder>"       reads structure data from the clipboard (OpenDraw objects copied in Word/Outlook,
+//                                                 other embedded chemistry objects, .cdx data) into <folder>/clip.json or clip.cdx.
 // - "opendraw-ole.exe -Embedding"                 started by Word/Outlook (through COM) when the user double-clicks the object.
 // Folder layout used by --copy and by editing: doc.json (drawing data), doc.png (picture), doc.size ("cx cy" in 0.01 mm).
 using System;
@@ -49,6 +51,10 @@ namespace ZMOle
         [DllImport("ole32.dll")] public static extern void OleUninitialize();
         [DllImport("ole32.dll")] public static extern int OleSetClipboard(IDataObject d);
         [DllImport("ole32.dll")] public static extern int OleFlushClipboard();
+        [DllImport("ole32.dll")] public static extern int OleGetClipboard(out IDataObject d);
+        [DllImport("user32.dll")] public static extern bool IsClipboardFormatAvailable(uint f);
+        [DllImport("ole32.dll")] public static extern int ReadClassStg(IStorage stg, out Guid clsid);
+        [DllImport("kernel32.dll")] public static extern UIntPtr GlobalSize(IntPtr h);
         [DllImport("ole32.dll")] public static extern int CoRegisterClassObject(ref Guid clsid, [MarshalAs(UnmanagedType.IUnknown)] object unk, uint ctx, uint flags, out uint cookie);
         [DllImport("ole32.dll")] public static extern int CoRevokeClassObject(uint cookie);
         [DllImport("ole32.dll")] public static extern int CoDisconnectObject([MarshalAs(UnmanagedType.IUnknown)] object unk, uint r);
@@ -100,6 +106,15 @@ namespace ZMOle
         [PreserveSig] int SetClass(ref Guid clsid);
         [PreserveSig] int SetStateBits(uint bits, uint mask);
         [PreserveSig] int Stat(out STATSTG st, uint flag);
+    }
+
+    [ComImport, Guid("0000000d-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    public interface IEnumSTATSTG
+    {
+        [PreserveSig] int Next(uint celt, [Out, MarshalAs(UnmanagedType.LPArray)] STATSTG[] rgelt, out uint fetched);
+        [PreserveSig] int Skip(uint celt);
+        [PreserveSig] int Reset();
+        [PreserveSig] int Clone(out IEnumSTATSTG e);
     }
 
     [ComImport, Guid("0000010a-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -176,6 +191,92 @@ namespace ZMOle
     {
         [PreserveSig] int CreateInstance(IntPtr outer, ref Guid riid, out IntPtr obj);
         [PreserveSig] int LockServer([MarshalAs(UnmanagedType.Bool)] bool lck);
+    }
+
+
+    // ---------------- reading structures that other programs put on the clipboard ----------------
+    static class ClipReader
+    {
+        static readonly byte[] CDXSIG = Encoding.ASCII.GetBytes("VjCD0100");
+        static int Find(byte[] b, byte[] sig) { for (int i = 0; i + sig.Length <= b.Length && i < 4096; i++) { int k = 0; while (k < sig.Length && b[i + k] == sig[k]) k++; if (k == sig.Length) return i; } return -1; }
+        static byte[] Hglobal(IDataObject d, string fmt)
+        {
+            short cf = (short)N.RegisterClipboardFormat(fmt);
+            var f = ZData.F(cf, TYMED.TYMED_HGLOBAL); STGMEDIUM m;
+            try { if (d.QueryGetData(ref f) != 0) return null; d.GetData(ref f, out m); } catch { return null; }
+            try { var h = m.unionmember; int n = (int)N.GlobalSize(h); var b = new byte[n]; var p = N.GlobalLock(h); Marshal.Copy(p, b, 0, n); N.GlobalUnlock(h); return b; }
+            finally { N.ReleaseStgMedium(ref m); }
+        }
+        static IStorage Storage(IDataObject d, string fmt, out STGMEDIUM keep)
+        {
+            keep = new STGMEDIUM();
+            short cf = (short)N.RegisterClipboardFormat(fmt);
+            var f = ZData.F(cf, TYMED.TYMED_ISTORAGE);
+            try { if (d.QueryGetData(ref f) != 0) return null; } catch { return null; }
+            try { STGMEDIUM m; d.GetData(ref f, out m); keep = m; return (IStorage)Marshal.GetObjectForIUnknown(m.unionmember); }
+            catch (Exception e) { G.Log("read-clip GetData " + fmt + ": " + e.Message); }
+            try
+            {   // some programs only fill a storage that we provide
+                IntPtr lb; N.CreateILockBytesOnHGlobal(IntPtr.Zero, true, out lb);
+                IStorage stg; int hr = N.StgCreateDocfileOnILockBytes(lb, N.STGM_RW_SHARE_EXCL_CREATE, 0, out stg); Marshal.Release(lb); if (hr < 0) return null;
+                var m = new STGMEDIUM { tymed = TYMED.TYMED_ISTORAGE, unionmember = Marshal.GetComInterfaceForObject(stg, typeof(IStorage)) };
+                d.GetDataHere(ref f, ref m); Marshal.Release(m.unionmember); return stg;
+            }
+            catch (Exception e) { G.Log("read-clip GetDataHere " + fmt + ": " + e.Message); return null; }
+        }
+        static byte[] ReadStream(IStorage stg, string name)
+        {
+            IStream s; if (stg.OpenStream(name, IntPtr.Zero, 0x00000010, 0, out s) < 0) return null;
+            STATSTG st; s.Stat(out st, 1); var buf = new byte[st.cbSize]; if (buf.Length > 0) s.Read(buf, buf.Length, IntPtr.Zero); Marshal.ReleaseComObject(s); return buf;
+        }
+        // all streams in a storage, sub-storages included (depth-limited)
+        static void Streams(IStorage stg, string prefix, System.Collections.Generic.List<Tuple<string, byte[]>> outList, int depth)
+        {
+            IntPtr pe; if (stg.EnumElements(0, IntPtr.Zero, 0, out pe) < 0 || pe == IntPtr.Zero) return;
+            var en = (IEnumSTATSTG)Marshal.GetObjectForIUnknown(pe); Marshal.Release(pe);
+            var a = new STATSTG[1]; uint got;
+            while (en.Next(1, a, out got) == 0 && got == 1)
+            {
+                string n = a[0].pwcsName;
+                if (a[0].type == 2) { var b = ReadStream(stg, n); if (b != null) outList.Add(Tuple.Create(prefix + n, b)); }
+                else if (a[0].type == 1 && depth < 3) { IStorage sub; if (stg.OpenStorage(n, IntPtr.Zero, 0x00000010, IntPtr.Zero, 0, out sub) >= 0) { Streams(sub, prefix + n + "/", outList, depth + 1); Marshal.ReleaseComObject(sub); } }
+            }
+            Marshal.ReleaseComObject(en);
+        }
+        public static int Run(string dir)
+        {
+            Directory.CreateDirectory(dir);
+            foreach (var x in new[] { "clip.json", "clip.cdx", "clip.cdxml" }) { try { File.Delete(Path.Combine(dir, x)); } catch { } }
+            IDataObject d; int hr = N.OleGetClipboard(out d); if (hr < 0 || d == null) { G.Log("OleGetClipboard " + hr.ToString("X")); return 2; }
+            // 1. an embedded object (OpenDraw's own, or another program's) copied from Word / Outlook / PowerPoint
+            foreach (var fmt in new[] { "Embed Source", "Embedded Object" })
+            {
+                STGMEDIUM keep; var stg = Storage(d, fmt, out keep); if (stg == null) continue;
+                try
+                {
+                    Guid c; N.ReadClassStg(stg, out c); G.Log("read-clip storage class " + c);
+                    var own = ReadStream(stg, "ZMDraw");
+                    if (own != null && own.Length > 1) { File.WriteAllBytes(Path.Combine(dir, "clip.json"), own); return 0; }
+                    var list = new System.Collections.Generic.List<Tuple<string, byte[]>>(); Streams(stg, "", list, 0);
+                    foreach (var t in list)
+                    {
+                        int at = Find(t.Item2, CDXSIG);
+                        if (at >= 0) { var b = new byte[t.Item2.Length - at]; Array.Copy(t.Item2, at, b, 0, b.Length); File.WriteAllBytes(Path.Combine(dir, "clip.cdx"), b); G.Log("read-clip cdx in " + t.Item1); return 0; }
+                        var head = Encoding.UTF8.GetString(t.Item2, 0, Math.Min(t.Item2.Length, 4096));
+                        int x = head.IndexOf("<CDXML", StringComparison.OrdinalIgnoreCase);
+                        if (x >= 0) { File.WriteAllBytes(Path.Combine(dir, "clip.cdxml"), t.Item2); return 0; }
+                    }
+                    G.Log("read-clip: no structure stream among " + list.Count);
+                }
+                finally { Marshal.ReleaseComObject(stg); if (keep.tymed != TYMED.TYMED_NULL) N.ReleaseStgMedium(ref keep); }
+            }
+            // 2. plain clipboard formats written by chemistry programs
+            var cdx = Hglobal(d, "ChemDraw Interchange Format");
+            if (cdx != null && Find(cdx, CDXSIG) >= 0) { int at = Find(cdx, CDXSIG); var b = new byte[cdx.Length - at]; Array.Copy(cdx, at, b, 0, b.Length); File.WriteAllBytes(Path.Combine(dir, "clip.cdx"), b); return 0; }
+            foreach (var fmt in new[] { "CDXML", "chemical/x-cdxml" })
+            { var x = Hglobal(d, fmt); if (x != null && x.Length > 10) { File.WriteAllBytes(Path.Combine(dir, "clip.cdxml"), x); return 0; } }
+            return 3;
+        }
     }
 
     // ---------------- the drawing: data + picture renderings ----------------
@@ -335,13 +436,24 @@ namespace ZMOle
     public class ClipObject : IDataObject
     {
         readonly ZData d;
-        public ClipObject(ZData data) { d = data; }
+        readonly System.Collections.Generic.List<FORMATETC> pics = new System.Collections.Generic.List<FORMATETC>();
+        public ClipObject(ZData data)
+        {
+            d = data;
+            foreach (var f0 in d.PictureFormats())
+            {
+                var f = f0; STGMEDIUM m;
+                try { if (d.Render(ref f, out m) && m.unionmember != IntPtr.Zero) { N.ReleaseStgMedium(ref m); pics.Add(f0); } else G.Log("copy: picture format " + f0.cfFormat + " gave nothing"); }
+                catch (Exception e) { G.Log("copy: picture format " + f0.cfFormat + " failed: " + e.Message); }
+            }
+        }
+        public string Describe() { var sb = new StringBuilder("EmbedSource,ObjDesc"); foreach (var f in pics) sb.Append("," + f.cfFormat); return sb.ToString(); }
         FORMATETC[] All()
         {
             var list = new System.Collections.Generic.List<FORMATETC>();
             list.Add(ZData.F(G.CF_EMBEDSOURCE, TYMED.TYMED_ISTORAGE));
             list.Add(ZData.F(G.CF_OBJDESC, TYMED.TYMED_HGLOBAL));
-            list.AddRange(d.PictureFormats());
+            list.AddRange(pics);
             return list.ToArray();
         }
         public void GetData(ref FORMATETC f, out STGMEDIUM m)
@@ -552,9 +664,46 @@ namespace ZMOle
             using (var k = Registry.CurrentUser.OpenSubKey(@"Software\ZMDraw")) return k?.GetValue("Editor") as string;
         }
 
+        static RegistryHive Hive = RegistryHive.CurrentUser;
+        // write to both the 64-bit and the 32-bit registry views: 32-bit Office only looks in the 32-bit view (Wow6432Node)
         static void SetKey(string path, string name, string value)
         {
-            using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Classes\" + path)) k.SetValue(name ?? "", value);
+            foreach (var view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
+                try { using (var b = RegistryKey.OpenBaseKey(Hive, view)) using (var k = b.CreateSubKey(@"Software\Classes\" + path)) k.SetValue(name ?? "", value); }
+                catch (Exception e) { G.Log("register " + view + " " + path + ": " + e.Message); }
+        }
+        static string QV(RegistryHive h, RegistryView v, string sub, string name = "") { try { using (var b = RegistryKey.OpenBaseKey(h, v)) using (var k = b.OpenSubKey(sub)) return k == null ? null : (k.GetValue(name) as string); } catch { return null; } }
+        [DllImport("user32.dll")] static extern bool OpenClipboard(IntPtr h);
+        [DllImport("user32.dll")] static extern bool CloseClipboard();
+        [DllImport("user32.dll")] static extern uint EnumClipboardFormats(uint f);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClipboardFormatName(uint f, StringBuilder sb, int n);
+        static string ClipFormats()
+        {
+            var list = new System.Collections.Generic.List<string>();
+            for (int i = 0; i < 10 && !OpenClipboard(IntPtr.Zero); i++) Thread.Sleep(50);
+            try { uint f = 0; while ((f = EnumClipboardFormats(f)) != 0) { var sb = new StringBuilder(128); list.Add(GetClipboardFormatName(f, sb, 128) > 0 ? sb.ToString() : ("#" + f)); } }
+            finally { CloseClipboard(); }
+            return string.Join(", ", list);
+        }
+        static string Q(RegistryKey root, string sub) { try { using (var k = root.OpenSubKey(sub)) return k == null ? null : (k.GetValue("") as string); } catch { return null; } }
+        static string J(string v) { return v == null ? "null" : "\"" + v.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\""; }
+        // --status: one line of JSON for the diagnostics dialog
+        static int Status()
+        {
+            string c = @"Software\Classes\CLSID\" + G.CLSID_STR;
+            string u = Q(Registry.CurrentUser, c + @"\LocalServer32"), m = Q(Registry.LocalMachine, c + @"\LocalServer32");
+            string u32 = QV(RegistryHive.CurrentUser, RegistryView.Registry32, c + @"\LocalServer32"), m32 = QV(RegistryHive.LocalMachine, RegistryView.Registry32, c + @"\LocalServer32");
+            string office = QV(RegistryHive.LocalMachine, RegistryView.Registry64, @"SOFTWARE\Microsoft\Office\ClickToRun\Configuration", "Platform")
+                ?? QV(RegistryHive.LocalMachine, RegistryView.Registry64, @"SOFTWARE\Microsoft\Office\16.0\Outlook", "Bitness")
+                ?? QV(RegistryHive.LocalMachine, RegistryView.Registry32, @"SOFTWARE\Microsoft\Office\16.0\Outlook", "Bitness");
+            string cf = ""; try { cf = ClipFormats(); } catch { }
+            string uh = Q(Registry.CurrentUser, c + @"\InprocHandler32"), mh = Q(Registry.LocalMachine, c + @"\InprocHandler32");
+            int net = 0; try { using (var k = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full")) net = k == null ? 0 : (int)k.GetValue("Release", 0); } catch { }
+            string me = System.Reflection.Assembly.GetExecutingAssembly().Location;
+            Func<string, bool> ex = v => { if (v == null) return false; var t = v.Trim().Trim('"'); return File.Exists(t); };
+            Console.Out.Write("{\"me\":" + J(me) + ",\"userServer\":" + J(u) + ",\"userServerExists\":" + (ex(u) ? "true" : "false") + ",\"userHandler\":" + J(uh)
+                + ",\"machineServer\":" + J(m) + ",\"machineServerExists\":" + (ex(m) ? "true" : "false") + ",\"machineHandler\":" + J(mh) + ",\"userServer32\":" + J(u32) + ",\"machineServer32\":" + J(m32) + ",\"officePlatform\":" + J(office) + ",\"clipboard\":" + J(cf) + ",\"netRelease\":" + net + ",\"is64\":" + (Environment.Is64BitProcess ? "true" : "false") + "}");
+            Console.Out.Flush(); return 0;
         }
         static void Register(string editor)
         {
@@ -581,20 +730,24 @@ namespace ZMOle
         }
         static void Unregister()
         {
-            foreach (var p in new[] { @"Software\Classes\" + G.PROGID, @"Software\Classes\" + G.PROGID_VI, @"Software\Classes\CLSID\" + G.CLSID_STR })
-                try { Registry.CurrentUser.DeleteSubKeyTree(p, false); } catch { }
+            foreach (var view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
+                foreach (var p in new[] { @"Software\Classes\" + G.PROGID, @"Software\Classes\" + G.PROGID_VI, @"Software\Classes\CLSID\" + G.CLSID_STR })
+                    try { using (var b = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, view)) b.DeleteSubKeyTree(p, false); } catch { }
         }
 
         static int Copy(string dir)
         {
             var d = ZData.FromFolder(dir);
             var obj = new ClipObject(d);
+            G.Log("copy: " + d.Json.Length + " bytes of drawing, " + (d.Png == null ? 0 : d.Png.Length) + " bytes png, size " + d.Cx + "x" + d.Cy + ", formats " + obj.Describe());
             int hr = 0;
             for (int i = 0; i < 10; i++) { hr = N.OleSetClipboard(obj); if (hr >= 0) break; Thread.Sleep(80); } // clipboard may be busy
             if (hr < 0) { G.Log("OleSetClipboard " + hr.ToString("X")); return 2; }
             hr = N.OleFlushClipboard();
             if (hr < 0) { G.Log("OleFlushClipboard " + hr.ToString("X")); return 3; }
-            return 0;
+            bool es = N.IsClipboardFormatAvailable((uint)(ushort)G.CF_EMBEDSOURCE), od = N.IsClipboardFormatAvailable((uint)(ushort)G.CF_OBJDESC);
+            G.Log("copy: clipboard now has Embed Source=" + es + ", Object Descriptor=" + od);
+            return es ? 0 : 5;
         }
 
         [STAThread]
@@ -604,9 +757,12 @@ namespace ZMOle
             {
                 N.OleInitialize(IntPtr.Zero);
                 string a0 = args.Length > 0 ? args[0].ToLowerInvariant() : "";
-                if (a0 == "--register") { Register(args.Length > 1 ? args[1] : null); return 0; }
+                if (a0 == "--register") { Register(args.Length > 1 ? args[1] : null); G.Log("registered for this user"); return 0; }
+                if (a0 == "--register-machine") { Hive = RegistryHive.LocalMachine; Register(args.Length > 1 ? args[1] : null); G.Log("registered for all users"); return 0; }
+                if (a0 == "--status") return Status();
                 if (a0 == "--unregister") { Unregister(); return 0; }
                 if (a0 == "--copy" && args.Length > 1) return Copy(args[1]);
+                if (a0 == "--read-clip" && args.Length > 1) return ClipReader.Run(args[1]);
                 if (a0 == "-embedding" || a0 == "/embedding" || a0 == "-automation")
                 {
                     ui = new Control(); ui.CreateControl(); var _ = ui.Handle;

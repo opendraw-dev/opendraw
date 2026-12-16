@@ -1,25 +1,34 @@
-OpenDraw 化学绘图（Windows 版 v4.1）
-====================================
+OpenDraw 化学绘图（Windows 测试版 v4.5.2）
+=======================================
 安装
 1. 把整个 OpenDraw 文件夹解压到固定位置（例如 文档\OpenDraw）。以后不要再挪动；如果挪动了，挪完后再运行一次 OpenDraw 即可。
 2. 双击 "OpenDraw.exe" 运行。如果 Windows SmartScreen 提示“无法识别的应用”，点“更多信息”再点“仍要运行”（本软件没有代码签名）。
 3. 右键 "OpenDraw.exe" > 发送到 > 桌面快捷方式，可在桌面建图标。
+4. 如果以前装过 v4.1，先删掉旧的 OpenDraw 文件夹，再解压这一版；第一次运行时会自动更新 Office 登记。
 
-在 Word / Outlook 里双击编辑（新功能）
-- 第一次运行 OpenDraw 时，会自动把“OpenDraw 绘图”登记为 Office 可嵌入对象（只登记到当前用户，不需要管理员权限）。
-- 在 OpenDraw 里按 Ctrl+C（或点“复制图片”），到 Word / Outlook 里按 Ctrl+V，粘进去的就是可编辑对象。
-- 在 Word / Outlook 里双击这个对象，会打开 OpenDraw 窗口；修改会自动更新回文档，改完直接关闭窗口即可。
-- 如果 Word 粘贴成了普通图片：用“开始 > 粘贴 > 选择性粘贴”，选“OpenDraw 绘图 对象”。
+请帮忙测试的几项（测试结果截图发我即可）
+A. OpenDraw → Word / Outlook，双击编辑
+   1) 在 OpenDraw 画一个结构，选中后按 Ctrl+C（或点“复制图片”）。
+   2) 到 Word 或 Outlook 新邮件里按 Ctrl+V。应是一个对象，不是普通图片。
+   3) 双击它：应打开 OpenDraw 窗口，标题为“正在编辑 … 中的对象”。改一下结构，关掉窗口，Word 里的图应同步更新。
+   4) 如果粘成了普通图片：开始 > 粘贴 > 选择性粘贴，看有没有“OpenDraw 绘图 对象”。
+B. Word / Outlook → OpenDraw
+   1) 在 Word 里单击选中上面那个 OpenDraw 对象，Ctrl+C，回到 OpenDraw 按 Ctrl+V：应变回可编辑结构。
+   2) 如果你手上有其他化学软件嵌入在 Word 里的旧结构，同样单击选中 > Ctrl+C > 到 OpenDraw 里 Ctrl+V，看能否变成可编辑结构。
+   3) 截图、普通图片 Ctrl+V：应作为图片对象粘进来，可拖动、可拖四角缩放。
+C. 文件
+   - 打开或拖入 .cdx / .cdxml / .mol / 图片文件。
+如果 A、B 有问题：打开 OpenDraw 的 帮助 > Office 嵌入诊断，先点“测试复制”，把整个窗口截图发我（或点“复制诊断信息”后粘贴给我）。
+   窗口里如果“已为当前用户登记”是 ✓ 但 Word 仍然粘成图片，可以试“为所有用户登记（需管理员）”，然后重启 Word 再粘贴一次。
+
+说明
 - 文档发给没装 OpenDraw 的人，对方照样能看到、打印这张图，只是不能双击编辑。
-- 这个功能用到 Windows 自带的 .NET Framework 4.8（Windows 10/11 默认已装）。
-- 如果这一步出问题，Ctrl+C 会自动退回到“复制普通图片”，不影响平时使用。出错记录在 %TEMP%\opendraw-ole.log。
+- Office 嵌入功能用到 Windows 自带的 .NET Framework 4.8（Windows 10/11 默认已装），只登记到当前用户，不需要管理员权限。
+- 如果嵌入这一步出问题，Ctrl+C 会自动退回到“复制普通图片”，不影响平时使用。
+- OpenDraw 复制出去的 PNG 图片里带一份结构数据，复制回来或用“文件 > 打开”打开 PNG 能恢复成结构（Office 重新压缩过的图除外）。
 
-把图片贴回 OpenDraw
-- OpenDraw 复制出去或导出的 PNG 图片里藏着一份结构数据。把这张图从 Word / Outlook 复制回 OpenDraw 再按 Ctrl+V，或用“文件 > 打开”打开 PNG，就能恢复成可编辑的结构。
-- 如果 Office 把图片重新压缩过，数据会丢失，这时请用上面的双击编辑。
-
-离线功能（不需要联网）：IUPAC 化学名（含 R/S、E/Z，名称为英文）、cLogP、tPSA、InChIKey、结构检查、整理结构、
-打开 .cdx / .cdxml 文件、SMILES / MOL 复制粘贴、CDXML 导出、打印和导出 PDF。
+离线功能（不需要联网）：IUPAC 化学名（含 R/S、E/Z，英文）、cLogP、tPSA、InChIKey、结构检查、整理结构、
+打开 .cdx / .cdxml、SMILES / MOL 复制粘贴、CDXML 导出、打印和导出 PDF、页面设置（含 PPT 尺寸）。
 需要联网：“在 PubChem 查询”和“名称转结构”。
 
 卸载：删除 OpenDraw 文件夹即可。如要同时去掉 Office 登记，先在 resources 文件夹里运行：opendraw-ole.exe --unregister

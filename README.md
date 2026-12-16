@@ -1,3 +1,5 @@
+<img src="assets/icons/opendraw.svg" width="72" alt="OpenDraw logo">
+
 # OpenDraw 化学绘图
 
 **[中文](#中文) | [English](#english)**
@@ -30,7 +32,7 @@ npm install
 npm start
 ```
 
-已打包的 Windows / macOS 版本会发布在 [Releases](../../releases) 页面。Windows 安装说明见 [docs/INSTALL-Windows-zh.txt](docs/INSTALL-Windows-zh.txt)。
+已打包的 Windows / macOS 版本会发布在 [Releases](../../releases) 页面。如果 Windows 版一打开就闪退，可用 `OpenDraw.exe --safe-mode` 启动（关闭 GPU 和沙盒）；上次启动失败时程序也会自动进入安全模式。Windows 安装说明见 [docs/INSTALL-Windows-zh.txt](docs/INSTALL-Windows-zh.txt)。
 
 ### 目录结构
 
@@ -40,6 +42,7 @@ npm start
 | `main.js`, `preload.js` | Electron 桌面外壳（剪贴板、保存、打印、Office 嵌入） |
 | `RDKit_minimal.js`, `rdkit-wasm.js` | RDKit WebAssembly 版（BSD 许可，第三方） |
 | `ole/` | Windows Office 嵌入辅助程序（C#，.NET Framework 4.8） |
+| `opendraw.png`, `assets/icons/` | 程序图标（SVG、PNG、ICO、ICNS） |
 | `docs/` | 说明文档 |
 
 编译 `ole/`：`dotnet build ole/ZMOle.csproj -c Release`（需要 .NET SDK 8），把生成的 `opendraw-ole.exe` 放到打包后程序的 `resources/` 文件夹。
@@ -80,6 +83,8 @@ npm start
 
 Packaged Windows / macOS builds are published on the [Releases](../../releases) page.
 
+If the Windows app closes right after launch, start it with `OpenDraw.exe --safe-mode` (turns off the GPU and sandbox). It also switches to safe mode by itself after a failed start.
+
 ### Layout
 
 | File | Purpose |
@@ -88,6 +93,7 @@ Packaged Windows / macOS builds are published on the [Releases](../../releases) 
 | `main.js`, `preload.js` | Electron desktop shell (clipboard, save, print, Office embedding) |
 | `RDKit_minimal.js`, `rdkit-wasm.js` | RDKit WebAssembly build (BSD, third party) |
 | `ole/` | Windows Office embedding helper (C#, .NET Framework 4.8) |
+| `opendraw.png`, `assets/icons/` | App icons (SVG, PNG, ICO, ICNS) |
 | `docs/` | Documentation |
 
 Build `ole/` with `dotnet build ole/ZMOle.csproj -c Release` (.NET SDK 8) and place `opendraw-ole.exe` in the packaged app's `resources/` folder.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenDraw</title>
+<title>OpenDraw</title><link id="favi" rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDdkZGU2IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDIuMDAgMzMuMDAgTDIxLjIyIDQ1LjAwIEwyMS4yMiA2OS4wMCBMNDIuMDAgODEuMDAgTDYyLjc4IDY5LjAwIEw2Mi43OCA0NS4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIyZjVhIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik02Mi43OCA0NS4wMCBMNDIuMDAgMzMuMDAiIHN0cm9rZT0iI2YyOGMyOCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjAuMSA3LjUiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NC4wMCAzMi4wMCkgcm90YXRlKDQwKSBzY2FsZSgwLjY2KSI+PHBhdGggZD0iTTAgMCBMLTkgLTIyIEwtNyAtNDQgTDcgLTQ0IEw5IC0yMiBaIiBmaWxsPSIjZjI4YzI4Ii8+PHBhdGggZD0iTTAgLTIgTDAgLTE5IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTIyIiByPSIzIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iLTgiIHk9Ii01NiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiByeD0iMi41IiBmaWxsPSIjMGIyZjVhIi8+PC9nPjwvc3ZnPg==">
 <meta name="claude:search" content="OpenDraw is a chemical structure editor for drawing organic molecules, reaction schemes and process workflow diagrams. You draw bonds, rings, chains, atom labels, charges and arrows on a white canvas in ACS 1996 style, then copy the picture into email or Office, or copy SMILES. It also shows formula, molecular weight and exact mass, and has templates for reactors, centrifuges, filters and dryers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -158,6 +158,8 @@ body.railbig #rail .rg{grid-template-columns:repeat(2,44px)!important}body.railb
 #colPop{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px #0003;padding:8px;width:184px}
 #colPop .cgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}#colPop .csw{width:24px;height:24px;border:1px solid #0003;border-radius:4px;padding:0;cursor:pointer}#colPop .csw:hover{outline:2px solid #0b4f8a;outline-offset:1px}
 #colPop .clab{font-size:11.5px;color:var(--mute);margin:8px 0 4px}#colPop .cmore{display:block;width:100%;margin-top:8px;padding:5px;border:1px solid var(--line);border-radius:6px;background:#f6f7f9;cursor:pointer;font-size:12.5px}
+.lgi svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}.lga svg{width:56px;height:56px}
+#tbar #hLW{width:80px}#tbar #tFont{width:100px}
 </style>
 </head>
 <body>
@@ -203,7 +205,7 @@ body.railbig #rail .rg{grid-template-columns:repeat(2,44px)!important}body.railb
 </main>
 <div id="modal"><div id="mbody"></div></div>
 <div id="toast" role="status"></div>
-<input type="file" id="file" accept=".zmd,.json,.mol,.sdf,.cdx,.cdxml,.smi,.txt,.png" hidden>
+<input type="file" id="file" accept=".zmd,.json,.mol,.sdf,.cdx,.cdxml,.smi,.txt,.png,.jpg,.jpeg,.gif,.bmp,.webp,.svg" hidden>
 <script>
 {
 /* ========= constants: ACS Document 1996 ========= */
@@ -520,7 +522,7 @@ function bracketPath(s){const x=s.x,y=s.y,w=s.w,h=s.h,X=x+w,Y=y+h,m=y+h/2,l=Math
   if(s.kind==='rbracket')return `M${F(x+l)} ${F(y)} Q${F(x-l*0.9)} ${F(m)} ${F(x+l)} ${F(Y)} M${F(X-l)} ${F(y)} Q${F(X+l*0.9)} ${F(m)} ${F(X-l)} ${F(Y)}`;
   if(s.kind==='cbracket'){const c=(a,d)=>`M${F(a+d*l)} ${F(y)} Q${F(a)} ${F(y)} ${F(a)} ${F(y+l)} V${F(m-l*0.6)} Q${F(a)} ${F(m)} ${F(a-d*l*0.7)} ${F(m)} Q${F(a)} ${F(m)} ${F(a)} ${F(m+l*0.6)} V${F(Y-l)} Q${F(a)} ${F(Y)} ${F(a+d*l)} ${F(Y)}`;return c(x+l*0.7,1)+' '+c(X-l*0.7,-1)}
   return `M${F(x+l)} ${F(y)} H${F(x)} V${F(Y)} H${F(x+l)} M${F(X-l)} ${F(y)} H${F(X)} V${F(Y)} H${F(X-l)}`}
-function shapeSVG(s,ink){const c=s.c||ink;if(s.kind==='table')return tableSVG(s,c);if(BOXK[s.kind])return boxSVG(s,c);if(s.kind==='grid')return gridSVG(s,c);if(s.kind==='curve')return curveSVG(s,c);const e=EQ[s.kind];if(!e)return'';if(s.kind==='tlc')return tlcSVG(s,c);const sx=s.w/e[0],sy=s.h/e[1];
+function shapeSVG(s,ink){const c=s.c||ink;if(s.kind==='img')return imgSVG(s);if(s.kind==='table')return tableSVG(s,c);if(BOXK[s.kind])return boxSVG(s,c);if(s.kind==='grid')return gridSVG(s,c);if(s.kind==='curve')return curveSVG(s,c);const e=EQ[s.kind];if(!e)return'';if(s.kind==='tlc')return tlcSVG(s,c);const sx=s.w/e[0],sy=s.h/e[1];
   const tr=`transform="translate(${f2(s.x)} ${f2(s.y)}) scale(${f2(sx*1e3)/1e3} ${f2(sy*1e3)/1e3})"`;
   if(e[4]){const fo=`<path d="${e[4]}" ${tr} fill="${c}" fill-opacity="0.8" stroke="none"/>`;const so=`<path d="${e[2]}" ${tr} fill="none" stroke="${c}" stroke-width="${f2(LW*1.4)}" vector-effect="non-scaling-stroke"/>`;return fo+so}
   if(/bracket$/.test(s.kind)){let o=`<path d="${bracketPath(s)}" fill="none" stroke="${c}" stroke-width="${f2(LW*1.2)}" vector-effect="non-scaling-stroke" stroke-linecap="square"/>`;if(s.label)o+=`<text x="${f2(s.x+s.w+2)}" y="${f2(s.y+s.h+FS*0.2)}" font-family='${FONT}' font-size="${f2(FS*0.8)}" font-style="italic" fill="${c}">${esc(s.label)}</text>`;return o}
@@ -1409,6 +1411,7 @@ function snapshotAll(s){const sc=[];for(const id of s.a){const a=gA(id);if(a)sc.
 function applyAffine(S,f,scale){if(scale&&S.sc)for(const [o,k] of S.sc){const v=k*scale;if(Math.abs(v-1)<1e-3)delete o.sc;else o.sc=v}for(const [a,x,y] of S.at){const q=f({x,y});a.x=q.x;a.y=q.y}for(const [r,x1,y1,x2,y2] of S.r){const p=f({x:x1,y:y1}),q=f({x:x2,y:y2});r.x1=p.x;r.y1=p.y;r.x2=q.x;r.y2=q.y}
   for(const [t,x,y,fs] of S.t){const q=f({x,y});t.x=q.x;t.y=q.y;if(scale)t.fs=fs*scale}for(const [s,x,y,w,h] of S.sh){const c=f({x:x+w/2,y:y+h/2});const W=scale?w*scale:w,H=scale?h*scale:h;s.x=c.x-W/2;s.y=c.y-H/2;s.w=W;s.h=H}}
 svg.addEventListener('pointerdown',e=>{if(ED.open)commitEditor();closeMenus();svg.setPointerCapture(e.pointerId);const p=toW(e),h=hit(p);
+  if(e.button===0&&!['select','erase','lasso'].includes(tool)&&!h&&!(sel.size&&handleAt(p))&&!inPage(p)){outsideWarn();down=null;return}
   if(e.button===1||e.button===2){down={pan:1,rb:e.button===2,sx:e.clientX,sy:e.clientY,vx:V.x,vy:V.y};svg.classList.add('pan');return}
   down={p,h,sx:e.clientX,sy:e.clientY,moved:false,shift:e.shiftKey,alt:e.altKey,ctrl:e.ctrlKey||e.metaKey,snapped:false};
   if(sel.size){const hd=handleAt(p);if(hd){down.handle=hd;down.S=snapshotAll(subsetOf(sel));return}}
@@ -1418,7 +1421,7 @@ svg.addEventListener('pointerdown',e=>{if(ED.open)commitEditor();closeMenus();sv
       down.orig=captureOrig(down.mv);drawHL()}else{down.rect=true;down.lasso=(sub==='lasso')!==!!e.altKey?[p]:null}}
   if(tool==='erase'){snap();down.snapped=true;if(h){eraseHit(h);hover=null;draw()}}
 });
-svg.addEventListener('pointermove',e=>{const p=toW(e);
+svg.addEventListener('pointermove',e=>{let p=toW(e);if(down&&!down.pan&&!down.handle&&tool!=='select'&&tool!=='erase')p=clampPage(p);
   if(down&&down.pan){V.x=down.vx+e.clientX-down.sx;V.y=down.vy+e.clientY-down.sy;applyView();return}
   if(down&&!down.moved&&Math.hypot(e.clientX-down.sx,e.clientY-down.sy)>4)down.moved=true;
   if(!down||!down.moved){const h=hit(p);if((h&&key(h))!==(hover&&key(hover))){hover=h;drawHL()}if(!down)ghostHover(p,h);svg.style.cursor=(tool==='select'||(sel.size&&handleAt(p)))?(handleAt(p)?(handleAt(p).k==='rot'?'grab':'nwse-resize'):h?'move':'default'):svg.style.cursor;return}
@@ -1429,7 +1432,7 @@ svg.addEventListener('pointermove',e=>{const p=toW(e);
       else{const o=down.ctrl?{x:(b.x1+b.x2)/2,y:(b.y1+b.y2)/2}:{x:k.includes('w')?b.x2:b.x1,y:k.includes('n')?b.y2:b.y1};if(e.shiftKey){const fx=Math.max(0.1,Math.abs(p.x-o.x)/(Math.abs(down.p.x-o.x)||1)),fy=Math.max(0.1,Math.abs(p.y-o.y)/(Math.abs(down.p.y-o.y)||1));applyAffine(down.S,q=>({x:o.x+(q.x-o.x)*fx,y:o.y+(q.y-o.y)*fy}));info(`${Math.round(fx*100)}% × ${Math.round(fy*100)}%`)}else{const d0=Math.hypot(down.p.x-o.x,down.p.y-o.y)||1,d1=Math.hypot(p.x-o.x,p.y-o.y);const f=Math.max(0.1,d1/d0);applyAffine(down.S,q=>({x:o.x+(q.x-o.x)*f,y:o.y+(q.y-o.y)*f}),f);info(`${Math.round(f*100)}%`)}}
       draw();return}
     if(down.spot){const {s,sp}=down.spot;if(!down.snapped){snap();down.snapped=true}const rf=Math.max(0,Math.min(1,(sp.yo-p.y)/(sp.yo-sp.yf)));s.lanes[sp.i][sp.j]=Math.round(rf*100)/100;info('Rf '+rf.toFixed(2));draw();return}
-    if(down.mv){if(!down.snapped){snap();down.snapped=true;if(down.ctrl){duplicateInPlace();down.mv=subsetOf(sel);down.orig=captureOrig(down.mv)}}let dq=dp;if(down.ctrl&&e.shiftKey)dq=Math.abs(dp.x)>=Math.abs(dp.y)?{x:dp.x,y:0}:{x:0,y:dp.y};moveTo(down.mv,down.orig,dq);info(`Δ ${(dp.x/PT).toFixed(1)}, ${(dp.y/PT).toFixed(1)} pt`);draw()}
+    if(down.mv){if(!down.snapped){snap();down.snapped=true;if(down.ctrl){duplicateInPlace();down.mv=subsetOf(sel);down.orig=captureOrig(down.mv)}}let dq=dp;if(down.ctrl&&e.shiftKey)dq=Math.abs(dp.x)>=Math.abs(dp.y)?{x:dp.x,y:0}:{x:0,y:dp.y};if(down.bb0===undefined)down.bb0=bbox(down.mv);dq=clampMove(down.bb0,dq);moveTo(down.mv,down.orig,dq);info(`Δ ${(dp.x/PT).toFixed(1)}, ${(dp.y/PT).toFixed(1)} pt`);draw()}
     else if(down.lasso){down.lasso.push(p);GH.innerHTML=`<polygon points="${down.lasso.map(P2).join(' ')}" fill="#0b4f8a14" stroke="#0b4f8a" stroke-width="${1/V.k}" stroke-dasharray="${4/V.k} ${3/V.k}"/>`}
     else{const a=toS(down.p),b={x:e.clientX-svg.getBoundingClientRect().left,y:e.clientY-svg.getBoundingClientRect().top};BAND.innerHTML=`<rect x="${Math.min(a.x,b.x)}" y="${Math.min(a.y,b.y)}" width="${Math.abs(b.x-a.x)}" height="${Math.abs(b.y-a.y)}" fill="#0b4f8a14" stroke="#0b4f8a" stroke-dasharray="4 3"/>`}return}
   if(tool==='erase'){const h=hit(p);if(h){eraseHit(h);draw()}return}
@@ -1438,7 +1441,7 @@ svg.addEventListener('pointermove',e=>{const p=toW(e);
   if(tool==='arrow'){const q=arrowEnd(down.p,p);GH.innerHTML=arrowSVG({x1:down.p.x,y1:down.p.y,x2:q.x,y2:q.y,k:sub},'#0b4f8a');return}
   if(tool==='shape'||tool==='equip'||tool==='tlc'){GH.innerHTML=`<rect x="${Math.min(down.p.x,p.x)}" y="${Math.min(down.p.y,p.y)}" width="${Math.abs(dp.x)}" height="${Math.abs(dp.y)}" fill="none" stroke="#0b4f8a" stroke-dasharray="4 3"/>`;return}
 });
-svg.addEventListener('pointerup',e=>{svg.classList.remove('pan');if(!down)return;const d=down;down=null;if(d.pan){if(d.rb&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<4)openCtx(e);return}const p=toW(e);GH.innerHTML='';BAND.innerHTML='';info('');if(d.handle){draw();return}
+svg.addEventListener('pointerup',e=>{svg.classList.remove('pan');if(!down)return;const d=down;down=null;if(d.pan){if(d.rb&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<4)openCtx(e);return}let p=toW(e);if(!d.handle&&tool!=='select'&&tool!=='erase')p=clampPage(p);GH.innerHTML='';BAND.innerHTML='';info('');if(d.handle){draw();return}
   if(tool==='select'){if(d.done||d.handle||d.spot){draw();return}
     if(d.rect){if(d.moved){if(!d.shift)sel.clear();let inR;if(d.lasso){const poly=d.lasso;inR=(x,y)=>pointInPoly({x,y},poly)}else{const a=d.p,x1=Math.min(a.x,p.x),x2=Math.max(a.x,p.x),y1=Math.min(a.y,p.y),y2=Math.max(a.y,p.y);inR=(x,y)=>x>=x1&&x<=x2&&y>=y1&&y<=y2}
       for(const at of D.atoms)if(inR(at.x,at.y))sel.add('a'+at.id);for(const b of D.bonds)if(sel.has('a'+b.a)&&sel.has('a'+b.b))sel.add('b'+b.id);for(const r of D.arrows)if(inR(r.x1,r.y1)&&inR(r.x2,r.y2))sel.add('r'+r.id);for(const t of D.texts)if(inR(t.x,t.y))sel.add('t'+t.id);for(const s of D.shapes)if(inR(s.x,s.y)&&inR(s.x+s.w,s.y+s.h))sel.add('s'+s.id)}else sel.clear();drawHL();props()}
@@ -1585,6 +1588,55 @@ function reactionArrow(k){if(!sel.size){toast('Select a structure first');return
   const shift={x:dir[0]*(w+2*gap+len),y:dir[1]*(h+2*gap+len)};sel.clear();for(const k2 of [...s.a].map(id=>'a'+id))sel.add(k2);internalCopy();const c=JSON.parse(CLIP);const m=new Map();
   for(const a of c.atoms){const n={...a,id:uid++,x:a.x+shift.x,y:a.y+shift.y};D.atoms.push(n);m.set(a.id,n.id)}for(const bd of c.bonds)D.bonds.push({...bd,id:uid++,a:m.get(bd.a),b:m.get(bd.b)});sel.clear();for(const id of m.values())sel.add('a'+id);LASTRXN={ids:new Set(m.values()),dir};draw();ensureVisible()}
 
+/* ========= w17: draw only inside the page; Office embedding diagnostics ========= */
+function pageOn(){return !!(D.page&&D.page.show&&isFinite(D.page.x))}
+function inPage(p){if(!pageOn())return true;const R=pageRect();return p.x>=R.x&&p.x<=R.x+R.w&&p.y>=R.y&&p.y<=R.y+R.h}
+function clampPage(p){if(!pageOn())return p;const R=pageRect();return {x:Math.min(R.x+R.w,Math.max(R.x,p.x)),y:Math.min(R.y+R.h,Math.max(R.y,p.y))}}
+let PGWARN=0;function outsideWarn(){const t=Date.now();if(t-PGWARN<2500)return;PGWARN=t;toast(ZHX('Draw inside the page. To get more room, enlarge the page or add pages in File > Page Setup.','只能在页面内绘图。需要更大地方时，可在 文件 > 页面设置 里加大纸张或增加页数。'))}
+function clampMove(bb,dq){if(!pageOn()||!bb)return dq;const R=pageRect();const c=(v,lo,hi)=>lo>hi?v:Math.min(hi,Math.max(lo,v));return {x:c(dq.x,R.x-bb.x1,R.x+R.w-bb.x2),y:c(dq.y,R.y-bb.y1,R.y+R.h-bb.y2)}}
+async function oleDiagDialog(){const Z=ZHX;const N=window.zmNative;if(!N||!N.oleDiag){modal(`<p style="margin-top:0"><b>${Z('Office embedding check','Office 嵌入诊断')}</b></p><p>${Z('This check is only available in the Windows desktop app.','这项检查只在 Windows 桌面版里可用。')}</p><div class="row"><button class="btn" id="mClose">${Z('Close','关闭')}</button></div>`);return}
+  const ren=async()=>{const r=await N.oleDiag();const st=r.status||{};const ok=v=>v?'<b style="color:#0a7d32">✓</b>':'<b style="color:#c1121f">✗</b>';
+    const fm=st.clipboard||(r.formats||[]).join(', ')||'—';const hasES=/Embed Source/i.test(fm);
+    const rows=[[Z('Embedding helper','嵌入组件'),ok(r.helperExists)+' '+esc(r.helper||'')],[Z('Registered for this user','已为当前用户登记'),ok(st.userServerExists)+' '+esc(st.userServer||Z('not registered','未登记'))],[Z('Registered for 32-bit Office','已为 32 位 Office 登记'),ok(!!st.userServer32||!!st.machineServer32)+' '+esc(st.userServer32||st.machineServer32||Z('not registered','未登记'))],[Z('Registered for all users','已为所有用户登记'),ok(st.machineServerExists)+' '+esc(st.machineServer||Z('not registered','未登记'))],[Z('Office','Office 版本'),esc(st.officePlatform||'?')],
+      ['.NET Framework 4.8',ok((st.netRelease||0)>=528040)+' '+(st.netRelease||'?')],[Z('Last copy','上次复制'),r.lastCopy?(r.lastCopy.code===0?ok(1)+' '+Z('object copied','已复制为对象'):ok(0)+' '+Z('failed, code ','失败，代码 ')+esc(String(r.lastCopy.code)))+' · '+esc(r.lastCopy.at||''):'—'],[Z('Clipboard now holds','剪贴板当前内容'),(hasES?ok(1):ok(0))+' '+esc(fm)]];
+    $('#odBody').innerHTML=`<table style="font-size:13px;border-collapse:collapse">${rows.map(([a,b])=>`<tr><td style="padding:3px 12px 3px 0;white-space:nowrap;vertical-align:top">${a}</td><td style="word-break:break-all">${b}</td></tr>`).join('')}</table><p style="margin:10px 0 4px;font-size:12.5px;color:var(--mute)">${Z('Log','日志')} (%TEMP%\\opendraw-ole.log)</p><pre style="max-height:180px;overflow:auto;background:#f6f7f9;border:1px solid var(--line);padding:6px;font-size:11.5px;white-space:pre-wrap">${esc(r.log||'')}</pre>`;
+    $('#odBody').dataset.txt=JSON.stringify(r,null,1)};
+  modal(`<p style="margin-top:0"><b>${Z('Office embedding check','Office 嵌入诊断')}</b></p><div id="odBody">${Z('Checking…','正在检查…')}</div><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn" id="odTest">${Z('Test copy','测试复制')}</button><button class="btn" id="odReg">${Z('Register again','重新登记')}</button><button class="btn" id="odRegM">${Z('Register for all users (admin)','为所有用户登记（需管理员）')}</button><button class="btn" id="odCopy">${Z('Copy report','复制诊断信息')}</button><button class="btn" id="mClose">${Z('Close','关闭')}</button></div>`);
+  $('#mbody').style.maxWidth='760px';await ren();
+  $('#odTest').onclick=async()=>{if(!D.atoms.length&&!D.texts.length&&!D.shapes.length){toast(Z('Draw something first','请先画点东西'));return}await copyAsObject(true);await ren()};
+  $('#odReg').onclick=async()=>{await N.oleRegister(false);await ren();toast(Z('Registered again','已重新登记'))};
+  $('#odRegM').onclick=async()=>{toast(Z('Windows will ask for administrator permission','Windows 会请求管理员权限'));await N.oleRegister(true);await ren()};
+  $('#odCopy').onclick=()=>copyText($('#odBody').dataset.txt||'',Z('Report copied','诊断信息已复制'))}
+/* ========= w16: paste anything: pictures, CDXML / CDX fragments, objects copied from Word / Outlook ========= */
+function isChemText(t){t=String(t||'').trim();if(!t)return false;if(/V2000|V3000|<CDXML/i.test(t))return true;if(/^\{[\s\S]*"atoms"/.test(t))return true;if(t.length>2000)return false;
+  const ls=t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);try{return ls.length>0&&ls.every(l=>!/\s/.test(l)&&parseSMILES(l))}catch(e){return false}}
+function pasteChem(r){try{if(!r)return false;
+    if(r.kind==='json'){const d=JSON.parse(r.data);const c=d.clip||d;if(!c.atoms)return false;CLIP=JSON.stringify({atoms:c.atoms||[],bonds:c.bonds||[],arrows:c.arrows||[],texts:c.texts||[],shapes:c.shapes||[]});internalPaste();toast(ZHX('Pasted as an editable drawing','已粘贴为可编辑的结构'));return true}
+    if(r.kind==='cdx'){const u=r.data instanceof Uint8Array?r.data:new Uint8Array(r.data);const ok=cdxmlImport(cdxToCDXML(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength)));if(ok)toast(ZHX('Pasted the .cdx object as an editable drawing','已把 .cdx 对象粘贴为可编辑的结构'));return !!ok}
+    if(r.kind==='cdxml'){const ok=cdxmlImport(String(r.data));if(ok)toast(ZHX('Pasted CDXML as an editable drawing','已把 CDXML 粘贴为可编辑的结构'));return !!ok}}catch(e){console.warn(e)}return false}
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+async function insertPicture(src,at){let url=src;if(src instanceof Blob)url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(src)});
+  let img;try{img=await loadImg(url)}catch(e){toast(ZHX('That picture could not be read','无法读取这张图片'));return}
+  let w=img.naturalWidth||300,h=img.naturalHeight||200;const MAX=1600;
+  if(Math.max(w,h)>MAX||!/^data:image\/(png|jpeg|gif|webp|svg)/.test(url)){const k=Math.min(1,MAX/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+    url=c.toDataURL('image/png');if(url.length>1.5e6)url=c.toDataURL('image/jpeg',0.9)}
+  const k=25.4/96*MMW();let W=w*k,H=h*k;const lim=BL*20;if(W>lim){H*=lim/W;W=lim}
+  let c=at;if(!c){const r=svg.getBoundingClientRect();c=toW({clientX:r.left+r.width/2,clientY:r.top+r.height/2})}
+  snap();const s={id:uid++,kind:'img',src:url,x:c.x-W/2,y:c.y-H/2,w:W,h:H};D.shapes.push(s);sel.clear();sel.add('s'+s.id);draw();
+  toast(ZHX('Picture pasted. Drag the corner handles to resize.','已粘贴图片，拖动四角可缩放'))}
+function imgSVG(s){return `<image href="${s.src}" x="${f2(s.x)}" y="${f2(s.y)}" width="${f2(s.w)}" height="${f2(s.h)}" preserveAspectRatio="none"/>`}
+document.addEventListener('paste',async e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;if(e.target.isContentEditable)return;const cd=e.clipboardData||window.clipboardData;if(!cd)return;
+  e.preventDefault();e.stopImmediatePropagation();pasteHandled=true;
+  const text=cd.getData('text/plain')||'',html=cd.getData('text/html')||'';const files=[...(cd.files||[])];const imgs=files.filter(f=>/^image\//.test(f.type));const docs=files.filter(f=>!/^image\//.test(f.type));
+  if(window.zmNative&&window.zmNative.readChemClip){try{const r=await window.zmNative.readChemClip();if(r&&pasteChem(r))return}catch(err){}}
+  if(window.zmNative&&window.zmNative.readPNG){try{const b=await window.zmNative.readPNG();if(b&&b.length&&pngGetText(b,'ZMDraw')){restoreFromPNG(b);return}}catch(err){}}
+  if(docs.length){for(const f of docs)await openFile(f);return}
+  if(isChemText(text)){importText(text);return}
+  if(/(<|&lt;)CDXML/i.test(html)){const src=/&lt;CDXML/i.test(html)?new DOMParser().parseFromString(html,'text/html').body.textContent:html;const hx=src.match(/<CDXML[\s\S]*?<\/CDXML>/i);if(hx&&pasteChem({kind:'cdxml',data:hx[0]}))return}
+  if(imgs.length){for(const f of imgs){const buf=await f.arrayBuffer();if(pngGetText(buf,'ZMDraw')){restoreFromPNG(buf,true);continue}await insertPicture(f)}return}
+  const hm=html.match(/<img[^>]+src=["'](data:image\/[^"']+)["']/i);if(hm){await insertPicture(hm[1]);return}
+  if(text.trim()){importText(text);return}
+  if(CLIP)internalPaste()},{capture:true});
 /* ========= w15: OpenDraw selection model ========= */
 /* single click picks one atom or one bond (a grouped object still selects its group); double-click picks the compound */
 function clickUnit(h){if(h.t==='a'||h.t==='b'){const o=h.t==='a'?gA(h.id):gB(h.id);if(!(o&&o.g))return new Set([key(h)])}return fragmentOf(h)}
@@ -1838,7 +1890,7 @@ async function saveFile(name,data,mime){
   if(!inFrame||!DL){const blob=data instanceof Blob?data:new Blob([data],{type:mime||'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();if(inFrame&&typeof data==='string')setTimeout(()=>toast('If nothing downloaded, use the Copy buttons instead'),800)}}
 function saveDoc(){if(window.__zmOle&&window.__zmOleSave){window.__zmOleSave().then(()=>toast(ZHX('Updated in the document','已更新到文档')));return}saveFile('drawing.zmd',JSON.stringify({app:'ZM Draw',v:1,...D}),'application/json')}
 function loadDoc(d){D={atoms:d.atoms||[],bonds:d.bonds||[],arrows:d.arrows||[],texts:d.texts||[],shapes:d.shapes||[],frags:d.frags||[],stoich:d.stoich||{},style:d.style};applyStyle(D.style);reindex();sel.clear();draw();fit()}
-async function openFile(f){if(/\.png$/i.test(f.name)){restoreFromPNG(await f.arrayBuffer());return}if(/\.cdx$/i.test(f.name)){try{const r=cdxmlImport(cdxToCDXML(await f.arrayBuffer()));toast(r?`Opened ${f.name}`:'No drawing found in that file')}catch(err){console.error(err);toast('That .cdx file could not be read')}return}const t=await f.text();if(/\.(zmd|json)$/i.test(f.name)){try{snap();loadDoc(JSON.parse(t))}catch(err){toast('That file could not be read')}}else importText(t)}
+async function openFile(f){if(/\.png$/i.test(f.name)||/^image\//.test(f.type)){const buf=await f.arrayBuffer();if(/\.png$/i.test(f.name)&&pngGetText(buf,'ZMDraw')){restoreFromPNG(buf);return}await insertPicture(f);return}if(/\.cdx$/i.test(f.name)){try{const r=cdxmlImport(cdxToCDXML(await f.arrayBuffer()));toast(r?`Opened ${f.name}`:'No drawing found in that file')}catch(err){console.error(err);toast('That .cdx file could not be read')}return}const t=await f.text();if(/\.(zmd|json)$/i.test(f.name)){try{snap();loadDoc(JSON.parse(t))}catch(err){toast('That file could not be read')}}else importText(t)}
 document.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});document.addEventListener('drop',async e=>{const fs=[...(e.dataTransfer.files||[])];if(!fs.length)return;e.preventDefault();for(const f of fs)await openFile(f)});
 $('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';await openFile(f)});
 
@@ -1884,7 +1936,11 @@ $('#tplEq').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 function ensureVisible(){const b=bbox();const r=svg.getBoundingClientRect();if(!b)return;const a=toS({x:b.x1,y:b.y1}),c=toS({x:b.x2,y:b.y2});if(a.x<0||a.y<0||c.x>r.width||c.y>r.height)fit()}
 
 /* ========= page setup, printing, crosshair, side panel, clean up (v3) ========= */
-const PAPERS={A4:[210,297],A3:[297,420],A5:[148,210],B5:[176,250],Letter:[215.9,279.4],Legal:[215.9,355.6]};
+const PAPERS={A4:[210,297],A3:[297,420],A5:[148,210],B5:[176,250],Letter:[215.9,279.4],Legal:[215.9,355.6],
+ 'PPT 16:9':[338.67,190.5],'PPT 4:3':[254,190.5],'PPT 16:10':[254,158.75],'PPT 16:9 (10 in)':[254,142.88],'PPT A4':[275,190.5]};
+const isSlide=k=>/^PPT/.test(k||'');
+const SLIDENAME={'PPT 16:9':['PowerPoint widescreen 16:9','PPT 宽屏 16:9'],'PPT 4:3':['PowerPoint standard 4:3','PPT 标准 4:3'],'PPT 16:10':['PowerPoint 16:10','PPT 16:10'],'PPT 16:9 (10 in)':['PowerPoint on-screen show 16:9 (10 in)','PPT 全屏显示 16:9（10 英寸）'],'PPT A4':['PowerPoint A4 slide','PPT A4 幻灯片']};
+const sizeName=k=>SLIDENAME[k]?ZHX(...SLIDENAME[k]):k;
 const MMW=()=>72/25.4*PT; // world units per millimetre
 const ZHX=(en,zh)=>LANG==='zh'?zh:en;
 function pageDims(pg){pg=pg||D.page||{};let [w,h]=pg.size==='custom'?[+pg.w||210,+pg.h||297]:(PAPERS[pg.size]||PAPERS.A4);
@@ -1894,7 +1950,7 @@ function placePage(pg){const k=MMW(),{w,h}=pageDims(pg);const b=bbox();let cx,to
   pg.x=cx-w*k/2;pg.y=top}
 function ensurePage(){if(D.page&&isFinite(D.page.x)&&isFinite(D.page.y))return D.page;D.page=Object.assign({size:'A4',orient:'p',margin:12.7,show:true},D.page||{});placePage(D.page);return D.page}
 function pageRect(){const pg=ensurePage(),k=MMW(),{w,h}=pageDims(pg);const nx=Math.max(1,pg.nx|0||1),ny=Math.max(1,pg.ny|0||1);return {x:pg.x,y:pg.y,w:w*k*nx,h:h*k*ny,pw:w*k,ph:h*k,nx,ny,m:(+pg.margin||0)*k,mmw:w,mmh:h}}
-function pageLabel(){const pg=D.page||{};const {w,h}=pageDims(pg);const n=(pg.nx||1)*(pg.ny||1);return (pg.size==='custom'?ZHX('Custom','自定义'):pg.size)+` ${+w.toFixed(1)} × ${+h.toFixed(1)} mm`+(n>1?ZHX(`, ${n} pages`,`，共 ${n} 页`):'')}
+function pageLabel(){const pg=D.page||{};const {w,h}=pageDims(pg);const n=(pg.nx||1)*(pg.ny||1);return (pg.size==='custom'?ZHX('Custom','自定义'):sizeName(pg.size))+` ${+w.toFixed(1)} × ${+h.toFixed(1)} mm`+(n>1?ZHX(`, ${n} pages`,`，共 ${n} 页`):'')}
 function drawPage(){const g=$('#pg');if(!g)return;if(!D.page||!isFinite(D.page.x))ensurePage();const pg=D.page;$('#stage').classList.toggle('paged',!!(pg&&pg.show));if(!pg||!pg.show){g.innerHTML='';return}
   const R=pageRect(),k=MMW();
   g.innerHTML=`<rect class="pgs" x="${f2(R.x+1.2*k)}" y="${f2(R.y+1.2*k)}" width="${f2(R.w)}" height="${f2(R.h)}"/><rect class="pgr" x="${f2(R.x)}" y="${f2(R.y)}" width="${f2(R.w)}" height="${f2(R.h)}" vector-effect="non-scaling-stroke"/>`+
@@ -1902,7 +1958,7 @@ function drawPage(){const g=$('#pg');if(!g)return;if(!D.page||!isFinite(D.page.x
     (R.m>0?`<rect class="pgm" x="${f2(R.x+R.m)}" y="${f2(R.y+R.m)}" width="${f2(R.w-2*R.m)}" height="${f2(R.h-2*R.m)}" vector-effect="non-scaling-stroke"/>`:'')+
     `<text class="pgt" x="${f2(R.x)}" y="${f2(R.y-1.6*k)}" font-size="${f2(3.2*k)}">${esc(pageLabel())}</text>`+`${hfSVG(R,'#8a93a0')}`}
 function showPage(){const R=pageRect();const r=svg.getBoundingClientRect();V.k=Math.max(0.1,Math.min(8,Math.min(r.width/(R.w*1.08),r.height/(R.h*1.06))));V.x=r.width/2-(R.x+R.w/2)*V.k;V.y=r.height/2-(R.y+R.h/2)*V.k;applyView();drawHL()}
-function pageSetup(){closeMenus();const pg=ensurePage();const opt=Object.keys(PAPERS).map(k=>`<option value="${k}"${pg.size===k?' selected':''}>${k}　${PAPERS[k][0]} × ${PAPERS[k][1]} mm</option>`).join('')+`<option value="custom"${pg.size==='custom'?' selected':''}>${ZHX('Custom…','自定义…')}</option>`;
+function pageSetup(){closeMenus();const pg=ensurePage();const o1=k=>`<option value="${k}"${pg.size===k?' selected':''}>${sizeName(k)}　${Math.max(...PAPERS[k])} × ${Math.min(...PAPERS[k])} mm</option>`;const opt=`<optgroup label="${ZHX('Paper','纸张')}">${Object.keys(PAPERS).filter(k=>!isSlide(k)).map(k=>`<option value="${k}"${pg.size===k?' selected':''}>${k}　${PAPERS[k][0]} × ${PAPERS[k][1]} mm</option>`).join('')}</optgroup><optgroup label="${ZHX('PowerPoint slide','PPT 幻灯片')}">${Object.keys(PAPERS).filter(isSlide).map(o1).join('')}</optgroup>`+`<option value="custom"${pg.size==='custom'?' selected':''}>${ZHX('Custom…','自定义…')}</option>`;
   const {w,h}=pageDims(pg);
   modal(`<p style="margin-top:0"><b>${ZHX('Page setup','页面设置')}</b></p>
   <div style="display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;font-size:14px">
@@ -1917,6 +1973,7 @@ function pageSetup(){closeMenus();const pg=ensurePage();const opt=Object.keys(PA
   <span>${ZHX('Printing','打印')}</span><label><input type="checkbox" id="pfit"${pg.fit!==false?' checked':''}> ${ZHX('Shrink to fit if the drawing is larger than the page','图形超出纸张时自动缩小到一页')}</label>
   </div><p style="color:var(--mute);font-size:13px">${ZHX('Drawings print at true size (ACS 1996: bond length 0.508 cm).','图形按实际尺寸打印（ACS 1996 键长 0.508 cm）。')}</p>
   <div class="row"><button class="btn" id="pOK">${ZHX('OK','确定')}</button><button class="btn" id="pCenter">${ZHX('Centre page on drawing','页面居中到图形')}</button><button class="btn" id="mClose">${ZHX('Cancel','取消')}</button></div>`);
+  let lastSz=$('#psz').value;$('#psz').addEventListener('change',()=>{const v=$('#psz').value;if(isSlide(v)!==isSlide(lastSz)&&v!=='custom'){const r=document.querySelector(`input[name=por][value=${isSlide(v)?'l':'p'}]`);if(r)r.checked=true;if(isSlide(v)&&+$('#pm').value>6.35)$('#pm').value=6.35}lastSz=v});
   const sync=()=>{const v=$('#psz').value;const cus=v==='custom';$('#pw').disabled=$('#ph').disabled=!cus;if(!cus){const o=document.querySelector('input[name=por]:checked').value;const d=pageDims({size:v,orient:o});$('#pw').value=+d.w.toFixed(1);$('#ph').value=+d.h.toFixed(1)}};
   $('#psz').onchange=sync;document.querySelectorAll('input[name=por]').forEach(r=>r.onchange=sync);sync();
   const apply=recenter=>{snap();const old=D.page?pageRect():null;pg.size=$('#psz').value;pg.orient=document.querySelector('input[name=por]:checked').value;if(pg.size==='custom'){pg.w=Math.max(20,+$('#pw').value||210);pg.h=Math.max(20,+$('#ph').value||297)}
@@ -2079,6 +2136,7 @@ svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const p=toW(e);
   if(h){e.stopImmediatePropagation();e.preventDefault();snap();const r=h.r;const mv=ev=>{let q=toW(ev);if(h.k==='m'){const a={x:r.x1,y:r.y1},b={x:r.x2,y:r.y2},L=Math.hypot(b.x-a.x,b.y-a.y)||1,n={x:-(b.y-a.y)/L,y:(b.x-a.x)/L};const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};let bd=-((q.x-m.x)*n.x+(q.y-m.y)*n.y)*2/L;if(Math.abs(bd)<0.04)bd=0;r.bend=Math.round(bd*100)/100;let sk=((q.x-m.x)*n.y-(q.y-m.y)*n.x)*2/L;if(ev.shiftKey||Math.abs(sk)<0.05)sk=0;sk=Math.round(sk*100)/100;if(sk)r.skew=sk;else delete r.skew;info(ZHX('Curvature ','曲度 ')+`${Math.round(Math.abs(r.bend)*100)}%`+(sk?ZHX('  skew ','  偏移 ')+Math.round(sk*100)+'%':''))}
       else{const o=h.k==='s'?{x:r.x2,y:r.y2}:{x:r.x1,y:r.y1};const cv=r.k==='curve'||r.k==='fish';if(cv&&!ev.altKey){const sp=arrowSnapPt(q);if(sp)q=sp}else if(fixedAng&&!ev.altKey){const L=Math.hypot(q.x-o.x,q.y-o.y);const a=Math.round(Math.atan2(q.y-o.y,q.x-o.x)/(Math.PI/12))*(Math.PI/12);q={x:o.x+Math.cos(a)*L,y:o.y+Math.sin(a)*L}}if(h.k==='s'){r.x1=q.x;r.y1=q.y}else{r.x2=q.x;r.y2=q.y}info(`${(Math.hypot(r.x2-r.x1,r.y2-r.y1)/PT).toFixed(1)} pt`)}draw()};
     const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);info('');draw()};window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);return}
+  if(tool==='pen'&&!e.altKey&&!inPage(p)){e.stopImmediatePropagation();e.preventDefault();outsideWarn();return}
   if(tool==='pen'&&e.altKey&&e.shiftKey){e.stopImmediatePropagation();e.preventDefault();penCut(p);return}
   if(tool==='pen'){e.stopImmediatePropagation();e.preventDefault();PEN=[p];const mv=ev=>{const q=toW(ev);const l=PEN.at(-1);if(Math.hypot(q.x-l.x,q.y-l.y)>2/V.k)PEN.push(q);GH.innerHTML=`<polyline points="${PEN.map(P2).join(' ')}" fill="none" stroke="#0b4f8a" stroke-width="${f2(1.5/V.k)}"/>`};
     const up=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);GH.innerHTML='';const pts=simplifyPts(PEN,BL*0.12);PEN=null;if(pts.length<2)return;
@@ -2285,7 +2343,7 @@ function arrowCurvDlg(r){closeMenus&&closeMenus();const Z=ZHX;snap();const b0=Ma
 /* ========= v4.1 OpenDraw-style window: menu bar, style toolbar, status bar ========= */
 try{const l=localStorage.getItem('zmdraw.lang');if(l==='en'||l==='zh')LANG=l}catch(e){}
 let TXTDEF={};
-const FONTS=[['','Arial (default)','Arial（默认）'],['Helvetica','Helvetica','Helvetica'],['Times New Roman','Times New Roman','Times New Roman'],['Calibri','Calibri','Calibri'],['Courier New','Courier New','Courier New'],['Symbol','Symbol','Symbol'],['SimSun','SimSun','宋体'],['SimHei','SimHei','黑体'],['Microsoft YaHei','Microsoft YaHei','微软雅黑'],['KaiTi','KaiTi','楷体']];
+const FONTS=[['','Arial','Arial'],['Helvetica','Helvetica','Helvetica'],['Times New Roman','Times New Roman','Times New Roman'],['Calibri','Calibri','Calibri'],['Courier New','Courier New','Courier New'],['Symbol','Symbol','Symbol'],['SimSun','SimSun','宋体'],['SimHei','SimHei','黑体'],['Microsoft YaHei','Microsoft YaHei','微软雅黑'],['KaiTi','KaiTi','楷体']];
 const FSIZES=[6,7,8,9,10,11,12,14,16,18,20,24,28,36,48,72];
 const PALETTE=[['#000000','Foreground (black)','前景色（黑）'],['#e00000','Red','红'],['#ff8000','Orange','橙'],['#e6c200','Yellow','黄'],['#00a000','Green','绿'],['#00a0a0','Cyan','青'],['#0000e0','Blue','蓝'],['#e000e0','Magenta','品红'],['#800000','Dark red','深红'],['#000080','Navy','深蓝'],['#006000','Dark green','深绿'],['#800080','Purple','紫'],['#808080','Grey','灰']];
 function ffStack(ff){return `"${ff}", ${FONT}`}
@@ -2304,7 +2362,7 @@ function clearNumbers(){if(!D.texts.some(t=>t.autonum)){toast(ZHX('No compound n
 function n2sDialog(){const Z=ZHX;modal(`<p style="margin-top:0"><b>${Z('Name or CAS to structure','名称 / CAS 号转结构')}</b></p><input id="n2sIn" class="in" placeholder="${Z('e.g. ibuprofen, 50-78-2','例如 ibuprofen、50-78-2')}"><p style="color:var(--mute);font-size:13px">${Z('Looks the name up in PubChem (needs internet).','通过 PubChem 查询（需要联网）。')}</p><div class="row"><button class="btn" id="n2sOK">${Z('Draw','绘制')}</button><button class="btn" id="mClose">${Z('Cancel','取消')}</button></div>`);
   const i=$('#n2sIn');i.focus();const go=()=>{const v=i.value.trim();if(!v)return;$('#modal').classList.remove('show');$('#nm').value=v;$('#bNameAdd').click()};$('#n2sOK').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
 function helpKeys(){modal(`<p style="margin-top:0"><b>${ZHX('OpenDraw hotkeys and shortcuts','OpenDraw 热键与快捷键')}</b></p>${keySheet()}<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`);$('#mbody').style.maxWidth='760px';return;modal(`<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
-function helpAbout(){modal(`<p style="margin-top:0"><b>OpenDraw</b> 4.4</p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
+function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.4</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
 let UI={rail:true,tbar:true};try{Object.assign(UI,JSON.parse(localStorage.getItem('zmdraw.ui')||'{}'))}catch(e){}
 function applyUI(){document.body.classList.toggle('norail',!UI.rail);document.body.classList.toggle('notbar',!UI.tbar);const a=$('#vRail'),b=$('#vTbar');if(a)a.textContent=UI.rail?ZHX('Hide main toolbar','隐藏主工具栏'):ZHX('Show main toolbar','显示主工具栏');if(b)b.textContent=UI.tbar?ZHX('Hide style toolbar','隐藏样式工具栏'):ZHX('Show style toolbar','显示样式工具栏')}
 function toggleUI(k){closeMenus();UI[k]=!UI[k];try{localStorage.setItem('zmdraw.ui',JSON.stringify(UI))}catch(e){}applyUI()}
@@ -2317,6 +2375,7 @@ function updTbar(){const tb=$('#tbar');if(!tb)return;const t=selTexts()[0]||null
   if(s){const pt=Math.round((src.fs||1)*ST.fs*10)/10;if(![...s.options].some(o=>+o.value===pt)){const o=document.createElement('option');o.value=pt;o.textContent=pt;s.appendChild(o)}s.value=String(pt)}
   for(const [id,on] of [['tB',t&&t.b],['tI',t&&t.i],['tU',t&&t.u],['tF',t&&!t.plain],['tAL',t&&!t.al],['tAC',t&&t.al==='c'],['tAR',t&&t.al==='r'],['tAJ',t&&t.al==='j'],['tXH',typeof XH!=='undefined'&&!!XH],['bSide',!document.body.classList.contains('noside')]]){const b=$('#'+id);if(b)b.classList.toggle('on',!!on)}}
 /* --- menu bar --- */
+const LOGOSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="22" fill="#ffffff" stroke="#d7dde6" stroke-width="2"/><path d="M42.00 33.00 L21.22 45.00 L21.22 69.00 L42.00 81.00 L62.78 69.00 L62.78 45.00" fill="none" stroke="#0b2f5a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M62.78 45.00 L42.00 33.00" stroke="#f28c28" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 7.5"/><g transform="translate(44.00 32.00) rotate(40) scale(0.66)"><path d="M0 0 L-9 -22 L-7 -44 L7 -44 L9 -22 Z" fill="#f28c28"/><path d="M0 -2 L0 -19" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="-22" r="3" fill="#fff"/><rect x="-8" y="-56" width="16" height="12" rx="2.5" fill="#0b2f5a"/></g></svg>`;
 (function buildChrome(){const Z=ZHX;const I=(d,extra='')=>`<svg viewBox="0 0 24 24"${extra}>${d}</svg>`;
   const it=(id,en,zh,k)=>({id,l:Z(en,zh),k});const H='-';const sub=(en,zh,items)=>({sub:Z(en,zh),items});
   const MENUS=[
@@ -2348,10 +2407,10 @@ function updTbar(){const tb=$('#tbar');if(!tb)return;const t=selTexts()[0]||null
      it('cvClosed','Closed','闭合'),it('cvFilled','Filled','填充'),it('cvShaded','Shaded','渐变'),it('cvFaded','Faded','淡色'),it('cvNoFill','No fill','无填充')]],
    ['mColor','Colors','颜色',[{html:`<div class="swl">${PALETTE.map(([c,en,zh])=>`<button class="mi sw" data-col="${c}"><span><i style="background:${c}"></i>${esc(Z(en,zh))}</span></button>`).join('')}</div>`},
      {html:`<label class="mi" style="cursor:pointer"><span>${esc(Z('Other colour…','其他颜色…'))}</span><input type="color" id="bColor" value="#000000" style="width:26px;height:18px;border:0;padding:0;background:none"></label>`},it('colCBE','Colour by element','按元素着色')]],
-   ['mHelp','Help','帮助',[it('hKeys','Keyboard shortcuts','快捷键'),it('hAbout','About OpenDraw','关于 OpenDraw')]]];
+   ['mHelp','Help','帮助',[it('hKeys','Keyboard shortcuts','快捷键'),it('hOle','Office embedding check…','Office 嵌入诊断…'),it('hAbout','About OpenDraw','关于 OpenDraw')]]];
   const mi=o=>o==='-'?'<hr>':o.html?o.html:o.sub?`<div class="msub"><button class="mi" type="button"><span>${esc(o.sub)}</span><kbd>›</kbd></button><div>${o.items.map(mi).join('')}</div></div>`:`<button class="mi" id="${o.id}" type="button"><span>${esc(o.l)}</span>${o.k?`<kbd>${esc(o.k.replace('*',''))}</kbd>`:''}</button>`;
   const hb=$('header');hb.id='mbar';
-  hb.innerHTML=`<h1>Open<b>Draw</b></h1>`+MENUS.map(([id,en,zh,items])=>`<div class="menu" id="${id}"><button type="button">${esc(Z(en,zh))}</button><div>${items.map(mi).join('')}</div></div>`).join('')+
+  hb.innerHTML=`<h1><span class="lgi">${LOGOSVG}</span>Open<b>Draw</b></h1>`+MENUS.map(([id,en,zh,items])=>`<div class="menu" id="${id}"><button type="button">${esc(Z(en,zh))}</button><div>${items.map(mi).join('')}</div></div>`).join('')+
    `<span class="grow"></span><select id="lang" aria-label="Language"><option value="en">English</option><option value="zh">中文</option></select><select id="csize" title="${Z('Size of copied picture','复制图片的尺寸')}" aria-label="Copy size"><option value="1">${Z('Copy 100%','复制 100%')}</option><option value="1.5" selected>${Z('Copy 150%','复制 150%')}</option><option value="2">${Z('Copy 200%','复制 200%')}</option><option value="3">${Z('Copy 300%','复制 300%')}</option></select><button id="copy" title="${Z('Copy picture (Ctrl+C), then paste into Outlook, Word or PowerPoint','复制图片 (Ctrl+C)，然后粘贴到 Outlook、Word 或 PowerPoint')}">${Z('Copy picture','复制图片')}</button>`;
   const tb=document.createElement('div');tb.id='tbar';tb.setAttribute('role','toolbar');
   const B=(id,t,inner,cls='')=>`<button id="${id}" type="button" title="${esc(t)}" aria-label="${esc(t)}"${cls?` class="${cls}"`:''}>${inner}</button>`;const S='<span class="sep"></span>';
@@ -2391,7 +2450,7 @@ function updTbar(){const tb=$('#tbar');if(!tb)return;const t=selTexts()[0]||null
   C('cvRev',()=>curveOp((o,t)=>{if(t==='r'){[o.x1,o.x2]=[o.x2,o.x1];[o.y1,o.y2]=[o.y2,o.y1];if(o.skew)o.skew=-o.skew;o.bend=arrowBend(o)?-arrowBend(o):o.bend}}));
   C('cvClosed',()=>curveOp((o,t)=>{if(t==='s'&&o.kind==='curve')o.closed=!o.closed}));for(const [a,v] of [['cvFilled','filled'],['cvShaded','shaded'],['cvFaded','faded']])C(a,()=>curveOp((o,t)=>{if(t==='s')o.fill=v}));C('cvNoFill',()=>curveOp((o,t)=>{if(t==='s')delete o.fill}));
   for(const b of document.querySelectorAll('#mColor [data-col]'))b.addEventListener('click',e=>{e.stopPropagation();closeMenus();const c=b.dataset.col;$('#hColor').value=c;const bc=$('#bColor');bc.value=c;bc.dispatchEvent(new Event('input'))});
-  C('colCBE',toggleCBE);C('hKeys',helpKeys);C('hAbout',helpAbout);
+  C('colCBE',toggleCBE);C('hKeys',helpKeys);C('hOle',oleDiagDialog);C('hAbout',helpAbout);
   /* Windows-style menu bar: once a menu is open, hovering another title opens it */
   for(const m of document.querySelectorAll('#mbar .menu'))m.firstElementChild.addEventListener('mouseenter',()=>{if(document.querySelector('#mbar .menu.open')&&!m.classList.contains('open')){closeMenus();m.classList.add('open')}});
   applyUI()})();
@@ -2520,8 +2579,9 @@ async function oleSnapshot(){const keepSel=[...sel];sel.clear();try{const ex1=ex
     const ex3=exportSVG(px100()*3,false);const png=new Uint8Array(await (await pngBlob(ex3)).arrayBuffer());return {png,json:copyPayload(),cx,cy}}finally{for(const k of keepSel)sel.add(k)}}
 async function copyAsObject(){if(!(window.zmNative&&window.zmNative.copyOle))return false;try{
   const keepAll=!sel.size;const ex1=exportSVG(px100());if(!ex1)return false;const cx=Math.round(ex1.w*2540/96),cy=Math.round(ex1.h*2540/96);
-  const png=new Uint8Array(await (await pngBlob(exportSVG(px100()*3))).arrayBuffer());const ok=await window.zmNative.copyOle(png,copyPayload(),cx,cy);
-  if(ok)toast(ZHX('Copied. Paste into Word or Outlook; double-click it there to edit in OpenDraw.','已复制。粘贴到 Word 或 Outlook 后，双击即可回到 OpenDraw 编辑。'));return !!ok}catch(e){console.error(e);return false}}
+  const png=new Uint8Array(await (await pngBlob(exportSVG(px100()*3))).arrayBuffer());const r=await window.zmNative.copyOle(png,copyPayload(),cx,cy);const ok=r===true||!!(r&&r.ok);
+  if(ok)toast(ZHX('Copied as an editable object. Paste into Word or Outlook; double-click it there to edit in OpenDraw.','已复制为可编辑对象。粘贴到 Word 或 Outlook 后，双击即可回到 OpenDraw 编辑。'));
+  else setTimeout(()=>toast(ZHX(`Could not copy as an editable object (code ${r&&r.code}), so a picture was copied. See Help > Office embedding check.`,`未能复制为可编辑对象（代码 ${r&&r.code}），已改为复制图片。请看 帮助 > Office 嵌入诊断。`)),1600);return ok}catch(e){console.error(e);return false}}
 (function oleInit(){const Z=window.zmNative;if(!Z||!Z.oleInfo)return;let oi=null;try{oi=Z.oleInfo()}catch(e){}if(!oi)return;window.__zmOle=oi;
   try{const d=JSON.parse(oi.json||'{}');const c=d.clip||d;const pg=D.page?{...D.page,x:NaN,y:NaN}:null;D={atoms:c.atoms||[],bonds:c.bonds||[],arrows:c.arrows||[],texts:c.texts||[],shapes:c.shapes||[],style:D.style,page:pg};U.length=0;reindex();sel.clear();ensurePage();draw();setTimeout(()=>{fit()},50)}catch(e){console.error(e)}
   document.title=ZHX(`OpenDraw – editing an object in ${oi.host||'Office'}`,`OpenDraw – 正在编辑 ${oi.host||'Office'} 中的对象`);
