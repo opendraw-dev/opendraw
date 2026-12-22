@@ -1,0 +1,13 @@
+09:46:37.274 [5144] started: plain -Embedding
+09:46:37.289 [5144] CoRegisterClassObject 0
+09:47:07.307 [5144] exits
+09:47:37.352 [6580] started: plain -Embedding
+09:47:37.368 [6580] CoRegisterClassObject 0
+09:48:27.276 [6392] started: plain -Embedding
+09:48:27.276 [6392] CoRegisterClassObject 0
+09:49:07.262 [2388] started: plain -Embedding
+09:49:07.262 [2388] CoRegisterClassObject 0
+09:49:47.280 [4788] started: plain -Embedding
+09:49:47.280 [4788] CoRegisterClassObject 0
+09:50:27.282 [5388] started: plain -Embedding
+09:50:27.282 [5388] CoRegisterClassObject 0

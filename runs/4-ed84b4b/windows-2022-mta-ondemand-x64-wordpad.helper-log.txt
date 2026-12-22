@@ -1,0 +1,14 @@
+2026-12-22T10:01:20 [5820] registered for this user
+2026-12-22T10:01:21 [3388] copy: emf asked 2675x2743, frame 2646x2723, device 1024x768 px / 271x203 mm, drawn 101x104 px
+2026-12-22T10:01:21 [3388] copy: 1461 bytes of drawing, 17775 bytes png, size 2646x2723, formats EmbedSource,ObjDesc,14,8
+2026-12-22T10:01:21 [3388] copy: live on clipboard, Embed Source=True
+2026-12-22T10:01:37 [3388] copy: Embed Source rendered (GetDataHere), cache 14:0/0 save:0
+2026-12-22T10:01:41 [2296] server: CoInitializeSecurity 0, runnervm4wwbs\runneradmin S-1-5-21-1415638094-3867127699-1520483032-500 session 2 elevated 64-bit desktop WinSta0\Default
+2026-12-22T10:01:41 [2296] server: parent svchost (992)
+2026-12-22T10:01:41 [2296] server: started (-Embedding), mode mta, main thread STA
+2026-12-22T10:01:42 [2296] server: mta thread MTA
+2026-12-22T10:01:42 [2296] server: CoInitializeEx 1
+2026-12-22T10:01:42 [2296] server: registering
+2026-12-22T10:01:42 [2296] server: CoRegisterClassObject 0
+2026-12-22T10:01:42 [2296] server: class registered (MTA)
+2026-12-22T10:01:42 [2296] server: waiting for Office

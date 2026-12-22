@@ -1,0 +1,18 @@
+09:46:41.507 [8816] started: plain -Embedding
+09:46:41.519 [8816] CoRegisterClassObject 0
+09:47:11.555 [8816] exits
+09:47:21.497 [1200] started: dpi -Embedding
+09:47:21.497 [1200] dpi aware
+09:47:21.501 [1200] CoRegisterClassObject 0
+09:48:11.597 [2632] started: dpi -Embedding
+09:48:11.599 [2632] dpi aware
+09:48:11.603 [2632] CoRegisterClassObject 0
+09:49:11.506 [4124] started: dpi -Embedding
+09:49:11.508 [4124] dpi aware
+09:49:11.512 [4124] CoRegisterClassObject 0
+09:49:51.505 [8244] started: dpi -Embedding
+09:49:51.506 [8244] dpi aware
+09:49:51.510 [8244] CoRegisterClassObject 0
+09:50:31.509 [8748] started: dpi -Embedding
+09:50:31.511 [8748] dpi aware
+09:50:31.516 [8748] CoRegisterClassObject 0
