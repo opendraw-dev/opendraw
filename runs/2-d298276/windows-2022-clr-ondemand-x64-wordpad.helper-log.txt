@@ -1,0 +1,10 @@
+2026-12-22T09:09:11 [7332] registered for this user
+2026-12-22T09:09:11 [7180] copy: emf asked 2675x2743, frame 2646x2723, device 1024x768 px / 271x203 mm, drawn 101x104 px
+2026-12-22T09:09:11 [7180] copy: 1461 bytes of drawing, 17775 bytes png, size 2646x2723, formats EmbedSource,ObjDesc,14,8
+2026-12-22T09:09:11 [7180] copy: live on clipboard, Embed Source=True
+2026-12-22T09:09:30 [7180] copy: Embed Source rendered (GetDataHere), cache 14:0/0 save:0
+2026-12-22T09:09:34 [1920] server: CoInitializeSecurity 0, runnervm4wwbs\runneradmin S-1-5-21-1415638094-3867127699-1520483032-500 session 2 elevated 64-bit
+2026-12-22T09:09:34 [1920] server: parent svchost (1000)
+2026-12-22T09:09:34 [1920] server: started (-Embedding), mode clr, main thread STA
+2026-12-22T09:09:34 [1920] server: RegisterTypeForComClients cookie 16
+2026-12-22T09:09:34 [1920] server: waiting for Office

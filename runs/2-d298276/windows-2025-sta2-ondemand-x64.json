@@ -1,0 +1,16 @@
+{"label":"windows-2025-sta2-ondemand-x64","mode":"sta2","startup":"ondemand","bits":64,"os":"Microsoft Windows NT 6.2.9200.0","fails":5,"steps":[
+{"step":"register","ok":true,"ms":0,"detail":"exit 0; mode sta2, startup ondemand"},
+{"step":"copy","ok":true,"ms":0,"detail":"helper said OK"},
+{"step":"clipboard","ok":true,"ms":0,"detail":"0x00000000 Embed Source/TYMED_ISTORAGE, Object Descriptor/TYMED_HGLOBAL, cf14/TYMED_ENHMF, cf8/TYMED_HGLOBAL"},
+{"step":"can_create_object","ok":true,"ms":0,"detail":"OleQueryCreateFromData 0x00000000 (0 = an embedded object, 0x00040011 = only a picture)"},
+{"step":"paste_object","ok":true,"ms":54,"detail":"OleCreateFromData 0x00000000, class {7a3c2e51-9d4b-4f7e-b1c6-2e8f5a9d0c31}, servers running: 0"},
+{"step":"shows_picture","ok":true,"ms":0,"detail":"OleDraw 0x00000000, GetExtent 0x00000000 2619x2725 HIMETRIC = 98x102 px, ink 157"},
+{"step":"run","ok":false,"ms":90125,"detail":"OleRun 0x80080005, servers: "},
+{"step":"save_close","ok":true,"ms":3,"detail":"OleSave 0x00000000, Close 0x00000000"},
+{"step":"document_streams","ok":false,"ms":0,"detail":"\\1Ole(20), ZMDraw(1461), \\1CompObj(106), ZMDrawPNG(17775), ZMDrawSize(9), \\2OlePres000(616462); drawing is NOT the edited one: {\"app\":\"OpenDraw\",\"v\":1,\"atoms\":[{\"id\":1,\"x\":-12.94888236690775,\"y\":37.511556124"},
+{"step":"reopen_object","ok":true,"ms":1,"detail":"OleLoad 0x00000000, servers running: 0"},
+{"step":"reopen_shows_edit","ok":false,"ms":0,"detail":"OleDraw 0x00000000, GetExtent 0x00000000 2619x2725 HIMETRIC = 98x102 px, ink 157 (differs from the picture after the edit)"},
+{"step":"run2","ok":false,"ms":90070,"detail":"OleRun 0x80080005, servers: "},
+{"step":"save_after_second_edit","ok":false,"ms":0,"detail":"OleSave 0x00000000, Close 0x00000000, drawing not updated"},
+{"step":"servers_left","ok":true,"ms":0,"detail":""}
+]}

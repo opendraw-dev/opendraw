@@ -1,0 +1,27 @@
+    232 ms  PASS register (0 ms) exit 0; mode mta, startup persist
+   3283 ms  PASS persistent_server (0 ms) 6852: ".\opendraw-ole.exe" -Embedding --persist
+   3409 ms  PASS copy (0 ms) helper said OK
+   3466 ms  PASS clipboard (0 ms) 0x00000000 Embed Source/TYMED_ISTORAGE, Object Descriptor/TYMED_HGLOBAL, cf14/TYMED_ENHMF, cf8/TYMED_HGLOBAL
+   3467 ms  PASS can_create_object (0 ms) OleQueryCreateFromData 0x00000000 (0 = an embedded object, 0x00040011 = only a picture)
+   3522 ms  PASS paste_object (35 ms) OleCreateFromData 0x00000000, class {7a3c2e51-9d4b-4f7e-b1c6-2e8f5a9d0c31}, servers running: 1
+   3528 ms  PASS shows_picture (0 ms) OleDraw 0x00000000, GetExtent 0x00000000 2619x2725 HIMETRIC = 98x102 px, ink 157
+   3586 ms  PASS run (39 ms) OleRun 0x00000000, servers: 6852: ".\opendraw-ole.exe" -Embedding --persist
+   3602 ms  PASS doverb (15 ms) DoVerb 0x00000000
+   3604 ms  site: ShowObject
+   3607 ms  PASS editor_opens (4 ms) editor process seen; site.OnShowWindow(true) x0
+   3607 ms  site: OnShowWindow True
+   5421 ms  sink: OnViewChange 1
+   5421 ms  site: SaveObject
+   5427 ms  sink: OnSave
+   5428 ms  container: OleSave 0x00000000 SaveCompleted 0x00000000
+   6059 ms  site: OnShowWindow False
+   6081 ms  sink: OnClose
+   6928 ms  PASS change_reported (3325 ms) SaveObject +1, OnViewChange +1, OnDataChange +0, OnClose +1, OnShowWindow(false) x1
+   6946 ms  PASS shows_edit (0 ms) OleDraw 0x00000000, GetExtent 0x00000000 12674x6297 HIMETRIC = 479x237 px, ink 8273
+   6947 ms  PASS save_close (0 ms) OleSave 0x00000000, Close 0x00000000
+   9975 ms  PASS document_streams (0 ms) \1Ole(20), ZMDraw(121), \1CompObj(106), ZMDrawPNG(3141), ZMDrawSize(10), \2OlePres000(693578); drawing is the edited one
+   9993 ms  PASS reopen_object (1 ms) OleLoad 0x00000000, servers running: 0
+  10003 ms  PASS reopen_shows_edit (0 ms) OleDraw 0x00000000, GetExtent 0x00000000 12674x6297 HIMETRIC = 479x237 px, ink 8273 (same as after the edit)
+  41119 ms  FAIL run2 (31099 ms) OleRun 0x80080005, servers: 
+  41120 ms  FAIL save_after_second_edit (0 ms) OleSave 0x00000000, Close 0x00000000, drawing not updated
+  44151 ms  PASS servers_left (0 ms) 

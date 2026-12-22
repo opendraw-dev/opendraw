@@ -1,0 +1,19 @@
+2026-12-22T09:08:51 [5144] registered for this user
+2026-12-22T09:08:51 [7248] copy: emf asked 2675x2743, frame 2646x2723, device 1024x768 px / 271x203 mm, drawn 101x104 px
+2026-12-22T09:08:51 [7248] copy: 1461 bytes of drawing, 17775 bytes png, size 2646x2723, formats EmbedSource,ObjDesc,14,8
+2026-12-22T09:08:51 [7248] copy: live on clipboard, Embed Source=True
+2026-12-22T09:09:12 [7248] copy: Embed Source rendered (GetDataHere), cache 14:0/0 save:0
+2026-12-22T09:09:16 [7096] server: CoInitializeSecurity 0, runnervm4wwbs\runneradmin S-1-5-21-1415638094-3867127699-1520483032-500 session 2 elevated 64-bit
+2026-12-22T09:09:16 [7096] server: parent svchost (992)
+2026-12-22T09:09:16 [7096] server: started (-Embedding), mode mta, main thread STA
+2026-12-22T09:09:16 [7096] server: mta thread MTA
+2026-12-22T09:09:16 [7096] server: CoInitializeEx 1
+2026-12-22T09:09:16 [7096] server: registering
+2026-12-22T09:09:16 [7096] server: CoRegisterClassObject 0
+2026-12-22T09:09:16 [7096] server crash System.EntryPointNotFoundException: Unable to find an entry point named 'CoResumeClassObject' in DLL 'combase.dll'.
+   at ZMOle.N.CoResumeClassObject()
+   at ZMOle.Program.MtaLoop() in D:\a\opendraw\opendraw\ole\Program.cs:line 977
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state, Boolean preserveSyncCtx)
+   at System.Threading.ExecutionContext.Run(ExecutionContext executionContext, ContextCallback callback, Object state, Boolean preserveSyncCtx)
+   at System.Threading.ExecutionContext.Run(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.ThreadHelper.ThreadStart()
