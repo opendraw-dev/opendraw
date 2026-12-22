@@ -447,6 +447,7 @@ namespace OleCheck
         [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
         [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
         [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, int msg, IntPtr w, IntPtr l);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string cls, string title);
         [DllImport("user32.dll")] static extern void mouse_event(uint f, int x, int y, uint d, UIntPtr e);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder sb, int n);
         delegate bool EnumProc(IntPtr h, IntPtr l);
@@ -490,6 +491,9 @@ namespace OleCheck
             // WordPad is an MFC program: File > Save is command ID_FILE_SAVE (0xE103), which needs no keyboard focus
             if (!dialog) PostMessage(main, 0x0111 /*WM_COMMAND*/, (IntPtr)0xE103, IntPtr.Zero); else SendKeys.SendWait("^s");
             P.Pump(2500);
+            // WordPad asks again with Save As when the file it came from is gone: answer it with the same path
+            var sa = FindWindow("#32770", "Save As");
+            if (!dialog && sa != IntPtr.Zero) { P.Log("wordpad: Save As came up, typing the path"); SetForegroundWindow(sa); Thread.Sleep(300); dialog = true; }
             if (dialog) { SendKeys.SendWait(path.Replace("+", "{+}").Replace("^", "{^}").Replace("%", "{%}").Replace("~", "{~}").Replace("(", "{(}").Replace(")", "{)}")); Thread.Sleep(300); SendKeys.SendWait("{ENTER}"); }
             P.Pump(8000, () => File.Exists(path) && new FileInfo(path).Length > 0); P.Pump(500);
         }
