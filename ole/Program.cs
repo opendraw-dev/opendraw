@@ -14,6 +14,7 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
+using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
@@ -39,7 +40,13 @@ namespace ZMOle
         public const short CF_METAFILEPICT = 3, CF_DIB = 8, CF_ENHMETAFILE = 14;
         public static void Log(string s)
         {
-            try { File.AppendAllText(Path.Combine(Path.GetTempPath(), "opendraw-ole.log"), DateTime.Now.ToString("s") + " " + s + "\r\n"); } catch { }
+            // several helper processes can write at the same moment: share the file and retry
+            var line = Encoding.UTF8.GetBytes(DateTime.Now.ToString("s") + " [" + Process.GetCurrentProcess().Id + "] " + s + "\r\n");
+            for (int i = 0; i < 20; i++)
+            {
+                try { using (var fs = new FileStream(Path.Combine(Path.GetTempPath(), "opendraw-ole.log"), FileMode.Append, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete)) fs.Write(line, 0, line.Length); return; }
+                catch { Thread.Sleep(25); }
+            }
         }
     }
 
@@ -57,6 +64,10 @@ namespace ZMOle
         [DllImport("kernel32.dll")] public static extern UIntPtr GlobalSize(IntPtr h);
         [DllImport("ole32.dll")] public static extern int CoRegisterClassObject(ref Guid clsid, [MarshalAs(UnmanagedType.IUnknown)] object unk, uint ctx, uint flags, out uint cookie);
         [DllImport("ole32.dll")] public static extern int CoRevokeClassObject(uint cookie);
+        [DllImport("combase.dll")] public static extern int CoResumeClassObject();
+        [DllImport("ole32.dll")] public static extern int CoInitializeSecurity(IntPtr sd, int cAuth, IntPtr auth, IntPtr r1, uint authnLevel, uint impLevel, IntPtr authList, uint caps, IntPtr r3);
+        [DllImport("ole32.dll")] public static extern int CoCreateInstance(ref Guid clsid, IntPtr outer, uint ctx, ref Guid iid, out IntPtr obj);
+        [DllImport("ole32.dll")] public static extern int CoInitializeEx(IntPtr r, uint coinit);
         [DllImport("ole32.dll")] public static extern int CoDisconnectObject([MarshalAs(UnmanagedType.IUnknown)] object unk, uint r);
         [DllImport("ole32.dll")] public static extern int CreateOleAdviseHolder(out IOleAdviseHolder h);
         [DllImport("ole32.dll")] public static extern int CreateDataAdviseHolder(out IDataAdviseHolder h);
@@ -75,6 +86,27 @@ namespace ZMOle
         [DllImport("user32.dll")] public static extern IntPtr GetDC(IntPtr hwnd);
         [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
         [DllImport("user32.dll")] public static extern int ReleaseDC(IntPtr hwnd, IntPtr hdc);
+        [DllImport("ole32.dll")] public static extern int OleCreateDefaultHandler(ref Guid clsid, IntPtr outer, ref Guid riid, out IntPtr obj);
+        [DllImport("ole32.dll")] public static extern int OleQueryCreateFromData(IDataObject d);
+        [DllImport("ole32.dll")] public static extern int OleCreateFromData(IDataObject d, ref Guid riid, uint renderopt, IntPtr fmt, IOleClientSite site, IStorage stg, out IntPtr obj);
+        [DllImport("ole32.dll")] public static extern int OleRun(IntPtr unk);
+        [DllImport("ole32.dll")] public static extern int OleDraw(IntPtr unk, uint aspect, IntPtr hdc, ref RECT r);
+        [DllImport("ole32.dll")] public static extern int OleIsCurrentClipboard(IDataObject d);
+        [DllImport("ole32.dll")] public static extern int OleRegGetUserType(ref Guid clsid, uint form, out IntPtr name);
+        [DllImport("ole32.dll")] public static extern void CoTaskMemFree(IntPtr p);
+        [DllImport("gdi32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr CreateEnhMetaFile(IntPtr hdcRef, string file, IntPtr rect, string desc);
+        [DllImport("gdi32.dll")] public static extern IntPtr CloseEnhMetaFile(IntPtr hdc);
+        [DllImport("gdi32.dll", CharSet = CharSet.Unicode, EntryPoint = "CreateEnhMetaFileW")] public static extern IntPtr CreateEnhMetaFileRect(IntPtr hdcRef, string file, ref RECT frame, string desc);
+        [DllImport("gdi32.dll")] public static extern int GetDeviceCaps(IntPtr hdc, int index);
+        [DllImport("gdi32.dll", CharSet = CharSet.Unicode, EntryPoint = "CreateEnhMetaFileW")] public static extern IntPtr CreateEnhMetaFileNoFrame(IntPtr hdcRef, string file, IntPtr frame, string desc);
+        [DllImport("gdi32.dll")] public static extern uint GetEnhMetaFileHeader(IntPtr h, uint cb, byte[] buf);
+        [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+        [DllImport("ntdll.dll")] public static extern int NtQueryInformationProcess(IntPtr h, int cls, ref PBI info, int len, out int ret);
+        [DllImport("gdi32.dll")] public static extern int SetStretchBltMode(IntPtr hdc, int mode);
+        [DllImport("gdi32.dll")] public static extern bool SetBrushOrgEx(IntPtr hdc, int x, int y, IntPtr old);
+        [DllImport("gdi32.dll")] public static extern int StretchDIBits(IntPtr hdc, int xd, int yd, int wd, int hd, int xs, int ys, int ws, int hs, IntPtr bits, IntPtr bmi, uint usage, uint rop);
+        [DllImport("gdi32.dll")] public static extern bool DeleteEnhMetaFile(IntPtr h);
+        [DllImport("gdi32.dll")] public static extern uint GetEnhMetaFileBits(IntPtr h, uint cb, byte[] buf);
         public const uint GMEM_MOVEABLE = 0x0002, GMEM_ZEROINIT = 0x0040;
         public const uint STGM_RW_SHARE_EXCL_CREATE = 0x00000002 | 0x00000010 | 0x00001000;
 
@@ -86,6 +118,18 @@ namespace ZMOle
     }
 
     [StructLayout(LayoutKind.Sequential)] public struct SIZEL { public int cx, cy; }
+    [StructLayout(LayoutKind.Sequential)] public struct RECT { public int left, top, right, bottom; }
+    [StructLayout(LayoutKind.Sequential)] public struct PBI { public IntPtr r1, peb, r2a, r2b, pid, parent; }
+
+    [ComImport, Guid("0000011e-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    public interface IOleCache
+    {
+        [PreserveSig] int Cache(ref FORMATETC f, int advf, out int conn);
+        [PreserveSig] int Uncache(int conn);
+        [PreserveSig] int EnumCache(out IntPtr e);
+        [PreserveSig] int InitCache(IDataObject d);
+        [PreserveSig] int SetData(ref FORMATETC f, ref STGMEDIUM m, [MarshalAs(UnmanagedType.Bool)] bool release);
+    }
     [StructLayout(LayoutKind.Sequential)] public struct METAFILEPICT { public int mm, xExt, yExt; public IntPtr hMF; }
 
     [ComImport, Guid("0000000b-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -330,6 +374,32 @@ namespace ZMOle
             WriteStream(stg, "ZMDrawPNG", Png ?? BlankPng());
             WriteStream(stg, "ZMDrawSize", Encoding.ASCII.GetBytes(Cx + " " + Cy));
         }
+        // Embed Source for the clipboard: our streams plus an OLE presentation cache (\2OlePres...) and \1Ole,
+        // written by OLE's default handler, so containers can show the object without starting OpenDraw.
+        public static string LastCache = "";
+        public void SaveForClipboard(IStorage stg)
+        {
+            object h = null;
+            try
+            {
+                Guid c = G.CLSID, iu = new Guid("00000000-0000-0000-C000-000000000046"); IntPtr p;
+                int hr = N.OleCreateDefaultHandler(ref c, IntPtr.Zero, ref iu, out p); if (hr < 0) throw new COMException("OleCreateDefaultHandler", hr);
+                h = Marshal.GetObjectForIUnknown(p); Marshal.Release(p);
+                var ps = (IPersistStorage)h; hr = ps.InitNew(stg); if (hr < 0) throw new COMException("InitNew", hr);
+                var cache = (IOleCache)h; var sb = new StringBuilder();
+                foreach (var f0 in new[] { F(G.CF_ENHMETAFILE, TYMED.TYMED_ENHMF) })
+                {
+                    var f = f0; int conn; int h1 = cache.Cache(ref f, 0, out conn);
+                    STGMEDIUM m; int h2 = -1; if (Render(ref f, out m)) h2 = cache.SetData(ref f, ref m, true);
+                    sb.Append(f.cfFormat + ":" + h1.ToString("X") + "/" + h2.ToString("X") + " ");
+                }
+                hr = ps.Save(stg, true); sb.Append("save:" + hr.ToString("X")); ps.SaveCompleted(null);
+                LastCache = sb.ToString();
+            }
+            catch (Exception e) { LastCache = "failed " + e.Message; G.Log("cache: " + e); }
+            finally { if (h != null) try { Marshal.ReleaseComObject(h); } catch { } }
+            Save(stg);
+        }
         public void Load(IStorage stg)
         {
             Json = ReadStream(stg, "ZMDraw") ?? Encoding.UTF8.GetBytes("{}");
@@ -340,23 +410,38 @@ namespace ZMOle
 
         Bitmap Bmp() { return new Bitmap(new MemoryStream(Png ?? BlankPng())); }
 
+        // EMF whose picture fills its frame exactly: the frame is Cx x Cy (0.01 mm) and the bitmap is drawn in the
+        // reference device's own units (HORZRES / HORZSIZE), which is how the frame is mapped on playback.
+        // (A GDI+ metafile drawn in millimetres comes out too small on a scaled screen, e.g. 175 %.)
+        // EMF of the drawing. GDI works out the frame itself from what is drawn, so the frame always fits the picture
+        // exactly (no empty margin in Word); the size we report (Cx, Cy) is then taken from that frame.
+        int reqCx, reqCy; public static string LastEmf = "";
         public IntPtr Emf()
         {
-            using (var bmp = Bmp())
+            if (reqCx == 0) { reqCx = Cx; reqCy = Cy; }
+            byte[] dib = DibBytes();
+            IntPtr hdc = N.CreateEnhMetaFileNoFrame(IntPtr.Zero, null, IntPtr.Zero, "OpenDraw\0Drawing\0\0");
+            int hres = N.GetDeviceCaps(hdc, 8), vres = N.GetDeviceCaps(hdc, 10), hsize = N.GetDeviceCaps(hdc, 4), vsize = N.GetDeviceCaps(hdc, 6);
+            int wd = Math.Max(1, (int)Math.Round(reqCx / 100.0 * hres / Math.Max(1, hsize))), hd = Math.Max(1, (int)Math.Round(reqCy / 100.0 * vres / Math.Max(1, vsize)));
+            int bw = BitConverter.ToInt32(dib, 4), bh = Math.Abs(BitConverter.ToInt32(dib, 8)), hdr = BitConverter.ToInt32(dib, 0);
+            var pin = GCHandle.Alloc(dib, GCHandleType.Pinned);
+            try
             {
-                IntPtr hdc = N.GetDC(IntPtr.Zero);
-                Metafile mf;
-                try { mf = new Metafile(hdc, new RectangleF(0, 0, Cx / 100f, Cy / 100f), MetafileFrameUnit.Millimeter, EmfType.EmfOnly); }
-                finally { N.ReleaseDC(IntPtr.Zero, hdc); }
-                using (var g = Graphics.FromImage(mf))
-                {
-                    g.PageUnit = GraphicsUnit.Millimeter;
-                    g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                    g.DrawImage(bmp, new RectangleF(0, 0, Cx / 100f, Cy / 100f));
-                }
-                IntPtr h = mf.GetHenhmetafile();
-                return h;
+                IntPtr p = pin.AddrOfPinnedObject();
+                N.SetStretchBltMode(hdc, 4 /*HALFTONE*/); N.SetBrushOrgEx(hdc, 0, 0, IntPtr.Zero);
+                N.StretchDIBits(hdc, 0, 0, wd, hd, 0, 0, bw, bh, p + hdr, p, 0 /*DIB_RGB_COLORS*/, 0x00CC0020 /*SRCCOPY*/);
             }
+            finally { pin.Free(); }
+            IntPtr h = N.CloseEnhMetaFile(hdc);
+            try
+            {
+                var hb = new byte[100]; N.GetEnhMetaFileHeader(h, 100, hb);
+                int fx = BitConverter.ToInt32(hb, 32) - BitConverter.ToInt32(hb, 24), fy = BitConverter.ToInt32(hb, 36) - BitConverter.ToInt32(hb, 28);
+                LastEmf = "asked " + reqCx + "x" + reqCy + ", frame " + fx + "x" + fy + ", device " + hres + "x" + vres + " px / " + hsize + "x" + vsize + " mm, drawn " + wd + "x" + hd + " px";
+                if (fx > 10 && fy > 10) { Cx = fx; Cy = fy; }
+            }
+            catch (Exception e) { LastEmf = "header " + e.Message; }
+            return h;
         }
         public IntPtr MetafilePict()
         {
@@ -374,7 +459,8 @@ namespace ZMOle
             }
             finally { N.ReleaseDC(IntPtr.Zero, hdc); }
         }
-        public IntPtr Dib()
+        public IntPtr Dib() { return N.BytesToHGlobal(DibBytes()); }
+        public byte[] DibBytes()
         {
             using (var src = Bmp()) using (var b24 = new Bitmap(src.Width, src.Height, PixelFormat.Format24bppRgb))
             {
@@ -383,7 +469,7 @@ namespace ZMOle
                 {
                     b24.Save(ms, ImageFormat.Bmp);
                     var all = ms.ToArray(); var dib = new byte[all.Length - 14]; Array.Copy(all, 14, dib, 0, dib.Length);
-                    return N.BytesToHGlobal(dib);
+                    return dib;
                 }
             }
         }
@@ -405,6 +491,11 @@ namespace ZMOle
             return N.BytesToHGlobal(b);
         }
 
+        // on the clipboard next to the object: no PNG (Word then prefers the PNG and pastes a picture), no old metafile (OLE makes it from the EMF)
+        public FORMATETC[] ClipboardPictureFormats()
+        {
+            return new[] { F(G.CF_ENHMETAFILE, TYMED.TYMED_ENHMF), F(G.CF_DIB, TYMED.TYMED_HGLOBAL) };
+        }
         public FORMATETC[] PictureFormats()
         {
             return new[] {
@@ -440,7 +531,7 @@ namespace ZMOle
         public ClipObject(ZData data)
         {
             d = data;
-            foreach (var f0 in d.PictureFormats())
+            foreach (var f0 in d.ClipboardPictureFormats())
             {
                 var f = f0; STGMEDIUM m;
                 try { if (d.Render(ref f, out m) && m.unionmember != IntPtr.Zero) { N.ReleaseStgMedium(ref m); pics.Add(f0); } else G.Log("copy: picture format " + f0.cfFormat + " gave nothing"); }
@@ -464,7 +555,7 @@ namespace ZMOle
                 IntPtr lb; int hr = N.CreateILockBytesOnHGlobal(IntPtr.Zero, true, out lb); if (hr < 0) Marshal.ThrowExceptionForHR(hr);
                 IStorage stg; hr = N.StgCreateDocfileOnILockBytes(lb, N.STGM_RW_SHARE_EXCL_CREATE, 0, out stg); Marshal.Release(lb);
                 if (hr < 0) Marshal.ThrowExceptionForHR(hr);
-                d.Save(stg); stg.Commit(0);
+                d.SaveForClipboard(stg); stg.Commit(0); G.Log("copy: Embed Source rendered (GetData), cache " + ZData.LastCache);
                 m = new STGMEDIUM { tymed = TYMED.TYMED_ISTORAGE, unionmember = Marshal.GetComInterfaceForObject(stg, typeof(IStorage)) };
                 Marshal.ReleaseComObject(stg); return;
             }
@@ -476,7 +567,7 @@ namespace ZMOle
             if (f.cfFormat == G.CF_EMBEDSOURCE && m.tymed == TYMED.TYMED_ISTORAGE && m.unionmember != IntPtr.Zero)
             {
                 var stg = (IStorage)Marshal.GetObjectForIUnknown(m.unionmember);
-                d.Save(stg); stg.Commit(0); return;
+                d.SaveForClipboard(stg); stg.Commit(0); G.Log("copy: Embed Source rendered (GetDataHere), cache " + ZData.LastCache); return;
             }
             throw new COMException("format", unchecked((int)0x80040064));
         }
@@ -498,9 +589,38 @@ namespace ZMOle
     }
 
     // ---------------- the embedded object served to Word / Outlook ----------------
-    [ComVisible(true), ClassInterface(ClassInterfaceType.None)]
-    public class ZObject : IOleObject, IDataObject, IPersistStorage
+    [ComVisible(true), ClassInterface(ClassInterfaceType.None), Guid("7A3C2E51-9D4B-4F7E-B1C6-2E8F5A9D0C31")]
+    public class ZObject : IOleObject, IDataObject, IPersistStorage, ICustomQueryInterface
     {
+        // every interface request from Office is logged; the three interfaces Office needs are handed out explicitly
+        internal static readonly System.Collections.Generic.Dictionary<Guid, string> QIN = new System.Collections.Generic.Dictionary<Guid, string> {
+            { new Guid("00000112-0000-0000-C000-000000000046"), "IOleObject" }, { new Guid("0000010E-0000-0000-C000-000000000046"), "IDataObject" },
+            { new Guid("0000010A-0000-0000-C000-000000000046"), "IPersistStorage" }, { new Guid("0000010C-0000-0000-C000-000000000046"), "IPersist" },
+            { new Guid("00000126-0000-0000-C000-000000000046"), "IRunnableObject" }, { new Guid("0000011E-0000-0000-C000-000000000046"), "IOleCache" },
+            { new Guid("00000128-0000-0000-C000-000000000046"), "IOleCache2" }, { new Guid("00000129-0000-0000-C000-000000000046"), "IOleCacheControl" },
+            { new Guid("0000010D-0000-0000-C000-000000000046"), "IViewObject" }, { new Guid("00000127-0000-0000-C000-000000000046"), "IViewObject2" },
+            { new Guid("0000011D-0000-0000-C000-000000000046"), "IOleLink" }, { new Guid("00000019-0000-0000-C000-000000000046"), "IExternalConnection" },
+            { new Guid("00000003-0000-0000-C000-000000000046"), "IMarshal" }, { new Guid("00000018-0000-0000-C000-000000000046"), "IStdMarshalInfo" },
+            { new Guid("ECC8691B-C1DB-4DC0-855E-65F6C551AF49"), "INoMarshal" }, { new Guid("94EA2B94-E9CC-49E0-C0FF-EE64CA8F5B90"), "IAgileObject" },
+            { new Guid("00000113-0000-0000-C000-000000000046"), "IOleInPlaceObject" }, { new Guid("00000122-0000-0000-C000-000000000046"), "IDropTarget" },
+            { new Guid("0000011B-0000-0000-C000-000000000046"), "IOleContainer" }, { new Guid("00020400-0000-0000-C000-000000000046"), "IDispatch" },
+            { new Guid("0000001B-0000-0000-C000-000000000046"), "IdentityUnmarshal" }, { new Guid("00000144-0000-0000-C000-000000000046"), "IRpcOptions" },
+            { new Guid("00000131-0000-0000-C000-000000000046"), "IRemUnknown" }, { new Guid("0000000F-0000-0000-C000-000000000046"), "IMoniker" } };
+        public CustomQueryInterfaceResult GetInterface(ref Guid iid, out IntPtr ppv)
+        {
+            ppv = IntPtr.Zero; string n; if (!QIN.TryGetValue(iid, out n)) n = iid.ToString("B");
+            Type t = null;
+            if (n == "IDataObject") t = typeof(IDataObject);
+            else if (n == "IOleObject") t = typeof(IOleObject);
+            else if (n == "IPersistStorage" || n == "IPersist") t = typeof(IPersistStorage);
+            if (t != null)
+            {
+                try { ppv = Marshal.GetComInterfaceForObject(this, t, CustomQueryInterfaceMode.Ignore); G.Log("server: QI " + n + " ok"); return CustomQueryInterfaceResult.Handled; }
+                catch (Exception e) { G.Log("server: QI " + n + " failed: " + e.Message); return CustomQueryInterfaceResult.Failed; }
+            }
+            G.Log("server: QI " + n + " (left to .NET)");
+            return CustomQueryInterfaceResult.NotHandled;
+        }
         ZData d = new ZData();
         IOleClientSite site;
         IOleAdviseHolder oah;
@@ -512,23 +632,24 @@ namespace ZMOle
         FileSystemWatcher fw;
         DateTime lastLoad = DateTime.MinValue;
 
-        public ZObject() { N.CreateOleAdviseHolder(out oah); N.CreateDataAdviseHolder(out dah); }
+        public ZObject() { N.CreateOleAdviseHolder(out oah); N.CreateDataAdviseHolder(out dah); Program.ObjectCreated(this); G.Log("server: object created on thread " + Thread.CurrentThread.ManagedThreadId + " " + Thread.CurrentThread.GetApartmentState()); }
 
         // IPersistStorage
         public int GetClassID(out Guid c) { c = G.CLSID; return 0; }
         public int IsDirty() { return dirty ? 0 : 1; }
-        public int InitNew(IStorage stg) { d = new ZData { Png = ZData.BlankPng() }; dirty = true; return 0; }
-        public int Load(IStorage stg) { try { d.Load(stg); dirty = false; return 0; } catch (Exception e) { G.Log("Load " + e); return unchecked((int)0x80004005); } }
-        public int Save(IStorage stg, bool same) { try { d.Save(stg); return 0; } catch (Exception e) { G.Log("Save " + e); return unchecked((int)0x80004005); } }
+        public int InitNew(IStorage stg) { G.Log("server: InitNew"); d = new ZData { Png = ZData.BlankPng() }; dirty = true; return 0; }
+        public int Load(IStorage stg) { try { d.Load(stg); dirty = false; G.Log("server: Load " + d.Json.Length + " bytes"); return 0; } catch (Exception e) { G.Log("Load " + e); return unchecked((int)0x80004005); } }
+        public int Save(IStorage stg, bool same) { try { d.Save(stg); G.Log("server: Save"); return 0; } catch (Exception e) { G.Log("Save " + e); return unchecked((int)0x80004005); } }
         public int SaveCompleted(IStorage stg) { dirty = false; try { oah.SendOnSave(); } catch { } return 0; }
         public int HandsOffStorage() { return 0; }
 
         // IOleObject
-        public int SetClientSite(IOleClientSite s) { site = s; return 0; }
+        public int SetClientSite(IOleClientSite s) { G.Log("server: SetClientSite " + (s != null)); site = s; return 0; }
         public int GetClientSite(out IOleClientSite s) { s = site; return 0; }
-        public int SetHostNames(string app, string obj) { if (!string.IsNullOrEmpty(app)) host = app; return 0; }
+        public int SetHostNames(string app, string obj) { G.Log("server: host " + app); if (!string.IsNullOrEmpty(app)) host = app; return 0; }
         public int Close(uint opt)
         {
+            G.Log("server: Close " + opt);
             try
             {
                 if (opt != 1 /*OLECLOSE_NOSAVE*/ && dirty && site != null) site.SaveObject();
@@ -545,8 +666,9 @@ namespace ZMOle
         public int GetClipboardData(uint r, out IDataObject x) { x = new ClipObject(d); return 0; }
         public int DoVerb(int verb, IntPtr msg, IOleClientSite s, int lindex, IntPtr hwnd, IntPtr rect)
         {
+            G.Log("server: DoVerb " + verb);
             if (verb == -3 /*HIDE*/) return 0;
-            try { if (s != null) site = s; StartEditing(); return 0; }
+            try { if (s != null) site = s; var sw = Stopwatch.StartNew(); StartEditing(); G.Log("server: DoVerb done in " + sw.ElapsedMilliseconds + " ms"); return 0; }
             catch (Exception e) { G.Log("DoVerb " + e); MessageBox.Show("无法启动 OpenDraw：" + e.Message, "OpenDraw"); return unchecked((int)0x80004005); }
         }
         public int EnumVerbs(out IntPtr e) { e = IntPtr.Zero; return 0x00040000; } // OLE_S_USEREG
@@ -555,8 +677,8 @@ namespace ZMOle
         public int GetUserClassID(out Guid c) { c = G.CLSID; return 0; }
         public int GetUserType(uint f, out IntPtr n) { n = IntPtr.Zero; return 0x00040000; }
         public int SetExtent(uint a, ref SIZEL s) { return 0; }
-        public int GetExtent(uint a, out SIZEL s) { s = new SIZEL { cx = d.Cx, cy = d.Cy }; return 0; }
-        public int Advise(IAdviseSink s, out int c) { return oah.Advise(s, out c); }
+        public int GetExtent(uint a, out SIZEL s) { s = new SIZEL { cx = d.Cx, cy = d.Cy }; G.Log("server: GetExtent " + a); return 0; }
+        public int Advise(IAdviseSink s, out int c) { G.Log("server: Advise"); return oah.Advise(s, out c); }
         public int Unadvise(int c) { return oah.Unadvise(c); }
         public int EnumAdvise(out IntPtr e) { return oah.EnumAdvise(out e); }
         public int GetMiscStatus(uint a, out uint st) { st = 0; return 0; }
@@ -565,7 +687,9 @@ namespace ZMOle
         // IDataObject
         public void GetData(ref FORMATETC f, out STGMEDIUM m)
         {
+            G.Log("server: GetData " + f.cfFormat + "/" + f.tymed);
             if (d.Render(ref f, out m)) return;
+            G.Log("server: GetData unsupported " + f.cfFormat + "/" + f.tymed);
             throw new COMException("format", unchecked((int)0x80040064));
         }
         public void GetDataHere(ref FORMATETC f, ref STGMEDIUM m) { throw new COMException("format", unchecked((int)0x80040064)); }
@@ -577,7 +701,7 @@ namespace ZMOle
             if (dir != DATADIR.DATADIR_GET) throw new NotImplementedException();
             var a = d.PictureFormats(); IEnumFORMATETC e; N.SHCreateStdEnumFmtEtc((uint)a.Length, a, out e); return e;
         }
-        public int DAdvise(ref FORMATETC f, ADVF a, IAdviseSink s, out int c) { return dah.Advise(this, ref f, (int)a, s, out c); }
+        public int DAdvise(ref FORMATETC f, ADVF a, IAdviseSink s, out int c) { G.Log("server: DAdvise " + f.cfFormat + " " + a); return dah.Advise(this, ref f, (int)a, s, out c); }
         public void DUnadvise(int c) { dah.Unadvise(c); }
         public int EnumDAdvise(out IEnumSTATDATA e) { return dah.EnumAdvise(out e); }
 
@@ -591,13 +715,15 @@ namespace ZMOle
             d.ToFolder(dir);
             lastLoad = File.GetLastWriteTimeUtc(Path.Combine(dir, "doc.json"));
             fw = new FileSystemWatcher(dir, "doc.json") { NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName };
-            fw.Changed += (o, e) => Program.Ui(Reload); fw.Created += (o, e) => Program.Ui(Reload); fw.Renamed += (o, e) => Program.Ui(Reload);
+            fw.Changed += (o, e) => Program.Mta(Reload); fw.Created += (o, e) => Program.Mta(Reload); fw.Renamed += (o, e) => Program.Mta(Reload);
             fw.EnableRaisingEvents = true;
             var psi = new ProcessStartInfo(exe, "--ole-edit \"" + dir + "\" --ole-host \"" + host.Replace("\"", "") + "\"") { UseShellExecute = false };
             editor = Process.Start(psi);
             editor.EnableRaisingEvents = true;
-            editor.Exited += (o, e) => Program.Ui(EditorClosed);
-            try { if (site != null) { site.ShowObject(); site.OnShowWindow(true); } } catch { }
+            editor.Exited += (o, e) => Program.Mta(EditorClosed);
+            G.Log("server: editor started, pid " + editor.Id);
+            // tell Office after DoVerb has returned, so Office is never kept waiting
+            Program.Mta(() => { try { if (site != null) { site.ShowObject(); site.OnShowWindow(true); } G.Log("server: told Office the editor is open"); } catch (Exception e) { G.Log("server: ShowObject " + e.Message); } });
         }
         void Reload()
         {
@@ -634,11 +760,191 @@ namespace ZMOle
         {
             obj = IntPtr.Zero;
             if (outer != IntPtr.Zero) return unchecked((int)0x80040110); // CLASS_E_NOAGGREGATION
-            var o = new ZObject(); Program.ObjectCreated(o);
+            G.Log("server: CreateInstance " + riid); var o = new ZObject();
             IntPtr unk = Marshal.GetIUnknownForObject(o);
             try { return Marshal.QueryInterface(unk, ref riid, out obj); } finally { Marshal.Release(unk); }
         }
         public int LockServer(bool l) { Program.Lock(l); return 0; }
+    }
+
+    // --selftest: does what Word does when it pastes, step by step, and prints JSON
+    static class SelfTest
+    {
+        static StringBuilder sb = new StringBuilder("{");
+        static void P(string k, string v) { var piece = (sb.Length > 1 ? "," : "") + ("\"" + k + "\":" + (v == null ? "null" : "\"" + A(v.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", " ").Replace("\n", " ").Replace("\t", " ")) + "\"")); sb.Append(piece); Console.Out.Write(piece); Console.Out.Flush(); G.Log("selftest " + k + " = " + v); }
+        static string A(string v) { var o = new StringBuilder(); foreach (char ch in v) { if (ch < 128) o.Append(ch); else o.Append("\\u" + ((int)ch).ToString("x4")); } return o.ToString(); }
+        static string H(int hr) { return "0x" + hr.ToString("X8"); }
+        public static int Run()
+        {
+            Console.Out.Write("{"); Console.Out.Flush();
+            try { Steps(); } catch (Exception e) { P("exception", e.ToString()); }
+            sb.Append("}"); Console.Out.Write("}"); Console.Out.Flush(); return 0;
+        }
+        static void Steps()
+        {
+            IDataObject d; int hr = N.OleGetClipboard(out d); P("OleGetClipboard", H(hr)); if (hr < 0 || d == null) return;
+            var names = new System.Collections.Generic.List<string>();
+            try
+            {
+                var e = d.EnumFormatEtc(DATADIR.DATADIR_GET); var a = new FORMATETC[1]; var got = new int[1];
+                while (e.Next(1, a, got) == 0 && got[0] == 1) { var nb = new StringBuilder(128); names.Add((GetClipboardFormatName((uint)(ushort)a[0].cfFormat, nb, 128) > 0 ? nb.ToString() : "#" + (ushort)a[0].cfFormat) + "/" + (int)a[0].tymed); }
+            }
+            catch (Exception e) { names.Add("enum failed " + e.Message); }
+            P("formats", string.Join(", ", names));
+            P("OleQueryCreateFromData", H(N.OleQueryCreateFromData(d)) + " (0x00000000 = embeddable, 0x00040002 = picture only)");
+            // object descriptor
+            try
+            {
+                var f = ZData.F(G.CF_OBJDESC, TYMED.TYMED_HGLOBAL); STGMEDIUM m; d.GetData(ref f, out m);
+                IntPtr p = N.GlobalLock(m.unionmember); int size = (int)N.GlobalSize(m.unionmember); var b = new byte[size]; Marshal.Copy(p, b, 0, size); N.GlobalUnlock(m.unionmember); N.ReleaseStgMedium(ref m);
+                var g = new byte[16]; Array.Copy(b, 4, g, 0, 16); var clsid = new Guid(g);
+                int o1 = BitConverter.ToInt32(b, 44); string full = o1 > 0 && o1 < size ? Encoding.Unicode.GetString(b, o1, size - o1).Split('\0')[0] : "";
+                P("objDescClsid", clsid.ToString("B")); P("objDescType", full); P("objDescSize", BitConverter.ToInt32(b, 24) + "x" + BitConverter.ToInt32(b, 28));
+                IntPtr nm; int h2 = N.OleRegGetUserType(ref clsid, 1, out nm); P("OleRegGetUserType", H(h2) + " " + (nm != IntPtr.Zero ? Marshal.PtrToStringUni(nm) : "")); if (nm != IntPtr.Zero) N.CoTaskMemFree(nm);
+            }
+            catch (Exception e) { P("objDesc", "failed " + e.Message); }
+            // embed source storage contents
+            try
+            {
+                var f = ZData.F(G.CF_EMBEDSOURCE, TYMED.TYMED_ISTORAGE); STGMEDIUM m; d.GetData(ref f, out m);
+                var stg = (IStorage)Marshal.GetObjectForIUnknown(m.unionmember); Guid c; N.ReadClassStg(stg, out c);
+                var list = new System.Collections.Generic.List<string>(); IntPtr pe; stg.EnumElements(0, IntPtr.Zero, 0, out pe);
+                var en = (IEnumSTATSTG)Marshal.GetObjectForIUnknown(pe); Marshal.Release(pe); var st = new STATSTG[1]; uint n;
+                while (en.Next(1, st, out n) == 0 && n == 1) list.Add(st[0].pwcsName.Replace("\u0001", "\\1").Replace("\u0002", "\\2").Replace("\u0003", "\\3") + "(" + st[0].cbSize + ")");
+                P("embedSourceClass", c.ToString("B")); P("embedSourceStreams", string.Join(", ", list));
+                N.ReleaseStgMedium(ref m);
+            }
+            catch (Exception e) { P("embedSource", "failed " + e.Message); }
+            // create the object the way a container does
+            IntPtr lb; N.CreateILockBytesOnHGlobal(IntPtr.Zero, true, out lb); IStorage s2; N.StgCreateDocfileOnILockBytes(lb, N.STGM_RW_SHARE_EXCL_CREATE, 0, out s2); Marshal.Release(lb);
+            Guid iid = typeof(IOleObject).GUID; IntPtr obj;
+            hr = N.OleCreateFromData(d, ref iid, 1 /*OLERENDER_DRAW*/, IntPtr.Zero, null, s2, out obj); P("OleCreateFromData", H(hr)); if (hr < 0 || obj == IntPtr.Zero) return;
+            try
+            {
+                var oo = (IOleObject)Marshal.GetObjectForIUnknown(obj); Guid uc; oo.GetUserClassID(out uc); P("objectClass", uc.ToString("B"));
+                SIZEL sz; P("GetExtent", H(oo.GetExtent(1, out sz)) + " " + sz.cx + "x" + sz.cy);
+                IntPtr hdc = N.CreateEnhMetaFile(IntPtr.Zero, null, IntPtr.Zero, null); var r = new RECT { right = 400, bottom = 200 };
+                int hd = N.OleDraw(obj, 1, hdc, ref r); IntPtr emf = N.CloseEnhMetaFile(hdc); uint bytes = N.GetEnhMetaFileBits(emf, 0, null); N.DeleteEnhMetaFile(emf);
+                P("OleDraw (without OpenDraw running)", H(hd) + ", " + bytes + " bytes drawn");
+                // start the server the way Office does, once per registration style, and keep the first one that answers
+                string good = null;
+                foreach (var mode in new[] { Program.ReadMode(), "mta", "sta2", "sta1", "clr" })
+                {
+                    if (good != null) break;
+                    if (sb.ToString().Contains("\"activate_" + mode + "\"")) continue;
+                    KillOthers(); Program.WriteMode(mode);
+                    int ahr = -1; var sw = Stopwatch.StartNew();
+                    var th = new Thread(() =>
+                    {
+                        Guid cl = G.CLSID, iu = new Guid("00000000-0000-0000-C000-000000000046"); IntPtr o;
+                        ahr = N.CoCreateInstance(ref cl, IntPtr.Zero, 4 /*CLSCTX_LOCAL_SERVER*/, ref iu, out o);
+                        if (o != IntPtr.Zero) Marshal.Release(o);
+                    }) { IsBackground = true };
+                    th.SetApartmentState(ApartmentState.MTA); th.Start();
+                    bool done = th.Join(20000);
+                    P("activate_" + mode, done ? H(ahr) + " in " + sw.ElapsedMilliseconds + " ms" : "no answer in 20 s");
+                    if (done && ahr >= 0) good = mode;
+                }
+                KillOthers();
+                if (good == null)
+                {
+                    // Windows did not hand our request to a server it started. Try a server that is already running.
+                    foreach (var mode in new[] { "sta2", "clr" })
+                    {
+                        if (good != null) break;
+                        Program.WriteMode(mode);
+                        string me = System.Reflection.Assembly.GetExecutingAssembly().Location;
+                        var sp = Process.Start(new ProcessStartInfo(me, "-Embedding") { UseShellExecute = false });
+                        Thread.Sleep(3000);
+                        int ahr = -1; var sw = Stopwatch.StartNew();
+                        var th = new Thread(() =>
+                        {
+                            Guid cl = G.CLSID, iu = new Guid("00000000-0000-0000-C000-000000000046"); IntPtr o;
+                            ahr = N.CoCreateInstance(ref cl, IntPtr.Zero, 4, ref iu, out o); if (o != IntPtr.Zero) Marshal.Release(o);
+                        }) { IsBackground = true };
+                        th.SetApartmentState(ApartmentState.MTA); th.Start();
+                        bool done = th.Join(15000);
+                        P("prestarted_" + mode, done ? H(ahr) + " in " + sw.ElapsedMilliseconds + " ms" : "no answer in 15 s");
+                        KillOthers();
+                        if (done && ahr >= 0) { good = mode; Program.WriteMode(mode); Program.EnsurePersistent(true); P("startup", "persistent background server (starts at logon)"); }
+                    }
+                }
+                else if (Program.ReadStartup() == "persist") { Program.EnsurePersistent(false); P("startup", "on demand"); }
+                if (good != null) { Program.WriteMode(good); P("serverMode", good); } else { Program.WriteMode("mta"); P("serverMode", "none of the styles answered"); }
+                P("client", Who.Me());
+                P("dcomEvents", Who.DcomEvents());
+                if (good == null) P("OleRun (starts the OpenDraw server)", "skipped: the server did not answer");
+                else
+                {
+                    G.Log("selftest: OleRun starting"); int hrun = N.OleRun(obj); P("OleRun (starts the OpenDraw server)", H(hrun));
+                    // ask the running server for each interface Office uses, so a refusal is named
+                    var probe = new StringBuilder(); var th = new Thread(() =>
+                    {
+                        Guid cl = G.CLSID, iu = new Guid("00000000-0000-0000-C000-000000000046"); IntPtr o;
+                        int chr = N.CoCreateInstance(ref cl, IntPtr.Zero, 4, ref iu, out o); probe.Append("create " + H(chr));
+                        if (o == IntPtr.Zero) return;
+                        foreach (var kv in ZObject.QIN)
+                        {
+                            if (!new[] { "IOleObject", "IDataObject", "IPersistStorage", "IPersist", "IRunnableObject", "IOleCache", "IViewObject", "IExternalConnection" }.Contains(kv.Value)) continue;
+                            Guid g = kv.Key; IntPtr q; int qhr = Marshal.QueryInterface(o, ref g, out q); if (q != IntPtr.Zero) Marshal.Release(q);
+                            probe.Append(", " + kv.Value + " " + (qhr == 0 ? "ok" : H(qhr)));
+                        }
+                        Marshal.Release(o);
+                    }) { IsBackground = true };
+                    th.SetApartmentState(ApartmentState.MTA); th.Start();
+                    P("serverInterfaces", th.Join(15000) ? probe.ToString() : "no answer in 15 s (" + probe + ")");
+                }
+                P("Close", H(oo.Close(1)));
+                Marshal.ReleaseComObject(oo);
+            }
+            catch (Exception e) { P("object", "failed " + e.Message); }
+            finally { Marshal.Release(obj); }
+        }
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClipboardFormatName(uint f, StringBuilder sb, int n);
+        static void KillOthers()
+        {
+            int me = Process.GetCurrentProcess().Id, n = 0;
+            foreach (var p in Process.GetProcessesByName("opendraw-ole")) { try { if (p.Id != me) { p.Kill(); p.WaitForExit(3000); n++; } } catch { } }
+            if (n > 0) G.Log("selftest: stopped " + n + " other helper(s)");
+        }
+    }
+
+    static class Who
+    {
+        public static string Me()
+        {
+            try
+            {
+                var id = System.Security.Principal.WindowsIdentity.GetCurrent();
+                bool admin = new System.Security.Principal.WindowsPrincipal(id).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+                return id.Name + " " + id.User + " session " + Process.GetCurrentProcess().SessionId + (admin ? " elevated" : " not elevated") + (Environment.Is64BitProcess ? " 64-bit" : " 32-bit");
+            }
+            catch (Exception e) { return "? " + e.Message; }
+        }
+        // DCOM errors Windows wrote to the System event log in the last 2 days that mention our class or exe
+        public static string DcomEvents()
+        {
+            var list = new System.Collections.Generic.List<string>();
+            try
+            {
+                var q = new System.Diagnostics.Eventing.Reader.EventLogQuery("System", System.Diagnostics.Eventing.Reader.PathType.LogName,
+                    "*[System[Provider[@Name='Microsoft-Windows-DistributedCOM'] and TimeCreated[timediff(@SystemTime) <= 172800000]]]") { ReverseDirection = true };
+                using (var r = new System.Diagnostics.Eventing.Reader.EventLogReader(q))
+                {
+                    int seen = 0;
+                    for (var e = r.ReadEvent(); e != null && seen < 300 && list.Count < 6; e = r.ReadEvent(), seen++)
+                    {
+                        string msg = null; try { msg = e.FormatDescription(); } catch { }
+                        if (string.IsNullOrEmpty(msg)) { var sbp = new StringBuilder(); foreach (var pp in e.Properties) sbp.Append(pp.Value + " | "); msg = sbp.ToString(); }
+                        if (msg.IndexOf("7A3C2E51", StringComparison.OrdinalIgnoreCase) >= 0 || msg.IndexOf("opendraw", StringComparison.OrdinalIgnoreCase) >= 0)
+                            list.Add("[" + e.Id + " " + e.TimeCreated + "] " + msg.Replace("\r", " ").Replace("\n", " "));
+                    }
+                    if (list.Count == 0) list.Add("none among the last " + seen + " DCOM events");
+                }
+            }
+            catch (Exception e) { list.Add("could not read: " + e.Message); }
+            return string.Join(" || ", list);
+        }
     }
 
     static class Program
@@ -649,14 +955,66 @@ namespace ZMOle
         static bool hadObject;
 
         public static void Ui(Action a) { try { if (ui != null && ui.IsHandleCreated) ui.BeginInvoke(a); } catch (Exception e) { G.Log("Ui " + e); } }
-        public static void ObjectCreated(ZObject o) { objects++; hadObject = true; }
+        public static void ObjectCreated(ZObject o) { Interlocked.Increment(ref objects); hadObject = true; }
+        // Office calls the server on COM's own threads (multithreaded apartment). Work that calls back into Office
+        // (data changed, save) runs one at a time on the server's MTA worker thread.
+        static readonly System.Collections.Concurrent.BlockingCollection<Action> work = new System.Collections.Concurrent.BlockingCollection<Action>();
+        public static void Mta(Action a) { if (Mode == "mta") work.Add(a); else Ui(a); }
+        // how the server offers its class to COM; chosen by the self-test (HKCU\Software\ZMDraw OleServerMode)
+        public static string Mode = "mta";
+        public static string ReadMode() { try { using (var k = Registry.CurrentUser.OpenSubKey(@"Software\ZMDraw")) { var v = k?.GetValue("OleServerMode") as string; if (v == "mta" || v == "sta1" || v == "sta2" || v == "clr") return v; } } catch { } return "mta"; }
+        public static void WriteMode(string m) { try { using (var k = Registry.CurrentUser.CreateSubKey(@"Software\ZMDraw")) k.SetValue("OleServerMode", m); } catch (Exception e) { G.Log("WriteMode " + e.Message); } }
+        static void MtaLoop()
+        {
+            G.Log("server: mta thread " + Thread.CurrentThread.GetApartmentState());
+            int h0 = N.CoInitializeEx(IntPtr.Zero, 0 /*COINIT_MULTITHREADED*/); G.Log("server: CoInitializeEx " + h0.ToString("X"));
+            Guid c = G.CLSID; var fac = new Factory(); G.Log("server: registering");
+            int hr = N.CoRegisterClassObject(ref c, fac, 4 /*CLSCTX_LOCAL_SERVER*/, 1 | 4 /*REGCLS_MULTIPLEUSE|REGCLS_SUSPENDED*/, out cookie);
+            G.Log("server: CoRegisterClassObject " + hr.ToString("X"));
+            if (hr < 0) { G.Log("CoRegisterClassObject " + hr.ToString("X")); regResult = hr; regDone.Set(); return; }
+            hr = N.CoResumeClassObject(); G.Log("server: class registered (MTA), resume " + hr.ToString("X"));
+            regResult = 0; regDone.Set();
+            foreach (var a in work.GetConsumingEnumerable()) { try { a(); } catch (Exception e) { G.Log("server work " + e); } }
+            N.CoRevokeClassObject(cookie); G.Log("server: class revoked");
+        }
+        static readonly ManualResetEvent regDone = new ManualResetEvent(false);
+        static int regResult = -1;
         public static void ObjectGone(ZObject o)
         {
             try { N.CoDisconnectObject(o, 0); } catch { }
-            objects = Math.Max(0, objects - 1); MaybeExit();
+            if (Interlocked.Decrement(ref objects) < 0) Interlocked.Exchange(ref objects, 0); G.Log("server: object gone, " + objects + " left"); Ui(MaybeExit);
         }
-        public static void Lock(bool l) { locks += l ? 1 : -1; MaybeExit(); }
-        static void MaybeExit() { if (objects <= 0 && locks <= 0 && hadObject) { var t = new System.Windows.Forms.Timer { Interval = 1500 }; t.Tick += (s, e) => { t.Stop(); if (objects <= 0 && locks <= 0) Application.ExitThread(); }; t.Start(); } }
+        public static void Lock(bool l) { if (l) Interlocked.Increment(ref locks); else Interlocked.Decrement(ref locks); Ui(MaybeExit); }
+        static bool Persist; static Mutex serverMutex;
+        static string ParentName()
+        {
+            try
+            {
+                var pbi = new PBI(); int ret; N.NtQueryInformationProcess(Process.GetCurrentProcess().Handle, 0, ref pbi, Marshal.SizeOf(pbi), out ret);
+                int pp = pbi.parent.ToInt32(); string n = "?"; try { n = Process.GetProcessById(pp).ProcessName; } catch { }
+                return n + " (" + pp + ")";
+            }
+            catch (Exception e) { return "? " + e.Message; }
+        }
+        public static string ReadStartup() { try { using (var k = Registry.CurrentUser.OpenSubKey(@"Software\ZMDraw")) return (k?.GetValue("OleStartup") as string) ?? ""; } catch { return ""; } }
+        // background server started at logon and by OpenDraw: used when Windows does not accept a server it starts itself
+        public static void EnsurePersistent(bool on)
+        {
+            string me = System.Reflection.Assembly.GetExecutingAssembly().Location;
+            try
+            {
+                using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))
+                { if (on) k.SetValue("OpenDrawOle", "\"" + me + "\" -Embedding --persist"); else k.DeleteValue("OpenDrawOle", false); }
+                using (var k = Registry.CurrentUser.CreateSubKey(@"Software\ZMDraw")) k.SetValue("OleStartup", on ? "persist" : "");
+            }
+            catch (Exception e) { G.Log("persist setting " + e.Message); }
+            if (on)
+            {
+                bool running = false; try { Mutex m; running = Mutex.TryOpenExisting("Local\\OpenDrawOleServer", out m); if (m != null) m.Dispose(); } catch { }
+                if (!running) try { Process.Start(new ProcessStartInfo(me, "-Embedding --persist") { UseShellExecute = false }); G.Log("persistent server started"); } catch (Exception e) { G.Log("persist start " + e.Message); }
+            }
+        }
+        static void MaybeExit() { if (Persist) return; if (objects <= 0 && locks <= 0 && hadObject) { var t = new System.Windows.Forms.Timer { Interval = 1500 }; t.Tick += (s, e) => { t.Stop(); if (objects <= 0 && locks <= 0) Application.ExitThread(); }; t.Start(); } }
         public static void Activate(Process p) { try { p.Refresh(); N.SetForegroundWindow(p.MainWindowHandle); } catch { } }
 
         public static string EditorPath()
@@ -730,6 +1088,7 @@ namespace ZMOle
         }
         static void Unregister()
         {
+            try { using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run")) k.DeleteValue("OpenDrawOle", false); } catch { }
             foreach (var view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
                 foreach (var p in new[] { @"Software\Classes\" + G.PROGID, @"Software\Classes\" + G.PROGID_VI, @"Software\Classes\CLSID\" + G.CLSID_STR })
                     try { using (var b = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, view)) b.DeleteSubKeyTree(p, false); } catch { }
@@ -739,10 +1098,29 @@ namespace ZMOle
         {
             var d = ZData.FromFolder(dir);
             var obj = new ClipObject(d);
+            G.Log("copy: emf " + ZData.LastEmf);
             G.Log("copy: " + d.Json.Length + " bytes of drawing, " + (d.Png == null ? 0 : d.Png.Length) + " bytes png, size " + d.Cx + "x" + d.Cy + ", formats " + obj.Describe());
             int hr = 0;
             for (int i = 0; i < 10; i++) { hr = N.OleSetClipboard(obj); if (hr >= 0) break; Thread.Sleep(80); } // clipboard may be busy
             if (hr < 0) { G.Log("OleSetClipboard " + hr.ToString("X")); return 2; }
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--stay") > 0)
+            {
+                // like other programs: keep the object on the clipboard alive while it is there (Word talks to it directly),
+                // flush it when this process has to end
+                bool es0 = N.IsClipboardFormatAvailable((uint)(ushort)G.CF_EMBEDSOURCE);
+                G.Log("copy: live on clipboard, Embed Source=" + es0);
+                Console.Out.WriteLine(es0 ? "OK" : "NOEMBED"); Console.Out.Flush();
+                var t0 = DateTime.Now; var tm = new System.Windows.Forms.Timer { Interval = 1000 };
+                tm.Tick += (s, e) =>
+                {
+                    if (N.OleIsCurrentClipboard(obj) != 0) { tm.Stop(); G.Log("copy: clipboard taken over, helper exits"); Application.ExitThread(); return; }
+                    if ((DateTime.Now - t0).TotalHours > 12) { tm.Stop(); N.OleFlushClipboard(); G.Log("copy: flushed after 12 h"); Application.ExitThread(); }
+                };
+                tm.Start(); Application.ApplicationExit += (s, e) => { try { if (N.OleIsCurrentClipboard(obj) == 0) N.OleFlushClipboard(); } catch { } };
+                Microsoft.Win32.SystemEvents.SessionEnding += (s, e) => { try { if (N.OleIsCurrentClipboard(obj) == 0) N.OleFlushClipboard(); } catch { } };
+                Application.Run();
+                return es0 ? 0 : 5;
+            }
             hr = N.OleFlushClipboard();
             if (hr < 0) { G.Log("OleFlushClipboard " + hr.ToString("X")); return 3; }
             bool es = N.IsClipboardFormatAvailable((uint)(ushort)G.CF_EMBEDSOURCE), od = N.IsClipboardFormatAvailable((uint)(ushort)G.CF_OBJDESC);
@@ -755,24 +1133,62 @@ namespace ZMOle
         {
             try
             {
+                try { N.SetProcessDPIAware(); } catch { }
                 N.OleInitialize(IntPtr.Zero);
                 string a0 = args.Length > 0 ? args[0].ToLowerInvariant() : "";
-                if (a0 == "--register") { Register(args.Length > 1 ? args[1] : null); G.Log("registered for this user"); return 0; }
+                if (a0 == "--register") { Register(args.Length > 1 ? args[1] : null); G.Log("registered for this user"); if (ReadStartup() == "persist") EnsurePersistent(true); return 0; }
                 if (a0 == "--register-machine") { Hive = RegistryHive.LocalMachine; Register(args.Length > 1 ? args[1] : null); G.Log("registered for all users"); return 0; }
                 if (a0 == "--status") return Status();
+                if (a0 == "--selftest") return SelfTest.Run();
                 if (a0 == "--unregister") { Unregister(); return 0; }
                 if (a0 == "--copy" && args.Length > 1) return Copy(args[1]);
                 if (a0 == "--read-clip" && args.Length > 1) return ClipReader.Run(args[1]);
                 if (a0 == "-embedding" || a0 == "/embedding" || a0 == "-automation")
                 {
-                    ui = new Control(); ui.CreateControl(); var _ = ui.Handle;
-                    Guid c = G.CLSID;
-                    int hr = N.CoRegisterClassObject(ref c, new Factory(), 4 /*CLSCTX_LOCAL_SERVER*/, 0 /*REGCLS_SINGLEUSE*/, out cookie);
-                    if (hr < 0) { G.Log("CoRegisterClassObject " + hr.ToString("X")); return 4; }
+                    AppDomain.CurrentDomain.UnhandledException += (s, e) => G.Log("server crash " + e.ExceptionObject);
+                    // our own call security: no access check for local callers (Word, Outlook), so a strict machine-wide
+                    // DCOM default cannot make Windows ignore this server's registration
+                    int sec = N.CoInitializeSecurity(IntPtr.Zero, -1, IntPtr.Zero, IntPtr.Zero, 1 /*RPC_C_AUTHN_LEVEL_NONE*/, 3 /*RPC_C_IMP_LEVEL_IMPERSONATE*/, IntPtr.Zero, 0 /*EOAC_NONE*/, IntPtr.Zero);
+                    G.Log("server: CoInitializeSecurity " + sec.ToString("X") + ", " + Who.Me());
+                    Mode = ReadMode();
+                    bool persist = Array.IndexOf(args, "--persist") >= 0;
+                    if (persist)
+                    {
+                        bool created; serverMutex = new Mutex(true, "Local\\OpenDrawOleServer", out created);
+                        if (!created) { G.Log("server: a persistent server is already running"); return 0; }
+                        if (Mode == "mta") Mode = "sta2";
+                    }
+                    G.Log("server: parent " + ParentName() + (persist ? ", persistent" : ""));
+                    G.Log("server: started (" + string.Join(" ", args) + "), mode " + Mode + ", main thread " + Thread.CurrentThread.GetApartmentState());
+                    ui = new Control(); ui.CreateControl(); var _ = ui.Handle;   // timers, and the STA modes' calls
+                    Thread mta = null; object clrReg = null; int clrCookie = 0;
+                    if (Mode == "mta")
+                    {
+                        mta = new Thread(MtaLoop) { IsBackground = true, Name = "ole-mta" }; mta.SetApartmentState(ApartmentState.MTA); mta.Start();
+                        if (!regDone.WaitOne(10000)) { G.Log("server: MTA registration did not finish in 10 s"); return 4; }
+                        if (regResult < 0) return 4;
+                    }
+                    else if (Mode == "clr")
+                    {
+                        var rs = new System.Runtime.InteropServices.RegistrationServices(); clrReg = rs;
+                        clrCookie = rs.RegisterTypeForComClients(typeof(ZObject), System.Runtime.InteropServices.RegistrationClassContext.LocalServer, System.Runtime.InteropServices.RegistrationConnectionType.MultipleUse);
+                        G.Log("server: RegisterTypeForComClients cookie " + clrCookie);
+                    }
+                    else
+                    {
+                        Guid c = G.CLSID;
+                        int hr = N.CoRegisterClassObject(ref c, new Factory(), 4, Mode == "sta1" ? 0u : 1u, out cookie);
+                        G.Log("server: CoRegisterClassObject (" + Mode + ") " + hr.ToString("X")); if (hr < 0) return 4;
+                    }
+                    G.Log("server: waiting for Office");
                     // if nobody asks for an object within a minute, quit
-                    var idle = new System.Windows.Forms.Timer { Interval = 60000 }; idle.Tick += (s, e) => { idle.Stop(); if (!hadObject) Application.ExitThread(); }; idle.Start();
+                    Persist = persist;
+                    var idle = new System.Windows.Forms.Timer { Interval = 60000 }; idle.Tick += (s, e) => { idle.Stop(); if (!hadObject && !Persist) Application.ExitThread(); }; idle.Start();
                     Application.Run();
-                    N.CoRevokeClassObject(cookie);
+                    work.CompleteAdding(); if (mta != null) mta.Join(3000);
+                    if (Mode == "clr" && clrReg != null) ((System.Runtime.InteropServices.RegistrationServices)clrReg).UnregisterTypeForComClients(clrCookie);
+                    else if (Mode != "mta") N.CoRevokeClassObject(cookie);
+                    G.Log("server: exits");
                     return 0;
                 }
                 MessageBox.Show("OpenDraw 的 Office 嵌入组件。\n由 OpenDraw 自动调用，无需手动运行。", "OpenDraw");

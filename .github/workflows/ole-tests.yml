@@ -1,0 +1,81 @@
+name: Office embedding tests
+# Runs OpenDraw's OLE helper on real Windows machines and checks paste, display, double-click editing,
+# save and reopen with a stand-in container (olecheck) and with WordPad. These machines have no Microsoft Office.
+on:
+  push:
+    branches: [ole-tests]
+    paths: ['ole/**', 'tests/ole/**', '.github/workflows/ole-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+        mode: [sta2, clr, mta]
+        startup: [ondemand, persist]
+        bits: [x64]
+        include:
+          - { os: windows-2022, mode: sta2, startup: ondemand, bits: x86 }
+          - { os: windows-2022, mode: sta2, startup: persist, bits: x86 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      LABEL: ${{ matrix.os }}-${{ matrix.mode }}-${{ matrix.startup }}-${{ matrix.bits }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - name: Build
+        shell: pwsh
+        run: |
+          dotnet build ole/ZMOle.csproj -c Release -o build/ole
+          dotnet build tests/ole/FakeEditor/FakeEditor.csproj -c Release -o build/editor
+          dotnet build tests/ole/OleCheck/OleCheck.csproj -c Release -p:PlatformTarget=${{ matrix.bits }} -o build/check
+      - name: Stand-in container (olecheck)
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          New-Item -ItemType Directory -Force results | Out-Null
+          Remove-Item "$env:TEMP\opendraw-ole.log" -ErrorAction SilentlyContinue
+          $p = Start-Process build/check/olecheck.exe -ArgumentList @('--helper', "$PWD\build\ole\opendraw-ole.exe", '--editor', "$PWD\build\editor\OpenDraw.exe", '--sample', "$PWD\tests\ole\sample", '--out', "$PWD\results", '--label', "$env:LABEL", '--mode', '${{ matrix.mode }}', '--startup', '${{ matrix.startup }}') -PassThru -Wait
+          "exit $($p.ExitCode)" | Out-File "results/$env:LABEL.exit.txt"
+          Copy-Item "$env:TEMP\opendraw-ole.log" "results/$env:LABEL.helper-log.txt" -ErrorAction SilentlyContinue
+          Get-Content "results/$env:LABEL.json" -ErrorAction SilentlyContinue
+      - name: WordPad (a real OLE container)
+        if: matrix.os == 'windows-2022' && matrix.bits == 'x64'
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          Get-Process opendraw-ole -ErrorAction SilentlyContinue | Stop-Process -Force
+          Remove-Item "$env:TEMP\opendraw-ole.log" -ErrorAction SilentlyContinue
+          $l = "$env:LABEL-wordpad"
+          $p = Start-Process build/check/olecheck.exe -ArgumentList @('--wordpad', '--helper', "$PWD\build\ole\opendraw-ole.exe", '--editor', "$PWD\build\editor\OpenDraw.exe", '--sample', "$PWD\tests\ole\sample", '--out', "$PWD\results", '--label', $l, '--mode', '${{ matrix.mode }}', '--startup', '${{ matrix.startup }}') -PassThru -Wait
+          "exit $($p.ExitCode)" | Out-File "results/$l.exit.txt"
+          Copy-Item "$env:TEMP\opendraw-ole.log" "results/$l.helper-log.txt" -ErrorAction SilentlyContinue
+          Get-Content "results/$l.json" -ErrorAction SilentlyContinue
+      - name: DCOM events
+        if: always()
+        shell: pwsh
+        run: |
+          Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-DistributedCOM'} -MaxEvents 30 -ErrorAction SilentlyContinue |
+            Where-Object { $_.Message -match '7A3C2E51' } | Format-List TimeCreated, Id, Message | Out-File "results/$env:LABEL.dcom.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r-${{ env.LABEL }}', path: results }
+  collect:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: 'r-*', merge-multiple: true }
+      - name: Store results on the ole-test-results branch
+        run: |
+          git config --global user.name "OpenDraw"
+          git config --global user.email "opendraw@users.noreply.github.com"
+          git clone --depth 1 --branch ole-test-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" store || (mkdir store && cd store && git init -b ole-test-results && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}")
+          d="store/runs/${{ github.run_number }}-${GITHUB_SHA::7}"; mkdir -p "$d"; cp -r all/. "$d/"
+          cd store && git add -A && git commit -qm "OLE test results, run ${{ github.run_number }} (${GITHUB_SHA::7})" && git push -q origin ole-test-results
