@@ -17,9 +17,10 @@ static class FakeEditor
         void Mark(string s) { try { if (marks != null) File.AppendAllText(marks, DateTime.Now.ToString("HH:mm:ss.fff") + " " + s + "\r\n"); } catch { } }
         Mark("editor started: " + string.Join(" ", args));
         if (dir == null || !Directory.Exists(dir)) { Mark("editor: no folder"); return 2; }
-        int n = 1; try { n = int.Parse(Environment.GetEnvironmentVariable("OLETEST_EDIT") ?? "1"); } catch { }
         Thread.Sleep(1500);   // the user edits
         string old = File.ReadAllText(Path.Combine(dir, "doc.json"));
+        // edit number n = the previous edit's number + 1 (a background server started earlier may hand us an old environment)
+        int n = 1; var m = System.Text.RegularExpressions.Regex.Match(old, "\"edited\":(\\d+)"); if (m.Success) n = int.Parse(m.Groups[1].Value) + 1;
         Mark("editor: read doc.json, " + old.Length + " chars");
         using (var bmp = new Bitmap(480, 240))
         {
