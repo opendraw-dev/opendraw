@@ -446,6 +446,7 @@ namespace OleCheck
         [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
         [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
         [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+        [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, int msg, IntPtr w, IntPtr l);
         [DllImport("user32.dll")] static extern void mouse_event(uint f, int x, int y, uint d, UIntPtr e);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder sb, int n);
         delegate bool EnumProc(IntPtr h, IntPtr l);
@@ -485,7 +486,10 @@ namespace OleCheck
             // a real click on the title bar makes WordPad the foreground window again (SetForegroundWindow alone
             // is refused after another program, the editor, had the focus)
             RECT wr; if (GetWindowRect(main, out wr)) { SetCursorPos(wr.left + (wr.right - wr.left) / 2, wr.top + 12); Thread.Sleep(100); mouse_event(2, 0, 0, 0, UIntPtr.Zero); mouse_event(4, 0, 0, 0, UIntPtr.Zero); Thread.Sleep(300); }
-            SetForegroundWindow(main); Thread.Sleep(300); SendKeys.SendWait("^s"); P.Pump(2500);
+            SetForegroundWindow(main); Thread.Sleep(300);
+            // WordPad is an MFC program: File > Save is command ID_FILE_SAVE (0xE103), which needs no keyboard focus
+            if (!dialog) PostMessage(main, 0x0111 /*WM_COMMAND*/, (IntPtr)0xE103, IntPtr.Zero); else SendKeys.SendWait("^s");
+            P.Pump(2500);
             if (dialog) { SendKeys.SendWait(path.Replace("+", "{+}").Replace("^", "{^}").Replace("%", "{%}").Replace("~", "{~}").Replace("(", "{(}").Replace(")", "{)}")); Thread.Sleep(300); SendKeys.SendWait("{ENTER}"); }
             P.Pump(8000, () => File.Exists(path) && new FileInfo(path).Length > 0); P.Pump(500);
         }
@@ -562,7 +566,7 @@ namespace OleCheck
             P.Limit("wordpad_save", 60);
             Save(main, rtf, false);
             string text = File.Exists(rtf) ? File.ReadAllText(rtf) : "";
-            if (text == "") P.Log("wordpad: the file was not written");
+            if (text == "") { P.Log("wordpad: the file was not written"); Shot("wordpad_after_save", IntPtr.Zero); }
             bool edited = text.Replace("\r", "").Replace("\n", "").IndexOf(Hex("\"edited\":1"), StringComparison.OrdinalIgnoreCase) >= 0;
             P.Step("wordpad_saved_object", text.Contains("\\objemb") && text.Contains("ZMDraw.Document"), 0, Rtf(text));
             P.Step("wordpad_saved_edit", edited, 0, edited ? "the saved object holds the edited drawing" : "the edited drawing is not in the saved file");
