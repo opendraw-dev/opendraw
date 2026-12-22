@@ -1,0 +1,12 @@
+{"label":"windows-2022-clr-persist-x64-wordpad","mode":"clr","startup":"persist","bits":64,"os":"Microsoft Windows NT 6.2.9200.0","fails":3,"steps":[
+{"step":"register","ok":true,"ms":0,"detail":"exit 0; mode clr, startup persist"},
+{"step":"persistent_server","ok":true,"ms":0,"detail":"7328: \".\\opendraw-ole.exe\" -Embedding --persist"},
+{"step":"copy","ok":true,"ms":0,"detail":"helper said OK"},
+{"step":"wordpad_start","ok":true,"ms":0,"detail":"WordPadClass \"Document - WordPad\""},
+{"step":"wordpad_paste","ok":true,"ms":112,"detail":"Ctrl+V returned after 112 ms; windows: WordPadClass \"Document - WordPad\""},
+{"step":"wordpad_doubleclick_opens_editor","ok":false,"ms":25257,"detail":"windows now: WordPadClass \"Document - WordPad\""},
+{"step":"wordpad_no_busy_dialog","ok":true,"ms":0,"detail":"no dialog"},
+{"step":"wordpad_saved_object","ok":false,"ms":0,"detail":"rtf 1895534 chars, \\objemb False, class False"},
+{"step":"wordpad_saved_edit","ok":false,"ms":0,"detail":"the edited drawing is not in the saved file"},
+{"step":"servers_left","ok":true,"ms":0,"detail":"7328: \".\\opendraw-ole.exe\" -Embedding --persist"}
+]}

@@ -1,0 +1,33 @@
+2026-12-22T08:39:00 [1636] registered for this user
+2026-12-22T08:39:00 [8096] copy: emf asked 2675x2743, frame 2646x2723, device 1024x768 px / 271x203 mm, drawn 101x104 px
+2026-12-22T08:39:00 [8096] copy: 1461 bytes of drawing, 17775 bytes png, size 2646x2723, formats EmbedSource,ObjDesc,14,8
+2026-12-22T08:39:00 [8096] copy: live on clipboard, Embed Source=True
+2026-12-22T08:39:00 [8096] copy: Embed Source rendered (GetDataHere), cache 14:0/0 save:0
+2026-12-22T08:39:00 [7444] server: CoInitializeSecurity 0, runnervm4wwbs\runneradmin S-1-5-21-1415638094-3867127699-1520483032-500 session 2 elevated 64-bit
+2026-12-22T08:39:00 [7444] server: parent svchost (96)
+2026-12-22T08:39:00 [7444] server: started (-Embedding), mode mta, main thread STA
+2026-12-22T08:39:00 [7444] server: mta thread MTA
+2026-12-22T08:39:00 [7444] server: CoInitializeEx 1
+2026-12-22T08:39:00 [7444] server: registering
+2026-12-22T08:39:00 [7444] server: CoRegisterClassObject 0
+2026-12-22T08:39:00 [7444] server crash System.EntryPointNotFoundException: Unable to find an entry point named 'CoResumeClassObject' in DLL 'combase.dll'.
+   at ZMOle.N.CoResumeClassObject()
+   at ZMOle.Program.MtaLoop() in D:\a\opendraw\opendraw\ole\Program.cs:line 975
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state, Boolean preserveSyncCtx)
+   at System.Threading.ExecutionContext.Run(ExecutionContext executionContext, ContextCallback callback, Object state, Boolean preserveSyncCtx)
+   at System.Threading.ExecutionContext.Run(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.ThreadHelper.ThreadStart()
+2026-12-22T08:39:35 [5828] server: CoInitializeSecurity 0, runnervm4wwbs\runneradmin S-1-5-21-1415638094-3867127699-1520483032-500 session 2 elevated 64-bit
+2026-12-22T08:39:35 [5828] server: parent svchost (96)
+2026-12-22T08:39:35 [5828] server: started (-Embedding), mode mta, main thread STA
+2026-12-22T08:39:35 [5828] server: mta thread MTA
+2026-12-22T08:39:35 [5828] server: CoInitializeEx 1
+2026-12-22T08:39:35 [5828] server: registering
+2026-12-22T08:39:35 [5828] server: CoRegisterClassObject 0
+2026-12-22T08:39:35 [5828] server crash System.EntryPointNotFoundException: Unable to find an entry point named 'CoResumeClassObject' in DLL 'combase.dll'.
+   at ZMOle.N.CoResumeClassObject()
+   at ZMOle.Program.MtaLoop() in D:\a\opendraw\opendraw\ole\Program.cs:line 975
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state, Boolean preserveSyncCtx)
+   at System.Threading.ExecutionContext.Run(ExecutionContext executionContext, ContextCallback callback, Object state, Boolean preserveSyncCtx)
+   at System.Threading.ExecutionContext.Run(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.ThreadHelper.ThreadStart()

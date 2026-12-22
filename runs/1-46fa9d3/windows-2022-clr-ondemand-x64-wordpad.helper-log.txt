@@ -1,0 +1,4 @@
+2026-12-22T08:42:11 [6380] registered for this user
+2026-12-22T08:42:12 [3788] copy: emf asked 2675x2743, frame 2646x2723, device 1024x768 px / 271x203 mm, drawn 101x104 px
+2026-12-22T08:42:12 [3788] copy: 1461 bytes of drawing, 17775 bytes png, size 2646x2723, formats EmbedSource,ObjDesc,14,8
+2026-12-22T08:42:12 [3788] copy: live on clipboard, Embed Source=True

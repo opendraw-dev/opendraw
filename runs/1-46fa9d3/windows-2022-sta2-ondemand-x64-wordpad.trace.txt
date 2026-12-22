@@ -1,0 +1,9 @@
+     81 ms  PASS register (0 ms) exit 0; mode sta2, startup ondemand
+    131 ms  PASS copy (0 ms) helper said OK
+   8362 ms  PASS wordpad_start (0 ms) WordPadClass "Document - WordPad"
+  15202 ms  PASS wordpad_paste (283 ms) Ctrl+V returned after 283 ms; windows: WordPadClass "Document - WordPad"
+  40485 ms  FAIL wordpad_doubleclick_opens_editor (25281 ms) windows now: WordPadClass "Document - WordPad"
+  46542 ms  PASS wordpad_no_busy_dialog (0 ms) no dialog
+  52241 ms  FAIL wordpad_saved_object (0 ms) rtf 1895534 chars, \objemb False, class False
+  52241 ms  FAIL wordpad_saved_edit (0 ms) the edited drawing is not in the saved file
+  54292 ms  PASS servers_left (0 ms) 

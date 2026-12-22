@@ -1,0 +1,10 @@
+     84 ms  PASS register (0 ms) exit 0; mode sta2, startup persist
+   3142 ms  PASS persistent_server (0 ms) 376: ".\opendraw-ole.exe" -Embedding --persist
+   3185 ms  PASS copy (0 ms) helper said OK
+   9981 ms  PASS wordpad_start (0 ms) WordPadClass "Document - WordPad"
+  16619 ms  PASS wordpad_paste (94 ms) Ctrl+V returned after 94 ms; windows: WordPadClass "Document - WordPad"
+  41891 ms  FAIL wordpad_doubleclick_opens_editor (25270 ms) windows now: WordPadClass "Document - WordPad"
+  47943 ms  PASS wordpad_no_busy_dialog (0 ms) no dialog
+  53604 ms  FAIL wordpad_saved_object (0 ms) rtf 1895534 chars, \objemb False, class False
+  53605 ms  FAIL wordpad_saved_edit (0 ms) the edited drawing is not in the saved file
+  55626 ms  PASS servers_left (0 ms) 376: ".\opendraw-ole.exe" -Embedding --persist
