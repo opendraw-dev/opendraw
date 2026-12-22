@@ -272,7 +272,7 @@ namespace OleCheck
             if (hr < 0) return;
             Limit("editor" + tag, 60);
             sw.Restart(); bool started = false;
-            Pump(20000, () => started = Process.GetProcessesByName("OpenDraw").Length > 0 || File.Exists(Marks) && File.ReadAllText(Marks).Contains("editor started"));
+            Pump(20000, () => started = Process.GetProcessesByName("OpenDraw").Length > 0 || File.Exists(Marks) && ReadShared(Marks).Contains("editor started"));
             Step("editor_opens" + tag, started, sw.ElapsedMilliseconds, "editor process seen; site.OnShowWindow(true) x" + site.shown);
             Pump(25000, () => site.saveObject > sv0 && site.viewChange > vc0);
             Pump(1500);
@@ -283,6 +283,7 @@ namespace OleCheck
             lastHash = hash;
         }
         static uint firstHash, lastHash;
+        internal static string ReadShared(string f) { try { using (var fs = new FileStream(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) using (var r = new StreamReader(fs)) return r.ReadToEnd(); } catch { return ""; } }
         internal static string Marks => Path.Combine(outDir, label + ".editor.txt");
 
         [STAThread]
@@ -481,6 +482,9 @@ namespace OleCheck
         static void Save(IntPtr main, string path, bool dialog)
         {
             try { File.Delete(path); } catch { }
+            // a real click on the title bar makes WordPad the foreground window again (SetForegroundWindow alone
+            // is refused after another program, the editor, had the focus)
+            RECT wr; if (GetWindowRect(main, out wr)) { SetCursorPos(wr.left + (wr.right - wr.left) / 2, wr.top + 12); Thread.Sleep(100); mouse_event(2, 0, 0, 0, UIntPtr.Zero); mouse_event(4, 0, 0, 0, UIntPtr.Zero); Thread.Sleep(300); }
             SetForegroundWindow(main); Thread.Sleep(300); SendKeys.SendWait("^s"); P.Pump(2500);
             if (dialog) { SendKeys.SendWait(path.Replace("+", "{+}").Replace("^", "{^}").Replace("%", "{%}").Replace("~", "{~}").Replace("(", "{(}").Replace(")", "{)}")); Thread.Sleep(300); SendKeys.SendWait("{ENTER}"); }
             P.Pump(8000, () => File.Exists(path) && new FileInfo(path).Length > 0); P.Pump(500);
@@ -545,10 +549,10 @@ namespace OleCheck
             if (box.IsEmpty) return;
             // 3) double-click it
             P.Limit("wordpad_doubleclick", 120);
-            var before = File.Exists(P.Marks) ? File.ReadAllText(P.Marks) : "";
+            var before = File.Exists(P.Marks) ? P.ReadShared(P.Marks) : "";
             sw.Restart(); DoubleClick(box.X + box.Width / 2, box.Y + box.Height / 2);
-            P.Pump(30000, () => File.Exists(P.Marks) && File.ReadAllText(P.Marks).Length > before.Length && File.ReadAllText(P.Marks).Contains("editor: exits"));
-            bool opened = File.Exists(P.Marks) && File.ReadAllText(P.Marks).Length > before.Length && File.ReadAllText(P.Marks).Contains("editor started");
+            P.Pump(30000, () => File.Exists(P.Marks) && P.ReadShared(P.Marks).Length > before.Length && P.ReadShared(P.Marks).Contains("editor: exits"));
+            bool opened = File.Exists(P.Marks) && P.ReadShared(P.Marks).Length > before.Length && P.ReadShared(P.Marks).Contains("editor started");
             P.Step("wordpad_doubleclick_opens_editor", opened, sw.ElapsedMilliseconds, "windows now: " + string.Join(" | ", Windows(wp.Id)));
             P.Pump(6000); Shot("wordpad_after_edit", main);
             var busy = Windows(wp.Id).Where(w => w.StartsWith("#32770")).ToList();
@@ -558,6 +562,7 @@ namespace OleCheck
             P.Limit("wordpad_save", 60);
             Save(main, rtf, false);
             string text = File.Exists(rtf) ? File.ReadAllText(rtf) : "";
+            if (text == "") P.Log("wordpad: the file was not written");
             bool edited = text.Replace("\r", "").Replace("\n", "").IndexOf(Hex("\"edited\":1"), StringComparison.OrdinalIgnoreCase) >= 0;
             P.Step("wordpad_saved_object", text.Contains("\\objemb") && text.Contains("ZMDraw.Document"), 0, Rtf(text));
             P.Step("wordpad_saved_edit", edited, 0, edited ? "the saved object holds the edited drawing" : "the edited drawing is not in the saved file");
