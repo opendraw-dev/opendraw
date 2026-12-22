@@ -1,0 +1,17 @@
+     82 ms  PASS register (0 ms) exit 0; mode mta, startup ondemand; client 64-bit, desktop WinSta0\Default
+    253 ms  PASS control_launch_wordpad_server (105 ms) CoCreateInstance 0x00000000
+    303 ms  PASS copy (0 ms) helper said OK
+   4670 ms  PASS wordpad_start (0 ms) WordPadClass "Document - WordPad"
+   5186 ms  PASS clipboard_formats (0 ms) DataObject, Embed Source, Native, OwnerLink, Object Descriptor, cf14, cf8, Ole Private Data, cf3, cf2, cf17
+  16478 ms  PASS wordpad_ctrlv_info (124 ms) Ctrl+V took 124 ms; saved file: \objemb False, ZMDraw class False, pictures 2 (info only: which format WordPad picks by itself)
+  22005 ms  PASS wordpad_paste_object (17 ms) Paste Special (Embed Source) took 17 ms; drawing at {X=122,Y=216,Width=96,Height=102}
+  24819 ms  FAIL exception (0 ms) wordpad_doubleclick: System.IO.IOException: The process cannot access the file 'D:\a\opendraw\opendraw\results\windows-2022-mta-ondemand-x64-wordpad.editor.txt' because it is being used by another process.
+   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   at System.IO.StreamReader..ctor(String path, Encoding encoding, Boolean detectEncodingFromByteOrderMarks, Int32 bufferSize, Boolean checkHost)
+   at System.IO.File.InternalReadAllText(String path, Encoding encoding, Boolean checkHost)
+   at OleCheck.Pad.<>c__DisplayClass27_0.<Steps>b__0() in D:\a\opendraw\opendraw\tests\ole\OleCheck\Program.cs:line 550
+   at OleCheck.P.Pump(Int32 ms, Func`1 done) in D:\a\opendraw\opendraw\tests\ole\OleCheck\Program.cs:line 191
+   at OleCheck.Pad.Steps(String helper, String sample, String od, String lb) in D:\a\opendraw\opendraw\tests\ole\OleCheck\Program.cs:line 550
+   at OleCheck.P.Main(String[] args) in D:\a\opendraw\opendraw\tests\ole\OleCheck\Program.cs:line 298

@@ -1,0 +1,8 @@
+10:20:29.903 editor started: --ole-edit C:\Users\runneradmin\AppData\Local\Temp\ZMDrawOLE\84059540211841eba5f5d5c67f2faf35 --ole-host Microsoft Word
+10:20:31.423 editor: read doc.json, 1461 chars
+10:20:31.907 editor: wrote edited drawing 1
+10:20:32.722 editor: exits
+10:20:39.864 editor started: --ole-edit C:\Users\runneradmin\AppData\Local\Temp\ZMDrawOLE\07da4d7a3a204fdfaa3e08447ef069b3 --ole-host Microsoft Word
+10:20:41.373 editor: read doc.json, 121 chars
+10:20:41.385 editor: wrote edited drawing 2
+10:20:42.189 editor: exits
