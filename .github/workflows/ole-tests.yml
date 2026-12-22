@@ -20,6 +20,9 @@ jobs:
         include:
           - { os: windows-2022, mode: sta2, startup: ondemand, bits: x86 }
           - { os: windows-2022, mode: sta2, startup: persist, bits: x86 }
+          - { os: windows-2025, mode: sta2, startup: persist, bits: x86 }
+          - { os: windows-2022, mode: sta2, startup: hklm, bits: x64 }
+          - { os: windows-2025, mode: sta2, startup: hklm, bits: x64 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     env:

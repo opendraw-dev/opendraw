@@ -919,10 +919,17 @@ namespace ZMOle
             {
                 var id = System.Security.Principal.WindowsIdentity.GetCurrent();
                 bool admin = new System.Security.Principal.WindowsPrincipal(id).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
-                return id.Name + " " + id.User + " session " + Process.GetCurrentProcess().SessionId + (admin ? " elevated" : " not elevated") + (Environment.Is64BitProcess ? " 64-bit" : " 32-bit");
+                return id.Name + " " + id.User + " session " + Process.GetCurrentProcess().SessionId + (admin ? " elevated" : " not elevated") + (Environment.Is64BitProcess ? " 64-bit" : " 32-bit") + " desktop " + Desktop();
             }
             catch (Exception e) { return "? " + e.Message; }
         }
+        [DllImport("user32.dll")] static extern IntPtr GetProcessWindowStation();
+        [DllImport("user32.dll")] static extern IntPtr GetThreadDesktop(int tid);
+        [DllImport("kernel32.dll")] static extern int GetCurrentThreadId();
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool GetUserObjectInformation(IntPtr h, int index, StringBuilder sb, int len, out int needed);
+        static string ObjName(IntPtr h) { var sb = new StringBuilder(256); int n; return h != IntPtr.Zero && GetUserObjectInformation(h, 2 /*UOI_NAME*/, sb, 512, out n) ? sb.ToString() : "?"; }
+        // window station \ desktop: Windows only hands a running server to clients on the same one
+        public static string Desktop() { try { return ObjName(GetProcessWindowStation()) + "\\" + ObjName(GetThreadDesktop(GetCurrentThreadId())); } catch (Exception e) { return "? " + e.Message; } }
         // DCOM errors Windows wrote to the System event log in the last 2 days that mention our class or exe
         public static string DcomEvents()
         {
@@ -971,10 +978,10 @@ namespace ZMOle
             G.Log("server: mta thread " + Thread.CurrentThread.GetApartmentState());
             int h0 = N.CoInitializeEx(IntPtr.Zero, 0 /*COINIT_MULTITHREADED*/); G.Log("server: CoInitializeEx " + h0.ToString("X"));
             Guid c = G.CLSID; var fac = new Factory(); G.Log("server: registering");
-            int hr = N.CoRegisterClassObject(ref c, fac, 4 /*CLSCTX_LOCAL_SERVER*/, 1 | 4 /*REGCLS_MULTIPLEUSE|REGCLS_SUSPENDED*/, out cookie);
+            int hr = N.CoRegisterClassObject(ref c, fac, 4 /*CLSCTX_LOCAL_SERVER*/, 1 /*REGCLS_MULTIPLEUSE*/, out cookie);
             G.Log("server: CoRegisterClassObject " + hr.ToString("X"));
             if (hr < 0) { G.Log("CoRegisterClassObject " + hr.ToString("X")); regResult = hr; regDone.Set(); return; }
-            hr = N.CoResumeClassObject(); G.Log("server: class registered (MTA), resume " + hr.ToString("X"));
+            G.Log("server: class registered (MTA)");
             regResult = 0; regDone.Set();
             foreach (var a in work.GetConsumingEnumerable()) { try { a(); } catch (Exception e) { G.Log("server work " + e); } }
             N.CoRevokeClassObject(cookie); G.Log("server: class revoked");
@@ -1072,7 +1079,17 @@ namespace ZMOle
             SetKey(G.PROGID, null, G.USERTYPE); SetKey(G.PROGID + @"\CLSID", null, G.CLSID_STR); SetKey(G.PROGID + @"\Insertable", null, "");
             SetKey(G.PROGID_VI, null, G.USERTYPE); SetKey(G.PROGID_VI + @"\CLSID", null, G.CLSID_STR); SetKey(G.PROGID_VI + @"\CurVer", null, G.PROGID);
             SetKey(c, null, G.USERTYPE);
-            SetKey(c + @"\LocalServer32", null, "\"" + me + "\"");
+            // the server exe is AnyCPU, so it always runs 64-bit on 64-bit Windows. Registering it in the 32-bit view
+            // as well made Windows treat it as a 32-bit server for 32-bit clients and wait for a 32-bit registration
+            // that never comes (DCOM 10010). So LocalServer32 lives in the 64-bit view only; 32-bit Office then
+            // falls back to it (PreferredServerBitness default: "32-bit if available, otherwise 64-bit").
+            if (Environment.Is64BitOperatingSystem)
+            {
+                try { using (var b = RegistryKey.OpenBaseKey(Hive, RegistryView.Registry64)) using (var k = b.CreateSubKey(@"Software\Classes\" + c + @"\LocalServer32")) k.SetValue("", "\"" + me + "\""); }
+                catch (Exception e) { G.Log("register LocalServer32: " + e.Message); }
+                try { using (var b = RegistryKey.OpenBaseKey(Hive, RegistryView.Registry32)) b.DeleteSubKeyTree(@"Software\Classes\" + c + @"\LocalServer32", false); } catch { }
+            }
+            else SetKey(c + @"\LocalServer32", null, "\"" + me + "\"");
             SetKey(c + @"\InprocHandler32", null, "ole32.dll");
             SetKey(c + @"\ProgID", null, G.PROGID);
             SetKey(c + @"\VersionIndependentProgID", null, G.PROGID_VI);

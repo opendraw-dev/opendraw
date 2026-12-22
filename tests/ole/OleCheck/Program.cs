@@ -128,6 +128,13 @@ namespace OleCheck
         [DllImport("ole32.dll", CharSet = CharSet.Unicode)] public static extern int StgOpenStorage(string name, IntPtr prio, uint mode, IntPtr excl, uint r, out IStorage stg);
         [DllImport("ole32.dll")] public static extern int ReadClassStg(IStorage stg, out Guid clsid);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClipboardFormatName(uint f, StringBuilder sb, int n);
+        [DllImport("ole32.dll")] public static extern int CoCreateInstance(ref Guid clsid, IntPtr outer, uint ctx, ref Guid iid, out IntPtr obj);
+        [DllImport("user32.dll")] static extern IntPtr GetProcessWindowStation();
+        [DllImport("user32.dll")] static extern IntPtr GetThreadDesktop(int tid);
+        [DllImport("kernel32.dll")] static extern int GetCurrentThreadId();
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool GetUserObjectInformation(IntPtr h, int index, StringBuilder sb, int len, out int needed);
+        static string ObjName(IntPtr h) { var sb = new StringBuilder(256); int n; return h != IntPtr.Zero && GetUserObjectInformation(h, 2, sb, 512, out n) ? sb.ToString() : "?"; }
+        public static string Desktop() { return ObjName(GetProcessWindowStation()) + "\\" + ObjName(GetThreadDesktop(GetCurrentThreadId())); }
         public const uint STGM_RW = 2, STGM_SHARE_EXCL = 0x10, STGM_CREATE = 0x1000, STGM_TRANSACTED = 0x10000;
     }
 
@@ -301,8 +308,10 @@ namespace OleCheck
             using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\ZMDraw")) { k.SetValue("OleServerMode", mode); k.SetValue("OleStartup", startup == "persist" ? "persist" : ""); }
             Limit("register", 60);
             int rc = Run(helper, "--register \"" + editor + "\"", 30000, out so);
+            if (startup == "hklm") { Run(helper, "--unregister", 30000, out so); rc = Run(helper, "--register-machine \"" + editor + "\"", 30000, out so); }
             if (startup != "persist") using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run")) k.DeleteValue("OpenDrawOle", false);
-            Step("register", rc == 0, 0, "exit " + rc + "; mode " + mode + ", startup " + startup);
+            Step("register", rc == 0, 0, "exit " + rc + "; mode " + mode + ", startup " + startup + "; client " + (Environment.Is64BitProcess ? "64" : "32") + "-bit, desktop " + N.Desktop());
+            ControlLaunch();
             if (startup == "persist")
             {
                 Process.Start(new ProcessStartInfo(helper, "-Embedding --persist") { UseShellExecute = false });
@@ -316,6 +325,20 @@ namespace OleCheck
             string line = null; var rd = new Thread(() => { try { line = cp.StandardOutput.ReadLine(); } catch { } }) { IsBackground = true }; rd.Start(); rd.Join(20000);
             Step("copy", line == "OK", 0, "helper said " + (line ?? "nothing"));
             return cp;
+        }
+
+        // control: can this machine launch ANY local COM server on demand? WordPad's document class is a
+        // classic exe server registered by Windows itself (not on every edition)
+        static void ControlLaunch()
+        {
+            Limit("control_launch", 60);
+            Guid wp = new Guid("73FDDC80-AEA9-101A-98A7-00AA00374959"), unk = new Guid("00000000-0000-0000-C000-000000000046");
+            int hr = -1; long ms = 0;
+            var t = new Thread(() => { var sw = Stopwatch.StartNew(); IntPtr o; hr = N.CoCreateInstance(ref wp, IntPtr.Zero, 4, ref unk, out o); ms = sw.ElapsedMilliseconds; if (o != IntPtr.Zero) Marshal.Release(o); });
+            t.SetApartmentState(ApartmentState.MTA); t.IsBackground = true; t.Start();
+            bool done = t.Join(45000);
+            Step("control_launch_wordpad_server", true, done ? ms : 45000, done ? "CoCreateInstance " + H(hr) : "no answer in 45 s (info only)");
+            foreach (var p in Process.GetProcessesByName("wordpad")) try { p.Kill(); } catch { }
         }
 
         static void Steps()
@@ -366,6 +389,8 @@ namespace OleCheck
             // reopen with no OpenDraw process: the picture must come from the document
             Limit("reopen", 60);
             Pump(2500); KillServers(); Pump(500);
+            // like a new Windows session: with persist, the login Run entry starts the background server again
+            if (startup == "persist") { Process.Start(new ProcessStartInfo(helper, "-Embedding --persist") { UseShellExecute = false }); Pump(3000); }
             hr = N.StgOpenStorage(file, IntPtr.Zero, N.STGM_RW | N.STGM_SHARE_EXCL, IntPtr.Zero, 0, out root);
             root.OpenStorage("_1001", IntPtr.Zero, N.STGM_RW | N.STGM_SHARE_EXCL, IntPtr.Zero, 0, out stg);
             string json; string names = Streams(stg, out json);
