@@ -107,6 +107,7 @@ namespace ZMOle
         [DllImport("gdi32.dll")] public static extern int StretchDIBits(IntPtr hdc, int xd, int yd, int wd, int hd, int xs, int ys, int ws, int hs, IntPtr bits, IntPtr bmi, uint usage, uint rop);
         [DllImport("gdi32.dll")] public static extern bool DeleteEnhMetaFile(IntPtr h);
         [DllImport("gdi32.dll")] public static extern uint GetEnhMetaFileBits(IntPtr h, uint cb, byte[] buf);
+        [DllImport("gdi32.dll")] public static extern bool GdiComment(IntPtr hdc, uint n, byte[] data);
         public const uint GMEM_MOVEABLE = 0x0002, GMEM_ZEROINIT = 0x0040;
         public const uint STGM_RW_SHARE_EXCL_CREATE = 0x00000002 | 0x00000010 | 0x00001000;
 
@@ -239,6 +240,94 @@ namespace ZMOle
 
 
     // ---------------- reading structures that other programs put on the clipboard ----------------
+    // A copy of the drawing hidden in OpenDraw's pictures, so a picture that Outlook (HTML mail) or another program
+    // kept instead of the object can still be pasted back into OpenDraw as an editable drawing:
+    //  - EMF: a GDI comment record "ODZ1"... (survives wherever the metafile itself is kept)
+    //  - bitmaps: the lowest bit of each colour value, top-left first (survives lossless copies such as PNG; JPEG or
+    //    resizing destroys it, and then the picture is just a picture)
+    // Payload: "ODZ1", length (4 bytes, little-endian), CRC-32 of the compressed bytes, raw deflate of the drawing JSON.
+    static class Hide
+    {
+        static readonly byte[] MAGIC = Encoding.ASCII.GetBytes("ODZ1");
+        static uint[] crcT;
+        public static uint Crc(byte[] b, int off, int n)
+        {
+            if (crcT == null) { crcT = new uint[256]; for (uint i = 0; i < 256; i++) { uint c = i; for (int k = 0; k < 8; k++) c = (c & 1) != 0 ? 0xEDB88320u ^ (c >> 1) : c >> 1; crcT[i] = c; } }
+            uint r = 0xFFFFFFFFu; for (int i = off; i < off + n; i++) r = crcT[(r ^ b[i]) & 0xFF] ^ (r >> 8); return r ^ 0xFFFFFFFFu;
+        }
+        public static byte[] Pack(byte[] json)
+        {
+            byte[] z; using (var ms = new MemoryStream()) { using (var d = new System.IO.Compression.DeflateStream(ms, System.IO.Compression.CompressionLevel.Optimal, true)) d.Write(json, 0, json.Length); z = ms.ToArray(); }
+            var o = new byte[12 + z.Length]; MAGIC.CopyTo(o, 0); BitConverter.GetBytes(z.Length).CopyTo(o, 4); BitConverter.GetBytes(Crc(z, 0, z.Length)).CopyTo(o, 8); z.CopyTo(o, 12);
+            return o;
+        }
+        // the JSON, or null if b[off..] is not a valid payload
+        public static byte[] Unpack(byte[] b, int off)
+        {
+            if (b == null || off < 0 || off + 12 > b.Length) return null;
+            for (int i = 0; i < 4; i++) if (b[off + i] != MAGIC[i]) return null;
+            int n = BitConverter.ToInt32(b, off + 4); if (n <= 0 || off + 12 + n > b.Length) return null;
+            if (Crc(b, off + 12, n) != BitConverter.ToUInt32(b, off + 8)) return null;
+            try { using (var ms = new MemoryStream(b, off + 12, n)) using (var d = new System.IO.Compression.DeflateStream(ms, System.IO.Compression.CompressionMode.Decompress)) using (var o = new MemoryStream()) { d.CopyTo(o); return o.ToArray(); } }
+            catch { return null; }
+        }
+        // bit k of the payload (most significant bit of each byte first) goes into pixel k / 3, channel k % 3 (R, G, B)
+        static int Offset(int k, int w, int h, int stride, int bpp, bool bottomUp, int bits)
+        {
+            int px = k / 3, ch = k % 3, x = px % w, y = px / w; int row = bottomUp ? h - 1 - y : y;
+            return bits + row * stride + x * bpp + (2 - ch);   // memory order is B, G, R
+        }
+        public static bool IntoDib(byte[] dib, byte[] payload)
+        {
+            int hdr = BitConverter.ToInt32(dib, 0), w = BitConverter.ToInt32(dib, 4), hs = BitConverter.ToInt32(dib, 8); short bc = BitConverter.ToInt16(dib, 14);
+            if (bc != 24 && bc != 32) return false; int h = Math.Abs(hs), bpp = bc / 8, stride = (w * bc + 31) / 32 * 4;
+            int nbits = payload.Length * 8; if (nbits > w * h * 3) return false;
+            for (int k = 0; k < nbits; k++) { int o = Offset(k, w, h, stride, bpp, hs > 0, hdr); int bit = (payload[k >> 3] >> (7 - (k & 7))) & 1; dib[o] = (byte)((dib[o] & 0xFE) | bit); }
+            return true;
+        }
+        static byte[] ReadBits(Func<int, int> lsb, int max)
+        {
+            Func<int, int, byte[]> bytes = (from, n) => { var r = new byte[n]; for (int i = 0; i < n; i++) { int v = 0; for (int j = 0; j < 8; j++) v = (v << 1) | lsb((from + i) * 8 + j); r[i] = (byte)v; } return r; };
+            if (max < 96) return null;
+            var head = bytes(0, 12); for (int i = 0; i < 4; i++) if (head[i] != MAGIC[i]) return null;
+            int n = BitConverter.ToInt32(head, 4); if (n <= 0 || (12 + n) * 8 > max) return null;
+            var all = new byte[12 + n]; head.CopyTo(all, 0); bytes(12, n).CopyTo(all, 12);
+            return Unpack(all, 0);
+        }
+        public static byte[] FromDib(byte[] dib)
+        {
+            if (dib == null || dib.Length < 40) return null;
+            int hdr = BitConverter.ToInt32(dib, 0), w = BitConverter.ToInt32(dib, 4), hs = BitConverter.ToInt32(dib, 8); short bc = BitConverter.ToInt16(dib, 14); int comp = BitConverter.ToInt32(dib, 16);
+            if ((bc != 24 && bc != 32) || w <= 0) return null; int h = Math.Abs(hs), bpp = bc / 8, stride = (w * bc + 31) / 32 * 4;
+            int bits = hdr + (comp == 3 && hdr == 40 ? 12 : 0); if (bits + stride * h > dib.Length) return null;
+            return ReadBits(k => dib[Offset(k, w, h, stride, bpp, hs > 0, bits)] & 1, w * h * 3);
+        }
+        public static byte[] FromImage(byte[] file)
+        {
+            try
+            {
+                using (var src = new Bitmap(new MemoryStream(file)))
+                {
+                    var bd = src.LockBits(new Rectangle(0, 0, src.Width, src.Height), ImageLockMode.ReadOnly, PixelFormat.Format24bppRgb);
+                    try { var buf = new byte[bd.Stride * bd.Height]; Marshal.Copy(bd.Scan0, buf, 0, buf.Length); int w = bd.Width, h = bd.Height, st = bd.Stride; return ReadBits(k => buf[Offset(k, w, h, st, 3, false, 0)] & 1, w * h * 3); }
+                    finally { src.UnlockBits(bd); }
+                }
+            }
+            catch { return null; }
+        }
+        public static byte[] FromEmf(byte[] emf)
+        {
+            if (emf == null) return null;
+            for (int off = 0; off + 8 <= emf.Length;)
+            {
+                int type = BitConverter.ToInt32(emf, off), size = BitConverter.ToInt32(emf, off + 4); if (size < 8 || off + size > emf.Length) break;
+                if (type == 70 /*EMR_GDICOMMENT*/ && size >= 24) { var j = Unpack(emf, off + 12); if (j != null) return j; }
+                off += size;
+            }
+            return null;
+        }
+    }
+
     static class ClipReader
     {
         static readonly byte[] CDXSIG = Encoding.ASCII.GetBytes("VjCD0100");
@@ -249,6 +338,20 @@ namespace ZMOle
             var f = ZData.F(cf, TYMED.TYMED_HGLOBAL); STGMEDIUM m;
             try { if (d.QueryGetData(ref f) != 0) return null; d.GetData(ref f, out m); } catch { return null; }
             try { var h = m.unionmember; int n = (int)N.GlobalSize(h); var b = new byte[n]; var p = N.GlobalLock(h); Marshal.Copy(p, b, 0, n); N.GlobalUnlock(h); return b; }
+            finally { N.ReleaseStgMedium(ref m); }
+        }
+        static byte[] HglobalCf(IDataObject d, short cf)
+        {
+            var f = ZData.F(cf, TYMED.TYMED_HGLOBAL); STGMEDIUM m;
+            try { if (d.QueryGetData(ref f) != 0) return null; d.GetData(ref f, out m); } catch { return null; }
+            try { var h = m.unionmember; int n = (int)N.GlobalSize(h); var b = new byte[n]; var p = N.GlobalLock(h); Marshal.Copy(p, b, 0, n); N.GlobalUnlock(h); return b; }
+            finally { N.ReleaseStgMedium(ref m); }
+        }
+        static byte[] EmfBits(IDataObject d)
+        {
+            var f = ZData.F(G.CF_ENHMETAFILE, TYMED.TYMED_ENHMF); STGMEDIUM m;
+            try { if (d.QueryGetData(ref f) != 0) return null; d.GetData(ref f, out m); } catch { return null; }
+            try { uint n = N.GetEnhMetaFileBits(m.unionmember, 0, null); if (n == 0 || n > 64u << 20) return null; var b = new byte[n]; N.GetEnhMetaFileBits(m.unionmember, n, b); return b; }
             finally { N.ReleaseStgMedium(ref m); }
         }
         static IStorage Storage(IDataObject d, string fmt, out STGMEDIUM keep)
@@ -319,6 +422,11 @@ namespace ZMOle
             if (cdx != null && Find(cdx, CDXSIG) >= 0) { int at = Find(cdx, CDXSIG); var b = new byte[cdx.Length - at]; Array.Copy(cdx, at, b, 0, b.Length); File.WriteAllBytes(Path.Combine(dir, "clip.cdx"), b); return 0; }
             foreach (var fmt in new[] { "CDXML", "chemical/x-cdxml" })
             { var x = Hglobal(d, fmt); if (x != null && x.Length > 10) { File.WriteAllBytes(Path.Combine(dir, "clip.cdxml"), x); return 0; } }
+            // 3. a picture of an OpenDraw drawing (kept as a picture by Outlook, Word, ...) with the drawing hidden in it
+            var j = Hide.FromEmf(EmfBits(d)); string how = "emf";
+            if (j == null) { j = Hide.FromDib(HglobalCf(d, G.CF_DIB)); how = "dib"; }
+            if (j == null) { var png = Hglobal(d, "PNG"); if (png != null) { j = Hide.FromImage(png); how = "png"; } }
+            if (j != null) { File.WriteAllBytes(Path.Combine(dir, "clip.json"), j); G.Log("read-clip: drawing found in the " + how + " picture"); return 0; }
             return 3;
         }
     }
@@ -432,6 +540,7 @@ namespace ZMOle
                 N.StretchDIBits(hdc, 0, 0, wd, hd, 0, 0, bw, bh, p + hdr, p, 0 /*DIB_RGB_COLORS*/, 0x00CC0020 /*SRCCOPY*/);
             }
             finally { pin.Free(); }
+            try { var pk = Hide.Pack(Json); N.GdiComment(hdc, (uint)pk.Length, pk); } catch (Exception e) { G.Log("emf comment " + e.Message); }
             IntPtr h = N.CloseEnhMetaFile(hdc);
             try
             {
@@ -469,6 +578,7 @@ namespace ZMOle
                 {
                     b24.Save(ms, ImageFormat.Bmp);
                     var all = ms.ToArray(); var dib = new byte[all.Length - 14]; Array.Copy(all, 14, dib, 0, dib.Length);
+                    try { Hide.IntoDib(dib, Hide.Pack(Json)); } catch (Exception e) { G.Log("dib data " + e.Message); }
                     return dib;
                 }
             }

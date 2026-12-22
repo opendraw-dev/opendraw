@@ -160,6 +160,7 @@ namespace OleCheck
     static class P
     {
         static string helper, editor, sample, outDir, label, mode, startup;
+        internal static string OutDir => outDir; internal static string Label => label;
         static readonly List<string> steps = new List<string>();
         static int fails;
         static Form form;
@@ -462,6 +463,7 @@ namespace OleCheck
             Marshal.ReleaseComObject(ole); Marshal.Release(unk);
             Pump(3000);
             Step("servers_left", true, 0, string.Join(" | ", Procs("opendraw-ole.exe")));
+            PicTest.Steps(helper, sample);
         }
     }
 
@@ -572,6 +574,14 @@ namespace OleCheck
             Save(main, rtf, true);
             string t1 = File.Exists(rtf) ? File.ReadAllText(rtf) : "";
             P.Step("wordpad_ctrlv_info", true, ms, "Ctrl+V took " + ms + " ms; saved file: " + Rtf(t1) + " (info only: which format WordPad picks by itself)");
+            // 1b) WordPad kept a picture: copy that picture from WordPad and let OpenDraw's paste look for the drawing in it
+            P.Limit("wordpad_picture_copy_back", 90);
+            IntPtr ed0 = Child(main, "RICHEDIT"); SendMessage(ed0, 0x00B1 /*EM_SETSEL*/, IntPtr.Zero, (IntPtr)(-1)); SendMessage(ed0, 0x0301 /*WM_COPY*/, IntPtr.Zero, IntPtr.Zero); P.Pump(1500);
+            string wfm = ClipFormats(); var rb = PicTest.ReadBack(helper, "wordpad");
+            P.Step("wordpad_picture_copy_back", rb.Contains("drawing found"), 0, "WordPad copied: " + wfm + "; " + rb);
+            try { cp.Kill(); } catch { }
+            cp = Process.Start(new ProcessStartInfo(helper, "--copy \"" + sample + "\" --stay") { UseShellExecute = false, RedirectStandardOutput = true, CreateNoWindow = true });
+            { string l2 = null; var r2 = new Thread(() => { try { l2 = cp.StandardOutput.ReadLine(); } catch { } }) { IsBackground = true }; r2.Start(); r2.Join(20000); P.Log("copied again: " + (l2 ?? "nothing")); }
             // 2) paste the object explicitly (Paste Special > OpenDraw object), as a user would if Ctrl+V gave a picture
             P.Limit("wordpad_paste_object", 90);
             SetForegroundWindow(main); SendKeys.SendWait("^a"); SendKeys.SendWait("{DEL}"); P.Pump(800);
@@ -604,6 +614,62 @@ namespace OleCheck
             try { cp.Kill(); } catch { }
             P.Pump(2000);
             P.Step("servers_left", true, 0, string.Join(" | ", P.Procs("opendraw-ole.exe")));
+        }
+    }
+
+    // copy-back from a picture: the helper hides the drawing in the EMF and the bitmap it puts next to the object.
+    // A program that keeps only a picture (Outlook HTML mail) hands back one of those; OpenDraw's paste
+    // (opendraw-ole.exe --read-clip) must still find the drawing in it.
+    static class PicTest
+    {
+        [DllImport("user32.dll")] static extern bool OpenClipboard(IntPtr h);
+        [DllImport("user32.dll")] static extern bool CloseClipboard();
+        [DllImport("user32.dll")] static extern bool EmptyClipboard();
+        [DllImport("user32.dll")] static extern IntPtr SetClipboardData(uint f, IntPtr h);
+        [DllImport("user32.dll")] static extern IntPtr GetClipboardData(uint f);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern uint RegisterClipboardFormat(string s);
+        [DllImport("gdi32.dll")] static extern uint GetEnhMetaFileBits(IntPtr h, uint n, byte[] b);
+        [DllImport("gdi32.dll")] static extern IntPtr SetEnhMetaFileBits(uint n, byte[] b);
+        [DllImport("kernel32.dll")] static extern IntPtr GlobalAlloc(uint f, UIntPtr n);
+        [DllImport("kernel32.dll")] static extern IntPtr GlobalLock(IntPtr h);
+        [DllImport("kernel32.dll")] static extern bool GlobalUnlock(IntPtr h);
+        [DllImport("kernel32.dll")] static extern UIntPtr GlobalSize(IntPtr h);
+        static IntPtr G(byte[] b) { var h = GlobalAlloc(2, (UIntPtr)b.Length); Marshal.Copy(b, 0, GlobalLock(h), b.Length); GlobalUnlock(h); return h; }
+        static byte[] B(IntPtr h) { int n = (int)GlobalSize(h); var b = new byte[n]; Marshal.Copy(GlobalLock(h), b, 0, n); GlobalUnlock(h); return b; }
+        static bool Open() { for (int i = 0; i < 20; i++) { if (OpenClipboard(IntPtr.Zero)) return true; Thread.Sleep(100); } return false; }
+        public static string ReadBack(string helper, string tag)
+        {
+            string dir = Path.Combine(Path.GetTempPath(), "pictest-" + tag); string so;
+            int rc = P.Run(helper, "--read-clip \"" + dir + "\"", 20000, out so);
+            string f = Path.Combine(dir, "clip.json"); string j = File.Exists(f) ? File.ReadAllText(f) : null;
+            return "read-clip exit " + rc + (j == null ? ", no drawing" : j.Contains("\"atoms\"") ? ", drawing found (" + j.Length + " chars)" : ", unexpected: " + j.Substring(0, Math.Min(60, j.Length)));
+        }
+        public static void Steps(string helper, string sample)
+        {
+            P.Limit("picture_copy_back", 120);
+            string so; var cp = Process.Start(new ProcessStartInfo(helper, "--copy \"" + sample + "\" --stay") { UseShellExecute = false, RedirectStandardOutput = true, CreateNoWindow = true });
+            string line = null; var rd = new Thread(() => { try { line = cp.StandardOutput.ReadLine(); } catch { } }) { IsBackground = true }; rd.Start(); rd.Join(20000);
+            byte[] emf = null, dib = null;
+            if (Open()) { try { var he = GetClipboardData(14); if (he != IntPtr.Zero) { uint n = GetEnhMetaFileBits(he, 0, null); emf = new byte[n]; GetEnhMetaFileBits(he, n, emf); } var hd = GetClipboardData(8); if (hd != IntPtr.Zero) dib = B(hd); } finally { CloseClipboard(); } }
+            P.Step("picture_formats", emf != null && dib != null, 0, "copy said " + (line ?? "nothing") + "; emf " + (emf == null ? 0 : emf.Length) + " bytes, dib " + (dib == null ? 0 : dib.Length) + " bytes");
+            try { cp.Kill(); } catch { }
+            if (emf == null || dib == null) return;
+            // only the metafile, as Word / Outlook hand back a picture they kept as EMF
+            if (Open()) { EmptyClipboard(); SetClipboardData(14, SetEnhMetaFileBits((uint)emf.Length, emf)); CloseClipboard(); }
+            var r = ReadBack(helper, "emf"); P.Step("copy_back_emf", r.Contains("drawing found"), 0, r);
+            // only the bitmap
+            if (Open()) { EmptyClipboard(); SetClipboardData(8, G(dib)); CloseClipboard(); }
+            r = ReadBack(helper, "dib"); P.Step("copy_back_dib", r.Contains("drawing found"), 0, r);
+            // only a PNG made from the bitmap (a lossless re-encode, as HTML mail stores pictures)
+            byte[] png;
+            using (var ms = new MemoryStream()) { var bmp = new byte[14 + dib.Length]; bmp[0] = (byte)'B'; bmp[1] = (byte)'M'; BitConverter.GetBytes(bmp.Length).CopyTo(bmp, 2); BitConverter.GetBytes(14 + BitConverter.ToInt32(dib, 0)).CopyTo(bmp, 10); dib.CopyTo(bmp, 14);
+                using (var b = new Bitmap(new MemoryStream(bmp))) b.Save(ms, ImageFormat.Png); png = ms.ToArray(); }
+            File.WriteAllBytes(Path.Combine(P.OutDir, P.Label + ".hidden.png"), png);
+            if (Open()) { EmptyClipboard(); SetClipboardData(RegisterClipboardFormat("PNG"), G(png)); CloseClipboard(); }
+            r = ReadBack(helper, "png"); P.Step("copy_back_png", r.Contains("drawing found"), 0, r);
+            // a JPEG loses it: then the picture stays a picture (no false drawing)
+            using (var ms = new MemoryStream()) { using (var b = new Bitmap(new MemoryStream(png))) b.Save(ms, ImageFormat.Jpeg); if (Open()) { EmptyClipboard(); SetClipboardData(RegisterClipboardFormat("PNG"), G(ms.ToArray())); CloseClipboard(); } }
+            r = ReadBack(helper, "jpg"); P.Step("jpeg_stays_picture", r.Contains("no drawing"), 0, r);
         }
     }
 }
