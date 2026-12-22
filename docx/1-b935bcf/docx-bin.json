@@ -1,0 +1,7 @@
+{"label":"docx-bin","mode":"sta2","startup":"ondemand","bits":64,"os":"Microsoft Windows NT 6.2.9200.0","fails":0,"steps":[
+{"step":"register","ok":true,"ms":0,"detail":"exit 0; mode sta2, startup ondemand; client 64-bit, desktop WinSta0\\Default"},
+{"step":"control_launch_wordpad_server","ok":true,"ms":1533,"detail":"CoCreateInstance 0x00000000"},
+{"step":"copy","ok":true,"ms":0,"detail":"helper said OK"},
+{"step":"bin_object","ok":true,"ms":0,"detail":"OleCreateFromData 0x00000000, class {7a3c2e51-9d4b-4f7e-b1c6-2e8f5a9d0c31}"},
+{"step":"bin_saved","ok":true,"ms":0,"detail":"OleSave 0x00000000; \\1Ole(20), ZMDraw(1461), \\1CompObj(106), ZMDrawPNG(17775), ZMDrawSize(9), \\2OlePres000(616462), 644096 bytes"}
+]}

@@ -1,0 +1,5 @@
+    187 ms  PASS register (0 ms) exit 0; mode sta2, startup ondemand; client 64-bit, desktop WinSta0\Default
+   2090 ms  PASS control_launch_wordpad_server (1533 ms) CoCreateInstance 0x00000000
+   2244 ms  PASS copy (0 ms) helper said OK
+   2386 ms  PASS bin_object (0 ms) OleCreateFromData 0x00000000, class {7a3c2e51-9d4b-4f7e-b1c6-2e8f5a9d0c31}
+   2403 ms  PASS bin_saved (0 ms) OleSave 0x00000000; \1Ole(20), ZMDraw(1461), \1CompObj(106), ZMDrawPNG(17775), ZMDrawSize(9), \2OlePres000(616462), 644096 bytes
