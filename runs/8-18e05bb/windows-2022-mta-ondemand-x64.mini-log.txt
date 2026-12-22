@@ -1,0 +1,12 @@
+11:14:46.856 [7216] started: {5e1d7c3b-2a4f-4b8e-9c61-0f3a2b7d9e10} -Embedding
+11:14:46.856 [7216] 64-bit process, class {5e1d7c3b-2a4f-4b8e-9c61-0f3a2b7d9e10}
+11:14:46.856 [7216] CoRegisterClassObject 0
+11:15:16.890 [7216] exits
+11:15:26.853 [5796] started: {5e1d7c3b-2a4f-4b8e-9c61-0f3a2b7d9e11} -Embedding
+11:15:26.853 [5796] 64-bit process, class {5e1d7c3b-2a4f-4b8e-9c61-0f3a2b7d9e11}
+11:15:26.863 [5796] CoRegisterClassObject 0
+11:15:26.869 [5796] CreateInstance
+11:15:28.677 [4608] started: {5e1d7c3b-2a4f-4b8e-9c61-0f3a2b7d9e12} -Embedding
+11:15:28.755 [4608] 32-bit process, class {5e1d7c3b-2a4f-4b8e-9c61-0f3a2b7d9e12}
+11:15:28.802 [4608] CoRegisterClassObject 0
+11:15:29.882 [4608] CreateInstance
