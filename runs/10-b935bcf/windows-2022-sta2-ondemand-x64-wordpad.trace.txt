@@ -1,0 +1,13 @@
+     89 ms  PASS register (0 ms) exit 0; mode sta2, startup ondemand; client 64-bit, desktop WinSta0\Default
+    282 ms  PASS control_launch_wordpad_server (125 ms) CoCreateInstance 0x00000000
+    332 ms  PASS copy (0 ms) helper said OK
+   4217 ms  PASS wordpad_start (0 ms) WordPadClass "Document - WordPad"
+   4719 ms  PASS clipboard_formats (0 ms) DataObject, Embed Source, Native, OwnerLink, Object Descriptor, cf14, cf8, Ole Private Data, cf3, cf2, cf17
+  16488 ms  PASS wordpad_ctrlv_info (108 ms) Ctrl+V took 108 ms; saved file: \objemb False, ZMDraw class False, pictures 2 (info only: which format WordPad picks by itself)
+  21488 ms  PASS wordpad_paste_object (17 ms) Paste Special (Embed Source) took 17 ms; drawing at {X=226,Y=320,Width=96,Height=102}
+  24169 ms  PASS wordpad_doubleclick_opens_editor (2680 ms) windows now: WordPadClass "windows-2022-sta2-ondemand-x64-wordpad - WordPad"
+  30222 ms  PASS wordpad_no_busy_dialog (0 ms) no dialog
+  33495 ms  wordpad: Save As came up, typing the path
+  37049 ms  PASS wordpad_saved_object (0 ms) \objemb True, ZMDraw class True, pictures 1
+  37049 ms  PASS wordpad_saved_edit (0 ms) the saved object holds the edited drawing
+  39099 ms  PASS servers_left (0 ms) 

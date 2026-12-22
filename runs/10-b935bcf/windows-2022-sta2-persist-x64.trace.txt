@@ -1,0 +1,42 @@
+    144 ms  PASS register (0 ms) exit 0; mode sta2, startup persist; client 64-bit, desktop WinSta0\Default
+   1775 ms  PASS control_launch_wordpad_server (1226 ms) CoCreateInstance 0x00000000
+  41772 ms  PASS control_mini_anycpu (40000 ms) no answer in 40 s (info only)
+  41811 ms  PASS control_mini_x64 (35 ms) CoCreateInstance 0x00000000
+  44465 ms  PASS control_mini_x86 (2649 ms) CoCreateInstance 0x00000000
+  47537 ms  PASS persistent_server (0 ms) 1700: ".\opendraw-ole.exe" -Embedding --persist
+  47665 ms  PASS copy (0 ms) helper said OK
+  47733 ms  PASS clipboard (0 ms) 0x00000000 Embed Source/TYMED_ISTORAGE, Object Descriptor/TYMED_HGLOBAL, cf14/TYMED_ENHMF, cf8/TYMED_HGLOBAL
+  47741 ms  PASS can_create_object (0 ms) OleQueryCreateFromData 0x00000000 (0 = an embedded object, 0x00040011 = only a picture)
+  47798 ms  PASS paste_object (41 ms) OleCreateFromData 0x00000000, class {7a3c2e51-9d4b-4f7e-b1c6-2e8f5a9d0c31}, servers running: 1
+  47804 ms  PASS shows_picture (0 ms) OleDraw 0x00000000, GetExtent 0x00000000 2619x2725 HIMETRIC = 98x102 px, ink 157
+  47860 ms  PASS run (42 ms) OleRun 0x00000000, servers: 1700: ".\opendraw-ole.exe" -Embedding --persist
+  48376 ms  PASS doverb (515 ms) DoVerb 0x00000000
+  48411 ms  site: ShowObject
+  48413 ms  PASS editor_opens (36 ms) editor process seen; site.OnShowWindow(true) x0
+  48413 ms  site: OnShowWindow True
+  51093 ms  sink: OnViewChange 1
+  51093 ms  site: SaveObject
+  51099 ms  container: OleSave 0x00000000 SaveCompleted 0x00000000
+  51099 ms  sink: OnSave
+  51718 ms  site: OnShowWindow False
+  51749 ms  sink: OnClose
+  52610 ms  PASS change_reported (4234 ms) SaveObject +1, OnViewChange +1, OnDataChange +0, OnClose +1, OnShowWindow(false) x1
+  52622 ms  PASS shows_edit (0 ms) OleDraw 0x00000000, GetExtent 0x00000000 12674x6297 HIMETRIC = 479x237 px, ink 8273
+  52623 ms  PASS save_close (0 ms) OleSave 0x00000000, Close 0x00000000
+  58665 ms  PASS document_streams (0 ms) \1Ole(20), ZMDraw(121), \1CompObj(106), ZMDrawPNG(2804), ZMDrawSize(10), \2OlePres000(693578); drawing is the edited one
+  58682 ms  PASS reopen_object (1 ms) OleLoad 0x00000000, servers running: 1
+  58693 ms  PASS reopen_shows_edit (0 ms) OleDraw 0x00000000, GetExtent 0x00000000 12674x6297 HIMETRIC = 479x237 px, ink 8273 (same as after the edit)
+  58736 ms  PASS run2 (28 ms) OleRun 0x00000000, servers: 7872: ".\opendraw-ole.exe" -Embedding --persist
+  58743 ms  PASS doverb2 (7 ms) DoVerb 0x00000000
+  58745 ms  PASS editor_opens2 (1 ms) editor process seen; site.OnShowWindow(true) x0
+  58745 ms  site: ShowObject
+  58770 ms  site: OnShowWindow True
+  60453 ms  sink: OnViewChange 1
+  60453 ms  site: SaveObject
+  60457 ms  sink: OnSave
+  61093 ms  site: OnShowWindow False
+  61117 ms  sink: OnClose
+  61973 ms  PASS change_reported2 (3229 ms) SaveObject +1, OnViewChange +1, OnDataChange +0, OnClose +1, OnShowWindow(false) x1
+  61985 ms  PASS shows_edit2 (0 ms) OleDraw 0x00000000, GetExtent 0x00000000 12674x6297 HIMETRIC = 479x237 px, ink 8293
+  61986 ms  PASS save_after_second_edit (0 ms) OleSave 0x00000000, Close 0x00000000, drawing is the second edit
+  65028 ms  PASS servers_left (0 ms) 7872: ".\opendraw-ole.exe" -Embedding --persist

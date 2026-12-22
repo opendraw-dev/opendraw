@@ -1,0 +1,14 @@
+     79 ms  PASS register (0 ms) exit 0; mode mta, startup persist; client 64-bit, desktop WinSta0\Default
+    237 ms  PASS control_launch_wordpad_server (97 ms) CoCreateInstance 0x00000000
+   3282 ms  PASS persistent_server (0 ms) 6728: ".\opendraw-ole.exe" -Embedding --persist
+   3322 ms  PASS copy (0 ms) helper said OK
+   7716 ms  PASS wordpad_start (0 ms) WordPadClass "Document - WordPad"
+   8221 ms  PASS clipboard_formats (0 ms) DataObject, Embed Source, Native, OwnerLink, Object Descriptor, cf14, cf8, Ole Private Data, cf3, cf2, cf17
+  19953 ms  PASS wordpad_ctrlv_info (128 ms) Ctrl+V took 128 ms; saved file: \objemb False, ZMDraw class False, pictures 2 (info only: which format WordPad picks by itself)
+  24914 ms  PASS wordpad_paste_object (15 ms) Paste Special (Embed Source) took 15 ms; drawing at {X=226,Y=320,Width=96,Height=102}
+  27484 ms  PASS wordpad_doubleclick_opens_editor (2569 ms) windows now: WordPadClass "windows-2022-mta-persist-x64-wordpad - WordPad"
+  33509 ms  PASS wordpad_no_busy_dialog (0 ms) no dialog
+  36786 ms  wordpad: Save As came up, typing the path
+  40273 ms  PASS wordpad_saved_object (0 ms) \objemb True, ZMDraw class True, pictures 1
+  40274 ms  PASS wordpad_saved_edit (0 ms) the saved object holds the edited drawing
+  42300 ms  PASS servers_left (0 ms) 6728: ".\opendraw-ole.exe" -Embedding --persist

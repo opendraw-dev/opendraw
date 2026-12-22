@@ -1,0 +1,4 @@
+15:21:27.279 editor started: --ole-edit C:\Users\runneradmin\AppData\Local\Temp\ZMDrawOLE\1ad595a78a174d3d9917184de0cc8fef --ole-host WordPad
+15:21:28.795 editor: read doc.json, 1461 chars
+15:21:28.811 editor: wrote edited drawing 1
+15:21:29.625 editor: exits
