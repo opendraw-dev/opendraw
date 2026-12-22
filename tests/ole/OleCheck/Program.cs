@@ -296,6 +296,8 @@ namespace OleCheck
             new Thread(() => { while (true) { Thread.Sleep(500); if (DateTime.Now > deadline) { Log("HUNG in " + curStep); Write(curStep); Environment.Exit(3); } } }) { IsBackground = true }.Start();
             N.OleInitialize(IntPtr.Zero);
             form = new Form { Text = "olecheck " + label, Width = 400, Height = 300, ShowInTaskbar = false }; form.Show();
+            int mb = Array.IndexOf(args, "--make-bin");
+            if (mb >= 0 && mb + 1 < args.Length) { MakeBin(args[mb + 1]); deadline = DateTime.MaxValue; Write(null); KillServers(); return fails == 0 ? 0 : 1; }
             try { if (Array.IndexOf(args, "--wordpad") >= 0) Pad.Steps(helper, sample, outDir, label); else Steps(); } catch (Exception e) { Step("exception", false, 0, curStep + ": " + e); }
             deadline = DateTime.MaxValue; Write(null);
             // leave nothing running: the runner waits for every process this one started (the background server too)
@@ -360,6 +362,28 @@ namespace OleCheck
                 Step("control_mini_" + vs[i], true, ok ? t2 : 40000, ok ? "CoCreateInstance " + H(h) : "no answer in 40 s (info only)");
                 foreach (var p in Process.GetProcessesByName("miniserver")) try { p.Kill(); p.WaitForExit(2000); } catch { }
             }
+        }
+
+        // writes the embedded object exactly as Word stores it in a .docx (word/embeddings/oleObject1.bin):
+        // a compound file whose root storage is the object's storage, filled by OLE itself
+        static void MakeBin(string path)
+        {
+            var cp = Setup();
+            IDataObject data; int hr = N.OleGetClipboard(out data);
+            try { File.Delete(path); } catch { }
+            IStorage stg; hr = N.StgCreateDocfile(path, N.STGM_RW | N.STGM_SHARE_EXCL | N.STGM_CREATE, 0, out stg);
+            var site = new Site(); IntPtr unk;
+            hr = N.OleCreateFromData(data, ref IID_IOleObject, 1 /*OLERENDER_DRAW*/, IntPtr.Zero, site, stg, out unk);
+            Guid cls; N.ReadClassStg(stg, out cls);
+            Step("bin_object", hr >= 0 && cls == CLSID, 0, "OleCreateFromData " + H(hr) + ", class " + cls.ToString("B"));
+            if (hr < 0) return;
+            var ole = (IOleObject)Marshal.GetObjectForIUnknown(unk); var ps = (IPersistStorage)ole;
+            int h1 = N.OleSave(ps, stg, true); ps.SaveCompleted(null); ole.Close(1 /*OLECLOSE_NOSAVE*/); stg.Commit(0);
+            Marshal.ReleaseComObject(ole); Marshal.Release(unk); Marshal.ReleaseComObject(stg); GC.Collect(); GC.WaitForPendingFinalizers();
+            string json; IStorage s2; N.StgOpenStorage(path, IntPtr.Zero, N.STGM_RW | N.STGM_SHARE_EXCL, IntPtr.Zero, 0, out s2);
+            string names = Streams(s2, out json); Marshal.ReleaseComObject(s2);
+            Step("bin_saved", h1 >= 0 && json != null, 0, "OleSave " + H(h1) + "; " + names + ", " + new FileInfo(path).Length + " bytes");
+            try { cp.Kill(); } catch { }
         }
 
         static string mini;

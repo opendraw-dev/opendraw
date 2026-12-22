@@ -1,0 +1,40 @@
+name: Embedded object for a Word test document
+# Builds word/embeddings/oleObject1.bin for a .docx: OpenDraw's helper puts the sample drawing on the clipboard and
+# OLE itself writes the embedded object's storage, as Word would. The file is stored on the ole-test-results branch.
+on:
+  push:
+    branches: [ole-tests]
+    paths: ['.github/workflows/ole-docx.yml', 'tests/ole/sample/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bin:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - name: Build
+        shell: pwsh
+        run: |
+          dotnet build ole/ZMOle.csproj -c Release -o build/ole
+          dotnet build tests/ole/FakeEditor/FakeEditor.csproj -c Release -o build/editor
+          dotnet build tests/ole/OleCheck/OleCheck.csproj -c Release -o build/check
+      - name: Write the object
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          New-Item -ItemType Directory -Force results | Out-Null
+          $p = Start-Process build/check/olecheck.exe -ArgumentList @('--helper', "$PWD\build\ole\opendraw-ole.exe", '--editor', "$PWD\build\editor\OpenDraw.exe", '--sample', "$PWD\tests\ole\sample", '--out', "$PWD\results", '--label', 'docx-bin', '--make-bin', "$PWD\results\oleObject1.bin") -PassThru -Wait
+          Get-Content results/docx-bin.json
+      - name: Store
+        if: always()
+        shell: bash
+        run: |
+          git config --global user.name "OpenDraw"
+          git config --global user.email "opendraw@users.noreply.github.com"
+          git clone --depth 1 --branch ole-test-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" store
+          d="store/docx/${{ github.run_number }}-${GITHUB_SHA::7}"; mkdir -p "$d"; cp -r results/. "$d/"
+          cd store && git add -A && git commit -qm "docx object ${{ github.run_number }}" && git push -q origin ole-test-results
