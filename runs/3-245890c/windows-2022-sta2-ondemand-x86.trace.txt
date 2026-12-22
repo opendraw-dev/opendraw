@@ -1,0 +1,15 @@
+   1993 ms  PASS register (0 ms) exit 0; mode sta2, startup ondemand; client 32-bit, desktop WinSta0\Default
+   3958 ms  PASS control_launch_wordpad_server (1424 ms) CoCreateInstance 0x00000000
+   4093 ms  PASS copy (0 ms) helper said OK
+   4387 ms  PASS clipboard (0 ms) 0x00000000 Embed Source/TYMED_ISTORAGE, Object Descriptor/TYMED_HGLOBAL, cf14/TYMED_ENHMF, cf8/TYMED_HGLOBAL
+   4395 ms  PASS can_create_object (0 ms) OleQueryCreateFromData 0x00000000 (0 = an embedded object, 0x00040011 = only a picture)
+   4841 ms  PASS paste_object (83 ms) OleCreateFromData 0x00000000, class {7a3c2e51-9d4b-4f7e-b1c6-2e8f5a9d0c31}, servers running: 0
+   5010 ms  PASS shows_picture (0 ms) OleDraw 0x00000000, GetExtent 0x00000000 2619x2725 HIMETRIC = 98x102 px, ink 157
+  95148 ms  FAIL run (90094 ms) OleRun 0x80080005, servers: 
+  95159 ms  PASS save_close (11 ms) OleSave 0x00000000, Close 0x00000000
+  98247 ms  FAIL document_streams (0 ms) \1Ole(20), ZMDraw(1461), \1CompObj(106), ZMDrawPNG(17775), ZMDrawSize(9), \2OlePres000(616462); drawing is NOT the edited one: {"app":"OpenDraw","v":1,"atoms":[{"id":1,"x":-12.94888236690775,"y":37.511556124
+  98270 ms  PASS reopen_object (1 ms) OleLoad 0x00000000, servers running: 0
+  98273 ms  FAIL reopen_shows_edit (0 ms) OleDraw 0x00000000, GetExtent 0x00000000 2619x2725 HIMETRIC = 98x102 px, ink 157 (differs from the picture after the edit)
+ 188352 ms  FAIL run2 (90052 ms) OleRun 0x80080005, servers: 
+ 188354 ms  FAIL save_after_second_edit (0 ms) OleSave 0x00000000, Close 0x00000000, drawing not updated
+ 191367 ms  PASS servers_left (0 ms) 

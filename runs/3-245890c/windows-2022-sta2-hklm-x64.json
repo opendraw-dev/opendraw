@@ -1,0 +1,9 @@
+{"label":"windows-2022-sta2-hklm-x64","mode":"sta2","startup":"hklm","bits":64,"os":"Microsoft Windows NT 6.2.9200.0","fails":0,"hung":"run","steps":[
+{"step":"register","ok":true,"ms":0,"detail":"exit 0; mode sta2, startup hklm; client 64-bit, desktop WinSta0\\Default"},
+{"step":"control_launch_wordpad_server","ok":true,"ms":10453,"detail":"CoCreateInstance 0x00000000"},
+{"step":"copy","ok":true,"ms":0,"detail":"helper said OK"},
+{"step":"clipboard","ok":true,"ms":0,"detail":"0x00000000 Embed Source/TYMED_ISTORAGE, Object Descriptor/TYMED_HGLOBAL, cf14/TYMED_ENHMF, cf8/TYMED_HGLOBAL"},
+{"step":"can_create_object","ok":true,"ms":0,"detail":"OleQueryCreateFromData 0x00000000 (0 = an embedded object, 0x00040011 = only a picture)"},
+{"step":"paste_object","ok":true,"ms":221,"detail":"OleCreateFromData 0x00000000, class {7a3c2e51-9d4b-4f7e-b1c6-2e8f5a9d0c31}, servers running: 0"},
+{"step":"shows_picture","ok":true,"ms":0,"detail":"OleDraw 0x00000000, GetExtent 0x00000000 2619x2725 HIMETRIC = 98x102 px, ink 157"}
+]}
