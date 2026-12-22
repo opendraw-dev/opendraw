@@ -339,18 +339,22 @@ namespace OleCheck
             bool done = t.Join(45000);
             Step("control_launch_wordpad_server", true, done ? ms : 45000, done ? "CoCreateInstance " + H(hr) : "no answer in 45 s (info only)");
             foreach (var p in Process.GetProcessesByName("wordpad")) try { p.Kill(); } catch { }
-            if (mini == null || !File.Exists(mini)) return;
-            // the smallest .NET server, started by Windows on demand, adding one of the helper's start-up steps at a time
-            Guid mc = new Guid("5E1D7C3B-2A4F-4B8E-9C61-0F3A2B7D9E14");
-            foreach (var v in new[] { "plain", "dpi", "ole", "sec", "ui", "dpi ole sec ui" })
+            if (mini == null || !Directory.Exists(mini)) return;
+            // the smallest .NET server, started by Windows on demand, built three ways: AnyCPU (what the helper was),
+            // x64 and x86. Windows reads the exe header to decide the server's bitness; an AnyCPU exe looks 32-bit
+            // but runs 64-bit on 64-bit Windows. Each build gets its own class id so nothing is cached between them.
+            string[] vs = { "anycpu", "x64", "x86" };
+            for (int i = 0; i < vs.Length; i++)
             {
+                string exe = Path.Combine(mini, "mini-" + vs[i], "miniserver.exe"); if (!File.Exists(exe)) continue;
+                Guid mc = new Guid("5E1D7C3B-2A4F-4B8E-9C61-0F3A2B7D9E1" + i);
                 Limit("control_mini", 60);
-                using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\Classes\CLSID\{5E1D7C3B-2A4F-4B8E-9C61-0F3A2B7D9E14}\LocalServer32")) k.SetValue("", "\"" + mini + "\" " + v);
+                using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(@"Software\Classes\CLSID\" + mc.ToString("B") + @"\LocalServer32")) k.SetValue("", "\"" + exe + "\" " + mc.ToString("B"));
                 int h = -1; long t2 = 0;
                 var th = new Thread(() => { var sw = Stopwatch.StartNew(); IntPtr o; h = N.CoCreateInstance(ref mc, IntPtr.Zero, 4, ref unk, out o); t2 = sw.ElapsedMilliseconds; if (o != IntPtr.Zero) Marshal.Release(o); });
                 th.SetApartmentState(ApartmentState.MTA); th.IsBackground = true; th.Start();
                 bool ok = th.Join(40000);
-                Step("control_mini_" + v.Replace(' ', '_'), true, ok ? t2 : 40000, ok ? "CoCreateInstance " + H(h) : "no answer in 40 s (info only)");
+                Step("control_mini_" + vs[i], true, ok ? t2 : 40000, ok ? "CoCreateInstance " + H(h) : "no answer in 40 s (info only)");
                 foreach (var p in Process.GetProcessesByName("miniserver")) try { p.Kill(); p.WaitForExit(2000); } catch { }
             }
         }

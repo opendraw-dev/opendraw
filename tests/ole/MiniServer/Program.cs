@@ -48,7 +48,8 @@ static class Mini
         if (opts.Contains("ole")) Log("OleInitialize " + OleInitialize(IntPtr.Zero).ToString("X"));
         if (opts.Contains("sec")) Log("CoInitializeSecurity " + CoInitializeSecurity(IntPtr.Zero, -1, IntPtr.Zero, IntPtr.Zero, 1, 3, IntPtr.Zero, 0, IntPtr.Zero).ToString("X"));
         if (opts.Contains("ui")) { var c = new Control(); c.CreateControl(); var h = c.Handle; Log("control"); }
-        Guid g = CLSID; uint cookie;
+        Guid g = CLSID; foreach (var a in args) { Guid x; if (Guid.TryParse(a, out x)) g = x; }
+        Log((Environment.Is64BitProcess ? "64" : "32") + "-bit process, class " + g.ToString("B")); uint cookie;
         int hr = CoRegisterClassObject(ref g, new Factory(), 4, 1, out cookie);
         Log("CoRegisterClassObject " + hr.ToString("X"));
         var t = new Timer { Interval = 30000 }; t.Tick += (s, e) => Application.ExitThread(); t.Start();

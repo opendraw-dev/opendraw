@@ -36,7 +36,9 @@ jobs:
         run: |
           dotnet build ole/ZMOle.csproj -c Release -o build/ole
           dotnet build tests/ole/FakeEditor/FakeEditor.csproj -c Release -o build/editor
-          dotnet build tests/ole/MiniServer/MiniServer.csproj -c Release -o build/mini
+          dotnet build tests/ole/MiniServer/MiniServer.csproj -c Release -p:PlatformTarget=AnyCPU -o build/mini/mini-anycpu
+          dotnet build tests/ole/MiniServer/MiniServer.csproj -c Release -p:PlatformTarget=x64 -o build/mini/mini-x64
+          dotnet build tests/ole/MiniServer/MiniServer.csproj -c Release -p:PlatformTarget=x86 -o build/mini/mini-x86
           dotnet build tests/ole/OleCheck/OleCheck.csproj -c Release -p:PlatformTarget=${{ matrix.bits }} -o build/check
       - name: Stand-in container (olecheck)
         shell: pwsh
@@ -44,7 +46,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force results | Out-Null
           Remove-Item "$env:TEMP\opendraw-ole.log" -ErrorAction SilentlyContinue
-          $p = Start-Process build/check/olecheck.exe -ArgumentList @('--helper', "$PWD\build\ole\opendraw-ole.exe", '--editor', "$PWD\build\editor\OpenDraw.exe", '--sample', "$PWD\tests\ole\sample", '--out', "$PWD\results", '--label', "$env:LABEL", '--mode', '${{ matrix.mode }}', '--startup', '${{ matrix.startup }}', '--mini', "$PWD\build\mini\miniserver.exe") -PassThru -Wait
+          $p = Start-Process build/check/olecheck.exe -ArgumentList @('--helper', "$PWD\build\ole\opendraw-ole.exe", '--editor', "$PWD\build\editor\OpenDraw.exe", '--sample', "$PWD\tests\ole\sample", '--out', "$PWD\results", '--label', "$env:LABEL", '--mode', '${{ matrix.mode }}', '--startup', '${{ matrix.startup }}', '--mini', "$PWD\build\mini") -PassThru -Wait
           "exit $($p.ExitCode)" | Out-File "results/$env:LABEL.exit.txt"
           Copy-Item "$env:TEMP\miniserver.log" "results/$env:LABEL.mini-log.txt" -ErrorAction SilentlyContinue
           Copy-Item "$env:TEMP\opendraw-ole.log" "results/$env:LABEL.helper-log.txt" -ErrorAction SilentlyContinue
