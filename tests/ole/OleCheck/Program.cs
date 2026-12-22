@@ -298,6 +298,8 @@ namespace OleCheck
             form = new Form { Text = "olecheck " + label, Width = 400, Height = 300, ShowInTaskbar = false }; form.Show();
             try { if (Array.IndexOf(args, "--wordpad") >= 0) Pad.Steps(helper, sample, outDir, label); else Steps(); } catch (Exception e) { Step("exception", false, 0, curStep + ": " + e); }
             deadline = DateTime.MaxValue; Write(null);
+            // leave nothing running: the runner waits for every process this one started (the background server too)
+            KillServers();
             return fails == 0 ? 0 : 1;
         }
 
