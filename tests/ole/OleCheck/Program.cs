@@ -410,7 +410,37 @@ namespace OleCheck
         [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder sb, int n);
 
+        [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern uint RegisterClipboardFormat(string s);
+        [DllImport("user32.dll")] static extern bool OpenClipboard(IntPtr h);
+        [DllImport("user32.dll")] static extern bool CloseClipboard();
+        [DllImport("user32.dll")] static extern uint EnumClipboardFormats(uint f);
         static string outDir, label;
+        static string ClipFormats()
+        {
+            var l = new List<string>(); if (!OpenClipboard(IntPtr.Zero)) return "?";
+            try { uint f = 0; while ((f = EnumClipboardFormats(f)) != 0) { var sb = new StringBuilder(128); l.Add(N.GetClipboardFormatName(f, sb, 128) > 0 ? sb.ToString() : "cf" + f); } } finally { CloseClipboard(); }
+            return string.Join(", ", l);
+        }
+        // where the pasted drawing is: the box around the dark pixels inside the edit area (screen coordinates)
+        static Rectangle Ink(RECT r)
+        {
+            int w = r.right - r.left, h = r.bottom - r.top; int x0 = int.MaxValue, y0 = int.MaxValue, x1 = -1, y1 = -1;
+            using (var bmp = new Bitmap(w, h))
+            {
+                using (var g = Graphics.FromImage(bmp)) g.CopyFromScreen(r.left, r.top, 0, 0, new Size(w, h));
+                for (int y = 4; y < h - 4; y += 2) for (int x = 4; x < w - 24; x += 2) { var c = bmp.GetPixel(x, y); if (c.R + c.G + c.B < 300) { x0 = Math.Min(x0, x); y0 = Math.Min(y0, y); x1 = Math.Max(x1, x); y1 = Math.Max(y1, y); } }
+            }
+            return x1 < 0 ? Rectangle.Empty : new Rectangle(r.left + x0, r.top + y0, x1 - x0, y1 - y0);
+        }
+        static string Rtf(string text) => "\\objemb " + text.Contains("\\objemb") + ", ZMDraw class " + text.Contains("ZMDraw.Document") + ", pictures " + (text.Split(new[] { "\\pict" }, StringSplitOptions.None).Length - 1);
+        static void Save(IntPtr main, string path, bool dialog)
+        {
+            try { File.Delete(path); } catch { }
+            SetForegroundWindow(main); Thread.Sleep(300); SendKeys.SendWait("^s"); P.Pump(2500);
+            if (dialog) { SendKeys.SendWait(path.Replace("+", "{+}").Replace("^", "{^}").Replace("%", "{%}").Replace("~", "{~}").Replace("(", "{(}").Replace(")", "{)}")); Thread.Sleep(300); SendKeys.SendWait("{ENTER}"); }
+            P.Pump(8000, () => File.Exists(path) && new FileInfo(path).Length > 0); P.Pump(500);
+        }
         static void Shot(string name, IntPtr wnd)
         {
             try
@@ -451,32 +481,41 @@ namespace OleCheck
             IntPtr main = wp.MainWindowHandle;
             P.Step("wordpad_start", main != IntPtr.Zero, 0, string.Join(" | ", Windows(wp.Id)));
             SetForegroundWindow(main); Thread.Sleep(500);
-            P.Limit("wordpad_paste", 90);
+            P.Step("clipboard_formats", true, 0, ClipFormats());
+            string rtf = Path.Combine(outDir, label + ".rtf");
+            // 1) plain Ctrl+V: does WordPad embed an object or paste a picture?
+            P.Limit("wordpad_ctrlv", 90);
             var sw = Stopwatch.StartNew(); SendKeys.SendWait("^v"); long ms = sw.ElapsedMilliseconds;
-            P.Pump(6000); Shot("wordpad_pasted", main);
-            P.Step("wordpad_paste", ms < 5000, ms, "Ctrl+V returned after " + ms + " ms; windows: " + string.Join(" | ", Windows(wp.Id)));
+            P.Pump(5000); Shot("wordpad_ctrlv", main);
+            Save(main, rtf, true);
+            string t1 = File.Exists(rtf) ? File.ReadAllText(rtf) : "";
+            P.Step("wordpad_ctrlv_info", true, ms, "Ctrl+V took " + ms + " ms; saved file: " + Rtf(t1) + " (info only: which format WordPad picks by itself)");
+            // 2) paste the object explicitly (Paste Special > OpenDraw object), as a user would if Ctrl+V gave a picture
+            P.Limit("wordpad_paste_object", 90);
+            SetForegroundWindow(main); SendKeys.SendWait("^a"); SendKeys.SendWait("{DEL}"); P.Pump(800);
             IntPtr edit = Child(main, "RICHEDIT");
-            RECT er; GetWindowRect(edit, out er);
+            sw.Restart(); SendMessage(edit, 0x0440 /*EM_PASTESPECIAL*/, (IntPtr)RegisterClipboardFormat("Embed Source"), IntPtr.Zero); ms = sw.ElapsedMilliseconds;
+            P.Pump(4000); Shot("wordpad_pasted", main);
+            RECT er; GetWindowRect(edit, out er); var box = Ink(er);
+            P.Step("wordpad_paste_object", ms < 5000 && !box.IsEmpty, ms, "Paste Special (Embed Source) took " + ms + " ms; drawing at " + box);
+            if (box.IsEmpty) return;
+            // 3) double-click it
             P.Limit("wordpad_doubleclick", 120);
             var before = File.Exists(P.Marks) ? File.ReadAllText(P.Marks) : "";
-            sw.Restart(); DoubleClick(er.left + 40, er.top + 30); ms = sw.ElapsedMilliseconds;
-            P.Pump(25000, () => File.Exists(P.Marks) && File.ReadAllText(P.Marks).Length > before.Length && File.ReadAllText(P.Marks).Contains("editor: exits"));
+            sw.Restart(); DoubleClick(box.X + box.Width / 2, box.Y + box.Height / 2);
+            P.Pump(30000, () => File.Exists(P.Marks) && File.ReadAllText(P.Marks).Length > before.Length && File.ReadAllText(P.Marks).Contains("editor: exits"));
             bool opened = File.Exists(P.Marks) && File.ReadAllText(P.Marks).Length > before.Length && File.ReadAllText(P.Marks).Contains("editor started");
             P.Step("wordpad_doubleclick_opens_editor", opened, sw.ElapsedMilliseconds, "windows now: " + string.Join(" | ", Windows(wp.Id)));
             P.Pump(6000); Shot("wordpad_after_edit", main);
             var busy = Windows(wp.Id).Where(w => w.StartsWith("#32770")).ToList();
             P.Step("wordpad_no_busy_dialog", busy.Count == 0, 0, busy.Count == 0 ? "no dialog" : string.Join(" | ", busy));
             if (busy.Count > 0) { Shot("wordpad_dialog", IntPtr.Zero); SendKeys.SendWait("{ESC}"); P.Pump(2000); }
-            // save as RTF
+            // 4) save: the file must hold the object with the edited drawing
             P.Limit("wordpad_save", 60);
-            string rtf = Path.Combine(outDir, label + ".rtf"); try { File.Delete(rtf); } catch { }
-            SetForegroundWindow(main); Thread.Sleep(300); SendKeys.SendWait("^s"); P.Pump(2500);
-            SendKeys.SendWait(rtf.Replace("+", "{+}").Replace("^", "{^}").Replace("%", "{%}").Replace("~", "{~}").Replace("(", "{(}").Replace(")", "{)}")); Thread.Sleep(300); SendKeys.SendWait("{ENTER}");
-            P.Pump(8000, () => File.Exists(rtf) && new FileInfo(rtf).Length > 0);
-            Shot("wordpad_saved", IntPtr.Zero);
+            Save(main, rtf, false);
             string text = File.Exists(rtf) ? File.ReadAllText(rtf) : "";
-            bool emb = text.Contains("\\objemb"), cls = text.Contains("ZMDraw.Document"), edited = text.Replace("\r", "").Replace("\n", "").IndexOf(Hex("\"edited\":1"), StringComparison.OrdinalIgnoreCase) >= 0;
-            P.Step("wordpad_saved_object", emb && cls, 0, "rtf " + text.Length + " chars, \\objemb " + emb + ", class " + cls);
+            bool edited = text.Replace("\r", "").Replace("\n", "").IndexOf(Hex("\"edited\":1"), StringComparison.OrdinalIgnoreCase) >= 0;
+            P.Step("wordpad_saved_object", text.Contains("\\objemb") && text.Contains("ZMDraw.Document"), 0, Rtf(text));
             P.Step("wordpad_saved_edit", edited, 0, edited ? "the saved object holds the edited drawing" : "the edited drawing is not in the saved file");
             try { wp.Kill(); } catch { }
             try { cp.Kill(); } catch { }

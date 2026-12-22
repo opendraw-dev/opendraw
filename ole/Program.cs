@@ -524,7 +524,7 @@ namespace ZMOle
 
     // ---------------- clipboard data object (used by --copy) ----------------
     [ComVisible(true), ClassInterface(ClassInterfaceType.None)]
-    public class ClipObject : IDataObject
+    public class ClipObject : StandardOleMarshalObject, IDataObject
     {
         readonly ZData d;
         readonly System.Collections.Generic.List<FORMATETC> pics = new System.Collections.Generic.List<FORMATETC>();
@@ -590,7 +590,9 @@ namespace ZMOle
 
     // ---------------- the embedded object served to Word / Outlook ----------------
     [ComVisible(true), ClassInterface(ClassInterfaceType.None), Guid("7A3C2E51-9D4B-4F7E-B1C6-2E8F5A9D0C31")]
-    public class ZObject : IOleObject, IDataObject, IPersistStorage, ICustomQueryInterface
+    // StandardOleMarshalObject: without it .NET objects are thread-neutral, so calls from Word arrive on random RPC
+    // threads instead of the server's own thread (Microsoft's VSTO docs show the same E_NOINTERFACE / hang symptoms)
+    public class ZObject : StandardOleMarshalObject, IOleObject, IDataObject, IPersistStorage, ICustomQueryInterface
     {
         // every interface request from Office is logged; the three interfaces Office needs are handed out explicitly
         internal static readonly System.Collections.Generic.Dictionary<Guid, string> QIN = new System.Collections.Generic.Dictionary<Guid, string> {
@@ -754,7 +756,7 @@ namespace ZMOle
     }
 
     [ComVisible(true), ClassInterface(ClassInterfaceType.None)]
-    public class Factory : IClassFactory
+    public class Factory : StandardOleMarshalObject, IClassFactory
     {
         public int CreateInstance(IntPtr outer, ref Guid riid, out IntPtr obj)
         {
