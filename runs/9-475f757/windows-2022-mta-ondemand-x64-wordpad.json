@@ -1,0 +1,14 @@
+{"label":"windows-2022-mta-ondemand-x64-wordpad","mode":"mta","startup":"ondemand","bits":64,"os":"Microsoft Windows NT 6.2.9200.0","fails":0,"steps":[
+{"step":"register","ok":true,"ms":0,"detail":"exit 0; mode mta, startup ondemand; client 64-bit, desktop WinSta0\\Default"},
+{"step":"control_launch_wordpad_server","ok":true,"ms":128,"detail":"CoCreateInstance 0x00000000"},
+{"step":"copy","ok":true,"ms":0,"detail":"helper said OK"},
+{"step":"wordpad_start","ok":true,"ms":0,"detail":"WordPadClass \"Document - WordPad\""},
+{"step":"clipboard_formats","ok":true,"ms":0,"detail":"DataObject, Embed Source, Native, OwnerLink, Object Descriptor, cf14, cf8, Ole Private Data, cf3, cf2, cf17"},
+{"step":"wordpad_ctrlv_info","ok":true,"ms":125,"detail":"Ctrl+V took 125 ms; saved file: \\objemb False, ZMDraw class False, pictures 2 (info only: which format WordPad picks by itself)"},
+{"step":"wordpad_paste_object","ok":true,"ms":18,"detail":"Paste Special (Embed Source) took 18 ms; drawing at {X=226,Y=320,Width=96,Height=102}"},
+{"step":"wordpad_doubleclick_opens_editor","ok":true,"ms":2609,"detail":"windows now: WordPadClass \"windows-2022-mta-ondemand-x64-wordpad - WordPad\""},
+{"step":"wordpad_no_busy_dialog","ok":true,"ms":0,"detail":"no dialog"},
+{"step":"wordpad_saved_object","ok":true,"ms":0,"detail":"\\objemb True, ZMDraw class True, pictures 1"},
+{"step":"wordpad_saved_edit","ok":true,"ms":0,"detail":"the saved object holds the edited drawing"},
+{"step":"servers_left","ok":true,"ms":0,"detail":""}
+]}
