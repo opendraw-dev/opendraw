@@ -4,7 +4,9 @@
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>opendraw-ole</AssemblyName>
     <RootNamespace>ZMOle</RootNamespace>
-    <PlatformTarget>AnyCPU</PlatformTarget>
+    <!-- x64, not AnyCPU: Windows reads the exe header to decide a COM server's bitness. An AnyCPU exe looks 32-bit
+         but runs 64-bit, so Windows waited for a 32-bit registration that never came (DCOM 10010). -->
+    <PlatformTarget>x64</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
