@@ -36,7 +36,7 @@ npm install
 npm start
 ```
 
-已打包的 Windows / macOS 版本在 [Releases](../../releases) 页面下载，版本变化见 [CHANGELOG.md](CHANGELOG.md)。如果 Windows 版一打开就闪退，可用 `OpenDraw.exe --safe-mode` 启动（关闭 GPU 和沙盒）；上次启动失败时程序也会自动进入安全模式。Windows 安装说明见 [docs/INSTALL-Windows-zh.txt](docs/INSTALL-Windows-zh.txt)。
+已打包的 Windows / macOS 版本在 [Releases](../../releases) 页面下载，版本变化见 [CHANGELOG.md](CHANGELOG.md)。如果 Windows 版一打开就闪退，可用 `OpenDraw.exe --safe-mode` 启动（关闭 GPU 和沙盒）；上次启动失败时程序也会自动进入安全模式。安装说明见 [Windows](docs/INSTALL-Windows-zh.txt) / [Mac](docs/INSTALL-Mac-zh.txt)。
 
 ### 目录结构
 

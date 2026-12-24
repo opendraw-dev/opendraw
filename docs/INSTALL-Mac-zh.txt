@@ -1,0 +1,27 @@
+OpenDraw 化学绘图（Mac 版 v4.6.11）
+=================================
+选对版本
+- OpenDraw-Mac-AppleSilicon：M1 / M2 / M3 / M4 等 Apple 芯片的 Mac
+- OpenDraw-Mac-Intel：Intel 处理器的 Mac
+（不确定的话：左上角苹果菜单 > 关于本机，看“芯片”或“处理器”一行。）
+
+安装
+1. 双击 zip 解压，把 "OpenDraw.app" 拖进“应用程序”文件夹。旧版直接替换即可，绘图和设置不会丢。
+2. 本软件没有 Apple 开发者签名，第一次打开会被 macOS 拦截。任选一种方法放行：
+   方法 A：打开“终端”，输入下面一行回车（只需一次）：
+       xattr -cr "/Applications/OpenDraw.app"
+   方法 B：先双击打开一次（会提示无法打开），然后到
+       系统设置 > 隐私与安全性，往下找到 “OpenDraw” 那一行，点“仍要打开”。
+3. 之后正常双击打开即可。
+
+快捷键：Windows 上的 Ctrl 在 Mac 上对应 Command（⌘），例如 ⌘C 复制、⌘V 粘贴、⌘S 保存。
+
+主要功能
+- 结构绘制、结构模板（含 CMC 工艺设备图）、一键整理反应式、化合物信息（分子式、分子量、MS 等，中英文可选）。
+- 离线 IUPAC 英文名（含 R/S、E/Z）、cLogP、tPSA、InChIKey、结构检查。
+- 保存为 OpenDraw（.od）、CDX、CDXML、MOL、SDF、SMILES、PNG、JPEG、BMP、TIFF、SVG、PDF。
+需要联网的功能：“在 PubChem 查询”和“由名称或 CAS 号生成结构”。
+
+关于 Word / Outlook：Mac 版 Office 不支持第三方程序的嵌入对象，所以在 Mac 上粘贴进去的是图片。
+不过 OpenDraw 复制出去的图片里带着结构数据：把图片从 Word / Outlook 复制回 OpenDraw 按 ⌘V，
+或用“文件 > 打开”打开导出的 PNG，就能恢复成可编辑结构（Office 把图片重新压缩过的除外）。
