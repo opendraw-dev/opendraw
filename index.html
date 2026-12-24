@@ -36,7 +36,8 @@ main{flex:1;display:flex;min-height:0}
 #rail button.on{background:var(--pru-soft);border-color:var(--pru);color:var(--pru)}
 #rail svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #stage{flex:1;position:relative;background:var(--paper);overflow:hidden;touch-action:none}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;-webkit-user-select:none;user-select:none}
+#cv text{-webkit-user-select:none;user-select:none}
 #cv.pan{cursor:grab}
 #info{position:absolute;right:12px;top:8px;font-size:12.5px;color:var(--pru);pointer-events:none}
 #hint{position:absolute;left:10px;bottom:8px;right:10px;color:var(--mute);font-size:12.5px;pointer-events:none}
@@ -55,6 +56,23 @@ textarea.in{height:58px;resize:vertical;font-family:Consolas,monospace;font-size
 #name{font-size:13.5px;overflow-wrap:anywhere;margin-top:6px}
 #oname{font-size:14px;overflow-wrap:anywhere;margin:2px 0 8px}
 #iso{margin-top:8px;font-size:12px}.isor{display:grid;grid-template-columns:78px 1fr 40px;gap:6px;align-items:center}.isor i{display:block;height:7px;background:var(--pru);border-radius:2px}.isor b{font-weight:400;color:var(--mute);text-align:end}
+#ciwin{display:none;position:absolute;right:12px;top:12px;z-index:6;width:330px;max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px #0003;font:12.5px/1.45 system-ui,sans-serif}
+.cihead{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);cursor:move;user-select:none;position:sticky;top:0;background:var(--bg);z-index:1}
+.cihead span{color:var(--mute);flex:1}.cihead button{border:none;background:none;font-size:15px;cursor:pointer;padding:0 4px;color:inherit}
+.cibody{padding:8px 10px}.ciname{font-weight:600;margin-bottom:4px;word-break:break-word}
+#ciwin table{border-collapse:collapse;width:100%}#ciwin th{text-align:left;font-weight:400;color:var(--mute);padding:1px 8px 1px 0;white-space:nowrap;vertical-align:top}#ciwin td{padding:1px 0;word-break:break-word}
+.cims{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px}.cims select{font:inherit}
+#ciwin svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.cipk{margin-top:4px}.cipk td{font-variant-numeric:tabular-nums;color:var(--mute)}
+.cibtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ciopts{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;padding:6px 10px 10px;border-top:1px solid var(--line)}#ciwin.noopt .ciopts{display:none}.cisub{grid-column:1/-1;font-weight:600;margin-bottom:2px}.cilang{grid-column:1/-1;margin-top:6px}.cilang select{font:inherit}
+aside details.sec{margin:0;font-size:inherit}
+aside details.sec>summary,details.tcat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;user-select:none}
+aside details.sec>summary::-webkit-details-marker,details.tcat>summary::-webkit-details-marker{display:none}
+aside details.sec>summary::before,details.tcat>summary::before{content:'';flex:none;border-left:6px solid var(--mute);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;transition:transform .15s}
+aside details.sec[open]>summary::before,details.tcat[open]>summary::before{transform:rotate(90deg)}
+aside details.sec>summary h2{margin:12px 0 8px}
+details.tcat{margin:4px 0 6px;font-size:13px}details.tcat>summary{padding:3px 0;color:var(--ink,inherit)}details.tcat>.tpl{margin-top:4px}
 .tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .tpl button{border:1px solid var(--line);min-height:60px;padding:4px 2px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15}
 .tpl svg{width:42px;height:38px;stroke:currentColor;fill:none;stroke-width:3;stroke-linejoin:round}
@@ -191,11 +209,10 @@ body.railbig #rail .rg{grid-template-columns:repeat(2,44px)!important}body.railb
     <input class="in" id="nm" placeholder="e.g. ibuprofen, 50-78-2">
     <div class="row"><button id="bNameAdd" data-i="draw">Draw it</button></div>
     <h2 data-i="tplmol">Structure templates</h2>
-    <select class="in" id="tplCat" aria-label="Template set"></select>
-    <div class="tpl" id="tplMol"></div>
+    <div id="tplMol"></div>
     <h2 data-i="tplcmc">CMC process equipment</h2>
     <div class="tpl" id="tplEq"></div>
-    <details><summary data-i="keys">Keyboard shortcuts</summary>
+    <details id="keysDet"><summary data-i="keys">Keyboard shortcuts</summary>
       <p>Hover an atom and press <kbd>C</kbd> <kbd>N</kbd> <kbd>O</kbd> <kbd>S</kbd> <kbd>P</kbd> <kbd>F</kbd> <kbd>H</kbd> <kbd>L</kbd>=Cl <kbd>B</kbd>=Br <kbd>I</kbd>, <kbd>+</kbd>/<kbd>-</kbd> for charge, <kbd>.</kbd> radical, <kbd>:</kbd> lone pair, <kbd>Enter</kbd> to type a label such as OMe, CO2Et, Boc.</p>
       <p>Hover a bond and press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> for order, <kbd>W</kbd> wedge, <kbd>H</kbd> hash.</p>
       <p>With nothing under the cursor: <kbd>V</kbd> select, <kbd>B</kbd> bond, <kbd>R</kbd> ring, <kbd>E</kbd> eraser, <kbd>A</kbd> arrow, <kbd>T</kbd> text.</p>
@@ -205,7 +222,7 @@ body.railbig #rail .rg{grid-template-columns:repeat(2,44px)!important}body.railb
 </main>
 <div id="modal"><div id="mbody"></div></div>
 <div id="toast" role="status"></div>
-<input type="file" id="file" accept=".zmd,.json,.mol,.sdf,.cdx,.cdxml,.smi,.txt,.png,.jpg,.jpeg,.gif,.bmp,.webp,.svg" hidden>
+<input type="file" id="file" accept=".od,.zmd,.json,.mol,.sdf,.cdx,.cdxml,.smi,.txt,.png,.jpg,.jpeg,.gif,.bmp,.webp,.svg" hidden>
 <script>
 {
 /* ========= constants: ACS Document 1996 ========= */
@@ -257,7 +274,7 @@ NHMe:['NC','CH4N','MeHN'],NHEt:['NCC','C2H6N','EtHN'],COCl:['C(Cl)=O','CClO','Cl
 const ALIAS={'i-Pr':'iPr','n-Pr':'Pr','n-Bu':'nBu','t-Bu':'tBu','s-Bu':'sBu','i-Bu':'iBu','t-Butyl':'tBu','n-Am':'Am','TBDMS':'TBS','OTBDMS':'OTBS','Tos':'Ts','Pv':'Piv','Bzl':'Bn','Benzyl':'Bn','Phenyl':'Ph','Benzoyl':'Bz','c-Hx':'Cy','cHx':'Cy','c-C6H11':'Cy','cyclohexyl':'Cy','cyclopropyl':'cPr','c-C3H5':'cPr','cyclobutyl':'cBu','cyclopentyl':'cPent','t-Boc':'Boc','t-BOC':'Boc','p-Tolyl':'Tol','PMBM':'PMB','MPM':'PMB','Allyl':'Allyl','COOMe':'CO2Me','COOEt':'CO2Et','C6H5':'Ph','CH2Ph':'Bn','OCH3':'OMe','CH3O':'OMe','OC2H5':'OEt','CO2CH3':'CO2Me','NO₂':'NO2'};
 
 /* ========= i18n ========= */
-const ZH={file:'文件',new:'新建',open:'打开文件 (.zmd, .mol, .cdxml, .smi)',save:'保存绘图 (.zmd)',png:'导出 PNG',svg:'导出 SVG',mol:'导出 MOL 文件',cdxml:'导出 CDXML 文件',edit:'编辑',selall:'全选 (Ctrl+A)',dup:'复制一份',del:'删除所选 (Del)',clean:'整理结构 (Shift+Ctrl+K)',bigger:'放大所选',smaller:'缩小所选',alh:'水平居中对齐',alv:'垂直居中对齐',num:'显示原子编号',color:'颜色',fit:'适应',copy:'复制图片',analysis:'分析',getname:'获取化学名称',copysmi:'复制 SMILES',addsmi:'由 SMILES 绘制',copymol:'复制 MOL',byname:'由名称或 CAS 号绘制',draw:'绘制',tplmol:'结构模板',tplcmc:'CMC 工艺设备',keys:'快捷键',
+const ZH={file:'文件',new:'新建',open:'打开文件 (.od, .cdx, .cdxml, .mol, .smi)',save:'保存 (.od、CDX、CDXML、MOL、图片等)',png:'导出 PNG',svg:'导出 SVG',mol:'导出 MOL 文件',cdxml:'导出 CDXML 文件',edit:'编辑',selall:'全选 (Ctrl+A)',dup:'复制一份',del:'删除所选 (Del)',clean:'整理结构 (Shift+Ctrl+K)',bigger:'放大所选',smaller:'缩小所选',alh:'水平居中对齐',alv:'垂直居中对齐',num:'显示原子编号',color:'颜色',fit:'适应',copy:'复制图片',analysis:'分析',getname:'获取化学名称',copysmi:'复制 SMILES',addsmi:'由 SMILES 绘制',copymol:'复制 MOL',byname:'由名称或 CAS 号绘制',draw:'绘制',tplmol:'结构模板',tplcmc:'CMC 工艺设备',keys:'快捷键',
  sel:'选择',erase:'橡皮擦',bonds:'键',rings:'环',atoms:'原子',symbols:'符号',arrows:'箭头',other:'其他',text:'文字',chain:'链',whole:'整个绘图',selection:'所选内容',mw:'分子量',exact:'精确质量',ea:'元素分析',atomsN:'原子数',charge:'电荷'};
 let LANG='zh';
 const T=(k,en)=>LANG==='zh'&&ZH[k]?ZH[k]:en;
@@ -268,7 +285,7 @@ const ZHD={'Table from selected compounds…':'用所选化合物生成表格…
 'Clean up structures and reaction (Shift+Ctrl+K)':'一键整理结构和反应式 (Shift+Ctrl+K)','Show or hide the info panel (F9)':'显示/隐藏右侧信息栏 (F9)',
 
 'OpenDraw':'OpenDraw 化学绘图','File':'文件','Edit':'编辑','Object':'对象','Structure':'结构','Tools':'工具','Panel':'面板','Language':'语言','English':'English',
-'New drawing (Ctrl+N)':'新建绘图 (Ctrl+N)','Open (Ctrl+O): .zmd .cdx .cdxml .mol .sdf .smi':'打开 (Ctrl+O)：.zmd .cdx .cdxml .mol .sdf .smi','Save drawing .zmd (Ctrl+S)':'保存绘图 .zmd (Ctrl+S)',
+'New drawing (Ctrl+N)':'新建绘图 (Ctrl+N)','Open (Ctrl+O): .od .cdx .cdxml .mol .sdf .smi':'打开 (Ctrl+O)：.od .cdx .cdxml .mol .sdf .smi','Save (Ctrl+S): .od .cdx .cdxml .mol .sdf .smi or a picture':'保存 (Ctrl+S)：.od .cdx .cdxml .mol .sdf .smi 或图片',
 'Export PNG':'导出 PNG 图片','Export SVG':'导出 SVG 矢量图','Export MOL file':'导出 MOL 文件','Export CDXML file':'导出 CDXML 文件','Print (Ctrl+P)':'打印 (Ctrl+P)',
 'Document style (ACS 1996)…':'文档样式（ACS 1996）…','Select all (Ctrl+A)':'全选 (Ctrl+A)','Duplicate':'复制一份','Delete selection (Del)':'删除所选 (Del)',
 'Copy as SMILES (Alt+Ctrl+C)':'复制为 SMILES (Alt+Ctrl+C)','Copy as MOL (Alt+Ctrl+O)':'复制为 MOL (Alt+Ctrl+O)','Copy as CDXML (Ctrl+D)':'复制为 CDXML (Ctrl+D)','Copy as InChI':'复制为 InChI','Copy InChIKey':'复制 InChIKey',
@@ -351,10 +368,10 @@ function zhNode(n){if(LANG!=='zh'||!n)return;if(n.nodeType===3){const pe=n.paren
 const ZH_KEYS=`<summary>快捷键</summary><p>鼠标停在原子上按 <kbd>C</kbd> <kbd>N</kbd> <kbd>O</kbd> <kbd>S</kbd> <kbd>P</kbd> <kbd>F</kbd> <kbd>H</kbd>，<kbd>L</kbd>=Cl，<kbd>B</kbd>=Br，<kbd>I</kbd>；<kbd>+</kbd>/<kbd>-</kbd> 改电荷，<kbd>.</kbd> 自由基，<kbd>:</kbd> 孤对电子，<kbd>Enter</kbd> 输入标签（如 OMe、CO2Et、Boc）。</p>
 <p>鼠标停在键上按 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 改键级，<kbd>W</kbd> 楔形键，<kbd>H</kbd> 虚楔形键。</p><p>光标下没有对象时：<kbd>V</kbd> 选择，<kbd>B</kbd> 键，<kbd>R</kbd> 环，<kbd>E</kbd> 橡皮擦，<kbd>A</kbd> 箭头，<kbd>T</kbd> 文字。</p>
 <p><kbd>Ctrl+C</kbd> 复制图片，<kbd>Ctrl+V</kbd> 粘贴 SMILES 或 MOL，<kbd>Ctrl+Z</kbd> 撤销，<kbd>Ctrl+Y</kbd> 重做，<kbd>Ctrl+A</kbd> 全选，<kbd>Del</kbd> 删除。按住 <kbd>空格</kbd> 拖动或用鼠标中键拖动可平移画布，<kbd>Ctrl</kbd>+滚轮缩放，<kbd>Alt</kbd>+拖动移动单个原子。</p>`;
-function zhInit(){if(LANG!=='zh')return;document.title='OpenDraw 化学绘图';const k=document.querySelector('aside details');if(k)k.innerHTML=ZH_KEYS;zhNode(document.body);
+function zhInit(){if(LANG!=='zh')return;document.title='OpenDraw 化学绘图';const k=document.querySelector('#keysDet');if(k)k.innerHTML=ZH_KEYS;zhNode(document.body);
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')zhNode(m.target);else if(m.type==='attributes')zhNode(m.target);else m.addedNodes.forEach(zhNode)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']})}
 
-function applyLang(){if(typeof renderTpl==='function'&&document.getElementById('tplCat'))try{renderTpl()}catch(e){};document.documentElement.lang=LANG==='zh'?'zh-CN':'en';for(const el of document.querySelectorAll('[data-i]')){if(!el.dataset.en)el.dataset.en=el.textContent;el.textContent=T(el.dataset.i,el.dataset.en)}buildRail();hintUpdate();props()}
+function applyLang(){if(typeof renderTpl==='function'&&document.getElementById('tplMol'))try{renderTpl()}catch(e){};document.documentElement.lang=LANG==='zh'?'zh-CN':'en';for(const el of document.querySelectorAll('[data-i]')){if(!el.dataset.en)el.dataset.en=el.textContent;el.textContent=T(el.dataset.i,el.dataset.en)}buildRail();hintUpdate();props()}
 
 /* ========= document model ========= */
 let D={atoms:[],bonds:[],arrows:[],texts:[],shapes:[]}, uid=1, AM=new Map(), BM=new Map();
@@ -378,7 +395,7 @@ function overVal(a){if(a.lbl)return false;const v=VAL[a.el];if(!v)return false;c
 
 /* ========= undo ========= */
 let U=[],R=[];
-function snap(){U.push(JSON.stringify(D));if(U.length>300)U.shift();R=[]}
+function snap(){markDirty();U.push(JSON.stringify(D));if(U.length>300)U.shift();R=[]}
 function undo(){if(!U.length)return;R.push(JSON.stringify(D));D=JSON.parse(U.pop());applyStyle(D.style);reindex();sel.clear();draw()}
 function redo(){if(!R.length)return;U.push(JSON.stringify(D));D=JSON.parse(R.pop());applyStyle(D.style);reindex();sel.clear();draw()}
 
@@ -590,11 +607,13 @@ function hit(p){const tol=Math.max(BL*0.28,7/V.k);let best=null,bd=tol;
   for(const b of D.bonds){const A=gA(b.a),B=gA(b.b);const d=segDist(p,A,B);if(d<bd){bd=d;best={t:'b',id:b.id}}}if(best)return best;
   for(const r of D.arrows){let d;if(arrowCurved(r)){d=1e9;const pts=curvePts(r);for(let i=1;i<pts.length;i++)d=Math.min(d,segDist(p,pts[i-1],pts[i]))}else d=segDist(p,{x:r.x1,y:r.y1},{x:r.x2,y:r.y2});if(d<bd+3){bd=d;best={t:'r',id:r.id}}}if(best)return best;
   for(const t of D.texts){const B=textLayout(t).box;if(p.x>=B.x1-3&&p.x<=B.x2+3&&p.y>=B.y1-3&&p.y<=B.y2+3)return {t:'t',id:t.id}}
-  for(let i=D.shapes.length-1;i>=0;i--){const s=D.shapes[i],B=shapeBox(s);if(p.x>=B.x1&&p.x<=B.x2&&p.y>=B.y1&&p.y<=B.y2)return {t:'s',id:s.id}}
+  for(let i=D.shapes.length-1;i>=0;i--){const s=D.shapes[i],B=shapeBox(s);if(p.x>=B.x1&&p.x<=B.x2&&p.y>=B.y1&&p.y<=B.y2){
+      if(isFrame(s)){const e=Math.max(BL*0.22,7/V.k);if(Math.min(p.x-B.x1,B.x2-p.x,p.y-B.y1,B.y2-p.y)>e)continue}return {t:'s',id:s.id}}}
   return null}
+function isFrame(s){return !!(s&&(BOXK[s.kind]||s.kind==='ellipse'||/bracket$/.test(s.kind)))}
 function curvePts(r){const p={x:r.x1,y:r.y1},q={x:r.x2,y:r.y2},L=Math.hypot(q.x-p.x,q.y-p.y)||1,c=arrowCP(r);const o=[];for(let i=0;i<=12;i++){const t=i/12;o.push({x:(1-t)**2*p.x+2*(1-t)*t*c.x+t*t*q.x,y:(1-t)**2*p.y+2*(1-t)*t*c.y+t*t*q.y})}return o}
 function segDist(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;let t=((p.x-a.x)*dx+(p.y-a.y)*dy)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
-function fragmentOf(h){const base=fragmentOf0(h);const gids=new Set();for(const k of base){const o=objOf(k);if(o&&o.g)gids.add(o.g)}if(!gids.size)return base;
+function fragmentOf(h){const base=fragmentOf0(h);const gids=new Set();for(const k of base){const o=objOf(k);if(o&&o.g&&!groupHasFrame(o.g))gids.add(o.g)}if(!gids.size)return base;
   for(const [t,arr] of [['a',D.atoms],['b',D.bonds],['r',D.arrows],['t',D.texts],['s',D.shapes]])for(const o of arr)if(o.g&&gids.has(o.g)&&!base.has(t+o.id))for(const x of fragmentOf0({t,id:o.id}))base.add(x);return base}
 function objOf(k){const t=k[0],id=+k.slice(1);return t==='a'?gA(id):t==='b'?gB(id):t==='r'?D.arrows.find(x=>x.id===id):t==='t'?D.texts.find(x=>x.id===id):D.shapes.find(x=>x.id===id)}
 function fragmentOf0(h){const out=new Set();if(h.t==='r'||h.t==='t'||h.t==='s'){out.add(key(h));return out}
@@ -734,7 +753,7 @@ function molToDoc(M,pos,cx,cy){let x1=1e9,x2=-1e9,y1=1e9,y2=-1e9;for(const p of 
   const ox=cx-(x1+x2)/2,oy=cy-(y1+y2)/2;const ids=M.at.map((a,i)=>{const A=addAtom(pos[i].x+ox,pos[i].y+oy,a.el==='*'?'C':a.el);if(a.el==='*')A.lbl=a.lbl||'R';else if(a.lbl)A.lbl=a.lbl;if(a.chg)A.chg=a.chg;return A});
   for(const b of M.bd){const nb_=addBond(ids[b.a],ids[b.b],b.o==='ar'?1:b.o,b.s||0)}return ids}
 function freeSpot(w){const b=bbox();if(!b){const r=svg.getBoundingClientRect();return {x:(r.width/2-V.x)/V.k,y:(r.height/2-V.y)/V.k}}return {x:b.x2+BL*1.5+w/2,y:(b.y1+b.y2)/2}}
-function addSMILES(s,at){let M,pos;const mb=RD&&rdMolblockFromSMILES(s.trim().split(/\s+/)[0]);if(mb){const r=parseMOL(mb);M=r.M;pos=r.P}else{M=parseSMILES(s);if(!M)throw new Error('bad');kekulize(M);pos=layoutMol(M)}let x1=1e9,x2=-1e9;for(const p of pos){x1=Math.min(x1,p.x);x2=Math.max(x2,p.x)}
+function addSMILES(s,at){let M,pos;const T0=tplMol(s.trim().split(/\s+/)[0]);const mb=!T0&&RD&&rdMolblockFromSMILES(s.trim().split(/\s+/)[0]);if(T0){M=T0.M;pos=T0.P}else if(mb){const r=parseMOL(mb);M=r.M;pos=r.P}else{M=parseSMILES(s);if(!M)throw new Error('bad');kekulize(M);pos=layoutMol(M)}let x1=1e9,x2=-1e9;for(const p of pos){x1=Math.min(x1,p.x);x2=Math.max(x2,p.x)}
   const c=at||freeSpot(x2-x1);snap();const ids=molToDoc(M,pos,c.x,c.y);sel.clear();ids.forEach(a=>sel.add('a'+a.id));for(const b of D.bonds)if(sel.has('a'+b.a)&&sel.has('a'+b.b))sel.add('b'+b.id);return ids}
 
 /* ========= MOL / CDXML ========= */
@@ -776,21 +795,40 @@ function parseMOL(t){const L=t.split(/\r?\n/);const ci=L.findIndex(l=>/V2000/.te
   if(bd.some(b=>b.o==='ar')){at.forEach((a,i)=>{a.ar=bd.some(b=>b.o==='ar'&&(b.a===i||b.b===i))});kekulize({at,bd})}
   let ls=[];for(const b of bd)ls.push(Math.hypot(pos[b.a].x-pos[b.b].x,pos[b.a].y-pos[b.b].y));ls.sort((a,b)=>a-b);const med=ls.length?ls[ls.length>>1]:1.5;const allZero=pos.every(p=>!p.x&&!p.y);
   const M={at,bd};const P=allZero?layoutMol(M):pos.map(p=>({x:p.x*BL/(med||1.5),y:p.y*BL/(med||1.5)}));return {M,P}}
-function toCDXML(subset){const s=subset||targetSubset();const Z=1/PT;let id=1;const nid=new Map();const atoms=D.atoms.filter(a=>s.a.has(a.id));
-  let o=`<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE CDXML SYSTEM "http://www.cambridgesoft.com/xml/cdxml.dtd">\n<CDXML BondLength="14.4" LineWidth="0.6" BoldWidth="2" HashSpacing="2.5" MarginWidth="1.6" BondSpacing="18" ChainAngle="120" LabelFont="3" LabelSize="10" CaptionFont="3" CaptionSize="10"><fonttable><font id="3" charset="iso-8859-1" name="Arial"/></fonttable><page id="${id++}">`;
-  const pt=(x,y)=>`${f2(x*Z+200)} ${f2(y*Z+200)}`;
-  o+=`<fragment id="${id++}">`;const ELN=e=>ELEM.indexOf(e)+1;
-  for(const a of atoms){const i=id++;nid.set(a.id,i);o+=`<n id="${i}" p="${pt(a.x,a.y)}"${a.lbl?' NodeType="Nickname"':a.el!=='C'?` Element="${ELN(a.el)}"`:''}${a.chg?` Charge="${a.chg}"`:''}`;
-    if(a.lbl||a.el!=='C'||a.showC){const L=labelInfo(a);const txt=L?L.items.map(x=>x.t).join(''):a.el;o+=`><t p="${pt(a.x-FS*0.3,a.y+FS*0.36)}" LabelJustification="Left"><s font="3" size="10" face="96">${esc(a.lbl||txt)}</s></t></n>`}else o+='/>'}
-  for(const b of D.bonds){if(!nid.has(b.a)||!nid.has(b.b))continue;o+=`<b id="${id++}" B="${nid.get(b.a)}" E="${nid.get(b.b)}"${b.o>1?` Order="${b.o}"`:''}${b.o===1&&b.s?` Display="${{1:'WedgeBegin',2:'WedgedHashBegin',3:'Wavy',4:'Bold',5:'Dative'}[b.s]}"`:''}/>`}
-  o+='</fragment>';
-  for(const t of D.texts)if(s.t.has(t.id)){const sz=f2(10*(t.fs||1));const lines=String(t.t).split('\n');const runs=[];lines.forEach((l,li)=>{if(li)runs.push(['\n',0]);for(const g of capSegs(l,t.plain))runs.push([g[0],(g[1]==='sub'?32:g[1]==='sup'?64:0)|(t.b?1:0)|(t.i?2:0)])});
-    o+=`<t id="${id++}" p="${pt(t.x,t.y+FS*(t.fs||1)*0.8)}"${t.al==='c'?' Justification="Center"':t.al==='r'?' Justification="Right"':''}>`+runs.map(r=>`<s font="3" size="${sz}" face="${r[1]}">${esc(r[0])}</s>`).join('')+'</t>'}
+function toCDXML(subset){const s=subset||targetSubset();const Z=1/PT;const oNB=NB;buildNB();let id=1;const nid=new Map();const atoms=D.atoms.filter(a=>s.a.has(a.id));const fsz=f2(ST.fs||10);
+  // colours: index 0/1 are reserved, colortable entries start at 2 (2 = white background, 3 = black foreground)
+  const cols=['#ffffff','#000000'];const col=c=>{if(!c)return '';c=String(c).toLowerCase();if(!/^#[0-9a-f]{6}$/.test(c)||c==='#000000')return '';let k=cols.indexOf(c);if(k<0){cols.push(c);k=cols.length-1}return ` color="${k+2}"`};
+  const cjk=t=>/[^\u0000-\u00ff\u2018-\u201e\u2020-\u2022\u2026\u2030\u20ac\u2122]/.test(t);
+  const run=(t,face,c)=>`<s font="${cjk(t)?4:3}" size="${fsz}" face="${face}"${c||''}>${esc(t)}</s>`;
+  const pt=(x,y)=>`${f2(x*Z+200)} ${f2(y*Z+200)}`;const ELN=e=>ELEM.indexOf(e)+1;let body='';
+  // one fragment per connected structure
+  const bondsIn=D.bonds.filter(b=>s.a.has(b.a)&&s.a.has(b.b));const adj=new Map(atoms.map(a=>[a.id,[]]));for(const b of bondsIn){adj.get(b.a).push(b.b);adj.get(b.b).push(b.a)}
+  const seen=new Set();const comps=[];for(const a of atoms){if(seen.has(a.id))continue;const ids=new Set([a.id]);seen.add(a.id);const st=[a.id];while(st.length){const x=st.pop();for(const y of adj.get(x)||[])if(!seen.has(y)){seen.add(y);ids.add(y);st.push(y)}}comps.push(ids)}
+  for(const ids of comps){body+=`<fragment id="${id++}">`;
+    for(const a of atoms){if(!ids.has(a.id))continue;const i=id++;nid.set(a.id,i);
+      body+=`<n id="${i}" p="${pt(a.x,a.y)}"${a.lbl?' NodeType="Nickname"':a.el!=='C'?` Element="${ELN(a.el)}"`:''}${a.chg?` Charge="${a.chg}"`:''}${a.rad?' Radical="Doublet"':''}${a.iso?` Isotope="${a.iso}"`:''}${!a.lbl&&a.el!=='C'?` NumHydrogens="${hCount(a)}"`:''}${col(a.c)}`;
+      if(a.lbl||a.el!=='C'||a.showC){const L=labelInfo(a);const txt=L?L.items.map(x=>x.t).join(''):a.el;body+=`><t p="${pt(a.x-FS*0.3,a.y+FS*0.36)}" LabelJustification="Left">${run(a.lbl||txt,96,col(a.c))}</t></n>`}else body+='/>'}
+    for(const b of bondsIn){if(!ids.has(b.a))continue;const ord=b.s===5?'dative':b.s===8?'hydrogen':b.o===4?'1.5':b.o>1?String(b.o):'';
+      const disp=b.o===1||b.o===4?{1:'WedgeBegin',2:'WedgedHashBegin',3:'Wavy',4:'Bold',6:'Dash',7:'HollowWedgeBegin',10:'Hash'}[b.s]:'';
+      body+=`<b id="${id++}" B="${nid.get(b.a)}" E="${nid.get(b.b)}"${ord?` Order="${ord}"`:''}${disp?` Display="${disp}"`:''}${col(b.c)}/>`}
+    body+='</fragment>'}
+  for(const t of D.texts)if(s.t.has(t.id)){const sz=f2(fsz*(t.fs||1));const lines=String(t.t).split('\n');const runs=[];lines.forEach((l,li)=>{if(li)runs.push(['\n',0]);for(const g of capSegs(l,t.plain))runs.push([g[0],(g[1]==='sub'?32:g[1]==='sup'?64:0)|(t.b?1:0)|(t.i?2:0)|(t.u?4:0)])});
+    body+=`<t id="${id++}" p="${pt(t.x,t.y+FS*(t.fs||1)*0.8)}"${t.al==='c'?' Justification="Center"':t.al==='r'?' Justification="Right"':''}>`+runs.map(r=>`<s font="${cjk(r[0])?4:3}" size="${sz}" face="${r[1]}"${col(t.c)}>${esc(r[0])}</s>`).join('')+'</t>'}
   for(const r of D.arrows)if(s.r.has(r.id)){const k=r.k;let at=k==='line'?'':k==='eq'?'ArrowheadHead="HalfLeft" ArrowheadTail="HalfLeft" ArrowheadType="Solid" ArrowShaftSpacing="4"':k==='res'?'ArrowheadHead="Full" ArrowheadTail="Full" ArrowheadType="Solid"':k==='retro'?'ArrowheadHead="Full" ArrowheadType="Hollow" ArrowShaftSpacing="4"':k==='fish'?'ArrowheadHead="HalfLeft" ArrowheadType="Solid"':'ArrowheadHead="Full" ArrowheadType="Solid"';
     if(k==='noreact')at+=' NoGo="Cross"';if(k==='dash')at+=' LineType="Dashed"';
     if((k==='curve'||k==='fish')){const bnd=r.bend??0.4,L=Math.hypot(r.x2-r.x1,r.y2-r.y1)||1,th=4*Math.atan(Math.abs(bnd)),R=L/(2*Math.sin(th/2)),n={x:-(r.y2-r.y1)/L,y:(r.x2-r.x1)/L},sg=bnd>=0?1:-1,mx=(r.x1+r.x2)/2+n.x*sg*R*Math.cos(th/2),my=(r.y1+r.y2)/2+n.y*sg*R*Math.cos(th/2);at+=` AngularSize="${f2(th*180/Math.PI)}" Center3D="${pt(mx,my)} 0"`}
-    o+=`<arrow id="${id++}" ${at} Head3D="${pt(r.x2,r.y2)} 0" Tail3D="${pt(r.x1,r.y1)} 0"/>`}
-  return o+'</page></CDXML>'}
+    body+=`<arrow id="${id++}" ${at} Head3D="${pt(r.x2,r.y2)} 0" Tail3D="${pt(r.x1,r.y1)} 0"${col(r.c)}/>`}
+  // boxes, circles, ovals and brackets have a CDXML equivalent; equipment drawings, pictures and tables are kept only in .od
+  for(const sh of D.shapes)if(s.s.has(sh.id)){const bb=`${pt(sh.x,sh.y)} ${pt(sh.x+sh.w,sh.y+sh.h)}`;const bx=BOXK[sh.kind];
+    if(bx){const ty=[bx.r?'RoundEdge':'',bx.sh?'Shadow':'',sh.dash?'Dashed':''].filter(Boolean).join(' ');body+=`<graphic id="${id++}" BoundingBox="${bb}" GraphicType="Rectangle"${ty?` RectangleType="${ty}"`:''}${col(sh.c)}/>`}
+    else if(sh.kind==='circle'||sh.kind==='ellipse'){const cx=sh.x+sh.w/2,cy=sh.y+sh.h/2;const hor=sh.w>=sh.h;
+      body+=`<graphic id="${id++}" BoundingBox="${bb}" GraphicType="Oval"${sh.kind==='circle'?' OvalType="Circle"':''} Center3D="${pt(cx,cy)} 0" MajorAxisEnd3D="${hor?pt(sh.x+sh.w,cy):pt(cx,sh.y)} 0" MinorAxisEnd3D="${hor?pt(cx,sh.y):pt(sh.x+sh.w,cy)} 0"${col(sh.c)}/>`}
+    else if(/^[rsc]bracket$/.test(sh.kind)||sh.kind==='bracket'){const bt={rbracket:'RoundPair',cbracket:'CurlyPair'}[sh.kind]||'SquarePair';body+=`<graphic id="${id++}" BoundingBox="${bb}" GraphicType="Bracket" BracketType="${bt}"${col(sh.c)}/>`}}
+  const hex=c=>[1,3,5].map(i=>f2(parseInt(c.substr(i,2),16)/255));
+  const ct='<colortable>'+cols.map(c=>{const [r,g,b]=hex(c);return `<color r="${r}" g="${g}" b="${b}"/>`}).join('')+'</colortable>';
+  const fn=(ST.font||'Arial').replace(/"/g,'');NB=oNB;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE CDXML SYSTEM "http://www.cambridgesoft.com/xml/cdxml.dtd">\n<CDXML CreationProgram="OpenDraw" BondLength="${f2(ST.bl)}" LineWidth="${f2(ST.lw)}" BoldWidth="${f2(ST.bold)}" HashSpacing="${f2(ST.hash)}" MarginWidth="${f2(ST.margin)}" BondSpacing="${f2(ST.sp)}" ChainAngle="120" LabelFont="3" LabelSize="${fsz}" LabelFace="96" CaptionFont="3" CaptionSize="${fsz}">`+
+    ct+`<fonttable><font id="3" charset="iso-8859-1" name="${esc(fn)}"/><font id="4" charset="gb2312" name="SimSun"/></fonttable><page id="${id++}">`+body+'</page></CDXML>'}
 function parseCDXML(t){const x=new DOMParser().parseFromString(t,'text/xml');const nodes=[...x.querySelectorAll('fragment > n')];if(!nodes.length)return null;const map=new Map();const at=[],pos=[];
   nodes.forEach((n,i)=>{map.set(n.getAttribute('id'),i);const p=(n.getAttribute('p')||'0 0').split(' ').map(Number);pos.push({x:p[0]*PT,y:p[1]*PT});const e=+(n.getAttribute('Element')||6);const a={el:ELEM[e-1]||'C',chg:+(n.getAttribute('Charge')||0)};
     const lt=n.querySelector('t');if(n.getAttribute('NodeType')==='Nickname'||n.getAttribute('NodeType')==='Fragment'){a.el='*';a.lbl=lt?lt.textContent.trim():'R'}at.push(a)});
@@ -817,7 +855,7 @@ function cdxToCDXML(buf){const u=new Uint8Array(buf),dv=new DataView(buf instanc
   let i=22;const fonts={};let legacy=false;if(!(u[i]===0&&u[i+1]===0x80)){legacy=true;i+=1}else i+=2;i+=4;if(legacy)i+=23;
   const f=v=>+(v/65536).toFixed(2);const out=[];
   function str(b,utf8){if(utf8)return {runs:[],text:new TextDecoder('utf-8').decode(b)};let n=b[0]|b[1]<<8,o=2;if(n*10+2>b.length||(n&&fonts&&Object.keys(fonts).length&&!fonts[b[4]|b[5]<<8])){n=0;o=0}const runs=[];for(let k=0;k<n;k++){runs.push({start:b[o]|b[o+1]<<8,font:b[o+2]|b[o+3]<<8,face:b[o+4]|b[o+5]<<8,size:(b[o+6]|b[o+7]<<8)/20,color:b[o+8]|b[o+9]<<8});o+=10}
-    const cs=runs.length&&fonts[runs[0].font]?fonts[runs[0].font].cs:1252;return {runs,text:cdxDecode(b.slice(o),cs)}}
+    const cs=runs.length&&fonts[runs[0].font]?fonts[runs[0].font].cs:1252;const tb=b.slice(o);runs.forEach((r,k)=>{const e=k+1<runs.length?runs[k+1].start:tb.length;r.t=cdxDecode(tb.slice(r.start,e),fonts[r.font]?fonts[r.font].cs:cs)});return {runs,text:cdxDecode(tb,cs)}}
   function props(){const at={};let text=null;while(i<u.length){const tag=dv.getUint16(i,true);if(tag===0||tag&0x8000)return {at,text};i+=2;let len=dv.getUint16(i,true);i+=2;if(len===0xFFFF){len=dv.getUint32(i,true);i+=4}
       const b=u.subarray(i,i+len),p=CDX_PROP[tag],o=i;i+=len;if(!p)continue;const [nm,ty]=p;const r16=()=>dv.getInt16(o,true);
       try{switch(ty){case 'pt2':at[nm]=`${f(dv.getInt32(o+4,true))} ${f(dv.getInt32(o,true))}`;break;
@@ -834,10 +872,65 @@ function cdxToCDXML(buf){const u=new Uint8Array(buf),dv=new DataView(buf instanc
     return {at,text}}
   function obj(depth){const tag=dv.getUint16(i,true);i+=2;const id=dv.getUint32(i,true);i+=4;const name=CDX_OBJ[tag]||'unknown';const {at,text}=props();
     let s=`<${name} id="${id}"`;for(const k in at)s+=` ${k}="${xmlEsc(at[k])}"`;s+='>';
-    if(text){if(text.utf8||!text.runs.length)s+=`<s>${xmlEsc(text.text)}</s>`;else{const prev=out;text.runs.forEach((r,k)=>{const e=k+1<text.runs.length?text.runs[k+1].start:text.text.length;s+=`<s font="${r.font}" size="${r.size}" face="${r.face}">${xmlEsc(text.text.slice(r.start,e))}</s>`})}}
+    if(text){if(text.utf8||!text.runs.length)s+=`<s>${xmlEsc(text.text)}</s>`;else{const prev=out;text.runs.forEach((r,k)=>{s+=`<s font="${r.font}" size="${r.size}" face="${r.face}">${xmlEsc(r.t)}</s>`})}}
     while(i<u.length){const t=dv.getUint16(i,true);if(t===0){i+=2;break}if(t&0x8000)s+=obj(depth+1);else{i+=2;break}}
     return s+`</${name}>`}
   i-=6;const body=obj(0);return '<?xml version="1.0" encoding="UTF-8"?>'+body}
+/* ========= CDX writer: CDXML text -> binary .cdx (same tag tables as the reader, reversed) ========= */
+const CDX_WOBJ=Object.fromEntries(Object.entries(CDX_OBJ).map(([t,n])=>[n,+t]));
+const CDX_WPROP=Object.assign(Object.fromEntries(Object.entries(CDX_PROP).filter(([t,p])=>p[1]!=='str'&&p[1]!=='str8'&&p[1]!=='ft').map(([t,p])=>[p[0],[+t,p[1]]])),{
+  BondLength:[0x0805,'coord'],BoldWidth:[0x0806,'coord'],LineWidth:[0x0807,'coord'],MarginWidth:[0x0808,'coord'],HashSpacing:[0x0809,'coord'],
+  LabelFont:[0x081A,'u16'],CaptionFont:[0x081B,'u16'],LabelSize:[0x081C,'size20'],CaptionSize:[0x081D,'size20'],LabelFace:[0x081E,'u16'],CaptionFace:[0x081F,'u16'],
+  color:[0x0301,'u16'],Radical:[0x0422,'en8'],Justification:[0x0701,'en8'],NoGo:[0x0A3B,'en8']});
+const CDX_BITS={RectangleType:{Plain:0,RoundEdge:1,Shadow:2,Shaded:4,Filled:8,Dashed:16,Bold:32},OvalType:{Circle:1,Shaded:2,Filled:4,Dashed:8,Bold:16,Shadowed:32},LineType:{Solid:0,Dashed:1,Bold:2,Wavy:4}};
+const CDX_CSN={'iso-8859-1':1252,'windows-1252':1252,'x-mac-roman':10000,'gb2312':936,'gbk':936,'x-gbk':936,'big5':950,'shift_jis':932,'ks_c_5601-1987':949,'utf-8':65001};
+let GBK_ENC=null;
+function gbkEncoder(){if(GBK_ENC)return GBK_ENC;GBK_ENC=new Map();let d;try{d=new TextDecoder('gbk')}catch(e){return GBK_ENC}const pair=new Uint8Array(2);
+  for(let b1=0x81;b1<=0xFE;b1++)for(let b2=0x40;b2<=0xFE;b2++){if(b2===0x7F)continue;pair[0]=b1;pair[1]=b2;const c=d.decode(pair);if(c.length===1&&c!=='\uFFFD'&&!GBK_ENC.has(c))GBK_ENC.set(c,[b1,b2])}return GBK_ENC}
+const W1252={0x20AC:0x80,0x201A:0x82,0x0192:0x83,0x201E:0x84,0x2026:0x85,0x2020:0x86,0x2021:0x87,0x02C6:0x88,0x2030:0x89,0x0160:0x8A,0x2039:0x8B,0x0152:0x8C,0x017D:0x8E,0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x02DC:0x98,0x2122:0x99,0x0161:0x9A,0x203A:0x9B,0x0153:0x9C,0x017E:0x9E,0x0178:0x9F,0x2212:0x2D};
+function cdxEncodeText(t,cs){t=t.replace(/\r?\n/g,'\r');const out=[];
+  if(cs===65001)return [...new TextEncoder().encode(t)];
+  const gbk=cs===936?gbkEncoder():null;
+  for(const ch of t){const c=ch.codePointAt(0);if(c<0x80){out.push(c);continue}
+    if(gbk){const p=gbk.get(ch);if(p){out.push(p[0],p[1]);continue}if(c===0x2212){out.push(0x2D);continue}out.push(0x3F);continue}
+    if(W1252[c]!=null){out.push(W1252[c]);continue}if(c>=0xA0&&c<=0xFF){out.push(c);continue}out.push(0x3F)}return out}
+function cdxmlToCDX(xml){const x=new DOMParser().parseFromString(xml,'text/xml');const root=x.documentElement;if(!root||root.nodeName!=='CDXML')throw new Error('not CDXML');
+  const B=[];const u8=v=>B.push(v&255),u16=v=>{B.push(v&255,(v>>8)&255)},i32=v=>{v=Math.round(v)|0;B.push(v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255)};
+  const C=v=>Math.round(v*65536);const fonts={};
+  for(const f of root.getElementsByTagName('font'))fonts[f.getAttribute('id')]=CDX_CSN[(f.getAttribute('charset')||'').toLowerCase()]||1252;
+  let nextId=1;for(const e of root.getElementsByTagName('*')){const v=+e.getAttribute('id');if(v>=nextId)nextId=v+1}
+  const prop=(tag,bytes)=>{u16(tag);if(bytes.length>=0xFFFF){u16(0xFFFF);i32(bytes.length)}else u16(bytes.length);for(const b of bytes)B.push(b)};
+  const enc=(fn)=>{const s=B.length;fn();return B.splice(s)};
+  const P=s=>(s||'').trim().split(/\s+/).map(Number);
+  function attr(name,val){const w=CDX_WPROP[name];if(!w)return;const [tag,ty]=w;let bytes;
+    try{switch(ty){
+      case 'pt2':{const p=P(val);if(p.length<2)return;bytes=enc(()=>{i32(C(p[1]));i32(C(p[0]))});break}
+      case 'pt3':{const p=P(val);if(p.length<2)return;bytes=enc(()=>{i32(C(p[0]));i32(C(p[1]));i32(C(p[2]||0))});break}
+      case 'rect':{const p=P(val);if(p.length<4)return;bytes=enc(()=>{i32(C(p[1]));i32(C(p[0]));i32(C(p[3]));i32(C(p[2]))});break}
+      case 'coord':bytes=enc(()=>i32(C(+val)));break;
+      case 'size20':bytes=enc(()=>u16(Math.round(+val*20)));break;
+      case 'i8':bytes=[(+val)&255];break;
+      case 'i16':case 'u16':{let v=+val;if(isNaN(v)&&CDX_BITS[name])v=String(val).split(/\s+/).reduce((m,k)=>m|(CDX_BITS[name][k]||0),0);if(isNaN(v))return;bytes=enc(()=>u16(v&0xFFFF));break}
+      case 'u32':bytes=enc(()=>i32(+val));break;
+      case 'en':case 'en8':{const e=CDX_EN[name];let v=+val;if(isNaN(v)&&e){if(Array.isArray(e))v=e.indexOf(val);else{const k=Object.keys(e).find(k=>e[k]===val);v=k==null?-1:+k}}if(isNaN(v)||v<0&&name!=='Justification')return;bytes=ty==='en8'?[v&255]:enc(()=>u16(v&0xFFFF));break}
+      case 'ang':bytes=enc(()=>u16(Math.round(+val*10)&0xFFFF));break;
+      case 'arr':{const N={HalfHead:1,FullHead:2,Resonance:4,Equilibrium:8,Hollow:16,RetroSynthetic:32,NoGo:64,Dipole:128};bytes=enc(()=>u16(String(val).split(/\s+/).reduce((m,k)=>m|(N[k]||0),0)));break}
+      case 'ord':{const N=['1','2','3','4','5','6','0.5','1.5','2.5','3.5','4.5','5.5','dative','ionic','hydrogen','threecenter'];const v=val==='any'?0xFFFF:String(val).split(/\s+/).reduce((m,k)=>{const i=N.indexOf(k);return i<0?m:m|(1<<i)},0)||1;bytes=enc(()=>u16(v));break}
+      default:return}}catch(e){return}
+    prop(tag,bytes)}
+  function fonttable(ft){const fs=[...ft.getElementsByTagName('font')];prop(0x0100,enc(()=>{u16(1);u16(fs.length);for(const f of fs){const nm=[...(f.getAttribute('name')||'Arial')].map(c=>c.charCodeAt(0)<256?c.charCodeAt(0):0x3F);u16(+f.getAttribute('id'));u16(CDX_CSN[(f.getAttribute('charset')||'').toLowerCase()]||1252);u16(nm.length);for(const b of nm)u8(b)}}))}
+  function colortable(ct){const cs=[...ct.getElementsByTagName('color')];prop(0x0300,enc(()=>{u16(cs.length);for(const c of cs)for(const k of ['r','g','b'])u16(Math.round(Math.max(0,Math.min(1,+c.getAttribute(k)||0))*65535))}))}
+  function text(ss){const runs=[],bytes=[];for(const s of ss){const font=+(s.getAttribute('font')||3);const tb=cdxEncodeText(s.textContent,fonts[font]||1252);if(!tb.length)continue;
+      runs.push([bytes.length,font,+(s.getAttribute('face')||0),Math.round(+(s.getAttribute('size')||10)*20),+(s.getAttribute('color')||3)]);for(const b of tb)bytes.push(b)}
+    prop(0x0700,enc(()=>{u16(runs.length);for(const r of runs)for(const v of r)u16(v);for(const b of bytes)u8(b)}))}
+  function obj(e){const tag=CDX_WOBJ[e.nodeName];if(tag==null)return;u16(tag);i32(+e.getAttribute('id')||nextId++);
+    for(const a of e.attributes)if(a.name!=='id')attr(a.name,a.value);
+    const kids=[...e.children];const ss=kids.filter(k=>k.nodeName==='s');if(ss.length)text(ss);
+    for(const k of kids){if(k.nodeName==='fonttable')fonttable(k);else if(k.nodeName==='colortable')colortable(k)}
+    for(const k of kids)if(CDX_WOBJ[k.nodeName]!=null&&k.nodeName!=='CDXML')obj(k);
+    u16(0)}
+  for(const c of 'VjCD0100')B.push(c.charCodeAt(0));B.push(4,3,2,1);for(let k=0;k<10;k++)B.push(0);
+  obj(root);u16(0);return new Uint8Array(B)}
 function cdxmlImport(t){const x=new DOMParser().parseFromString(t,'text/xml');const root=x.documentElement;if(!root||root.nodeName!=='CDXML')return null;
   const P=s=>(s||'').trim().split(/\s+/).map(Number);const inside=(e,names)=>{for(let p=e.parentElement;p;p=p.parentElement)if(names.includes(p.nodeName))return true;return false};
   const N=[],B=[],T=[],R=[],S=[],SB=[];const nmap=new Map();
@@ -907,7 +1000,7 @@ function checkStructure(s,rd){const w=[];buildNB();for(const a of D.atoms){if(s&
 let analysisText='';
 function props(){try{updTbar()}catch(e){}const sub=selSubset();const s=sub&&[...sub.a].length?sub:null;$('#scope').textContent=s?T('selection','Selection'):T('whole','Whole drawing');
   const {c,unk,chg}=composition(s);const H=hill(c);
-  if(!H.length){$('#formula').textContent='—';$('#kv').innerHTML='';$('#smi').value='';$('#chk').innerHTML='';$('#iso').innerHTML='';lastSMI='';analysisText='';$('#oname').textContent='';return}
+  if(!H.length){$('#formula').textContent='—';$('#kv').innerHTML='';$('#smi').value='';$('#chk').innerHTML='';$('#iso').innerHTML='';lastSMI='';analysisText='';$('#oname').textContent='';if(window.CIWIN&&typeof ciRender==='function')try{ciRender()}catch(e){}return}
   const fstr=H.map(([e,n])=>e+(n>1?n:'')).join('')+(chg?chgStr(chg):'');
   $('#formula').innerHTML=H.map(([e,n])=>esc(e)+(n>1?`<sub>${n}</sub>`:'')).join('')+(chg?`<sup>${chgStr(chg)}</sup>`:'');
   let mw=0,ex=0,missing=false;for(const [e,n] of H){if(MW[e]==null)missing=true;mw+=(MW[e]||0)*n;ex+=(EX[e]??MW[e]??0)*n}ex-=chg*0.000548579909;
@@ -920,6 +1013,7 @@ function props(){try{updTbar()}catch(e){}const sub=selSubset();const s=sub&&[...
   const iso=isoPattern(H);$('#iso').innerHTML=iso?iso.map(p=>`<div class="isor"><span>${p.m.toFixed(4)}</span><i style="width:${p.r.toFixed(1)}%"></i><b>${p.r.toFixed(1)}</b></div>`).join(''):'';
   analysisText=`${LANG==='zh'?'分子式':'Chemical Formula'}: ${fstr}\n${LANG==='zh'?'精确质量':'Exact Mass'}: ${ex.toFixed(4)}\n${LANG==='zh'?'分子量':'Molecular Weight'}: ${mw.toFixed(2)}\nm/z: ${iso?iso.slice(0,4).map(p=>`${p.m.toFixed(4)} (${p.r.toFixed(1)}%)`).join(', '):''}\n${LANG==='zh'?'元素分析':'Elemental Analysis'}: ${H.map(([e,n])=>`${e}, ${(100*(MW[e]||0)*n/mw).toFixed(2)}`).join('; ')}`;
   const w=checkStructure(s,rd);$('#chk').innerHTML=w.length?w.map(x=>`<div class="warn">⚠ ${esc(x)}</div>`).join(''):`<div style="color:var(--mute)">${LANG==='zh'?'未发现结构问题':'No structure problems found'}</div>`;
+  if(window.CIWIN&&typeof ciRender==='function')try{ciRender()}catch(e){console.error(e)}
   const smi=rd?rd.smiles:toSMILES(s);if(document.activeElement!==$('#smi'))$('#smi').value=smi;if(smi!==lastSMI){lastSMI=smi;$('#name').textContent='';updateOfflineName(s)}}
 /* ========= OpenDraw offline IUPAC namer =========
    Rule-based substitutive nomenclature (IUPAC 2013 style, OpenDraw-like spellings).
@@ -1197,7 +1291,7 @@ indH=I.map(lv);addH=AH.map(lv);hydro=HY.map(lv);P.base=T.name;P.indHl=I.map(x=>L
     let pre='';for(const p of parts)pre+=(pre&&/^[\dN]/.test(p)?'-':'')+p;
     let hyd='';if(P.hydroL&&P.hydroL.length)hyd=P.hydroL.join(',')+'-'+MUL[P.hydroL.length]+'hydro';
     let ind='';if(P.indHl&&P.indHl.length&&!(retained&&!addHs))ind=P.indHl.map(l=>l+'H').join(',')+'-';
-    let s=pre;if(hyd)s+=(s&&/^\d/.test(hyd)?'-':'')+hyd;if(ind)s+=(s?'-':'')+ind;s+=parent;
+    let s=pre;if(hyd)s+=(s&&/^\d/.test(hyd)?'-':'')+hyd;if(ind)s+=(s?'-':'')+ind;s+=(s&&/[A-Za-z)\]]$/.test(s)&&/^\d/.test(parent)?'-':'')+parent; // a locant after a prefix needs a hyphen: 2-chloro-1,3-thiazole
     if(d.sd.length){const st=d.sd.length===1?d.sd[0][1].replace(/^[\dA-Za-z]+?(?=[RSEZ]$)/,''):d.sd.map(x=>x[1]).join(',');s=`(${st})-`+s}
     return s}
   /* ---------- candidates ---------- */
@@ -1346,15 +1440,19 @@ function updateOfflineName(s){const el=$('#oname');if(typeof iupacName!=='functi
 let saveT=0;
 const probe=document.createElement('i');probe.style.cssText='color:var(--draw);display:none';document.body.appendChild(probe);
 const inkColor=()=>getComputedStyle(probe).color||'#000';
-function draw(){reindex();drawPage();const ink=inkColor();const r=renderStr(ink);DG.innerHTML=r.svg;drawHL();props();clearTimeout(saveT);saveT=setTimeout(()=>{if(window.__zmOle)return;try{localStorage.setItem('zmdraw.doc',JSON.stringify(D))}catch(e){}},300);$('#sample').textContent=''}
-function drawHL(){let o='';const pru='#0b4f8a';const sw=BL*0.32;
+function draw(){reindex();drawPage();const ink=inkColor();const r=renderStr(ink);DG.innerHTML=r.svg;drawHL();props();clearTimeout(saveT);saveT=setTimeout(recSave,300);$('#sample').textContent=''}
+let SELHOT=false;
+const ROTCUR=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="#fff" stroke-width="4"/><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="#000" stroke-width="1.6"/><path d="M14 4.5 L19.5 5 L18.5 10.5 Z" fill="#000" stroke="#fff" stroke-width="0.8"/></svg>')}") 12 12, crosshair`;
+// the press point is inside the dashed box around a selection of two or more objects (same test as the press that starts a move)
+function inSelBox(p){if(!sel.size||!selHandles())return false;const b=bbox(subsetOf(sel)),m=6/V.k;return !!b&&p.x>=b.x1-m&&p.x<=b.x2+m&&p.y>=b.y1-m&&p.y<=b.y2+m}
+function drawHL(){let o='';const pru='#0b4f8a';const sw=BL*0.32;if(!sel.size)SELHOT=false;
   const mark=(k,col,op)=>{const t=k[0],id=+k.slice(1);if(t==='a'){const a=gA(id);if(a)o+=`<circle cx="${a.x}" cy="${a.y}" r="${BL*0.24}" fill="${col}" opacity="${op}"/>`}else if(t==='b'){const b=gB(id);if(b){const A=gA(b.a),B=gA(b.b);o+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"/>`}}
     else if(t==='r'){const r=D.arrows.find(x=>x.id===id);if(r){if(r.k==='curve'||r.k==='fish')o+=`<polyline points="${curvePts(r).map(P2).join(' ')}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${op}" stroke-linecap="round"/>`;else o+=`<line x1="${r.x1}" y1="${r.y1}" x2="${r.x2}" y2="${r.y2}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"/>`}}
-    else if(t==='t'||t==='s'){const ob=(t==='t'?D.texts:D.shapes).find(x=>x.id===id);if(ob){const B=t==='t'?textLayout(ob).box:shapeBox(ob);o+=`<rect x="${B.x1-3}" y="${B.y1-3}" width="${B.x2-B.x1+6}" height="${B.y2-B.y1+6}" fill="${col}" opacity="${op*0.6}" rx="3"/>`}}};
-  for(const k of sel)mark(k,pru,0.12);if(hover)mark(key(hover),pru,0.35);
+    else if(t==='t'||t==='s'){const ob=(t==='t'?D.texts:D.shapes).find(x=>x.id===id);if(ob){const B=t==='t'?textLayout(ob).box:shapeBox(ob);o+=`<rect x="${B.x1-3}" y="${B.y1-3}" width="${B.x2-B.x1+6}" height="${B.y2-B.y1+6}" fill="${col}" opacity="${Math.min(0.4,op*1.4)}" rx="3"/>`}}};
+  for(const k of sel)mark(k,pru,SELHOT?0.26:0.12);if(hover&&!(SELHOT&&sel.has(key(hover))))mark(key(hover),pru,0.35);
   // valence warnings
   buildNB();for(const a of D.atoms)if(WARN&&overVal(a))o+=`<circle cx="${a.x}" cy="${a.y}" r="${BL*0.33}" fill="none" stroke="#c1121f" stroke-width="1.2" stroke-dasharray="2 2"/>`;NB=null;
-  const Hd=selHandles();if(Hd){const b=Hd.b,m=4/V.k,hs=4/V.k;o+=`<rect x="${b.x1-m}" y="${b.y1-m}" width="${b.x2-b.x1+2*m}" height="${b.y2-b.y1+2*m}" fill="none" stroke="${pru}" stroke-width="${1/V.k}" stroke-dasharray="${3/V.k} ${3/V.k}"/>`;for(const c of Hd.c)o+=`<rect x="${c.x-hs}" y="${c.y-hs}" width="${2*hs}" height="${2*hs}" fill="#fff" stroke="${pru}" stroke-width="${1/V.k}"/>`;o+=`<line x1="${Hd.r.x}" y1="${Hd.r.y}" x2="${Hd.r.x}" y2="${b.y1-m}" stroke="${pru}" stroke-width="${1/V.k}"/><circle cx="${Hd.r.x}" cy="${Hd.r.y}" r="${hs*1.2}" fill="#fff" stroke="${pru}" stroke-width="${1/V.k}"/>`}
+  const Hd=selHandles();if(Hd){const b=Hd.b,m=4/V.k,hs=4/V.k;o+=`<rect x="${b.x1-m}" y="${b.y1-m}" width="${b.x2-b.x1+2*m}" height="${b.y2-b.y1+2*m}" fill="none" stroke="${pru}" stroke-width="${(SELHOT?1.6:1)/V.k}"${SELHOT?'':` stroke-dasharray="${3/V.k} ${3/V.k}"`}/>`;for(const c of Hd.c)o+=`<rect x="${c.x-hs}" y="${c.y-hs}" width="${2*hs}" height="${2*hs}" fill="#fff" stroke="${pru}" stroke-width="${1/V.k}"/>`;o+=`<line x1="${Hd.r.x}" y1="${Hd.r.y}" x2="${Hd.r.x}" y2="${b.y1-m}" stroke="${pru}" stroke-width="${1/V.k}"/><circle cx="${Hd.r.x}" cy="${Hd.r.y}" r="${hs*1.2}" fill="#fff" stroke="${pru}" stroke-width="${1/V.k}"/>`}
   HL.innerHTML=o+(typeof arrowHandlesSVG==='function'?arrowHandlesSVG()+rotCSVG():'')}
 
 /* ========= tools ========= */
@@ -1386,7 +1484,7 @@ const RAIL=()=>[
  ['h',T('rings','Rings')],...[3,4,5,6,7,8].map(n=>['ring',String(n),ringIcon(n),`Cyclo${['propane','butane','pentane','hexane','heptane','octane'][n-3]} (Ctrl+click: delocalized)`]),['ring','6a',ringIcon(6,1),'Benzene (J)'],['ring','5a',ringIcon(5,1),'Cyclopentadiene (Shift+J)'],['ring','chair',IC.chair,'Cyclohexane chair 1'],['ring','chair2',IC.chair2,'Cyclohexane chair 2'],
  ['h',T('atoms','Atoms')],...['C','H','N','O','S','P','F','Cl','Br','I'].map(e=>['el',e,null,`Element ${e}`]),['el','…',null,'Type any label or nickname: OMe, CO2Et, Boc, Na…'],['ptable','',null,'Periodic table'],
  ['h',T('symbols','Symbols')],['chg','+',IC.plus,'Positive charge (Shift+E)'],['chg','-',IC.minus,'Negative charge'],['chg','.',IC.rad,'Radical'],['chg',':',IC.lp,'Lone pair'],['chg','ap',IC.ap,'Attachment point'],['chg','num',IC.num,'Atom number'],['chg','dplus',null,'δ+ (click empty space)'],['chg','dminus',null,'δ− (click empty space)'],
- ['h',T('arrows','Arrows')],['arrow','r',IC.ar,'Reaction arrow (E)'],['arrow','eq',IC.eq,'Equilibrium'],['arrow','retro',IC.retro,'Retrosynthesis'],['arrow','res',IC.res,'Resonance'],['arrow','curve',IC.curve,'Curved arrow (electron pair)'],['arrow','fish',IC.fish,'Fishhook (one electron)'],['arrow','dash',IC.dash,'Dashed arrow'],['arrow','noreact',IC.noreact,'No reaction'],['shape','blockarrow',IC.block,'Hollow block arrow'],
+ ['h',T('arrows','Arrows')],['arrow','r',IC.ar,'Reaction arrow (E)'],['arrow','dash',IC.dash,'Dashed arrow'],['arrow','eq',IC.eq,'Equilibrium'],['arrow','retro',IC.retro,'Retrosynthesis'],['arrow','res',IC.res,'Resonance'],['arrow','curve',IC.curve,'Curved arrow (electron pair)'],['arrow','fish',IC.fish,'Fishhook (one electron)'],['arrow','noreact',IC.noreact,'No reaction'],['shape','blockarrow',IC.block,'Hollow block arrow'],
  ['h',T('other','Drawing')],['text','',IC.text,'Text, captions, 中文 (T)'],['arrow','line',IC.line,'Line'],['pen','',IC.pen,'Freehand curve (pen)'],['shape','circle',IC.circle,'Circle'],['shape','ellipse','<ellipse cx="12" cy="12" rx="9" ry="6"/>','Oval'],['shape','arc',IC.arc,'Arc'],['shape','sbracket',IC.sb,'Square brackets (Shift+T)'],['shape','rbracket',IC.rb,'Parentheses'],['shape','cbracket',IC.cb,'Braces'],
  ['h',LANG==='zh'?'框':'Boxes / frames'],['shape','rect','<rect x="4" y="6" width="16" height="12"/>','Rectangle'],['shape','rrect','<rect x="4" y="6" width="16" height="12" rx="3.5"/>','Rounded rectangle'],['shape','srect','<rect x="6" y="8" width="15" height="12" fill="currentColor" stroke="none"/><rect x="3" y="5" width="15" height="12" fill="var(--rail)"/>','Shadowed rectangle'],['shape','srrect','<rect x="6" y="8" width="15" height="12" rx="3" fill="currentColor" stroke="none"/><rect x="3" y="5" width="15" height="12" rx="3" fill="var(--rail)"/>','Rounded shadowed rectangle'],['shape','drect','<rect x="4" y="6" width="16" height="12" stroke-dasharray="3 2"/>','Dashed rectangle'],['shape','drrect','<rect x="4" y="6" width="16" height="12" rx="3.5" stroke-dasharray="3 2"/>','Dashed rounded rectangle'],
  ['h','Orbitals / TLC'],['shape','sorb',IC.sorb,'s orbital'],['shape','porb',IC.porb,'p orbital (Shift+G)'],['shape','sp3orb','<path d="M12 15 C6 9 8 3 12 3 C16 3 18 9 12 15 Z"/><path d="M12 15 C15 17 14 21 12 21 C10 21 9 17 12 15 Z" fill="currentColor"/>','sp3 orbital'],['shape','dorb',IC.dorb,'d orbital'],['tlc','',IC.tlc,'TLC plate (G)'],['frag','',IC.frag,'Mass fragmentation (click a bond)']];
@@ -1410,21 +1508,33 @@ function pointInPoly(p,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.leng
 function snapshotAll(s){const sc=[];for(const id of s.a){const a=gA(id);if(a)sc.push([a,a.sc||1])}for(const b of D.bonds)if(s.a.has(b.a)&&s.a.has(b.b))sc.push([b,b.sc||1]);for(const r of D.arrows)if(s.r.has(r.id))sc.push([r,r.sc||1]);return {sc,at:[...s.a].map(id=>{const a=gA(id);return [a,a.x,a.y]}),r:D.arrows.filter(r=>s.r.has(r.id)).map(r=>[r,r.x1,r.y1,r.x2,r.y2]),t:D.texts.filter(t=>s.t.has(t.id)).map(t=>[t,t.x,t.y,t.fs||1]),sh:D.shapes.filter(x=>s.s.has(x.id)).map(x=>[x,x.x,x.y,x.w,x.h])}}
 function applyAffine(S,f,scale){if(scale&&S.sc)for(const [o,k] of S.sc){const v=k*scale;if(Math.abs(v-1)<1e-3)delete o.sc;else o.sc=v}for(const [a,x,y] of S.at){const q=f({x,y});a.x=q.x;a.y=q.y}for(const [r,x1,y1,x2,y2] of S.r){const p=f({x:x1,y:y1}),q=f({x:x2,y:y2});r.x1=p.x;r.y1=p.y;r.x2=q.x;r.y2=q.y}
   for(const [t,x,y,fs] of S.t){const q=f({x,y});t.x=q.x;t.y=q.y;if(scale)t.fs=fs*scale}for(const [s,x,y,w,h] of S.sh){const c=f({x:x+w/2,y:y+h/2});const W=scale?w*scale:w,H=scale?h*scale:h;s.x=c.x-W/2;s.y=c.y-H/2;s.w=W;s.h=H}}
-svg.addEventListener('pointerdown',e=>{if(ED.open)commitEditor();closeMenus();svg.setPointerCapture(e.pointerId);const p=toW(e),h=hit(p);
+svg.addEventListener('pointerdown',e=>{if(ED.open)commitEditor();closeMenus();try{const ns=getSelection();if(ns&&ns.rangeCount&&!ns.isCollapsed)ns.removeAllRanges()}catch(_){}svg.setPointerCapture(e.pointerId);const p=toW(e),h=hit(p);
   if(e.button===0&&!['select','erase','lasso'].includes(tool)&&!h&&!(sel.size&&handleAt(p))&&!inPage(p)){outsideWarn();down=null;return}
   if(e.button===1||e.button===2){down={pan:1,rb:e.button===2,sx:e.clientX,sy:e.clientY,vx:V.x,vy:V.y};svg.classList.add('pan');return}
   down={p,h,sx:e.clientX,sy:e.clientY,moved:false,shift:e.shiftKey,alt:e.altKey,ctrl:e.ctrlKey||e.metaKey,snapped:false};
   if(sel.size){const hd=handleAt(p);if(hd){down.handle=hd;down.S=snapshotAll(subsetOf(sel));return}}
   if(tool==='select'){
     const ts=tlcSpotAt(p);if(ts){down.spot=ts;return}
-    if(h){const k=key(h);const unit=clickUnit(h);if(e.altKey&&h.t==='a'){down.mv={a:new Set([h.id]),r:new Set(),t:new Set(),s:new Set()}}else{if(!sel.has(k)){if(!e.shiftKey)sel.clear();for(const x of unit)sel.add(x)}else if(e.shiftKey&&!down.ctrl){for(const x of unit)sel.delete(x);drawHL();props();down.done=true;return}down.mv=subsetOf(sel)}
-      down.orig=captureOrig(down.mv);drawHL()}else{down.rect=true;down.lasso=(sub==='lasso')!==!!e.altKey?[p]:null}}
+    if(h){const k=key(h);const unit=clickUnit(h);
+      // pressing on an unselected end atom and dragging swings its bond around the neighbour, keeping the length;
+      // click it first (select), then drag, to change the length as well
+      if(h.t==='a'&&!sel.has(k)&&!e.altKey&&!e.shiftKey&&!down.ctrl){const a=gA(h.id);const bs=D.bonds.filter(b=>b.a===h.id||b.b===h.id);
+        if(a&&!a.g&&bs.length===1){const nb=gA(bs[0].a===h.id?bs[0].b:bs[0].a);if(nb){const L=Math.hypot(a.x-nb.x,a.y-nb.y);if(L>1e-6)down.pivot={id:h.id,c:{x:nb.x,y:nb.y},L,a0:[a.x,a.y]}}}}
+      if(e.altKey&&h.t==='a'){down.mv={a:new Set([h.id]),r:new Set(),t:new Set(),s:new Set()}}else{if(!sel.has(k)){if(!e.shiftKey)sel.clear();for(const x of unit)sel.add(x)}else if(e.shiftKey&&!down.ctrl){for(const x of unit)sel.delete(x);drawHL();props();down.done=true;return}down.mv=subsetOf(sel)}
+      down.orig=captureOrig(down.mv);drawHL()}
+    else if(!e.shiftKey&&!e.altKey&&inSelBox(p)){down.mv=subsetOf(sel);down.orig=captureOrig(down.mv)}
+    else{down.rect=true;down.lasso=(sub==='lasso')!==!!e.altKey?[p]:null}}
   if(tool==='erase'){snap();down.snapped=true;if(h){eraseHit(h);hover=null;draw()}}
 });
+svg.addEventListener('pointerleave',()=>{if(SELHOT){SELHOT=false;drawHL()}});
 svg.addEventListener('pointermove',e=>{let p=toW(e);if(down&&!down.pan&&!down.handle&&tool!=='select'&&tool!=='erase')p=clampPage(p);
   if(down&&down.pan){V.x=down.vx+e.clientX-down.sx;V.y=down.vy+e.clientY-down.sy;applyView();return}
   if(down&&!down.moved&&Math.hypot(e.clientX-down.sx,e.clientY-down.sy)>4)down.moved=true;
-  if(!down||!down.moved){const h=hit(p);if((h&&key(h))!==(hover&&key(hover))){hover=h;drawHL()}if(!down)ghostHover(p,h);svg.style.cursor=(tool==='select'||(sel.size&&handleAt(p)))?(handleAt(p)?(handleAt(p).k==='rot'?'grab':'nwse-resize'):h?'move':'default'):svg.style.cursor;return}
+  if(!down||!down.moved){const h=hit(p);if((h&&key(h))!==(hover&&key(hover))){hover=h;drawHL()}if(!down)ghostHover(p,h);
+    // inside the selection box (or over a selected object) the pointer becomes a hand and the box lights up: press and drag to move
+    const hd=(tool==='select'||sel.size)?handleAt(p):null,inBox=!hd&&tool==='select'&&!down&&(h?sel.has(key(h)):inSelBox(p));if(inBox!==SELHOT){SELHOT=inBox;drawHL()}
+    svg.style.cursor=(tool==='select'||hd)?(hd?(hd.k==='rot'?ROTCUR:'nwse-resize'):inBox?'grab':h?'move':'default'):svg.style.cursor;return}
+  if(down.mv&&tool==='select'&&!down.handle&&svg.style.cursor!=='grabbing')svg.style.cursor='grabbing';
   const dp={x:p.x-down.p.x,y:p.y-down.p.y};
   if(tool==='select'||down.handle){if(down.done)return;
     if(down.handle){if(!down.snapped){snap();down.snapped=true}const {k,H}=down.handle;const b=H.b;
@@ -1432,7 +1542,9 @@ svg.addEventListener('pointermove',e=>{let p=toW(e);if(down&&!down.pan&&!down.ha
       else{const o=down.ctrl?{x:(b.x1+b.x2)/2,y:(b.y1+b.y2)/2}:{x:k.includes('w')?b.x2:b.x1,y:k.includes('n')?b.y2:b.y1};if(e.shiftKey){const fx=Math.max(0.1,Math.abs(p.x-o.x)/(Math.abs(down.p.x-o.x)||1)),fy=Math.max(0.1,Math.abs(p.y-o.y)/(Math.abs(down.p.y-o.y)||1));applyAffine(down.S,q=>({x:o.x+(q.x-o.x)*fx,y:o.y+(q.y-o.y)*fy}));info(`${Math.round(fx*100)}% × ${Math.round(fy*100)}%`)}else{const d0=Math.hypot(down.p.x-o.x,down.p.y-o.y)||1,d1=Math.hypot(p.x-o.x,p.y-o.y);const f=Math.max(0.1,d1/d0);applyAffine(down.S,q=>({x:o.x+(q.x-o.x)*f,y:o.y+(q.y-o.y)*f}),f);info(`${Math.round(f*100)}%`)}}
       draw();return}
     if(down.spot){const {s,sp}=down.spot;if(!down.snapped){snap();down.snapped=true}const rf=Math.max(0,Math.min(1,(sp.yo-p.y)/(sp.yo-sp.yf)));s.lanes[sp.i][sp.j]=Math.round(rf*100)/100;info('Rf '+rf.toFixed(2));draw();return}
-    if(down.mv){if(!down.snapped){snap();down.snapped=true;if(down.ctrl){duplicateInPlace();down.mv=subsetOf(sel);down.orig=captureOrig(down.mv)}}let dq=dp;if(down.ctrl&&e.shiftKey)dq=Math.abs(dp.x)>=Math.abs(dp.y)?{x:dp.x,y:0}:{x:0,y:dp.y};if(down.bb0===undefined)down.bb0=bbox(down.mv);dq=clampMove(down.bb0,dq);moveTo(down.mv,down.orig,dq);info(`Δ ${(dp.x/PT).toFixed(1)}, ${(dp.y/PT).toFixed(1)} pt`);draw()}
+    if(down.pivot&&down.mv){if(!down.snapped){snap();down.snapped=true}const P0=down.pivot,a=gA(P0.id);if(a){let ang=Math.atan2(p.y-P0.c.y,p.x-P0.c.x);if(e.shiftKey)ang=Math.round(ang/(Math.PI/12))*(Math.PI/12);
+        a.x=P0.c.x+P0.L*Math.cos(ang);a.y=P0.c.y+P0.L*Math.sin(ang);info(`${ZHX('angle','角度')} ${(-ang*180/Math.PI).toFixed(0)}° · ${ZHX('length kept','键长不变')} ${(P0.L/PT).toFixed(1)} pt`);draw()}}
+    else if(down.mv){if(!down.snapped){snap();down.snapped=true;if(down.ctrl){duplicateInPlace();down.mv=subsetOf(sel);down.orig=captureOrig(down.mv)}}let dq=dp;if(down.ctrl&&e.shiftKey)dq=Math.abs(dp.x)>=Math.abs(dp.y)?{x:dp.x,y:0}:{x:0,y:dp.y};if(down.bb0===undefined)down.bb0=bbox(down.mv);dq=clampMove(down.bb0,dq);moveTo(down.mv,down.orig,dq);info(`Δ ${(dp.x/PT).toFixed(1)}, ${(dp.y/PT).toFixed(1)} pt`);draw()}
     else if(down.lasso){down.lasso.push(p);GH.innerHTML=`<polygon points="${down.lasso.map(P2).join(' ')}" fill="#0b4f8a14" stroke="#0b4f8a" stroke-width="${1/V.k}" stroke-dasharray="${4/V.k} ${3/V.k}"/>`}
     else{const a=toS(down.p),b={x:e.clientX-svg.getBoundingClientRect().left,y:e.clientY-svg.getBoundingClientRect().top};BAND.innerHTML=`<rect x="${Math.min(a.x,b.x)}" y="${Math.min(a.y,b.y)}" width="${Math.abs(b.x-a.x)}" height="${Math.abs(b.y-a.y)}" fill="#0b4f8a14" stroke="#0b4f8a" stroke-dasharray="4 3"/>`}return}
   if(tool==='erase'){const h=hit(p);if(h){eraseHit(h);draw()}return}
@@ -1441,7 +1553,7 @@ svg.addEventListener('pointermove',e=>{let p=toW(e);if(down&&!down.pan&&!down.ha
   if(tool==='arrow'){const q=arrowEnd(down.p,p);GH.innerHTML=arrowSVG({x1:down.p.x,y1:down.p.y,x2:q.x,y2:q.y,k:sub},'#0b4f8a');return}
   if(tool==='shape'||tool==='equip'||tool==='tlc'){GH.innerHTML=`<rect x="${Math.min(down.p.x,p.x)}" y="${Math.min(down.p.y,p.y)}" width="${Math.abs(dp.x)}" height="${Math.abs(dp.y)}" fill="none" stroke="#0b4f8a" stroke-dasharray="4 3"/>`;return}
 });
-svg.addEventListener('pointerup',e=>{svg.classList.remove('pan');if(!down)return;const d=down;down=null;if(d.pan){if(d.rb&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<4)openCtx(e);return}let p=toW(e);if(!d.handle&&tool!=='select'&&tool!=='erase')p=clampPage(p);GH.innerHTML='';BAND.innerHTML='';info('');if(d.handle){draw();return}
+svg.addEventListener('pointerup',e=>{svg.classList.remove('pan');if(svg.style.cursor==='grabbing')svg.style.cursor='grab';if(!down)return;const d=down;down=null;if(d.pan){if(d.rb&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<4)openCtx(e);return}let p=toW(e);if(!d.handle&&tool!=='select'&&tool!=='erase')p=clampPage(p);GH.innerHTML='';BAND.innerHTML='';info('');if(d.handle){draw();return}
   if(tool==='select'){if(d.done||d.handle||d.spot){draw();return}
     if(d.rect){if(d.moved){if(!d.shift)sel.clear();let inR;if(d.lasso){const poly=d.lasso;inR=(x,y)=>pointInPoly({x,y},poly)}else{const a=d.p,x1=Math.min(a.x,p.x),x2=Math.max(a.x,p.x),y1=Math.min(a.y,p.y),y2=Math.max(a.y,p.y);inR=(x,y)=>x>=x1&&x<=x2&&y>=y1&&y<=y2}
       for(const at of D.atoms)if(inR(at.x,at.y))sel.add('a'+at.id);for(const b of D.bonds)if(sel.has('a'+b.a)&&sel.has('a'+b.b))sel.add('b'+b.id);for(const r of D.arrows)if(inR(r.x1,r.y1)&&inR(r.x2,r.y2))sel.add('r'+r.id);for(const t of D.texts)if(inR(t.x,t.y))sel.add('t'+t.id);for(const s of D.shapes)if(inR(s.x,s.y)&&inR(s.x+s.w,s.y+s.h))sel.add('s'+s.id)}else sel.clear();drawHL();props()}
@@ -1601,11 +1713,19 @@ async function oleDiagDialog(){const Z=ZHX;const N=window.zmNative;if(!N||!N.ole
       ['.NET Framework 4.8',ok((st.netRelease||0)>=528040)+' '+(st.netRelease||'?')],[Z('Last copy','上次复制'),r.lastCopy?(r.lastCopy.code===0?ok(1)+' '+Z('object copied','已复制为对象'):ok(0)+' '+Z('failed, code ','失败，代码 ')+esc(String(r.lastCopy.code)))+' · '+esc(r.lastCopy.at||''):'—'],[Z('Clipboard now holds','剪贴板当前内容'),(hasES?ok(1):ok(0))+' '+esc(fm)]];
     $('#odBody').innerHTML=`<table style="font-size:13px;border-collapse:collapse">${rows.map(([a,b])=>`<tr><td style="padding:3px 12px 3px 0;white-space:nowrap;vertical-align:top">${a}</td><td style="word-break:break-all">${b}</td></tr>`).join('')}</table><p style="margin:10px 0 4px;font-size:12.5px;color:var(--mute)">${Z('Log','日志')} (%TEMP%\\opendraw-ole.log)</p><pre style="max-height:180px;overflow:auto;background:#f6f7f9;border:1px solid var(--line);padding:6px;font-size:11.5px;white-space:pre-wrap">${esc(r.log||'')}</pre>`;
     $('#odBody').dataset.txt=JSON.stringify(r,null,1)};
-  modal(`<p style="margin-top:0"><b>${Z('Office embedding check','Office 嵌入诊断')}</b></p><div id="odBody">${Z('Checking…','正在检查…')}</div><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn" id="odTest">${Z('Test copy','测试复制')}</button><button class="btn" id="odReg">${Z('Register again','重新登记')}</button><button class="btn" id="odRegM">${Z('Register for all users (admin)','为所有用户登记（需管理员）')}</button><button class="btn" id="odCopy">${Z('Copy report','复制诊断信息')}</button><button class="btn" id="mClose">${Z('Close','关闭')}</button></div>`);
+  modal(`<p style="margin-top:0"><b>${Z('Office embedding check','Office 嵌入诊断')}</b></p><div id="odBody">${Z('Checking…','正在检查…')}</div><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn" id="odTest">${Z('Test copy','测试复制')}</button><button class="btn" id="odReg">${Z('Register again','重新登记')}</button><button class="btn" id="odRegM">${Z('Register for all users (admin)','为所有用户登记（需管理员）')}</button><button class="btn" id="odSelf">${Z('Simulate Word paste','模拟 Word 粘贴')}</button><button class="btn" id="odCopy">${Z('Copy report','复制诊断信息')}</button><button class="btn" id="mClose">${Z('Close','关闭')}</button></div>`);
   $('#mbody').style.maxWidth='760px';await ren();
   $('#odTest').onclick=async()=>{if(!D.atoms.length&&!D.texts.length&&!D.shapes.length){toast(Z('Draw something first','请先画点东西'));return}await copyAsObject(true);await ren()};
   $('#odReg').onclick=async()=>{await N.oleRegister(false);await ren();toast(Z('Registered again','已重新登记'))};
   $('#odRegM').onclick=async()=>{toast(Z('Windows will ask for administrator permission','Windows 会请求管理员权限'));await N.oleRegister(true);await ren()};
+  $('#odSelf').onclick=async()=>{if(!N.oleSelfTest){toast(Z('Needs OpenDraw 4.5.3 or later','需要 OpenDraw 4.5.3 或更新版本'));return}
+    if(!D.atoms.length&&!D.texts.length&&!D.shapes.length){toast(Z('Draw something first','请先画点东西'));return}
+    toast(Z('Copying and testing, up to 3 minutes… wait for the result table','正在复制并测试，最多 3 分钟，请等结果表格出现…'),8000);$('#odCopy').disabled=true;$('#odSelf').textContent=Z('Testing…','测试中…');await copyAsObject(true);const t=await N.oleSelfTest();await ren();$('#odCopy').disabled=false;$('#odSelf').textContent=Z('Simulate Word paste','模拟 Word 粘贴');
+    const ok=k=>t[k]&&/^0x0000000/.test(t[k]);const steps=[['OleQueryCreateFromData',Z('Clipboard holds an embeddable object','剪贴板上是可嵌入对象')],['OleCreateFromData',Z('Object can be created (what Word does on paste)','能创建嵌入对象（Word 粘贴时做的事）')],['OleDraw (without OpenDraw running)',Z('Object draws itself without OpenDraw','不启动 OpenDraw 也能显示')],['OleRun (starts the OpenDraw server)',Z('OpenDraw server starts (needed for double-click)','能启动 OpenDraw 服务（双击编辑需要）')]];
+    const acts=Object.keys(t).filter(k=>/^(activate|prestarted)_/.test(k));steps.splice(3,0,...acts.map(k=>[k,(/^pre/.test(k)?Z('Background server answers, style ','后台服务响应，方式 '):Z('Server answers, style ','服务响应，方式 '))+k.replace(/^\w+?_/,'')]));
+    const first=steps.find(([k])=>!/^(activate|prestarted)_/.test(k)&&!ok(k))||(acts.length&&!acts.some(ok)?[0,Z('the OpenDraw server does not answer','OpenDraw 服务无响应')]:null);if(t.stoppedAfter45s)t.note=Z('the test hung at the step after the last one listed','测试卡在最后一项之后的那一步');
+    const html=`<p style="margin:12px 0 4px"><b>${Z('Word paste simulation','模拟 Word 粘贴')}</b> · ${first?'<b style="color:#c1121f">'+Z('fails at: ','卡在：')+esc(first[1])+'</b>':'<b style="color:#0a7d32">'+Z('all steps passed','全部通过')+'</b>'}</p><table style="font-size:12.5px;border-collapse:collapse">${steps.map(([k,l])=>`<tr><td style="padding:2px 10px 2px 0">${ok(k)?'✓':'✗'} ${l}</td><td style="word-break:break-all;color:var(--mute)">${esc(t[k]||'—')}</td></tr>`).join('')}</table><pre style="max-height:160px;overflow:auto;background:#f6f7f9;border:1px solid var(--line);padding:6px;font-size:11px;white-space:pre-wrap">${esc(JSON.stringify(t,null,1))}</pre>`;
+    $('#odBody').insertAdjacentHTML('beforeend',html);const r0=JSON.parse($('#odBody').dataset.txt||'{}');r0.selfTest=t;$('#odBody').dataset.txt=JSON.stringify(r0,null,1)};
   $('#odCopy').onclick=()=>copyText($('#odBody').dataset.txt||'',Z('Report copied','诊断信息已复制'))}
 /* ========= w16: paste anything: pictures, CDXML / CDX fragments, objects copied from Word / Outlook ========= */
 function isChemText(t){t=String(t||'').trim();if(!t)return false;if(/V2000|V3000|<CDXML/i.test(t))return true;if(/^\{[\s\S]*"atoms"/.test(t))return true;if(t.length>2000)return false;
@@ -1614,6 +1734,16 @@ function pasteChem(r){try{if(!r)return false;
     if(r.kind==='json'){const d=JSON.parse(r.data);const c=d.clip||d;if(!c.atoms)return false;CLIP=JSON.stringify({atoms:c.atoms||[],bonds:c.bonds||[],arrows:c.arrows||[],texts:c.texts||[],shapes:c.shapes||[]});internalPaste();toast(ZHX('Pasted as an editable drawing','已粘贴为可编辑的结构'));return true}
     if(r.kind==='cdx'){const u=r.data instanceof Uint8Array?r.data:new Uint8Array(r.data);const ok=cdxmlImport(cdxToCDXML(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength)));if(ok)toast(ZHX('Pasted the .cdx object as an editable drawing','已把 .cdx 对象粘贴为可编辑的结构'));return !!ok}
     if(r.kind==='cdxml'){const ok=cdxmlImport(String(r.data));if(ok)toast(ZHX('Pasted CDXML as an editable drawing','已把 CDXML 粘贴为可编辑的结构'));return !!ok}}catch(e){console.warn(e)}return false}
+/* a drawing hidden in a picture's pixels by OpenDraw's Office helper (lowest bit of R, G, B, top-left first):
+   "ODZ1", length, CRC-32, raw deflate of the drawing JSON. Lossless copies keep it; JPEG or resizing does not. */
+async function lsbDrawing(src){let url=src;try{if(src instanceof Blob)url=URL.createObjectURL(src);const img=await loadImg(url);const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h||w*h*3<96)return null;
+    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);const px=g.getImageData(0,0,w,h).data;
+    const bit=k=>px[(k/3|0)*4+k%3]&1,byte=i=>{let v=0;for(let j=0;j<8;j++)v=(v<<1)|bit(i*8+j);return v};
+    if(String.fromCharCode(byte(0),byte(1),byte(2),byte(3))!=='ODZ1')return null;
+    const n=(byte(4)|byte(5)<<8|byte(6)<<16|byte(7)<<24)>>>0;if(!n||(12+n)*8>w*h*3)return null;const crc=(byte(8)|byte(9)<<8|byte(10)<<16|byte(11)<<24)>>>0;
+    const z=new Uint8Array(n);for(let i=0;i<n;i++)z[i]=byte(12+i);if(crc32(z)!==crc)return null;
+    return await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
+  catch(e){return null}finally{if(src instanceof Blob)URL.revokeObjectURL(url)}}
 function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
 async function insertPicture(src,at){let url=src;if(src instanceof Blob)url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(src)});
   let img;try{img=await loadImg(url)}catch(e){toast(ZHX('That picture could not be read','无法读取这张图片'));return}
@@ -1633,13 +1763,15 @@ document.addEventListener('paste',async e=>{const tg=e.target.tagName;if(tg==='I
   if(docs.length){for(const f of docs)await openFile(f);return}
   if(isChemText(text)){importText(text);return}
   if(/(<|&lt;)CDXML/i.test(html)){const src=/&lt;CDXML/i.test(html)?new DOMParser().parseFromString(html,'text/html').body.textContent:html;const hx=src.match(/<CDXML[\s\S]*?<\/CDXML>/i);if(hx&&pasteChem({kind:'cdxml',data:hx[0]}))return}
-  if(imgs.length){for(const f of imgs){const buf=await f.arrayBuffer();if(pngGetText(buf,'ZMDraw')){restoreFromPNG(buf,true);continue}await insertPicture(f)}return}
-  const hm=html.match(/<img[^>]+src=["'](data:image\/[^"']+)["']/i);if(hm){await insertPicture(hm[1]);return}
+  if(imgs.length){for(const f of imgs){const buf=await f.arrayBuffer();if(pngGetText(buf,'ZMDraw')){restoreFromPNG(buf,true);continue}const hj=await lsbDrawing(f);if(hj&&pasteChem({kind:'json',data:hj}))continue;await insertPicture(f)}return}
+  const hm=html.match(/<img[^>]+src=["'](data:image\/[^"']+)["']/i);if(hm){const hj=await lsbDrawing(hm[1]);if(hj&&pasteChem({kind:'json',data:hj}))return;await insertPicture(hm[1]);return}
   if(text.trim()){importText(text);return}
   if(CLIP)internalPaste()},{capture:true});
 /* ========= w15: OpenDraw selection model ========= */
 /* single click picks one atom or one bond (a grouped object still selects its group); double-click picks the compound */
-function clickUnit(h){if(h.t==='a'||h.t==='b'){const o=h.t==='a'?gA(h.id):gB(h.id);if(!(o&&o.g))return new Set([key(h)])}return fragmentOf(h)}
+function clickUnit(h){if(h.t==='a'||h.t==='b'){const o=h.t==='a'?gA(h.id):gB(h.id);if(!(o&&o.g)||groupHasFrame(o.g))return new Set([key(h)])}
+  if(h.t==='s'&&isFrame(D.shapes.find(x=>x.id===h.id)))return new Set([key(h)]);return fragmentOf(h)}
+function groupHasFrame(g){return D.shapes.some(s=>s.g===g&&isFrame(s))}
 /* double-click a reaction arrow: arrows on the same line, the structures and texts along it, conditions and compound labels */
 function selectReaction(r0){if(!r0)return;const L=Math.hypot(r0.x2-r0.x1,r0.y2-r0.y1)||1,u={x:(r0.x2-r0.x1)/L,y:(r0.y2-r0.y1)/L},n={x:-u.y,y:u.x},O={x:r0.x1,y:r0.y1};
   const pr=(x,y)=>[(x-O.x)*u.x+(y-O.y)*u.y,(x-O.x)*n.x+(y-O.y)*n.y];
@@ -1653,6 +1785,9 @@ function selectReaction(r0){if(!r0)return;const L=Math.hypot(r0.x2-r0.x1,r0.y2-r
   for(let j=i0-1;j>=0;j--){if(left-units[j].s2<BL*4){lo=j;left=Math.min(left,units[j].s1)}else if(units[j].s2<left-BL*4)break}
   const pick=units.slice(lo,hi+1);const ks=new Set();for(const x of pick)for(const k of x.keys)ks.add(k);
   const ars=pick.filter(x=>x.ar),fs=pick.filter(x=>x.fr);
+  // plus signs between the picked structures always belong to the reaction, even when they sit a little off the arrow line
+  {const L1=Math.min(...pick.map(x=>x.s1)),L2=Math.max(...pick.map(x=>x.s2));for(const t of D.texts){if(!/^[+＋]$/.test(String(t.t).trim()))continue;const e=ext(textLayout(t).box);const sc=(e.s1+e.s2)/2,tc=(e.t1+e.t2)/2;
+    if(sc>=L1-BL&&sc<=L2+BL&&Math.abs(tc)<BL*3)for(const k of fragmentOf({t:'t',id:t.id}))ks.add(k)}}
   for(const x of rest){const sc=(x.s1+x.s2)/2,tc=(x.t1+x.t2)/2;
     if(ars.some(a=>sc>=a.s1-BL*0.5&&sc<=a.s2+BL*0.5)&&Math.abs(tc)<BL*4){for(const k of fragmentOf({t:'t',id:x.t.id}))ks.add(k);continue}
     if(fs.some(f=>sc>=f.s1-BL*0.4&&sc<=f.s2+BL*0.4&&x.t1>=f.t2-BL*0.3&&x.t1<=f.t2+BL*2.5))for(const k of fragmentOf({t:'t',id:x.t.id}))ks.add(k)}
@@ -1830,9 +1965,9 @@ document.addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT
   if(ctrl){const l=k.toLowerCase();const P=()=>e.preventDefault();
     if(alt&&sh){if(l==='l'){P();alignEdge('l')}else if(l==='c'){P();align('v')}else if(l==='r'){P();alignEdge('r')}else if(l==='t'){P();alignEdge('t')}else if(l==='m'){P();align('h')}else if(l==='b'){P();alignEdge('b')}else if(l==='h'){P();distribute('h')}else if(l==='v'){P();distribute('v')}else if(l==='o'){P();copyText(toMOL(selSubset()),'MOL V2000 copied')}else if(l==='p'){P();pasteFromClipboard()}return}
     if(alt){if(l==='c'){P();copySMILES()}else if(l==='o'){P();copyText(toMOL(selSubset()),'MOL copied')}else if(l==='p'){P();pasteFromClipboard()}else if(l==='n'){P();nameToCaption()}return}
-    if(sh){if(l==='x'){P();cleanReactionOnly();return}if(l==='i'){P();invertSel();return}if(l==='z'){P();redo()}else if(l==='k'){P();cleanStructure()}else if(l==='h'){P();xform((p,c)=>({x:2*c.x-p.x,y:p.y}))}else if(l==='v'){P();xform((p,c)=>({x:p.x,y:2*c.y-p.y}))}else if(l==='g'){P();group(false)}else if(l==='n'){P();n2sDialog()}else if(l==='s'){P();saveDoc()}else if(l==='p'){P();pageSetup()}else if(l==='l'){P();textAlign('l')}else if(l==='c'){P();textAlign('c')}else if(l==='r'){P();textAlign('r')}else if(l==='j'){P();textAlign('j')}else if(l==='m'){P();textAlign('auto')}else if(l==='d'){P();toast('3D clean-up is not available; use Clean Up (Shift+Ctrl+K)')}return}
+    if(sh){if(l==='x'){P();cleanReactionOnly();return}if(l==='i'){P();invertSel();return}if(l==='z'){P();redo()}else if(l==='k'){P();cleanStructure()}else if(l==='h'){P();xform((p,c)=>({x:2*c.x-p.x,y:p.y}))}else if(l==='v'){P();xform((p,c)=>({x:p.x,y:2*c.y-p.y}))}else if(l==='g'){P();group(false)}else if(l==='n'){P();n2sDialog()}else if(l==='s'){P();saveCmd(true)}else if(l==='p'){P();pageSetup()}else if(l==='l'){P();textAlign('l')}else if(l==='c'){P();textAlign('c')}else if(l==='r'){P();textAlign('r')}else if(l==='j'){P();textAlign('j')}else if(l==='m'){P();textAlign('auto')}else if(l==='d'){P();toast('3D clean-up is not available; use Clean Up (Shift+Ctrl+K)')}return}
     if(l==='z'){P();undo()}else if(l==='y'){P();repeatLast()}else if(l==='c'){P();copyImage();internalCopy()}else if(l==='x'){P();internalCopy();copyImage();delSel()}else if(l==='v'){/* paste event handles text; internal clipboard if no text */setTimeout(()=>{if(!pasteHandled)internalPaste();pasteHandled=false},60)}
-    else if(l==='a'){P();sel.clear();for(const o of targetSubsetKeys())sel.add(o);drawHL();props()}else if(l==='d'){P();copyText(toCDXML(selSubset()),'Copied as CDXML.')}else if(l==='s'){P();saveDoc()}else if(l==='o'){P();$('#file').click()}else if(l==='n'){P();newDoc()}else if(l==='p'){P();printDoc()}else if(l==='w'){P();if(window.zmNative)window.close();else newDoc()}
+    else if(l==='a'){P();sel.clear();for(const o of targetSubsetKeys())sel.add(o);drawHL();props()}else if(l==='d'){P();copyText(toCDXML(selSubset()),'Copied as CDXML.')}else if(l==='s'){P();saveCmd(false)}else if(l==='o'){P();openCmd()}else if(l==='n'){P();newDocCmd()}else if(l==='p'){P();printDoc()}else if(l==='w'){P();if(window.zmNative)window.close();else newDoc()}
     else if(l==='g'){P();group(true)}else if(l==='h'){P();toggleXH()}else if(l==='j'){P();joinAtoms()}else if(l==='l'){P();fixedLen=!fixedLen;toast('Fixed lengths '+(fixedLen?'on':'off'))}else if(l==='e'){P();fixedAng=!fixedAng;toast('Fixed angles '+(fixedAng?'on':'off'))}
     else if(l==='r'){P();askNumber('Rotate by (degrees, + is clockwise)',15,v=>rot(v))}else if(l==='k'){P();askNumber('Scale to (percent)',100,v=>v>0&&scaleSel(v/100))}else if(l==='t'||l==='b'||l==='i'||l==='u'||l==='f'){P();captionStyle(l)}
     else if(k==='ArrowRight'||k==='ArrowLeft'||k==='ArrowUp'||k==='ArrowDown'){P();reactionArrow(k)}else if(l==='='||l==='+'){P();zoom(1.2)}else if(l==='-'){P();zoom(1/1.2)}else if(l==='0'){P();fit()}
@@ -1885,14 +2020,14 @@ async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(
 let DL=null;(async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use('downloads')}catch(e){}})();
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 async function saveFile(name,data,mime){
-  if(window.zmNative&&window.zmNative.saveFile){window.zmNative.saveFile(name,typeof data==='string'?data:new Uint8Array(await data.arrayBuffer()));return}
-  if(DL){try{await DL.save({filename:name,data});toast('Saved '+name);return}catch(e){if(e&&e.code==='rejected_extension'&&typeof data==='string'){copyText(data,`${name} contents copied. Paste into a text file to save it.`);return}if(e&&e.code==='declined')return;}}
-  if(!inFrame||!DL){const blob=data instanceof Blob?data:new Blob([data],{type:mime||'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();if(inFrame&&typeof data==='string')setTimeout(()=>toast('If nothing downloaded, use the Copy buttons instead'),800)}}
-function saveDoc(){if(window.__zmOle&&window.__zmOleSave){window.__zmOleSave().then(()=>toast(ZHX('Updated in the document','已更新到文档')));return}saveFile('drawing.zmd',JSON.stringify({app:'ZM Draw',v:1,...D}),'application/json')}
+  if(window.zmNative&&window.zmNative.saveFile){return await window.zmNative.saveFile(name,typeof data==='string'?data:new Uint8Array(await data.arrayBuffer()))}
+  if(DL){try{await DL.save({filename:name,data});toast('Saved '+name);return true}catch(e){if(e&&e.code==='rejected_extension'&&typeof data==='string'){copyText(data,`${name} contents copied. Paste into a text file to save it.`);return false}if(e&&e.code==='declined')return false;}}
+  if(!inFrame||!DL){const blob=data instanceof Blob?data:new Blob([data],{type:mime||'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();if(inFrame&&typeof data==='string')setTimeout(()=>toast('If nothing downloaded, use the Copy buttons instead'),800);return true}return false}
+function saveDoc(){return saveCmd(false)}
 function loadDoc(d){D={atoms:d.atoms||[],bonds:d.bonds||[],arrows:d.arrows||[],texts:d.texts||[],shapes:d.shapes||[],frags:d.frags||[],stoich:d.stoich||{},style:d.style};applyStyle(D.style);reindex();sel.clear();draw();fit()}
-async function openFile(f){if(/\.png$/i.test(f.name)||/^image\//.test(f.type)){const buf=await f.arrayBuffer();if(/\.png$/i.test(f.name)&&pngGetText(buf,'ZMDraw')){restoreFromPNG(buf);return}await insertPicture(f);return}if(/\.cdx$/i.test(f.name)){try{const r=cdxmlImport(cdxToCDXML(await f.arrayBuffer()));toast(r?`Opened ${f.name}`:'No drawing found in that file')}catch(err){console.error(err);toast('That .cdx file could not be read')}return}const t=await f.text();if(/\.(zmd|json)$/i.test(f.name)){try{snap();loadDoc(JSON.parse(t))}catch(err){toast('That file could not be read')}}else importText(t)}
+async function openFile(f){if(/\.png$/i.test(f.name)||/^image\//.test(f.type)){const buf=await f.arrayBuffer();if(/\.png$/i.test(f.name)&&pngGetText(buf,'ZMDraw')){restoreFromPNG(buf);return}const hj=await lsbDrawing(f);if(hj){try{snap();loadDoc(JSON.parse(hj));toast(ZHX('Opened the drawing kept in this picture','已从图片中还原可编辑的结构'));return}catch(err){}}await insertPicture(f);return}if(/\.cdx$/i.test(f.name)){try{const r=cdxmlImport(cdxToCDXML(await f.arrayBuffer()));toast(r?`Opened ${f.name}`:'No drawing found in that file')}catch(err){console.error(err);toast('That .cdx file could not be read')}return}const t=await f.text();if(/\.(od|zmd|json)$/i.test(f.name)){try{snap();loadDoc(JSON.parse(t))}catch(err){toast('That file could not be read')}}else importText(t)}
 document.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});document.addEventListener('drop',async e=>{const fs=[...(e.dataTransfer.files||[])];if(!fs.length)return;e.preventDefault();for(const f of fs)await openFile(f)});
-$('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';await openFile(f)});
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';const was=docEmpty()&&!DIRTY;await openFile(f);if(was||/\.(od|zmd|json|cdx|cdxml)$/i.test(f.name))markClean(f.name,'')});
 
 /* ========= chemical names (PubChem) ========= */
 const PC='https://pubchem.ncbi.nlm.nih.gov/rest/pug';
@@ -1909,6 +2044,12 @@ $('#bNameAdd').addEventListener('click',async()=>{const q=$('#nm').value.trim();
 $('#bSmiCopy').onclick=()=>{const s=lastSMI;if(s)copyText(s,'SMILES copied');else toast('Nothing to copy yet')};
 $('#bSmiAdd').onclick=()=>{const v=$('#smi').value.trim();if(v)importText(v)};
 $('#bMolCopy').onclick=()=>copyText(toMOL(selSubset()),'MOL block copied');
+/* template coordinates (bond length 1, y down), made offline with RDKit and laid out the conventional way: benzene point-up, fused rings side by side,
+   five-membered heteroatom at the bottom; atoms "el,x,y[,charge]", bonds "i-j-order[-1 wedge|-2 hash]" (Kekule) */
+const TPLXY={"c1ccccc1":"C,0.866,-0.500 C,0.000,-1.000 C,-0.866,-0.500 C,-0.866,0.500 C,-0.000,1.000 C,0.866,0.500|0-1-1 1-2-2 2-3-1 3-4-2 4-5-1 5-0-2","C1CCCCC1":"C,0.866,-0.500 C,0.000,-1.000 C,-0.866,-0.500 C,-0.866,0.500 C,-0.000,1.000 C,0.866,0.500|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 5-0-1","C1CCCC1":"C,0.809,-0.263 C,-0.000,-0.851 C,-0.809,-0.263 C,-0.500,0.688 C,0.500,0.688|0-1-1 1-2-1 2-3-1 3-4-1 4-0-1","C1CC1":"C,-0.000,-0.577 C,-0.500,0.289 C,0.500,0.289|0-1-1 1-2-1 2-0-1","c1ccc2ccccc2c1":"C,1.732,0.500 C,1.732,-0.500 C,0.866,-1.000 C,0.000,-0.500 C,-0.866,-1.000 C,-1.732,-0.500 C,-1.732,0.500 C,-0.866,1.000 C,-0.000,0.500 C,0.866,1.000|0-1-2 1-2-1 2-3-2 3-4-1 4-5-2 5-6-1 6-7-2 7-8-1 8-9-2 9-0-1 8-3-1","c1ccncc1":"C,-0.000,-1.000 C,-0.866,-0.500 C,-0.866,0.500 N,0.000,1.000 C,0.866,0.500 C,0.866,-0.500|0-1-2 1-2-1 2-3-2 3-4-1 4-5-2 5-0-1","c1cncnc1":"C,-0.866,-0.500 C,-0.866,0.500 N,-0.000,1.000 C,0.866,0.500 N,0.866,-0.500 C,0.000,-1.000|0-1-2 1-2-1 2-3-2 3-4-1 4-5-2 5-0-1","c1cnccn1":"C,-0.866,-0.500 C,-0.866,0.500 N,-0.000,1.000 C,0.866,0.500 C,0.866,-0.500 N,0.000,-1.000|0-1-2 1-2-1 2-3-2 3-4-1 4-5-2 5-0-1","c1cc[nH]c1":"C,0.500,-0.688 C,-0.500,-0.688 C,-0.809,0.263 N,-0.000,0.851 C,0.809,0.263|0-1-1 1-2-2 2-3-1 3-4-1 4-0-2","c1ccoc1":"C,0.500,-0.688 C,-0.500,-0.688 C,-0.809,0.263 O,-0.000,0.851 C,0.809,0.263|0-1-1 1-2-2 2-3-1 3-4-1 4-0-2","c1ccsc1":"C,0.500,-0.688 C,-0.500,-0.688 C,-0.809,0.263 S,-0.000,0.851 C,0.809,0.263|0-1-1 1-2-2 2-3-1 3-4-1 4-0-2","c1cnc[nH]1":"C,0.809,0.263 C,0.500,-0.688 N,-0.500,-0.688 C,-0.809,0.263 N,0.000,0.851|0-1-2 1-2-1 2-3-2 3-4-1 4-0-1","c1cn[nH]c1":"C,0.500,-0.688 C,-0.500,-0.688 N,-0.809,0.263 N,-0.000,0.851 C,0.809,0.263|0-1-1 1-2-2 2-3-1 3-4-1 4-0-2","c1cocn1":"C,-0.500,-0.688 C,-0.809,0.263 O,-0.000,0.851 C,0.809,0.263 N,0.500,-0.688|0-1-2 1-2-1 2-3-1 3-4-2 4-0-1","c1cscn1":"C,-0.500,-0.688 C,-0.809,0.263 S,-0.000,0.851 C,0.809,0.263 N,0.500,-0.688|0-1-2 1-2-1 2-3-1 3-4-2 4-0-1","c1nn[nH]c1":"C,0.500,-0.688 N,-0.500,-0.688 N,-0.809,0.263 N,-0.000,0.851 C,0.809,0.263|0-1-1 1-2-2 2-3-1 3-4-1 4-0-2","c1nnn[nH]1":"C,0.809,0.263 N,0.500,-0.688 N,-0.500,-0.688 N,-0.809,0.263 N,0.000,0.851|0-1-2 1-2-1 2-3-2 3-4-1 4-0-1","c1ccc2[nH]ccc2c1":"C,-1.537,-0.500 C,-1.537,0.500 C,-0.671,1.000 C,0.195,0.500 N,1.146,0.809 C,1.734,0.000 C,1.146,-0.809 C,0.195,-0.500 C,-0.671,-1.000|0-1-2 1-2-1 2-3-2 3-4-1 4-5-1 5-6-2 6-7-1 7-8-2 8-0-1 7-3-1","c1ccc2[nH]cnc2c1":"C,-1.537,-0.500 C,-1.537,0.500 C,-0.671,1.000 C,0.195,0.500 N,1.146,0.809 C,1.734,0.000 N,1.146,-0.809 C,0.195,-0.500 C,-0.671,-1.000|0-1-2 1-2-1 2-3-2 3-4-1 4-5-1 5-6-2 6-7-1 7-8-2 8-0-1 7-3-1","c1ccc2ncccc2c1":"C,-1.732,-0.500 C,-1.732,0.500 C,-0.866,1.000 C,-0.000,0.500 N,0.866,1.000 C,1.732,0.500 C,1.732,-0.500 C,0.866,-1.000 C,0.000,-0.500 C,-0.866,-1.000|0-1-2 1-2-1 2-3-2 3-4-1 4-5-2 5-6-1 6-7-2 7-8-1 8-9-2 9-0-1 8-3-1","c1ccc2cnccc2c1":"C,-1.732,-0.500 C,-1.732,0.500 C,-0.866,1.000 C,-0.000,0.500 C,0.866,1.000 N,1.732,0.500 C,1.732,-0.500 C,0.866,-1.000 C,0.000,-0.500 C,-0.866,-1.000|0-1-2 1-2-1 2-3-2 3-4-1 4-5-2 5-6-1 6-7-2 7-8-1 8-9-2 9-0-1 8-3-1","c1ncc2[nH]cnc2n1":"C,-1.537,-0.500 N,-1.537,0.500 C,-0.671,1.000 C,0.195,0.500 N,1.146,0.809 C,1.734,0.000 N,1.146,-0.809 C,0.195,-0.500 N,-0.671,-1.000|0-1-2 1-2-1 2-3-2 3-4-1 4-5-1 5-6-2 6-7-1 7-8-2 8-0-1 7-3-1","C1CCNCC1":"C,-0.000,-1.000 C,-0.866,-0.500 C,-0.866,0.500 N,0.000,1.000 C,0.866,0.500 C,0.866,-0.500|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 5-0-1","C1CNCCN1":"C,-0.866,-0.500 C,-0.866,0.500 N,-0.000,1.000 C,0.866,0.500 C,0.866,-0.500 N,0.000,-1.000|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 5-0-1","C1COCCN1":"C,0.866,0.500 C,0.866,-0.500 O,0.000,-1.000 C,-0.866,-0.500 C,-0.866,0.500 N,-0.000,1.000|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 5-0-1","C1CCNC1":"C,0.500,-0.688 C,-0.500,-0.688 C,-0.809,0.263 N,-0.000,0.851 C,0.809,0.263|0-1-1 1-2-1 2-3-1 3-4-1 4-0-1","C1CCOC1":"C,0.500,-0.688 C,-0.500,-0.688 C,-0.809,0.263 O,-0.000,0.851 C,0.809,0.263|0-1-1 1-2-1 2-3-1 3-4-1 4-0-1","C1COC1":"C,0.500,-0.500 C,-0.500,-0.500 O,-0.500,0.500 C,0.500,0.500|0-1-1 1-2-1 2-3-1 3-0-1","C1CNC1":"C,0.500,-0.500 C,-0.500,-0.500 N,-0.500,0.500 C,0.500,0.500|0-1-1 1-2-1 2-3-1 3-0-1","C1CCC2C(C1)CCC1C2CCC2CCCC21":"C,-2.851,1.206 C,-2.851,0.206 C,-1.985,-0.294 C,-1.119,0.206 C,-1.119,1.206 C,-1.985,1.706 C,-0.253,1.706 C,0.613,1.206 C,0.613,0.206 C,-0.253,-0.294 C,-0.253,-1.294 C,0.613,-1.794 C,1.479,-1.294 C,2.430,-1.603 C,3.018,-0.794 C,2.430,0.015 C,1.479,-0.294|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 4-6-1 6-7-1 7-8-1 8-9-1 9-10-1 10-11-1 11-12-1 12-13-1 13-14-1 14-15-1 15-16-1 5-0-1 16-8-1 9-3-1 16-12-1","C1C2CC3CC1CC(C2)C3":"C,-1.265,0.524 C,-0.540,0.997 C,0.544,1.313 C,1.087,0.324 C,0.352,-0.144 C,-0.733,-0.470 C,-0.544,-1.313 C,0.186,-0.851 C,-0.352,0.144 C,1.265,-0.524|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 5-6-1 6-7-1 7-8-1 7-9-1 5-0-1 8-1-1 9-3-1","C1CC2CCC1C2":"C,1.188,-0.111 C,0.491,-1.088 C,-0.541,-0.681 C,-1.077,0.029 C,-0.379,1.006 C,0.470,0.734 C,-0.151,0.112|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 5-6-1 5-0-1 6-2-1","CC(=O)Oc1ccccc1C(=O)O":"C,-2.664,-0.313 C,-1.799,0.189 O,-1.801,1.189 O,-0.932,-0.310 C,-0.067,0.192 C,-0.069,1.192 C,0.796,1.694 C,1.663,1.196 C,1.665,0.196 C,0.800,-0.306 C,0.802,-1.306 O,-0.063,-1.808 O,1.669,-1.804|0-1-1 1-2-2 1-3-1 3-4-1 4-5-2 5-6-1 6-7-2 7-8-1 8-9-2 9-10-1 10-11-2 10-12-1 9-4-1","CC(=O)Nc1ccc(O)cc1":"C,-2.673,0.919 C,-1.809,0.416 O,-1.813,-0.584 N,-0.941,0.912 C,-0.077,0.409 C,0.791,0.906 C,1.655,0.403 C,1.651,-0.597 O,2.515,-1.100 C,0.783,-1.094 C,-0.081,-0.591|0-1-1 1-2-2 1-3-1 3-4-1 4-5-1 5-6-2 6-7-1 7-8-1 7-9-2 9-10-1 10-4-2","CC(C)Cc1ccc(cc1)C(C)C(=O)O":"C,-3.408,1.431 C,-2.541,0.931 C,-2.540,-0.069 C,-1.676,1.432 C,-0.809,0.933 C,0.057,1.433 C,0.923,0.934 C,0.924,-0.066 C,0.058,-0.567 C,-0.808,-0.067 C,1.790,-0.565 C,2.656,-0.064 C,1.791,-1.565 O,0.925,-2.066 O,2.658,-2.065|0-1-1 1-2-1 1-3-1 3-4-1 4-5-1 5-6-2 6-7-1 7-8-2 8-9-1 7-10-1 10-11-1 10-12-1 12-13-2 12-14-1 9-4-2","Cn1cnc2c1c(=O)n(C)c(=O)n2C":"C,-1.617,1.806 N,-1.405,0.829 C,-2.071,0.083 N,-1.568,-0.781 C,-0.591,-0.569 C,-0.490,0.426 C,0.422,0.836 O,0.523,1.831 N,1.233,0.251 C,2.146,0.662 C,1.133,-0.744 O,1.944,-1.328 N,0.221,-1.154 C,0.120,-2.149|0-1-1 1-2-1 2-3-2 3-4-1 4-5-2 5-6-1 6-7-2 6-8-1 8-9-1 8-10-1 10-11-2 10-12-1 12-13-1 5-1-1 12-4-1","CC(C)(C)OC(=O)OC(=O)OC(C)(C)C":"C,2.099,-0.667 C,2.598,0.200 C,3.099,-0.666 C,3.463,0.700 O,1.731,0.699 C,0.866,0.198 O,0.867,-0.802 O,-0.001,0.698 C,-0.866,0.197 O,-0.865,-0.803 O,-1.733,0.696 C,-2.598,0.196 C,-2.097,-0.670 C,-3.097,-0.671 C,-3.465,0.695|0-1-1 1-2-1 1-3-1 1-4-1 4-5-1 5-6-2 5-7-1 7-8-1 8-9-2 8-10-1 10-11-1 11-12-1 11-13-1 11-14-1","CN(C)c1ccncc1":"C,-0.869,1.720 N,-0.002,1.222 C,0.863,1.724 C,-0.000,0.222 C,0.867,-0.276 C,0.869,-1.276 N,0.004,-1.778 C,-0.863,-1.280 C,-0.865,-0.279|0-1-1 1-2-1 1-3-1 3-4-1 4-5-2 5-6-1 6-7-2 7-8-1 8-3-2","CCN(CC)CC":"C,1.111,-1.502 C,1.113,-0.502 N,0.247,-0.000 C,-0.620,-0.499 C,-1.485,0.003 C,0.249,1.000 C,-0.616,1.501|0-1-1 1-2-1 2-3-1 3-4-1 2-5-1 5-6-1","CCN(C(C)C)C(C)C":"C,-1.828,-0.165 C,-0.963,-0.666 N,-0.096,-0.167 C,0.769,-0.667 C,1.636,-0.168 C,0.768,-1.667 C,-0.096,0.833 C,-0.961,1.334 C,0.771,1.333|0-1-1 1-2-1 2-3-1 3-4-1 3-5-1 2-6-1 6-7-1 6-8-1","C1CCC2=NCCCN2CC1":"C,-2.002,-0.002 C,-1.569,0.900 C,-0.594,1.123 C,0.188,0.500 N,1.054,1.001 C,1.920,0.502 C,1.921,-0.498 C,1.055,-0.999 N,0.189,-0.500 C,-0.593,-1.124 C,-1.568,-0.902|0-1-1 1-2-1 2-3-1 3-4-2 4-5-1 5-6-1 6-7-1 7-8-1 8-9-1 9-10-1 10-0-1 8-3-1","CN(C)C=O":"C,1.213,0.499 N,0.346,-0.000 C,0.346,-1.000 C,-0.519,0.500 O,-1.386,0.001|0-1-1 1-2-1 1-3-1 3-4-2","CS(C)=O":"C,0.864,0.503 S,0.000,0.000 C,-0.868,0.497 O,0.004,-1.000|0-1-1 1-2-1 1-3-2","CN1CCCC1=O":"C,-1.199,-0.944 N,-0.526,-0.204 C,-0.728,0.775 C,0.140,1.271 C,0.880,0.598 C,0.468,-0.314 O,0.964,-1.182|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 5-6-2 5-1-1","CCN=C=NCCCN(C)C":"C,3.462,-1.912 C,2.597,-1.411 N,2.598,-0.411 C,1.732,0.090 N,0.866,0.590 C,0.000,0.091 C,-0.866,0.592 C,-1.732,0.092 N,-2.598,0.593 C,-3.464,0.094 C,-2.597,1.593|0-1-1 1-2-1 2-3-2 3-4-2 4-5-1 5-6-1 6-7-1 7-8-1 8-9-1 8-10-1","C1CCC(CC1)N=C=NC1CCCCC1":"C,1.563,-2.297 C,2.428,-1.795 C,2.426,-0.795 C,1.559,-0.297 C,0.694,-0.799 C,0.696,-1.799 N,1.557,0.703 C,0.690,1.201 N,-0.177,1.700 C,-1.042,1.198 C,-1.040,0.198 C,-1.905,-0.304 C,-2.772,0.194 C,-2.774,1.194 C,-1.909,1.696|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 3-6-1 6-7-2 7-8-2 8-9-1 9-10-1 10-11-1 11-12-1 12-13-1 13-14-1 5-0-1 14-9-1","On1nnc2ccccc21":"O,1.311,-1.583 N,1.001,-0.632 N,1.588,0.177 N,1.000,0.986 C,0.049,0.676 C,-0.817,1.175 C,-1.683,0.675 C,-1.682,-0.325 C,-0.816,-0.825 C,0.050,-0.324|0-1-1 1-2-1 2-3-2 3-4-1 4-5-2 5-6-1 6-7-2 7-8-1 8-9-2 9-1-1 9-4-1","O=C(n1ccnc1)n1ccnc1":"O,0.002,-1.688 C,0.001,-0.688 N,-0.866,-0.189 C,-1.779,-0.597 C,-2.449,0.146 N,-1.950,1.012 C,-0.972,0.806 N,0.866,-0.187 C,0.970,0.808 C,1.947,1.017 N,2.448,0.151 C,1.780,-0.592|0-1-2 1-2-1 2-3-1 3-4-2 4-5-1 5-6-2 1-7-1 7-8-1 8-9-2 9-10-1 10-11-2 6-2-1 11-7-1","BrN1C(=O)CCC1=O":"Br,-0.994,-1.092 N,-0.321,-0.352 C,0.673,-0.462 O,1.169,-1.331 C,1.085,0.449 C,0.345,1.122 C,-0.523,0.627 O,-1.435,1.039|0-1-1 1-2-1 2-3-2 2-4-1 4-5-1 5-6-1 6-7-2 6-1-1","Cc1ccc(cc1)S(=O)(=O)Cl":"C,-2.292,1.304 C,-1.422,0.809 C,-1.416,-0.191 C,-0.547,-0.685 C,0.316,-0.180 C,0.310,0.820 C,-0.560,1.315 S,1.185,-0.674 O,0.691,-1.544 O,1.680,0.195 Cl,2.055,-1.169|0-1-1 1-2-1 2-3-2 3-4-1 4-5-2 5-6-1 4-7-1 7-8-2 7-9-2 7-10-1 6-1-2","CS(=O)(=O)Cl":"C,0.704,0.710 S,0.000,-0.000 O,0.710,-0.704 O,-0.710,0.704 Cl,-0.704,-0.710|0-1-1 1-2-2 1-3-2 1-4-1","OC(=O)C(F)(F)F":"O,-1.361,0.109 C,-0.495,-0.391 O,-0.494,-1.391 C,0.371,0.110 F,-0.130,0.976 F,0.870,0.976 F,1.238,-0.389|0-1-1 1-2-2 1-3-1 3-4-1 3-5-1 3-6-1","CC1(C)OC(=O)CC(=O)O1":"C,1.718,0.248 C,0.734,0.423 C,1.076,1.362 O,0.733,-0.577 C,-0.134,-1.077 O,-0.134,-2.077 C,-0.999,-0.576 C,-0.998,0.424 O,-1.864,0.925 O,-0.132,0.923|0-1-1 1-2-1 1-3-1 3-4-1 4-5-2 4-6-1 6-7-1 7-8-2 7-9-1 9-1-1","NCC(=O)O":"N,-1.386,0.001 C,-0.519,0.500 C,0.346,-0.000 O,0.346,-1.000 O,1.213,0.499|0-1-1 1-2-1 2-3-2 2-4-1","NC(N)=O":"N,0.002,1.000 C,-0.000,-0.000 N,-0.867,-0.498 O,0.865,-0.502|0-1-1 1-2-1 1-3-2","C[C@H](N)C(=O)O":"C,-0.432,-1.250 C,-0.433,-0.250 N,-1.299,0.249 C,0.433,0.250 O,1.299,-0.249 O,0.432,1.250|1-0-1-1 1-2-1 1-3-1 3-4-2 3-5-1","CC(C)[C@H](N)C(=O)O":"C,-1.186,-1.317 C,-0.322,-0.814 C,0.546,-1.311 C,-0.325,0.186 N,-1.193,0.683 C,0.539,0.689 O,1.407,0.193 O,0.535,1.689|0-1-1 1-2-1 1-3-1 3-4-1-1 3-5-1 5-6-2 5-7-1","CC(C)C[C@H](N)C(=O)O":"C,-0.771,-2.111 C,-0.771,-1.111 C,-1.636,-0.610 C,0.096,-0.611 C,0.097,0.389 N,-0.769,0.889 C,0.963,0.888 O,1.829,0.387 O,0.964,1.888|0-1-1 1-2-1 1-3-1 3-4-1 4-5-1-1 4-6-1 6-7-2 6-8-1","CC[C@H](C)[C@H](N)C(=O)O":"C,-1.060,-2.055 C,-1.059,-1.055 C,-0.193,-0.555 C,0.673,-1.056 C,-0.192,0.445 N,-1.058,0.945 C,0.674,0.944 O,1.540,0.443 O,0.675,1.944|0-1-1 1-2-1 2-3-1-2 2-4-1 4-5-1-1 4-6-1 6-7-2 6-8-1","OC(=O)[C@@H]1CCCN1":"O,1.758,0.074 C,0.919,-0.469 O,0.970,-1.468 C,0.028,-0.014 C,-0.127,0.973 C,-1.115,1.131 C,-1.570,0.241 N,-0.863,-0.467|0-1-1 1-2-2 3-1-1-2 3-4-1 4-5-1 5-6-1 6-7-1 7-3-1","N[C@@H](Cc1ccccc1)C(=O)O":"N,-0.215,1.375 C,0.650,0.875 C,0.649,-0.125 C,-0.217,-0.625 C,-0.218,-1.625 C,-1.084,-2.124 C,-1.950,-1.624 C,-1.949,-0.624 C,-1.083,-0.124 C,1.517,1.374 O,2.382,0.873 O,1.518,2.374|1-0-1-1 1-2-1 2-3-1 3-4-2 4-5-1 5-6-2 6-7-1 7-8-2 1-9-1 9-10-2 9-11-1 8-3-1","N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O":"N,0.313,1.201 C,1.181,0.703 C,1.183,-0.297 C,0.318,-0.799 C,0.216,-1.793 N,-0.762,-2.004 C,-1.264,-1.139 C,-2.242,-0.933 C,-2.554,0.017 C,-1.886,0.762 C,-0.908,0.556 C,-0.596,-0.394 C,2.046,1.205 O,2.913,0.707 O,2.043,2.205|1-0-1-1 1-2-1 2-3-1 3-4-2 4-5-1 5-6-1 6-7-2 7-8-1 8-9-2 9-10-1 10-11-2 1-12-1 12-13-2 12-14-1 11-3-1 11-6-1","CSCC[C@H](N)C(=O)O":"C,-1.638,-2.388 S,-0.771,-1.888 C,-0.770,-0.888 C,0.096,-0.389 C,0.097,0.611 N,-0.769,1.112 C,0.963,1.110 O,1.829,0.610 O,0.964,2.110|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1-1 4-6-1 6-7-2 6-8-1","N[C@@H](CO)C(=O)O":"N,-1.113,0.501 C,-0.247,0.000 C,-0.248,-1.000 O,-1.115,-1.499 C,0.619,0.500 O,1.485,-0.001 O,0.620,1.500|1-0-1-1 1-2-1 2-3-1 1-4-1 4-5-2 4-6-1","C[C@@H](O)[C@H](N)C(=O)O":"C,-1.194,-1.310 C,-0.326,-0.812 O,0.539,-1.313 C,-0.324,0.188 N,-1.189,0.690 C,0.543,0.686 O,1.408,0.185 O,0.545,1.686|1-0-1-1 1-2-1 1-3-1 3-4-1-1 3-5-1 5-6-2 5-7-1","N[C@@H](CS)C(=O)O":"N,-1.113,0.501 C,-0.247,0.000 C,-0.248,-1.000 S,-1.115,-1.499 C,0.619,0.500 O,1.485,-0.001 O,0.620,1.500|1-0-1-1 1-2-1 2-3-1 1-4-1 4-5-2 4-6-1","N[C@@H](Cc1ccc(O)cc1)C(=O)O":"N,0.001,1.539 C,0.867,1.038 C,0.866,0.038 C,-0.000,-0.461 C,-0.001,-1.462 C,-0.868,-1.961 C,-1.733,-1.460 O,-2.600,-1.960 C,-1.732,-0.460 C,-0.866,0.039 C,1.733,1.537 O,2.599,1.036 O,1.734,2.537|1-0-1-1 1-2-1 2-3-1 3-4-1 4-5-2 5-6-1 6-7-1 6-8-2 8-9-1 1-10-1 10-11-2 10-12-1 9-3-2","N[C@@H](CC(N)=O)C(=O)O":"N,-0.769,0.889 C,0.097,0.389 C,0.096,-0.611 C,-0.771,-1.111 N,-0.771,-2.111 O,-1.636,-0.610 C,0.963,0.888 O,1.829,0.387 O,0.964,1.888|1-0-1-1 1-2-1 2-3-1 3-4-1 3-5-2 1-6-1 6-7-2 6-8-1","N[C@@H](CCC(N)=O)C(=O)O":"N,-0.778,1.351 C,0.087,0.850 C,0.086,-0.150 C,-0.780,-0.649 C,-0.781,-1.650 N,-1.647,-2.149 O,0.085,-2.150 C,0.954,1.349 O,1.819,0.849 O,0.955,2.349|1-0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 4-6-2 1-7-1 7-8-2 7-9-1","N[C@@H](CC(=O)O)C(=O)O":"N,-0.769,0.889 C,0.097,0.389 C,0.096,-0.611 C,-0.771,-1.111 O,-1.636,-0.610 O,-0.771,-2.111 C,0.963,0.888 O,1.829,0.387 O,0.964,1.888|1-0-1-1 1-2-1 2-3-1 3-4-2 3-5-1 1-6-1 6-7-2 6-8-1","N[C@@H](CCC(=O)O)C(=O)O":"N,-0.778,1.351 C,0.087,0.850 C,0.086,-0.150 C,-0.780,-0.649 C,-0.781,-1.650 O,0.085,-2.150 O,-1.647,-2.149 C,0.954,1.349 O,1.819,0.849 O,0.955,2.349|1-0-1-1 1-2-1 2-3-1 3-4-1 4-5-2 4-6-1 1-7-1 7-8-2 7-9-1","NCCCC[C@H](N)C(=O)O":"N,-1.475,-3.049 C,-1.474,-2.049 C,-0.607,-1.550 C,-0.607,-0.550 C,0.260,-0.050 C,0.261,0.950 N,-0.605,1.450 C,1.127,1.449 O,1.993,0.948 O,1.128,2.449|0-1-1 1-2-1 2-3-1 3-4-1 4-5-1 5-6-1-1 5-7-1 7-8-2 7-9-1","NC(=N)NCCC[C@H](N)C(=O)O":"N,-2.095,-2.957 C,-1.229,-2.457 N,-0.363,-2.958 N,-1.228,-1.457 C,-0.362,-0.958 C,-0.361,0.042 C,0.506,0.541 C,0.506,1.541 N,-0.359,2.042 C,1.373,2.041 O,2.238,1.540 O,1.374,3.041|0-1-1 1-2-2 1-3-1 3-4-1 4-5-1 5-6-1 6-7-1 7-8-1-1 7-9-1 9-10-2 9-11-1","N[C@@H](Cc1c[nH]cn1)C(=O)O":"N,-0.379,1.237 C,0.489,0.741 C,0.493,-0.259 C,-0.371,-0.763 C,-1.286,-0.359 N,-1.952,-1.105 C,-1.449,-1.969 N,-0.471,-1.758 C,1.353,1.244 O,2.222,0.748 O,1.349,2.244|1-0-1-1 1-2-1 2-3-1 3-4-2 4-5-1 5-6-1 6-7-2 1-8-1 8-9-2 8-10-1 7-3-1","OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O":"O,-2.527,0.370 C,-1.662,0.872 C,-0.795,0.373 O,-0.793,-0.627 C,0.074,-1.125 O,0.076,-2.125 C,0.939,-0.623 O,1.806,-1.121 C,0.937,0.377 O,1.802,0.879 C,0.070,0.875 O,0.068,1.875|0-1-1 2-1-1-1 2-3-1 3-4-1 4-5-1-1 4-6-1 6-7-1-2 6-8-1 8-9-1-1 8-10-1 10-11-1-2 10-2-1","OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O":"O,-2.527,0.370 C,-1.662,0.872 C,-0.795,0.373 O,-0.793,-0.627 C,0.074,-1.125 O,0.076,-2.125 C,0.939,-0.623 O,1.806,-1.121 C,0.937,0.377 O,1.802,0.879 C,0.070,0.875 O,0.068,1.875|0-1-1 2-1-1-1 2-3-1 3-4-1 4-5-1-2 4-6-1 6-7-1-2 6-8-1 8-9-1-1 8-10-1 10-11-1-2 10-2-1","O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO":"O,1.293,-2.753 C,1.295,-1.753 C,0.430,-1.251 O,-0.437,-1.749 C,0.433,-0.251 O,1.300,0.247 C,-0.433,0.251 O,-1.300,-0.247 C,-0.430,1.251 O,0.437,1.749 C,-1.295,1.753 O,-1.293,2.753|0-1-2 1-2-1 2-3-1-1 2-4-1 4-5-1-1 4-6-1 6-7-1-1 6-8-1 8-9-1-2 8-10-1 10-11-1","OC[C@H]1O[C@@H](O)[C@H](O)[C@@H]1O":"O,-2.186,0.554 C,-1.322,1.058 C,-0.454,0.562 O,0.458,0.973 C,1.130,0.233 O,2.124,0.342 C,0.634,-0.636 O,1.045,-1.548 C,-0.345,-0.432 O,-1.085,-1.105|0-1-1 2-1-1-2 2-3-1 3-4-1 4-5-1-2 4-6-1 6-7-1-1 6-8-1 8-9-1-1 8-2-1","OC[C@H]1O[C@](O)(CO)[C@@H](O)[C@@H]1O":"O,-2.597,0.272 C,-1.787,0.858 C,-0.874,0.449 O,-0.007,0.948 C,0.734,0.277 O,1.324,1.085 C,1.599,-0.225 O,2.466,0.274 C,0.326,-0.636 O,0.824,-1.503 C,-0.668,-0.529 O,-1.339,-1.271|0-1-1 2-1-1-2 2-3-1 3-4-1 4-5-1-2 4-6-1 6-7-1 4-8-1 8-9-1-2 8-10-1 10-11-1-1 10-2-1","OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O":"O,-2.427,3.580 C,-1.511,3.179 C,-1.399,2.184 O,-0.529,1.692 C,-0.730,0.712 C,0.211,0.659 O,0.725,1.514 O,-0.715,-0.291 C,0.147,-0.784 O,0.151,-1.783 C,1.019,-2.282 C,1.025,-3.281 O,1.897,-3.775 C,1.883,-1.778 O,2.753,-2.274 C,1.882,-0.779 O,2.745,-0.275 C,1.013,-0.284 O,1.057,0.516 C,-1.723,0.599 O,-2.218,-0.271 C,-2.138,1.510 O,-3.117,1.710|0-1-1 2-1-1-2 2-3-1 3-4-1 4-5-1-1 5-6-1 4-7-1 8-7-1-1 8-9-1 9-10-1 10-11-1-2 11-12-1 10-13-1 13-14-1-1 13-15-1 15-16-1-2 15-17-1 17-18-1-1 4-19-1 19-20-1-2 19-21-1 21-22-1-1 21-2-1 17-8-1"};
+function tplMol(smi,len){const t=TPLXY[String(smi||'').trim()];if(!t)return null;const L=len||BL;const [A,B]=t.split('|');const at=[],P=[];
+  for(const s of A.split(' ')){const [el,x,y,c]=s.split(',');at.push({el,chg:+c||0});P.push({x:+x*L,y:+y*L})}
+  const bd=B.split(' ').map(s=>{const [a,b,o,st]=s.split('-').map(Number);return {a,b,o,s:st||0}});return {M:{at,bd},P}}
 const TPLS={rings:[['Rings','环'],[['Benzene','c1ccccc1'],['Cyclohexane','C1CCCCC1'],['Cyclopentane','C1CCCC1'],['Cyclopropane','C1CC1'],['Naphthalene','c1ccc2ccccc2c1'],['Pyridine','c1ccncc1'],['Pyrimidine','c1cncnc1'],['Pyrazine','c1cnccn1'],['Pyrrole','c1cc[nH]c1'],['Furan','c1ccoc1'],['Thiophene','c1ccsc1'],['Imidazole','c1cnc[nH]1'],['Pyrazole','c1cn[nH]c1'],['Oxazole','c1cocn1'],['Thiazole','c1cscn1'],['Triazole','c1nn[nH]c1'],['Tetrazole','c1nnn[nH]1'],['Indole','c1ccc2[nH]ccc2c1'],['Benzimidazole','c1ccc2[nH]cnc2c1'],['Quinoline','c1ccc2ncccc2c1'],['Isoquinoline','c1ccc2cnccc2c1'],['Purine','c1ncc2[nH]cnc2n1'],['Piperidine','C1CCNCC1'],['Piperazine','C1CNCCN1'],['Morpholine','C1COCCN1'],['Pyrrolidine','C1CCNC1'],['THF','C1CCOC1'],['Oxetane','C1COC1'],['Azetidine','C1CNC1'],['Steroid','C1CCC2C(C1)CCC1C2CCC2CCCC21'],['Adamantane','C1C2CC3CC1CC(C2)C3'],['Norbornane','C1CC2CCC1C2']]],drugs:[['Reagents and drugs','试剂与药物'],[['Aspirin','CC(=O)Oc1ccccc1C(=O)O'],['Paracetamol','CC(=O)Nc1ccc(O)cc1'],['Ibuprofen','CC(C)Cc1ccc(cc1)C(C)C(=O)O'],['Caffeine','Cn1cnc2c1c(=O)n(C)c(=O)n2C'],['Boc2O','CC(C)(C)OC(=O)OC(=O)OC(C)(C)C'],['DMAP','CN(C)c1ccncc1'],['Et3N','CCN(CC)CC'],['DIPEA','CCN(C(C)C)C(C)C'],['DBU','C1CCC2=NCCCN2CC1'],['DMF','CN(C)C=O'],['DMSO','CS(C)=O'],['NMP','CN1CCCC1=O'],['Pyridine','c1ccncc1'],['EDC','CCN=C=NCCCN(C)C'],['DCC','C1CCC(CC1)N=C=NC1CCCCC1'],['HOBt','On1nnc2ccccc21'],['CDI','O=C(n1ccnc1)n1ccnc1'],['NBS','BrN1C(=O)CCC1=O'],['TsCl','Cc1ccc(cc1)S(=O)(=O)Cl'],['MsCl','CS(=O)(=O)Cl'],['TFA','OC(=O)C(F)(F)F'],['Meldrum acid','CC1(C)OC(=O)CC(=O)O1'],['Glycine','NCC(=O)O'],['Urea','NC(N)=O']]],aa:[['Amino acids (L)','氨基酸 (L)'],[['Gly','NCC(=O)O'],['Ala','C[C@H](N)C(=O)O'],['Val','CC(C)[C@H](N)C(=O)O'],['Leu','CC(C)C[C@H](N)C(=O)O'],['Ile','CC[C@H](C)[C@H](N)C(=O)O'],['Pro','OC(=O)[C@@H]1CCCN1'],['Phe','N[C@@H](Cc1ccccc1)C(=O)O'],['Trp','N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O'],['Met','CSCC[C@H](N)C(=O)O'],['Ser','N[C@@H](CO)C(=O)O'],['Thr','C[C@@H](O)[C@H](N)C(=O)O'],['Cys','N[C@@H](CS)C(=O)O'],['Tyr','N[C@@H](Cc1ccc(O)cc1)C(=O)O'],['Asn','N[C@@H](CC(N)=O)C(=O)O'],['Gln','N[C@@H](CCC(N)=O)C(=O)O'],['Asp','N[C@@H](CC(=O)O)C(=O)O'],['Glu','N[C@@H](CCC(=O)O)C(=O)O'],['Lys','NCCCC[C@H](N)C(=O)O'],['Arg','NC(=N)NCCC[C@H](N)C(=O)O'],['His','N[C@@H](Cc1c[nH]cn1)C(=O)O']]],sugars:[['Sugars','糖'],[['β-D-Glucose','OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O'],['α-D-Glucose','OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O'],['D-Glucose (open)','O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO'],['β-D-Ribose','OC[C@H]1O[C@@H](O)[C@H](O)[C@@H]1O'],['β-D-Fructose','OC[C@H]1O[C@](O)(CO)[C@@H](O)[C@@H]1O'],['Sucrose','OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O'],['Haworth β-D-glucose',{frag:'haworth'}],['Fischer D-glucose',{frag:'fischerglc'}]]],proj:[['Projections','投影式'],[['Newman (staggered)',{shape:'newman'}],['Newman (eclipsed)',{shape:'newmanE'}],['Fischer centre',{frag:'fischer1'}],['Fischer D-glucose',{frag:'fischerglc'}],['Haworth pyranose',{frag:'haworth'}],['Haworth furanose',{frag:'haworthF'}]]]};
 let tplCat='rings';
 /* fragment templates in bond-length units, y down: atoms [x,y,label], bonds [i,j,order,stereo] */
@@ -1921,14 +2062,33 @@ function addFrag(k){const F=FRAG[k];const lab=l=>{if(!l)return {el:'C'};if(ELEM.
   const ids=F.a.map(p=>{const L=lab(p[2]);const A=addAtom(c.x+(p[0]-cx)*BL,c.y+(p[1]-cy)*BL,L.el);if(L.lbl)A.lbl=L.lbl;sel.add('a'+A.id);return A});
   for(const b of F.b){const nb=addBond(ids[b[0]],ids[b[1]],b[2]||1,b[3]||0);if(nb)sel.add('b'+nb.id)}draw();ensureVisible()}
 function addShapeTpl(k){const e=EQ[k];const w=e[0]*0.9,h=e[1]*0.9;const c=freeSpot(w);snap();const s={id:uid++,kind:k,x:c.x-w/2,y:c.y-h/2,w,h};D.shapes.push(s);sel.clear();sel.add('s'+s.id);draw();ensureVisible()}
-function renderTpl(){const L=TPLS[tplCat];$('#tplCat').innerHTML=Object.keys(TPLS).map(k=>`<option value="${k}"${k===tplCat?' selected':''}>${esc(TPLS[k][0][LANG==='zh'?1:0])}</option>`).join('');
-  $('#tplMol').innerHTML=L[1].map((t,i)=>{const v=t[1];let ic='';if(typeof v==='string')ic=miniSVG(v);else if(v.shape)ic=`<svg viewBox="-6 -6 ${EQ[v.shape][0]+12} ${EQ[v.shape][1]+12}"><path d="${EQ[v.shape][2]}"/></svg>`;else ic=fragMini(v.frag);return `<button data-t="${i}" title="${esc(typeof v==='string'?v:t[0])}">${ic}${esc(t[0])}</button>`}).join('')}
+function renderTpl(){let st={};try{st=JSON.parse(localStorage.getItem('zmdraw.tcat')||'{}')}catch(e){}
+  $('#tplMol').innerHTML=Object.keys(TPLS).map(k=>{const L=TPLS[k];const open=k in st?st[k]:k==='rings';
+    return `<details class="tcat" data-k="${k}"${open?' open':''}><summary>${esc(L[0][LANG==='zh'?1:0])} <span style="color:var(--mute)">(${L[1].length})</span></summary><div class="tpl">`+L[1].map((t,i)=>{const v=t[1];let ic='';if(typeof v==='string')ic=miniSVG(v);else if(v.shape)ic=`<svg viewBox="-6 -6 ${EQ[v.shape][0]+12} ${EQ[v.shape][1]+12}"><path d="${EQ[v.shape][2]}"/></svg>`;else ic=fragMini(v.frag);return `<button data-t="${i}" title="${esc(typeof v==='string'?v:t[0])}">${ic}${esc(t[0])}</button>`}).join('')+'</div></details>'}).join('');
+  for(const d of $('#tplMol').querySelectorAll('details.tcat'))d.addEventListener('toggle',()=>{st[d.dataset.k]=d.open;try{localStorage.setItem('zmdraw.tcat',JSON.stringify(st))}catch(e){}})}
 function fragMini(k){const F=FRAG[k];const P=F.a.map(p=>({x:p[0]*30,y:p[1]*30}));let x1=1e9,x2=-1e9,y1=1e9,y2=-1e9;for(const p of P){x1=Math.min(x1,p.x);x2=Math.max(x2,p.x);y1=Math.min(y1,p.y);y2=Math.max(y2,p.y)}const m=8;
   return `<svg viewBox="${x1-m} ${y1-m} ${x2-x1+2*m} ${y2-y1+2*m}">`+F.b.map(b=>`<line x1="${P[b[0]].x}" y1="${P[b[0]].y}" x2="${P[b[1]].x}" y2="${P[b[1]].y}"${b[3]===4?' stroke-width="6"':''}/>`).join('')+`</svg>`}
-function miniSVG(smi){try{const M=parseSMILES(smi);kekulize(M);const P=layoutMol(M);let x1=1e9,x2=-1e9,y1=1e9,y2=-1e9;for(const p of P){x1=Math.min(x1,p.x);x2=Math.max(x2,p.x);y1=Math.min(y1,p.y);y2=Math.max(y2,p.y)}const m=8;
-  return `<svg viewBox="${x1-m} ${y1-m} ${x2-x1+2*m} ${y2-y1+2*m}" preserveAspectRatio="xMidYMid meet">`+M.bd.map(b=>`<line x1="${P[b.a].x}" y1="${P[b.a].y}" x2="${P[b.b].x}" y2="${P[b.b].y}"/>`).join('')+`</svg>`}catch(e){return ''}}
-renderTpl();$('#tplCat').addEventListener('change',e=>{tplCat=e.target.value;renderTpl()});
-$('#tplMol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=TPLS[tplCat][1][+b.dataset.t][1];if(typeof v==='string'){addSMILES(v);draw();ensureVisible()}else if(v.shape)addShapeTpl(v.shape);else addFrag(v.frag)});
+function miniSVG(smi){try{const T=tplMol(smi,30);let M,P;if(T){M=T.M;P=T.P}else{M=parseSMILES(smi);kekulize(M);P=layoutMol(M)}
+  const n=M.at.length,vs=new Array(n).fill(0),nb=[...Array(n)].map(()=>[]);for(const b of M.bd){const o=b.o==='ar'?1.5:+b.o||1;vs[b.a]+=o;vs[b.b]+=o;nb[b.a].push(b.b);nb[b.b].push(b.a)}
+  const ls=M.bd.map(b=>Math.hypot(P[b.a].x-P[b.b].x,P[b.a].y-P[b.b].y)).sort((a,b)=>a-b);const bl=ls.length?ls[ls.length>>1]:30;
+  const VAL={C:4,N:3,O:2,S:2,P:3,B:3,F:1,Cl:1,Br:1,I:1,Si:4,Se:2};const lab=M.at.map((a,i)=>{if(a.el==='C'&&n>1)return null;let h=Math.max(0,(VAL[a.el]||0)-vs[i]+(a.el==='N'&&a.chg>0?1:0)-(a.chg<0?-a.chg:0));
+    const H=h?'H'+(h>1?h:''):'';const left=H&&nb[i].length===1&&P[nb[i][0]].x>P[i].x+bl*0.2;return left?H+a.el:a.el+H});
+  const sh=(i,j)=>{if(!lab[i])return P[i];const dx=P[j].x-P[i].x,dy=P[j].y-P[i].y,d=Math.hypot(dx,dy)||1,r=bl*0.34;return {x:P[i].x+dx/d*r,y:P[i].y+dy/d*r}};
+  const ln=(p,q)=>`<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}"/>`;let o='';
+  for(const b of M.bd){const A=sh(b.a,b.b),B=sh(b.b,b.a);const dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,ord=b.o==='ar'?1:+b.o||1;
+    if(b.s===1){const w=bl*0.13;o+=`<path d="M${A.x} ${A.y}L${B.x+nx*w} ${B.y+ny*w}L${B.x-nx*w} ${B.y-ny*w}Z" fill="currentColor" stroke="none"/>`;continue}
+    if(b.s===2){for(let k=1;k<=5;k++){const t=k/5,w=bl*0.13*t,cx=A.x+dx*t,cy=A.y+dy*t;o+=ln({x:cx+nx*w,y:cy+ny*w},{x:cx-nx*w,y:cy-ny*w})}continue}
+    if(ord===1){o+=ln(A,B);continue}
+    if(ord===3){const g=bl*0.15;o+=ln(A,B)+ln({x:A.x+nx*g,y:A.y+ny*g},{x:B.x+nx*g,y:B.y+ny*g})+ln({x:A.x-nx*g,y:A.y-ny*g},{x:B.x-nx*g,y:B.y-ny*g});continue}
+    // double bond: inside the ring (the side with more neighbours), centred when one end is terminal or labelled
+    const others=[...nb[b.a].filter(x=>x!==b.b),...nb[b.b].filter(x=>x!==b.a)];let side=0;for(const x of others)side+=Math.sign((P[x].x-A.x)*nx+(P[x].y-A.y)*ny);
+    const g=bl*0.18;if(!others.length||nb[b.a].length===1||nb[b.b].length===1||side===0){const h=g/2;o+=ln({x:A.x+nx*h,y:A.y+ny*h},{x:B.x+nx*h,y:B.y+ny*h})+ln({x:A.x-nx*h,y:A.y-ny*h},{x:B.x-nx*h,y:B.y-ny*h});continue}
+    const sg=side>0?1:-1,s1=lab[b.a]?0:0.14,s2=lab[b.b]?0:0.14;o+=ln(A,B)+ln({x:A.x+dx*s1+nx*g*sg,y:A.y+dy*s1+ny*g*sg},{x:B.x-dx*s2+nx*g*sg,y:B.y-dy*s2+ny*g*sg})}
+  const fs=bl*0.62;for(let i=0;i<n;i++)if(lab[i])o+=`<text x="${P[i].x.toFixed(1)}" y="${P[i].y.toFixed(1)}" font-size="${fs.toFixed(1)}" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">${lab[i]}</text>`;
+  let x1=1e9,x2=-1e9,y1=1e9,y2=-1e9;for(const p of P){x1=Math.min(x1,p.x);x2=Math.max(x2,p.x);y1=Math.min(y1,p.y);y2=Math.max(y2,p.y)}const m=bl*0.45;
+  return `<svg viewBox="${(x1-m).toFixed(1)} ${(y1-m).toFixed(1)} ${(x2-x1+2*m).toFixed(1)} ${(y2-y1+2*m).toFixed(1)}" preserveAspectRatio="xMidYMid meet" style="stroke-width:${(bl*0.075).toFixed(2)}">${o}</svg>`}catch(e){return ''}}
+renderTpl();
+$('#tplMol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const dc=b.closest('details.tcat');const v=TPLS[dc?dc.dataset.k:tplCat][1][+b.dataset.t][1];if(typeof v==='string'){addSMILES(v);draw();ensureVisible()}else if(v.shape)addShapeTpl(v.shape);else addFrag(v.frag)});
 const EQN={reactor:['Jacketed reactor','夹套反应釜'],tank:['Tank','储罐'],crystallizer:['Crystallizer','结晶釜'],centrifuge:['Centrifuge','离心机'],filter:['Nutsche filter','过滤器'],dryer:['Tray dryer','烘箱'],conedryer:['Conical dryer','双锥干燥器'],column:['Distillation column','精馏塔'],exchanger:['Heat exchanger','换热器'],pump:['Pump','泵'],flask:['Flask','烧瓶'],beaker:['Beaker','烧杯'],sepfunnel:['Separatory funnel','分液漏斗'],drum:['Drum','桶'],step:['Process step','工序'],bracket:['Brackets','括号']};
 const EQNAME=k=>k==='bracket'?'':(EQN[k]?EQN[k][LANG==='zh'?1:0]:'');
 $('#tplEq').innerHTML=Object.keys(EQN).map(k=>`<button data-q="${k}" title="Click, then click or drag on the canvas"><svg viewBox="-6 -6 ${EQ[k][0]+12} ${EQ[k][1]+12}"><path d="${EQ[k][2]}"/></svg>${esc(EQN[k][0])}</button>`).join('');
@@ -1998,11 +2158,20 @@ function preparePrint(){const p=printSVG();if(!p){toast(ZHX('Nothing to print','
   let a=$('#printArea');if(!a){a=document.createElement('div');a.id='printArea';document.body.appendChild(a)}a.innerHTML=(p.svgs||[p.svg]).map(x=>`<div class="pp">${x}</div>`).join('');
   let st=$('#pageCSS');if(!st){st=document.createElement('style');st.id='pageCSS';document.head.appendChild(st)}st.textContent=`@page{size:${p.mmw}mm ${p.mmh}mm;margin:0}`;
   if(p.note)toast(p.note);return p}
-function printDoc(){closeMenus();const p=preparePrint();if(!p)return;
+// File > Print: preview first (pages exactly as they will print), then the system print dialog
+function printDoc(){closeMenus();const p=preparePrint();if(!p)return;const Z=ZHX;const pages=p.svgs||[p.svg];
+  const W=Math.min(620,window.innerWidth-120),k=Math.min(W/p.mmw,(window.innerHeight-260)/p.mmh),pw=Math.round(p.mmw*k),ph=Math.round(p.mmh*k);
+  const fit=x=>x.replace(/width="[^"]*mm" height="[^"]*mm"/,`width="${pw}" height="${ph}"`);
+  modal(`<p style="margin-top:0"><b>${Z('Print preview','打印预览')}</b> <span style="color:var(--mute);font-size:12.5px">${esc(pageLabel())} · ${pages.length} ${Z(pages.length>1?'pages':'page','页')}</span></p>
+   <div id="ppv" style="background:#8a8f98;padding:18px;max-height:${window.innerHeight-220}px;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px;border-radius:4px">${pages.map((x,i)=>`<div style="background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);width:${pw}px;height:${ph}px;line-height:0">${fit(x)}</div>`).join('')}</div>
+   <div class="row"><button class="btn" id="ppPrint" style="font-weight:600">${Z('Print…','打印…')}</button><button class="btn" id="ppPDF">${Z('Save as PDF…','导出 PDF…')}</button><button class="btn" id="ppSetup">${Z('Page setup…','页面设置…')}</button><button class="btn" id="mClose">${Z('Close','关闭')}</button></div>`);
+  $('#mbody').style.maxWidth=(pw+80)+'px';
+  $('#ppPrint').onclick=()=>{closeModal();printNow()};$('#ppPDF').onclick=()=>{closeModal();exportPDF()};$('#ppSetup').onclick=()=>{closeModal();pageSetup()}}
+function printNow(){const p=preparePrint();if(!p)return;
   if(window.zmNative&&window.zmNative.print){window.zmNative.print({w:p.mmw,h:p.mmh,landscape:p.landscape}).then(ok=>{if(ok===false)toast(ZHX('Printing cancelled','已取消打印'))}).catch(e=>toast(String(e)));return}
   setTimeout(()=>window.print(),50)}
-async function exportPDF(){closeMenus();const p=preparePrint();if(!p)return;
-  if(window.zmNative&&window.zmNative.pdf){const ok=await window.zmNative.pdf({w:p.mmw,h:p.mmh,landscape:p.landscape},'drawing.pdf');if(ok)toast(ZHX('PDF saved','PDF 已保存'));return}
+async function exportPDF(path){closeMenus();const p=preparePrint();if(!p)return;
+  if(window.zmNative&&window.zmNative.pdf){const ok=await window.zmNative.pdf({w:p.mmw,h:p.mmh,landscape:p.landscape},(typeof docBase==='function'?docBase():'drawing')+'.pdf',typeof path==='string'?path:undefined);if(ok)toast(ZHX('PDF saved','PDF 已保存'));return}
   toast(ZHX('Choose "Save as PDF" in the print dialog','请在打印窗口中选择“另存为 PDF”'));setTimeout(()=>window.print(),300)}
 /* --- crosshair (Ctrl+H) --- */
 let XH=null;
@@ -2044,41 +2213,66 @@ function cleanFrag(ids){const atoms=D.atoms.filter(a=>ids.has(a.id));if(atoms.le
   return true}
 const RXN_K=['r','eq','dash','retro','noreact'];
 function cleanReaction(scope){const inS=(set,id)=>!scope||set.has(id);
-  const arrows=D.arrows.filter(r=>inS(scope?scope.r:null,r.id)&&RXN_K.includes(r.k||'r')).filter(r=>{const a=Math.atan2(r.y2-r.y1,r.x2-r.x1);return Math.abs(a)<Math.PI/6&&Math.hypot(r.x2-r.x1,r.y2-r.y1)>BL*0.5});
+  // every reaction arrow counts, whatever its angle: rows of left-right arrows, columns of up-down arrows (a scheme drawn top to bottom)
+  const arrows=D.arrows.filter(r=>inS(scope?scope.r:null,r.id)&&RXN_K.includes(r.k||'r')&&Math.hypot(r.x2-r.x1,r.y2-r.y1)>BL*0.5);
   if(!arrows.length)return 0;
-  const comps=components().filter(c=>[...c.a].some(id=>!scope||scope.a.has(id)));const frags=comps.map(c=>({c,b:bbox(c)}));
+  const comps=components().filter(c=>[...c.a].some(id=>!scope||scope.a.has(id)));const frags=comps.map(c=>({c,b:bbox(c)})).filter(f=>f.b);
   const texts=D.texts.filter(t=>inS(scope?scope.t:null,t.id)).map(t=>({t,b:textLayout(t).box}));
-  const rows=[];for(const r of [...arrows].sort((a,b)=>(a.y1+a.y2)-(b.y1+b.y2))){const y=(r.y1+r.y2)/2;const row=rows.find(w=>Math.abs(w.y-y)<BL*2.5);if(row)row.ar.push(r);else rows.push({y,ar:[r]})}
+  const isV=r=>Math.abs(r.y2-r.y1)>Math.abs(r.x2-r.x1)*1.2;
+  const lanes=[];for(const r of [...arrows].sort((a,b)=>isV(a)?(a.x1+a.x2)-(b.x1+b.x2):(a.y1+a.y2)-(b.y1+b.y2))){const v=isV(r),g=v?(r.x1+r.x2)/2:(r.y1+r.y2)/2;
+    const ln=lanes.find(l=>l.v===v&&Math.abs(l.g-g)<BL*2.5);if(ln){ln.ar.push(r);ln.g=ln.ar.reduce((s,a)=>s+(v?a.x1+a.x2:a.y1+a.y2)/2,0)/ln.ar.length}else lanes.push({v,g,ar:[r]})}
+  for(const l of lanes){l.dir=l.v&&l.ar.reduce((s,r)=>s+Math.sign(r.y2-r.y1),0)<0?-1:1;
+    l.F=l.v?(x,y)=>y*l.dir:(x,y)=>x;l.P=l.v?(x,y)=>x:(x,y)=>y;                  // F = along the arrows, P = across
+    for(const r of l.ar){const a=l.F(r.x1,r.y1),b=l.F(r.x2,r.y2);r._f=[Math.min(a,b),Math.max(a,b)]}
+    l.ar.sort((a,b)=>a._f[0]-b._f[0]);l.f1=l.ar[0]._f[0];l.f2=Math.max(...l.ar.map(r=>r._f[1]));l.fr=[];l.tx=[]}
+  // each structure goes to the nearest arrow line; out-of-line ones still count when their nearest edge is within 5 bond lengths (no limit for a selection)
+  const near=(b,lim)=>{const cx=(b.x1+b.x2)/2,cy=(b.y1+b.y2)/2;let best=null,bs=1e18;for(const l of lanes){const hp=l.v?(b.x2-b.x1)/2:(b.y2-b.y1)/2,hf=l.v?(b.y2-b.y1)/2:(b.x2-b.x1)/2;
+      const gap=Math.max(0,Math.abs(l.P(cx,cy)-l.g)-hp),fc=l.F(cx,cy),out=Math.max(0,l.f1-(fc+hf),(fc-hf)-l.f2);if(!scope&&(gap>lim||out>BL*12))continue;const sc=gap+out*0.6;if(sc<bs){bs=sc;best=l}}return best};
+  for(const f of frags){const l=near(f.b,BL*5);if(l)l.fr.push(f)}
+  for(const x of texts){const l=near(x.b,x.t.ci?BL*8:BL*3);if(l)l.tx.push(x)}
   const used=new Set();let moved=0;
-  rows.forEach((row,ri)=>{const ay=row.ar.reduce((s,r)=>s+(r.y1+r.y2)/2,0)/row.ar.length;const lo=ri?(rows[ri-1].y+row.y)/2:-1e9,hi=ri<rows.length-1?(rows[ri+1].y+row.y)/2:1e9;
-    const band=b=>{const c=(b.y1+b.y2)/2;return c>lo&&c<hi&&Math.abs(c-ay)<BL*6};
-    row.ar.sort((a,b)=>Math.min(a.x1,a.x2)-Math.min(b.x1,b.x2));
-    const cond=new Map(row.ar.map(r=>[r,[]]));const plus=[];const units=[];
-    for(const f of frags){if(!band(f.b))continue;units.push({kind:'f',sub:f.c,b:f.b,cx:(f.b.x1+f.b.x2)/2,cap:[]})}
-    for(const x of texts){if(used.has(x.t.id))continue;const cx=(x.b.x1+x.b.x2)/2,cy=(x.b.y1+x.b.y2)/2;if(cy<=lo||cy>=hi)continue;
-      if(String(x.t.t).trim()==='+'&&Math.abs(cy-ay)<BL*3){plus.push(x.t);used.add(x.t.id);continue}
-      const ar=row.ar.find(r=>cx>=Math.min(r.x1,r.x2)-BL*0.3&&cx<=Math.max(r.x1,r.x2)+BL*0.3&&Math.abs(cy-ay)<BL*3.5);if(ar){cond.get(ar).push(x);used.add(x.t.id);continue}
-      const own=units.find(u=>u.kind==='f'&&cx>=u.b.x1-BL*0.4&&cx<=u.b.x2+BL*0.4&&x.b.y1>=u.b.y2-BL*0.3&&x.b.y1<=u.b.y2+BL*2.2);if(own){own.cap.push(x);used.add(x.t.id);continue}
-      if(Math.abs(cy-ay)<BL*2.5){units.push({kind:'t',sub:{a:new Set(),r:new Set(),t:new Set([x.t.id]),s:new Set()},b:x.b,cx,cap:[]});used.add(x.t.id)}}
+  const shift=(x,dx,dy)=>{if(x.t){x.t.x+=dx;x.t.y+=dy}else moveTo(x.sub,captureOrig(x.sub),{x:dx,y:dy});x.b={x1:x.b.x1+dx,x2:x.b.x2+dx,y1:x.b.y1+dy,y2:x.b.y2+dy}};
+  lanes.forEach(l=>{const cond=new Map(l.ar.map(r=>[r,[]]));const plus=[];const units=[];
+    const inArrow=(fc,slack)=>l.ar.find(r=>{const L=r._f[1]-r._f[0];return fc>=r._f[0]+slack*L&&fc<=r._f[1]-slack*L});
+    for(const f of l.fr){const cx=(f.b.x1+f.b.x2)/2,cy=(f.b.y1+f.b.y2)/2,fc=l.F(cx,cy),pc=l.P(cx,cy);
+      const ar=Math.abs(pc-l.g)>BL*0.8&&inArrow(fc,0.12);                       // a structure beside the arrow is a reagent: it stays with the arrow
+      if(ar){cond.get(ar).push({sub:{a:f.c.a,r:new Set(),t:new Set(),s:new Set()},b:f.b,side:pc<l.g?-1:1});continue}
+      units.push({kind:'f',sub:f.c,b:f.b,fc,cap:[]})}
+    for(const x of l.tx){if(used.has(x.t.id))continue;const cx=(x.b.x1+x.b.x2)/2,cy=(x.b.y1+x.b.y2)/2,fc=l.F(cx,cy),pc=l.P(cx,cy),d=Math.abs(pc-l.g);
+      if(/^[+＋]$/.test(String(x.t.t).trim())&&d<BL*3){plus.push(x.t);used.add(x.t.id);continue}
+      const ar=d<BL*3.5&&l.ar.find(r=>fc>=r._f[0]-BL*0.3&&fc<=r._f[1]+BL*0.3);if(ar){cond.get(ar).push({t:x.t,b:x.b,side:pc<l.g?-1:1});used.add(x.t.id);continue}
+      const own=units.find(u=>u.kind==='f'&&cx>=u.b.x1-BL*0.4&&cx<=u.b.x2+BL*0.4&&x.b.y1>=u.b.y2-BL*0.3&&x.b.y1<=u.b.y2+BL*(x.t.ci?6:2.2));if(own){own.cap.push(x);used.add(x.t.id);continue}
+      if(d<BL*2.5){units.push({kind:'t',sub:{a:new Set(),r:new Set(),t:new Set([x.t.id]),s:new Set()},b:x.b,fc,cap:[]});used.add(x.t.id)}}
     if(!units.length)return;
-    const G=BL*0.55;let cur=Math.min(...units.map(u=>u.b.x1),...row.ar.map(r=>Math.min(r.x1,r.x2)));const pool=[...plus];
-    const putPlus=()=>{let t=pool.shift();if(!t){t={id:uid++,x:0,y:0,t:'+',plain:true};D.texts.push(t)}t.x=0;t.y=0;const B=textLayout(t).box;t.x=cur-B.x1;t.y=ay-(B.y1+B.y2)/2;cur+=B.x2-B.x1+G};
-    const putUnit=u=>{let cy0=u.b.y2+BL*0.3;for(const x of u.cap.sort((a,b)=>a.b.y1-b.b.y1)){const ddx=(u.b.x1+u.b.x2)/2-(x.b.x1+x.b.x2)/2,ddy=cy0-x.b.y1;x.t.x+=ddx;x.t.y+=ddy;x.b={x1:x.b.x1+ddx,x2:x.b.x2+ddx,y1:x.b.y1+ddy,y2:x.b.y2+ddy};cy0=x.b.y2+BL*0.1}
+    const allB=[...units.map(u=>u.b),...l.ar.map(r=>({x1:Math.min(r.x1,r.x2),x2:Math.max(r.x1,r.x2),y1:Math.min(r.y1,r.y2),y2:Math.max(r.y1,r.y2)}))];
+    // the line the scheme is laid on: a row keeps its arrow height; a column turns into a row at the height of its first structure
+    let ay;if(!l.v)ay=l.g;else{const first=[...units].sort((a,b)=>a.fc-b.fc)[0];ay=(first.b.y1+first.b.y2)/2;if(l.dir<0)ay=Math.min(...units.map(u=>(u.b.y1+u.b.y2)/2))}
+    const G=BL*0.55;let cur=Math.min(...allB.map(b=>b.x1));const pool=[...plus];const LS={a:new Set(),r:new Set(l.ar.map(r=>r.id)),t:new Set(),s:new Set()};
+    const keep=x=>{if(x.t)LS.t.add(x.t.id);else if(x.sub)x.sub.a.forEach(id=>LS.a.add(id))};
+    const putPlus=()=>{let t=pool.shift();if(!t){t={id:uid++,x:0,y:0,t:'+',plain:true};D.texts.push(t);if(scope&&sel.size)sel.add('t'+t.id)}t.x=0;t.y=0;const B=textLayout(t).box;t.x=cur-B.x1;t.y=ay-(B.y1+B.y2)/2;cur+=B.x2-B.x1+G;LS.t.add(t.id)};
+    const putUnit=u=>{let cy0=u.b.y2+BL*0.3;for(const x of u.cap.sort((a,b)=>a.b.y1-b.b.y1)){const ddx=(u.b.x1+u.b.x2)/2-(x.b.x1+x.b.x2)/2,ddy=cy0-x.b.y1;shift(x,ddx,ddy);cy0=x.b.y2+BL*0.1}
       const s=u.kind==='f'?{a:u.sub.a,r:new Set(),t:new Set(u.cap.map(x=>x.t.id)),s:new Set()}:u.sub;const x1=Math.min(u.b.x1,...u.cap.map(x=>x.b.x1)),x2=Math.max(u.b.x2,...u.cap.map(x=>x.b.x2));
-      const dx=cur-x1,dy=ay-(u.b.y1+u.b.y2)/2;moveTo(s,captureOrig(s),{x:dx,y:dy});cur=x2+dx+G;moved++};
-    const segs=row.ar.map(()=>[]);segs.push([]);for(const u of units.sort((a,b)=>a.cx-b.cx)){let i=0;while(i<row.ar.length&&u.cx>(row.ar[i].x1+row.ar[i].x2)/2)i++;segs[i].push(u)}
+      const dx=cur-x1,dy=ay-(u.b.y1+u.b.y2)/2;moveTo(s,captureOrig(s),{x:dx,y:dy});s.a.forEach(id=>LS.a.add(id));s.t.forEach(id=>LS.t.add(id));cur=x2+dx+G;moved++};
+    const segs=l.ar.map(()=>[]);segs.push([]);for(const u of units.sort((a,b)=>a.fc-b.fc)){let i=0;while(i<l.ar.length&&u.fc>(l.ar[i]._f[0]+l.ar[i]._f[1])/2)i++;segs[i].push(u)}
     segs.forEach((sg,i)=>{sg.forEach((u,j)=>{if(j)putPlus();putUnit(u)});
-      const r=row.ar[i];if(!r)return;const cs=cond.get(r);const cw=cs.reduce((m,x)=>Math.max(m,x.b.x2-x.b.x1),0);const L=Math.max(BL*3,cw+BL*1.2,r.k==='eq'?BL*3:0);
-      const rev=r.x2<r.x1;const xa=cur+G*0.3,xb=xa+L;if(rev){r.x2=xa;r.x1=xb}else{r.x1=xa;r.x2=xb}r.y1=r.y2=ay;const mid=(xa+xb)/2;
-      const above=cs.filter(x=>(x.b.y1+x.b.y2)/2<ay).sort((a,b)=>b.b.y2-a.b.y2),below=cs.filter(x=>(x.b.y1+x.b.y2)/2>=ay).sort((a,b)=>a.b.y1-b.b.y1);
-      let y=ay-BL*0.3;for(const x of above){const h=x.b.y2-x.b.y1;x.t.x+=mid-(x.b.x1+x.b.x2)/2;x.t.y+=(y-h)-x.b.y1;y-=h+BL*0.1}
-      y=ay+BL*0.3;for(const x of below){const h=x.b.y2-x.b.y1;x.t.x+=mid-(x.b.x1+x.b.x2)/2;x.t.y+=y-x.b.y1;y+=h+BL*0.1}
+      const r=l.ar[i];if(!r)return;const cs=cond.get(r);const cw=cs.reduce((m,x)=>Math.max(m,x.b.x2-x.b.x1),0);const L=Math.max(BL*3,cw+BL*1.2,r.k==='eq'?BL*3:0);
+      const rev=l.v?Math.sign(r.y2-r.y1)!==l.dir:r.x2<r.x1;const xa=cur+G*0.3,xb=xa+L;if(rev){r.x2=xa;r.x1=xb}else{r.x1=xa;r.x2=xb}r.y1=r.y2=ay;const mid=(xa+xb)/2;moved++;
+      const above=cs.filter(x=>x.side<0).sort((a,b)=>l.v?b.b.x2-a.b.x2:b.b.y2-a.b.y2),below=cs.filter(x=>x.side>0).sort((a,b)=>l.v?a.b.x1-b.b.x1:a.b.y1-b.b.y1);
+      cs.forEach(keep);let y=ay-BL*0.3;for(const x of above){const h=x.b.y2-x.b.y1;shift(x,mid-(x.b.x1+x.b.x2)/2,(y-h)-x.b.y1);y-=h+BL*0.1}
+      y=ay+BL*0.3;for(const x of below){const h=x.b.y2-x.b.y1;shift(x,mid-(x.b.x1+x.b.x2)/2,y-x.b.y1);y+=h+BL*0.1}
       cur=xb+G*1.3});
-    for(const t of pool)D.texts=D.texts.filter(x=>x!==t)});
+    for(const t of pool){D.texts=D.texts.filter(x=>x!==t);sel.delete('t'+t.id)}
+    // a column becomes a row centred where the column was, kept inside the page
+    const bb=bbox(LS);if(bb){const dq=clampMove(bb,{x:l.v?l.g-(bb.x1+bb.x2)/2:0,y:0});if(Math.abs(dq.x)+Math.abs(dq.y)>0.01)moveTo(LS,captureOrig(LS),dq)}});
+  for(const r of arrows)delete r._f;
   return moved}
+// a partial selection still lays out every reaction it touches as a whole, so pluses and conditions stay in step
+function rxScope(s){if(!s||!D.arrows.length)return s;const keep=new Set(sel),all=new Set(keep);
+  try{for(const r of D.arrows){selectReaction(r);const ks=[...sel];if(ks.some(k=>keep.has(k)))for(const k of ks)all.add(k)}}finally{sel.clear();for(const k of keep)sel.add(k)}
+  return subsetOf(all)}
 function cleanStructure(){const s=selSubset();snap();let nf=0;for(const c of components()){if(s&&![...c.a].some(id=>s.a.has(id)))continue;if(cleanFrag(c.a))nf++}
-  const nr=cleanReaction(s);draw();toast(ZHX(`Cleaned up ${nf} structure${nf===1?'':'s'}${nr?' and the reaction layout':''}`,`已整理 ${nf} 个结构${nr?'，并整理了反应式排版':''}`))}
-function cleanReactionOnly(){closeMenus();snap();const n=cleanReaction(selSubset());draw();toast(n?ZHX('Reaction layout cleaned up','反应式排版已整理'):ZHX('Draw a horizontal reaction arrow with structures on both sides first','请先画一个水平反应箭头，两侧放好结构'))}
+  const nr=cleanReaction(rxScope(s));drawHL();draw();toast(ZHX(`Cleaned up ${nf} structure${nf===1?'':'s'}${nr?' and the reaction layout':''}`,`已整理 ${nf} 个结构${nr?'，并整理了反应式排版':''}`))}
+function cleanReactionOnly(){closeMenus();snap();const n=cleanReaction(rxScope(selSubset()));drawHL();draw();toast(n?ZHX('Reaction layout cleaned up','反应式排版已整理'):ZHX('Draw a reaction arrow with structures on both sides first','请先画一个反应箭头，两侧放好结构'))}
 
 /* ========= wave 1: rulers, colour by element, text alignment, framing, autonumber, header/footer ========= */
 const CBE={N:'#3050f8',O:'#ff0d0d',S:'#c8a000',P:'#ff8000',F:'#2f9e2f',Cl:'#1fa01f',Br:'#a62929',I:'#940094',B:'#e07070',Si:'#b08040',Se:'#c08000',Na:'#ab5cf2',K:'#8f40d4',Li:'#cc80ff',Mg:'#2a8a00',Fe:'#e06633',Cu:'#c88033',Zn:'#7d80b0',Pd:'#006985',Pt:'#4c6e8c'};
@@ -2169,7 +2363,7 @@ function openCtx(e){ctxClose();const p=toW(e);let h=hit(p);const a=h&&h.t==='a'?
     if(s.kind==='table')secs.push([Z('Table','表格'),[act(Z('Edit table…','编辑表格…'),()=>tableEditor(s))]]);
     if(s.kind==='curve')secs.push([Z('Curve','曲线'),[act(Z('Closed','闭合'),mod(()=>s.closed=!s.closed)),act(Z('Arrowhead','加箭头'),mod(()=>s.head=s.head?null:'full')),act(Z('Half arrowhead','半箭头'),mod(()=>s.head='half')),act(Z('Dashed','虚线'),mod(()=>s.ls=s.ls==='dash'?'':'dash'))]]);
     secs.push([Z('Order','层次'),[act(Z('Bring to front','置于顶层'),()=>order(true)),act(Z('Send to back','置于底层'),()=>order(false))]])}
-  if(sel.size>1||(!h&&sel.size)){secs.push([Z('Selection','所选对象'),[act(Z('Group','组合'),()=>group(true)),act(Z('Ungroup','取消组合'),()=>group(false)),act(Z('Clean up','整理'),cleanStructure),act(Z('Flip H','水平翻转'),()=>xform((p,c)=>({x:2*c.x-p.x,y:p.y}))),act(Z('Flip V','垂直翻转'),()=>xform((p,c)=>({x:p.x,y:2*c.y-p.y}))),act(Z('Copy SMILES','复制 SMILES'),copySMILES),act(Z('Delete','删除'),delSel)]])}
+  if(sel.size>1||(!h&&sel.size)){secs.push([Z('Selection','所选对象'),[act(Z('Group','组合'),()=>group(true)),act(Z('Ungroup','取消组合'),()=>group(false)),act(Z('Clean up','整理'),cleanStructure),act(Z('Add compound info','加化合物信息'),addCompInfo),act(Z('Flip H','水平翻转'),()=>xform((p,c)=>({x:2*c.x-p.x,y:p.y}))),act(Z('Flip V','垂直翻转'),()=>xform((p,c)=>({x:p.x,y:2*c.y-p.y}))),act(Z('Copy SMILES','复制 SMILES'),copySMILES),act(Z('Delete','删除'),delSel)]])}
   if(sel.size>1)secs.push([Z('Align','对齐'),[act(Z('Top','顶端'),()=>alignEdge('t')),act(Z('Middle','水平居中'),()=>align('h')),act(Z('Bottom','底端'),()=>alignEdge('b')),act(Z('Left','左对齐'),()=>alignEdge('l')),act(Z('Centre','垂直居中'),()=>align('v')),act(Z('Right','右对齐'),()=>alignEdge('r')),act(Z('Distribute ↔','水平等距'),()=>distribute('h')),act(Z('Distribute ↕','垂直等距'),()=>distribute('v'))]]);
   if(sel.size&&components().filter(c=>[...c.a].some(id=>sel.has('a'+id))).length)secs.push([Z('Table','表格'),[act(Z('Make table from compounds…','用所选化合物生成表格…'),structTableDialog)]]);
   if(sel.size)secs.push([Z('Apply object settings from','应用对象设置自'),Object.keys(STYLES).map(k=>act(styleLabel(k),()=>applyObjStyle(k))).concat([act(styleLabel('doc'),()=>applyObjStyle('doc'))])]);
@@ -2362,7 +2556,7 @@ function clearNumbers(){if(!D.texts.some(t=>t.autonum)){toast(ZHX('No compound n
 function n2sDialog(){const Z=ZHX;modal(`<p style="margin-top:0"><b>${Z('Name or CAS to structure','名称 / CAS 号转结构')}</b></p><input id="n2sIn" class="in" placeholder="${Z('e.g. ibuprofen, 50-78-2','例如 ibuprofen、50-78-2')}"><p style="color:var(--mute);font-size:13px">${Z('Looks the name up in PubChem (needs internet).','通过 PubChem 查询（需要联网）。')}</p><div class="row"><button class="btn" id="n2sOK">${Z('Draw','绘制')}</button><button class="btn" id="mClose">${Z('Cancel','取消')}</button></div>`);
   const i=$('#n2sIn');i.focus();const go=()=>{const v=i.value.trim();if(!v)return;$('#modal').classList.remove('show');$('#nm').value=v;$('#bNameAdd').click()};$('#n2sOK').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
 function helpKeys(){modal(`<p style="margin-top:0"><b>${ZHX('OpenDraw hotkeys and shortcuts','OpenDraw 热键与快捷键')}</b></p>${keySheet()}<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`);$('#mbody').style.maxWidth='760px';return;modal(`<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
-function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.4</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
+function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.6.11</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
 let UI={rail:true,tbar:true};try{Object.assign(UI,JSON.parse(localStorage.getItem('zmdraw.ui')||'{}'))}catch(e){}
 function applyUI(){document.body.classList.toggle('norail',!UI.rail);document.body.classList.toggle('notbar',!UI.tbar);const a=$('#vRail'),b=$('#vTbar');if(a)a.textContent=UI.rail?ZHX('Hide main toolbar','隐藏主工具栏'):ZHX('Show main toolbar','显示主工具栏');if(b)b.textContent=UI.tbar?ZHX('Hide style toolbar','隐藏样式工具栏'):ZHX('Show style toolbar','显示样式工具栏')}
 function toggleUI(k){closeMenus();UI[k]=!UI[k];try{localStorage.setItem('zmdraw.ui',JSON.stringify(UI))}catch(e){}applyUI()}
@@ -2379,13 +2573,13 @@ const LOGOSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><re
 (function buildChrome(){const Z=ZHX;const I=(d,extra='')=>`<svg viewBox="0 0 24 24"${extra}>${d}</svg>`;
   const it=(id,en,zh,k)=>({id,l:Z(en,zh),k});const H='-';const sub=(en,zh,items)=>({sub:Z(en,zh),items});
   const MENUS=[
-   ['mFile','File','文件',[it('bNew','New document','新建文档','Ctrl+N'),it('bOpen','Open…','打开…','Ctrl+O'),H,it('bSave','Save','保存','Ctrl+S'),it('fSaveAs','Save as…','另存为…','Shift+Ctrl+S'),H,
-     sub('Export','导出',[it('bPNG','PNG picture','PNG 图片'),it('bSVG','SVG vector picture','SVG 矢量图'),it('bPDF','PDF','PDF'),it('bMOL','MOL file','MOL 文件'),it('bCDXML','CDXML file','CDXML 文件')]),H,
+   ['mFile','File','文件',[it('bNew','New document','新建文档','Ctrl+N'),it('fNewWin','New window','新建窗口'),it('bOpen','Open…','打开…','Ctrl+O'),H,it('bSave','Save','保存','Ctrl+S'),it('fSaveAs','Save as (choose format)…','另存为（选择格式）…','Shift+Ctrl+S'),H,
+     sub('Export','导出',[it('bPNG','PNG picture','PNG 图片'),it('bJPG','JPEG picture','JPEG 图片'),it('bBMP','BMP picture','BMP 位图'),it('bTIF','TIFF picture','TIFF 图片'),it('bSVG','SVG vector picture','SVG 矢量图'),it('bPDF','PDF','PDF'),H,it('bCDX','CDX file','CDX 文件'),it('bCDXML','CDXML file','CDXML 文件'),it('bMOL','MOL file','MOL 文件'),it('bSDF','SD file (SDF)','SD 文件（SDF）'),it('bSMI','SMILES file','SMILES 文件'),H,it('bExpOpt','Picture export settings…','图片导出设置…')]),H,
      it('bPage','Page setup…','页面设置…','Shift+Ctrl+P'),it('bPrint','Print…','打印…','Ctrl+P'),H,it('bStyle','Document style (ACS 1996)…','文档样式（ACS 1996）…')]],
    ['mEdit','Edit','编辑',[it('eUndo','Undo','撤销','Ctrl+Z'),it('eRedo','Redo','重做','Shift+Ctrl+Z'),H,it('eCut','Cut','剪切','Ctrl+X'),it('eCopy','Copy (picture + structure)','复制（图片和结构）','Ctrl+C'),it('ePaste','Paste','粘贴','Ctrl+V'),it('bDel','Clear','清除','Del'),it('bAll','Select all','全选','Ctrl+A'),it('eInv','Invert selection','反选','Shift+Ctrl+I'),it('eRep','Repeat last command','重复上一命令','Ctrl+Y'),H,
      sub('Copy as','复制为',[it('cSmi','SMILES','SMILES','Alt+Ctrl+C'),it('cMol','MOL','MOL','Alt+Ctrl+O'),it('cCdx','CDXML','CDXML','Ctrl+D'),it('cInchi','InChI','InChI'),it('cKey','InChIKey','InChIKey')]),
      sub('Paste special','选择性粘贴',[it('pSmi','SMILES / MOL text','SMILES / MOL 文本','Alt+Ctrl+P')]),H,it('bDup','Duplicate','复制一份')]],
-   ['mView','View','视图',[it('vXH','Show crosshair','显示十字线','Ctrl+H'),it('vRul','Show rulers','显示标尺','F11'),H,it('vRail','Hide main toolbar','隐藏主工具栏'),it('vTbar','Hide style toolbar','隐藏样式工具栏'),it('vSide','Show analysis panel','显示分析栏','F9'),it('vInfo','Show info window','显示信息窗口'),it('vPT','Periodic table…','元素周期表…'),H,
+   ['mView','View','视图',[it('vXH','Show crosshair','显示十字线','Ctrl+H'),it('vRul','Show rulers','显示标尺','F11'),H,it('vRail','Hide main toolbar','隐藏主工具栏'),it('vTbar','Hide style toolbar','隐藏样式工具栏'),it('vSide','Show analysis panel','显示分析栏','F9'),it('vInfo','Show info window','显示信息窗口'),it('vCInfo','Compound info…','化合物信息…'),it('vPT','Periodic table…','元素周期表…'),H,
      it('vWarn','Chemical warnings','化学警告'),it('vCBE','Colour by element','按元素着色'),it('vPage','Hide page outline','隐藏页面轮廓'),H,it('vActual','Actual size','实际大小','F5'),it('vShowPage','Show document','显示文档（整页）','F6'),it('vFit','Fit drawing to window','适应绘图内容'),it('vMag','Magnify','放大','F7'),it('vRed','Reduce','缩小','F8')]],
    ['mObj','Object','对象',[it('oFixL','Fixed lengths','固定键长','Ctrl+L'),it('oFixA','Fixed angles','固定键角','Ctrl+E'),it('sStereo','Show stereochemistry','显示立体化学'),H,sub('Apply object settings from','应用对象设置自',Object.keys(STYLES).map(k=>({id:'oSt_'+k,l:styleLabel(k)})).concat(['-',{id:'oSt_doc',l:styleLabel('doc')}])),H,it('oCenter','Center on page','页面居中'),
      sub('Align','对齐',[it('oAL','Left edges','左对齐','Alt+Shift+Ctrl+L'),it('bAlV','Centres (vertical)','垂直居中','Alt+Shift+Ctrl+C'),it('oAR','Right edges','右对齐','Alt+Shift+Ctrl+R'),it('oAT','Top edges','顶端对齐','Alt+Shift+Ctrl+T'),it('bAlH','Middles (horizontal)','水平居中','Alt+Shift+Ctrl+M'),it('oAB','Bottom edges','底端对齐','Alt+Shift+Ctrl+B')]),
@@ -2394,7 +2588,7 @@ const LOGOSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><re
      it('oGroup','Group','组合','Ctrl+G'),it('oUngroup','Ungroup','取消组合','Shift+Ctrl+G'),it('oJoin','Join','合并原子','Ctrl+J'),H,it('oFront','Bring to front','置于顶层','F2'),it('oBack','Send to back','置于底层','F3'),H,
      it('oFlipH','Flip horizontal','水平翻转','Shift+Ctrl+H'),it('oFlipV','Flip vertical','垂直翻转','Shift+Ctrl+V'),it('oRot','Rotate…','旋转…','Ctrl+R'),it('oScale','Scale…','缩放…','Ctrl+K'),it('bBig','Make bigger','放大所选'),it('bSmall','Make smaller','缩小所选'),H,
      it('oTable','Insert table…','插入表格…'),it('oSTable','Table from selected compounds…','用所选化合物生成表格…'),it('oFrame','Add frame…','加框…')]],
-   ['mStruct','Structure','结构',[it('sAtomQ','Atom properties…','原子属性…','/'),it('sBondQ','Bond properties…','键属性…'),H,it('sCheck','Check structure','检查结构'),it('bClean','Clean up structure','整理结构','Shift+Ctrl+K'),it('sCleanRx','Clean up reaction','整理反应','Shift+Ctrl+X'),H,
+   ['mStruct','Structure','结构',[it('sAtomQ','Atom properties…','原子属性…','/'),it('sBondQ','Bond properties…','键属性…'),H,it('sCheck','Check structure','检查结构'),it('bClean','Clean up structure','整理结构','Shift+Ctrl+K'),it('sCleanRx','Clean up reaction','整理反应','Shift+Ctrl+X'),H,it('sCInfo','Add compound info under structures','在结构下方加化合物信息'),H,
      it('sExpand','Expand label','展开标签'),it('sArom','Toggle aromatic display','切换芳香显示','Alt+K'),it('bNum','Show atom numbers','显示原子编号'),H,it('sStoich','Analyze stoichiometry','反应计量分析'),it('sAutoNum','Autonumber compounds','化合物自动编号'),it('sClrNum','Clear compound numbers','清除化合物编号'),H,
      it('sN2S','Convert name to structure…','名称转结构…','Shift+Ctrl+N'),it('sName','Convert structure to name','结构转名称','Alt+Ctrl+N')]],
    ['mText','Text','文字',[sub('Font','字体',FONTS.map(([v,en,zh],i)=>it('xFont'+i,en,zh))),
@@ -2432,7 +2626,7 @@ const LOGOSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><re
   const C=(id,f)=>{const el=$('#'+id);if(el)el.addEventListener('click',e=>{e.stopPropagation();closeMenus();f(e)})};const CK=(id,tg)=>C(id,()=>$(tg).click());
   CK('tNew','#bNew');CK('tOpen','#bOpen');CK('tSave','#bSave');CK('tPrint','#bPrint');
   const cut=()=>{if(!sel.size)return;internalCopy();copyImage();delSel()},cpy=()=>{copyImage();internalCopy()},pst=()=>{if(CLIP)internalPaste();else pasteFromClipboard()};
-  C('tCut',cut);C('tCopy',cpy);C('tPaste',pst);C('eCut',cut);C('eCopy',cpy);C('ePaste',pst);C('eUndo',undo);C('eRedo',redo);C('eInv',invertSel);C('eRep',repeatLast);C('fSaveAs',saveDoc);
+  C('tCut',cut);C('tCopy',cpy);C('tPaste',pst);C('eCut',cut);C('eCopy',cpy);C('ePaste',pst);C('eUndo',undo);C('eRedo',redo);C('eInv',invertSel);C('eRep',repeatLast);C('fSaveAs',()=>saveCmd(true));C('sCInfo',addCompInfo);C('vCInfo',()=>ciToggle());C('fNewWin',()=>{closeMenus();openWindow({})});
   C('vRail',()=>toggleUI('rail'));C('vTbar',()=>toggleUI('tbar'));C('vPT',periodicTable);C('vMag',()=>zoom(1.25));C('vRed',()=>zoom(0.8));
   C('oCenter',centerOnPage);for(const k of Object.keys(STYLES))C('oSt_'+k,()=>applyObjStyle(k));C('oSt_doc',()=>applyObjStyle('doc'));for(const [k] of FRAMES)C('oFr_'+k,()=>frameSel(k));CK('oFlipH','#bFlipH');CK('oFlipV','#bFlipV');C('sClrNum',clearNumbers);
   FONTS.forEach(([v],i)=>C('xFont'+i,()=>setFont(v)));FSIZES.forEach(p=>C('xSize'+p,()=>setFSize(p)));
@@ -2455,7 +2649,7 @@ const LOGOSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><re
   for(const m of document.querySelectorAll('#mbar .menu'))m.firstElementChild.addEventListener('mouseenter',()=>{if(document.querySelector('#mbar .menu.open')&&!m.classList.contains('open')){closeMenus();m.classList.add('open')}});
   applyUI()})();
 /* ========= compact 2-column rail with fly-out tool groups ========= */
-const RAILVIS=[3,6,8,4,2,4,4,2,2];
+const RAILVIS=[3,6,8,4,2,6,4,2,2];
 function railVisible(i,items){if(RAILCFG.flat)return items.map(x=>[x,false]);const n=RAILVIS[i]??4;if(items.length<=n)return items.map(x=>[x,false]);
   const vis=items.slice(0,n-1);const act=items.find(([r])=>tool===r[0]&&sub===r[1]);let slot=act&&!vis.includes(act)?act:null;
   if(!slot){const p=(RAILCFG.pick||{})[i];slot=items.find(x=>x[1]===p&&!vis.includes(x))||items[n-1]}return vis.map(x=>[x,false]).concat([[slot,true]])}
@@ -2501,7 +2695,7 @@ function applyObjStyle(key){closeMenus();if(!sel.size){toast(ZHX('Select the str
   for(const t of D.texts)if(s.t.has(t.id)){const f=os?os.fs/ST.fs:1;if(Math.abs(f-1)<1e-3)delete t.fs;else t.fs=Math.round(f*1000)/1000;if(os&&(os.font||'Arial')!=='Arial')t.ff=os.font;else delete t.ff}
   draw();toast(ZHX(`Applied ${styleLabel(key)} settings to ${nf} structure(s)`,`已把 ${nf} 个结构设为 ${styleLabel(key)} 样式`))}
 /* ========= header buttons ========= */
-const on=(id,f)=>$(id).addEventListener('click',()=>{if(!/^#(bUndo|bRedo|bZo|bZi|bFit|bSide|vSide|vXH|vRul|vInfo|vWarn|vPage|vShowPage|vActual|vFit|bOpen|bSave|bNew|bPrint|bPDF|bPNG|bSVG|bMOL|bCDXML|bPage|bStyle|copy)$/.test(id))LASTCMD=f;f()});
+const on=(id,f)=>$(id).addEventListener('click',()=>{if(!/^#(bUndo|bRedo|bZo|bZi|bFit|bSide|vSide|vXH|vRul|vInfo|vWarn|vPage|vShowPage|vActual|vFit|bOpen|bSave|bNew|bPrint|bPDF|bPNG|bJPG|bBMP|bTIF|bSVG|bMOL|bCDX|bCDXML|bSDF|bSMI|bExpOpt|bPage|bStyle|copy)$/.test(id))LASTCMD=f;f()});
 on('#bUndo',undo);on('#bRedo',redo);on('#bRotL',()=>rot(-15));on('#bRotR',()=>rot(15));
 on('#bFlipH',()=>xform((p,c)=>({x:2*c.x-p.x,y:p.y})));on('#bFlipV',()=>xform((p,c)=>({x:p.x,y:2*c.y-p.y})));
 on('#bZo',()=>zoom(1/1.2));on('#bZi',()=>zoom(1.2));on('#bFit',fit);on('#copy',copyImage);
@@ -2528,12 +2722,9 @@ $('#hLW').addEventListener('change',e=>{const v=+e.target.value;e.target.value='
   draw();toast(ZHX(`Line width ${v}× applied to ${n} object(s)`,`已把 ${n} 个对象的线宽设为 ${v}×`))});on('#vSide',toggleSide);on('#vXH',toggleXH);on('#bPage',pageSetup);on('#bPDF',exportPDF);on('#bTidy',cleanStructure);on('#sCleanRx',cleanReactionOnly);
 on('#vPage',()=>{closeMenus();ensurePage();D.page.show=!D.page.show;draw();updViewMenu()});on('#vShowPage',()=>{closeMenus();ensurePage();if(!D.page.show){D.page.show=true;draw()}showPage();updViewMenu()});
 on('#vActual',()=>{closeMenus();actualSize()});on('#vFit',()=>{closeMenus();fit()});
-on('#bNew',()=>{snap();const pg=D.page?{...D.page,x:NaN,y:NaN}:null;D={atoms:[],bonds:[],arrows:[],texts:[],shapes:[],style:D.style,page:pg};reindex();sel.clear();ensurePage();startView();draw();closeMenus()});
-on('#bOpen',()=>{$('#file').click();closeMenus()});on('#bSave',()=>{saveDoc();closeMenus()});
-on('#bPNG',async()=>{closeMenus();const ex=exportSVG(px100()*(+$('#csize').value||1.5)*2,false);if(ex)saveFile('structure.png',await pngBlob(ex),'image/png')});
-on('#bSVG',()=>{closeMenus();const ex=exportSVG(px100()*(+$('#csize').value||1.5),false);if(ex)saveFile('structure.svg',ex.svg,'image/svg+xml')});
-on('#bMOL',()=>{closeMenus();saveFile('structure.mol',toMOL(selSubset()),'chemical/x-mdl-molfile')});
-on('#bCDXML',()=>{closeMenus();saveFile('structure.cdxml',toCDXML(selSubset()),'application/xml')});
+on('#bNew',newDocCmd);
+on('#bOpen',openCmd);on('#bSave',()=>saveCmd(false));
+for(const [id,x] of [['#bPNG','png'],['#bJPG','jpg'],['#bBMP','bmp'],['#bTIF','tif'],['#bSVG','svg'],['#bCDX','cdx'],['#bCDXML','cdxml'],['#bMOL','mol'],['#bSDF','sdf'],['#bSMI','smi']])on(id,()=>exportCmd(x));on('#bExpOpt',exportOptions);
 on('#bAll',()=>{sel.clear();for(const o of targetSubsetKeys())sel.add(o);drawHL();props();closeMenus()});on('#bDup',()=>{duplicate();closeMenus()});on('#bDel',()=>{delSel();closeMenus()});
 on('#bClean',()=>{cleanStructure();closeMenus()});on('#bBig',()=>scaleSel(1.2));on('#bSmall',()=>scaleSel(1/1.2));on('#bAlH',()=>{align('h');closeMenus()});on('#bAlV',()=>{align('v');closeMenus()});
 on('#bNum',()=>{showNums=!showNums;draw();closeMenus()});
@@ -2548,18 +2739,22 @@ on('#oFixL',()=>{fixedLen=!fixedLen;$('#oFixL').textContent=`Fixed lengths: ${fi
 on('#sExpand',()=>{closeMenus();const as=[...sel].filter(k=>k[0]==='a').map(k=>gA(+k.slice(1))).filter(a=>a&&a.lbl);const tg=as.length?as:(hover&&hover.t==='a'&&gA(hover.id).lbl?[gA(hover.id)]:D.atoms.filter(a=>a.lbl&&ABBR[a.lbl]));if(!tg.length){toast('Select a labelled atom such as OMe or Boc');return}snap();let n=0;for(const a of tg)if(expandLabel(a))n++;draw();toast(n?`Expanded ${n} label${n>1?'s':''}`:'Those labels cannot be expanded')});
 on('#sStereo',()=>{showStereo=!showStereo;$('#sStereo').textContent=`Show stereochemistry (R/S, E/Z): ${showStereo?'on':'off'}`;if(showStereo&&!RD)toast('The chemistry engine is still loading');draw()});
 on('#sArom',()=>{showArom=!showArom;$('#sArom').textContent=`Show aromatic circles (Alt+K): ${showArom?'on':'off'}`;draw()});
-on('#sName',()=>{closeMenus();nameToCaption()});on('#sN2S',()=>{closeMenus();n2sDialog()});on('#sStoich',()=>{closeMenus();stoichDialog()});on('#sCheck',()=>{closeMenus();document.body.classList.remove('noside');document.body.classList.add('side');updTbar();$('#chk').scrollIntoView({block:'center'})});
+on('#sName',()=>{closeMenus();nameToCaption()});on('#sN2S',()=>{closeMenus();n2sDialog()});on('#sStoich',()=>{closeMenus();stoichDialog()});on('#sCheck',()=>{closeMenus();{const d=$('#chk')&&$('#chk').closest('details');if(d)d.open=true}document.body.classList.remove('noside');document.body.classList.add('side');updTbar();$('#chk').scrollIntoView({block:'center'})});
 on('#bPasteAn',()=>{if(!analysisText){toast('Nothing to analyse');return}snap();const b=bbox(selSubset());D.texts.push({id:uid++,x:b?b.x1:0,y:b?b.y2+FS*0.6:0,t:analysisText,plain:true});draw()});
 on('#bCopyName',()=>{const n=$('#oname').dataset.name;n?copyText(n,'Name copied'):toast('No name for this structure yet')});
 $('#bColor').addEventListener('input',e=>{const c=e.target.value;const s=targetSubset();if(!sel.size){toast('Select something to colour first');return}snap();const col=c==='#000000'?undefined:c;for(const id of s.a)if(sel.has('a'+id))gA(id).c=col;for(const b of D.bonds)if(sel.has('b'+b.id))b.c=col;for(const r of D.arrows)if(s.r.has(r.id))r.c=col;for(const t of D.texts)if(s.t.has(t.id))t.c=col;for(const x of D.shapes)if(s.s.has(x.id))x.c=col;draw()});
 for(const m of document.querySelectorAll('.menu'))m.firstElementChild.addEventListener('click',e=>{e.stopPropagation();const o=m.classList.contains('open');closeMenus();if(!o)m.classList.add('open')});
 function closeMenus(){for(const m of document.querySelectorAll('.menu'))m.classList.remove('open')}
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus()});
-$('#lang').addEventListener('change',e=>{LANG=e.target.value;try{localStorage.setItem('zmdraw.lang',LANG);localStorage.setItem('zmdraw.doc',JSON.stringify(D))}catch(err){}location.reload()});
+$('#lang').addEventListener('change',e=>{LANG=e.target.value;try{localStorage.setItem('zmdraw.lang',LANG);recSave()}catch(err){}location.reload()});
 let toastT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 function modal(html){$('#mbody').style.maxWidth='';$('#mbody').innerHTML=html;$('#modal').classList.add('show');const c=$('#mClose');if(c)c.onclick=()=>$('#modal').classList.remove('show')}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')});
-new ResizeObserver(()=>{applyView()}).observe(svg);
+// when the canvas changes size (side panel shown or hidden, window resized) the drawing stays centred, and a page that was fully in view stays fully in view
+let RSZ=null;const pageFits=(w,h)=>{if(!pageOn())return false;const R=pageRect();return V.x+R.x*V.k>=-2&&V.y+R.y*V.k>=-2&&V.x+(R.x+R.w)*V.k<=w+2&&V.y+(R.y+R.h)*V.k<=h+2};
+new ResizeObserver(()=>{const r=svg.getBoundingClientRect();if(r.width<10||r.height<10)return;
+  if(RSZ&&(Math.abs(r.width-RSZ.w)>0.5||Math.abs(r.height-RSZ.h)>0.5)){const fit0=pageFits(RSZ.w,RSZ.h);V.x+=(r.width-RSZ.w)/2;V.y+=(r.height-RSZ.h)/2;RSZ={w:r.width,h:r.height};
+    if(fit0&&!pageFits(r.width,r.height)){showPage();return}}else RSZ={w:r.width,h:r.height};applyView()}).observe(svg);
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
@@ -2570,10 +2765,172 @@ function sampleDoc(){const r=svg.getBoundingClientRect();V={x:r.width/2,y:r.heig
   D.arrows.push({id:uid++,x1:25,y1:0,x2:115,y2:0,k:'r'});D.texts.push({id:uid++,x:38,y:-30,t:'H2SO4 (cat.)'});D.texts.push({id:uid++,x:44,y:6,t:'85 °C, 2 h'});
   addSMILES('CC(=O)Oc1ccccc1C(=O)O',{x:200,y:0});D.texts.push({id:uid++,x:160,y:62,t:'阿司匹林 aspirin'});
   sel.clear();U=[];R=[]}
-let restored=false;try{const s=localStorage.getItem('zmdraw.doc');if(s){const d=JSON.parse(s);if(d.atoms&&(d.atoms.length||d.texts?.length||d.shapes?.length)){D=d;restored=true}}LANG=localStorage.getItem('zmdraw.lang')||'zh'}catch(e){}
+/* ========= w18: several windows, file names, unsaved-change prompt, crash recovery ========= */
+var WINID=null,DOCNAME='',DOCPATH='',DIRTY=false,RECOVERING=false;
+try{WINID=sessionStorage.getItem('zmdraw.win');if(!WINID){WINID=Date.now().toString(36)+Math.random().toString(36).slice(2,7);sessionStorage.setItem('zmdraw.win',WINID)}}catch(e){WINID='w'+Date.now().toString(36)}
+const RECK='zmdraw.rec.',BEATK='zmdraw.beat.',CLOSEDK='zmdraw.closed.';
+function docEmpty(d){d=d||D;return !((d.atoms&&d.atoms.length)||(d.texts&&d.texts.length)||(d.shapes&&d.shapes.length)||(d.arrows&&d.arrows.length))}
+function setTitle(){if(window.__zmOle)return;const n=DOCNAME||ZHX('Untitled','未命名');document.title=`${DIRTY?'* ':''}${n} – OpenDraw`}
+function markDirty(){if(window.__zmOle)return;if(!DIRTY){DIRTY=true;setTitle()}}
+function markClean(name,p){if(name!==undefined)DOCNAME=name;if(p!==undefined)DOCPATH=p||'';DIRTY=false;setTitle();recSave()}
+function recSave(){if(window.__zmOle||RECOVERING)return;try{localStorage.setItem(RECK+WINID,JSON.stringify({t:Date.now(),name:DOCNAME,path:DOCPATH,dirty:DIRTY,doc:D}));recBeat()}catch(e){}}
+function recBeat(){if(window.__zmOle)return;try{localStorage.setItem(BEATK+WINID,String(Date.now()))}catch(e){}}
+function recDrop(id){try{localStorage.removeItem(RECK+id);localStorage.removeItem(BEATK+id);localStorage.removeItem(CLOSEDK+id)}catch(e){}}
+function recGet(id){try{return JSON.parse(localStorage.getItem(RECK+id)||'null')}catch(e){return null}}
+// drawings of windows that ended without closing normally (crash, power cut, killed): their heartbeat stopped, no "closed" mark
+function recOrphans(){const out=[],now=Date.now();let keys=[];try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i))}catch(e){}
+  for(const k of keys){if(!k||!k.startsWith(RECK))continue;const id=k.slice(RECK.length);if(id===WINID)continue;
+    let closed=0,beat=0;try{closed=+localStorage.getItem(CLOSEDK+id)||0;beat=+localStorage.getItem(BEATK+id)||0}catch(e){}
+    const r=recGet(id);if(!r||!r.doc){recDrop(id);continue}
+    if(closed){if(now-closed>60e3)recDrop(id);continue}           // closed normally (or reloading): forget it after a minute
+    if(now-beat<15e3)continue;                                      // that window is still open
+    if(!r.dirty||docEmpty(r.doc)){recDrop(id);continue}             // nothing unsaved in it
+    out.push({id,...r,beat})}
+  return out.sort((a,b)=>b.t-a.t)}
+function recApply(r){RECOVERING=true;try{D=r.doc;applyStyle(D.style);U=[];R=[];reindex();sel.clear();ensurePage();draw();setTimeout(()=>fit(),30)}finally{RECOVERING=false}
+  DOCNAME=r.name||'';DOCPATH=r.path||'';DIRTY=true;setTitle();recSave()}
+function recDialog(list){if(!list.length)return;const Z=ZHX;const fmt=t=>{try{return new Date(t).toLocaleString()}catch(e){return ''}};
+  modal(`<p style="margin-top:0"><b>${Z('Recover unsaved drawings','恢复未保存的绘图')}</b></p><p style="font-size:13px;color:var(--mute);margin-top:0">${Z('OpenDraw did not close normally last time. These drawings had unsaved changes:','OpenDraw 上次没有正常关闭，下面这些绘图有未保存的修改：')}</p>
+  <table style="font-size:13px;border-collapse:collapse;width:100%">${list.map((r,i)=>`<tr><td style="padding:4px 10px 4px 0"><b>${esc(r.name||Z('Untitled','未命名'))}</b><br><span style="color:var(--mute);font-size:12px">${Z('last change','最后修改')} ${esc(fmt(r.t))} · ${(r.doc.atoms||[]).length} ${Z('atoms','个原子')}</span></td><td style="text-align:right;white-space:nowrap"><button class="btn" data-rec="${i}">${Z('Recover','恢复')}</button> <button class="btn" data-drop="${i}">${Z('Discard','丢弃')}</button></td></tr>`).join('')}</table>
+  <div class="row"><button class="btn" id="recAll">${Z('Recover all','全部恢复')}</button><button class="btn" id="recNone">${Z('Discard all','全部丢弃')}</button><button class="btn" id="mClose">${Z('Later','稍后')}</button></div>`);
+  const left=new Set(list.map((_,i)=>i));const done=i=>{left.delete(i);const tr=document.querySelector(`[data-rec="${i}"]`);if(tr)tr.closest('tr').remove();if(!left.size)closeModal()};
+  const recover=i=>{const r=list[i];if(!r)return;if(docEmpty()&&!DIRTY){recApply(r);recDrop(r.id)}else openWindow({recover:r.id});done(i)};
+  document.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>recover(+b.dataset.rec));
+  document.querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{recDrop(list[+b.dataset.drop].id);done(+b.dataset.drop)});
+  $('#recAll').onclick=()=>{for(const i of [...left])recover(i)};$('#recNone').onclick=()=>{for(const i of [...left]){recDrop(list[i].id);done(i)}}}
+function closeModal(){$('#modal').classList.remove('show')}
+function openWindow(o){o=o||{};const N=window.zmNative;if(N&&N.newWindow){N.newWindow(o);return}
+  const q=new URLSearchParams();for(const k in o)q.set(k,o[k]);window.open(location.pathname+(q.toString()?'?'+q:''),'_blank')}
+// File > New: a fresh drawing here if this window is unused, otherwise in a new window
+function newDocCmd(){closeMenus();if(window.__zmOle||(docEmpty()&&!DIRTY)){newDoc();markClean('','');return}openWindow({})}
+// File > Open: here if this window is unused, otherwise each file in its own window (desktop)
+async function openCmd(){closeMenus();const N=window.zmNative;
+  if(N&&N.openDialog){const ps=await N.openDialog();if(!ps||!ps.length)return;let first=true;
+    for(const p of ps){if(first&&docEmpty()&&!DIRTY&&!window.__zmOle){first=false;await openPath(p)}else openWindow({open:p})}return}
+  $('#file').click()}
+async function openPath(p){const N=window.zmNative;const r=await N.readPath(p);if(!r){toast(ZHX('That file could not be read','无法读取这个文件'));return}
+  const f=new File([r.data],r.name);await openFile(f);if(/\.(od|zmd|json|cdx|cdxml)$/i.test(r.name))markClean(r.name,p);else markClean(r.name,'')}
+/* ========= Save as / export in many formats ========= */
+const EXPF=[
+  {ext:'od',en:'OpenDraw drawing',zh:'OpenDraw 绘图',mime:'application/json',k:'doc'},
+  {ext:'cdx',en:'CDX binary file',zh:'CDX 二进制文件',mime:'chemical/x-cdx',k:'doc'},
+  {ext:'cdxml',en:'CDXML file',zh:'CDXML 文件',mime:'chemical/x-cdxml',k:'doc'},
+  {ext:'mol',en:'MDL Molfile',zh:'MDL Molfile（MOL）',mime:'chemical/x-mdl-molfile',k:'chem'},
+  {ext:'sdf',en:'SD file',zh:'SD 文件（SDF）',mime:'chemical/x-mdl-sdfile',k:'chem'},
+  {ext:'smi',en:'SMILES',zh:'SMILES',mime:'chemical/x-daylight-smiles',k:'chem'},
+  {ext:'png',en:'PNG picture',zh:'PNG 图片',mime:'image/png',k:'img'},
+  {ext:'jpg',en:'JPEG picture',zh:'JPEG 图片',mime:'image/jpeg',k:'img'},
+  {ext:'bmp',en:'BMP picture',zh:'BMP 位图',mime:'image/bmp',k:'img'},
+  {ext:'tif',en:'TIFF picture',zh:'TIFF 图片',mime:'image/tiff',k:'img'},
+  {ext:'svg',en:'SVG vector picture',zh:'SVG 矢量图',mime:'image/svg+xml',k:'img'},
+  {ext:'pdf',en:'PDF',zh:'PDF',mime:'application/pdf',k:'pdf'}];
+const EXPX={jpeg:'jpg',tiff:'tif',json:'od',zmd:'od',smiles:'smi',sd:'sdf'};
+const fmtOf=name=>{const e=String(name||'').toLowerCase().match(/\.([a-z0-9]+)$/);if(!e)return null;const x=EXPX[e[1]]||e[1];return EXPF.find(f=>f.ext===x)||null};
+function expPrefs(){let p={};try{p=JSON.parse(localStorage.getItem('zmdraw.exp')||'{}')}catch(e){}return {dpi:+p.dpi||300,transparent:!!p.transparent}}
+function setExpPrefs(p){try{localStorage.setItem('zmdraw.exp',JSON.stringify(p))}catch(e){}}
+const allSubset=()=>subsetOf(targetSubsetKeys());
+/* MOL: abbreviations are expanded so other programs see the real structure; drawings with query features keep them */
+function molBlockFor(sub,title){const atoms=D.atoms.filter(a=>sub.a.has(a.id));const expand=atoms.some(a=>a.lbl&&ABBR[a.lbl]);const hasQ=atoms.some(a=>a.q)||D.bonds.some(b=>b.q&&sub.a.has(b.a));
+  let mb=expand&&!hasQ?molFromGraph(chemGraph(sub)):toMOL(sub);const L=mb.split('\n');L[0]=String(title||'').replace(/[\r\n]/g,' ').slice(0,80);L[1]='  OpenDraw  2D';return L.join('\n')}
+function compSubsets(sub){return components().filter(c=>[...c.a].some(id=>sub.a.has(id))).map(c=>({a:new Set([...c.a].filter(id=>sub.a.has(id))),r:new Set(),t:new Set(),s:new Set()}))}
+function compInfo(cs){const r={};try{const {c,chg}=composition(cs);const H=hill(c);r.formula=H.map(([e,n])=>e+(n>1?n:'')).join('')+(chg?chgStr(chg):'');let mw=0;for(const [e,n] of H)mw+=(MW[e]||0)*n;r.mw=mw.toFixed(2)}catch(e){}
+  try{const ri=rdInfo(cs);r.smiles=ri?ri.smiles:toSMILES(cs)}catch(e){try{r.smiles=toSMILES(cs)}catch(e2){}}
+  try{if(typeof iupacName==='function'){const ri=rdInfo(cs);const n=iupacName(chemGraph(cs),ri&&ri.stereo);if(n&&n.name)r.name=n.name}}catch(e){}return r}
+function sdfFor(sub){const cs=compSubsets(sub);if(!cs.length)return null;let o='';cs.forEach((c,i)=>{const inf=compInfo(c);o+=molBlockFor(c,inf.name||`Compound ${i+1}`).replace(/\n*$/,'\n');
+    for(const [k,v] of [['Name',inf.name],['SMILES',inf.smiles],['Formula',inf.formula],['MW',inf.mw]])if(v)o+=`> <${k}>\n${v}\n\n`;o+='$$$$\n'});return o}
+function smiFor(sub){const cs=compSubsets(sub);if(!cs.length)return null;return cs.map((c,i)=>{const inf=compInfo(c);return (inf.smiles||'')+(cs.length>1||inf.name?'\t'+(inf.name||`Compound ${i+1}`):'')}).join('\n')+'\n'}
+/* pictures */
+function svgCanvas(ex,bg){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=ex.w;c.height=ex.h;const g=c.getContext('2d');if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,c.height)}g.drawImage(img,0,0,ex.w,ex.h);res(c)};img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ex.svg)})}
+const canvasBlob=(c,type,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error(type)),type,q));
+function pngSetDPI(u,dpi){const ppm=Math.round(dpi/0.0254);const ch=new Uint8Array(21);const dv=new DataView(ch.buffer);dv.setUint32(0,9);ch.set([112,72,89,115],4);dv.setUint32(8,ppm);dv.setUint32(12,ppm);ch[16]=1;dv.setUint32(17,crc32(ch.subarray(4,17)));
+  const at=33;const out=new Uint8Array(u.length+21);out.set(u.subarray(0,at),0);out.set(ch,at);out.set(u.subarray(at),at+21);return out}
+function jpegSetDPI(u,dpi){if(u[2]===0xFF&&u[3]===0xE0&&String.fromCharCode(...u.subarray(6,10))==='JFIF'){u[13]=1;u[14]=dpi>>8;u[15]=dpi&255;u[16]=dpi>>8;u[17]=dpi&255}return u}
+function bmpFrom(c,dpi){const w=c.width,h=c.height,px=c.getContext('2d').getImageData(0,0,w,h).data;const row=(w*3+3)&~3,size=54+row*h;const b=new Uint8Array(size),dv=new DataView(b.buffer);
+  b[0]=66;b[1]=77;dv.setUint32(2,size,true);dv.setUint32(10,54,true);dv.setUint32(14,40,true);dv.setInt32(18,w,true);dv.setInt32(22,h,true);dv.setUint16(26,1,true);dv.setUint16(28,24,true);dv.setUint32(34,row*h,true);const ppm=Math.round(dpi/0.0254);dv.setInt32(38,ppm,true);dv.setInt32(42,ppm,true);
+  for(let y=0;y<h;y++){let o=54+(h-1-y)*row,p=y*w*4;for(let x=0;x<w;x++,p+=4){const a=px[p+3]/255;b[o++]=Math.round(px[p+2]*a+255*(1-a));b[o++]=Math.round(px[p+1]*a+255*(1-a));b[o++]=Math.round(px[p]*a+255*(1-a))}}return b}
+function tiffFrom(c,dpi){const w=c.width,h=c.height,px=c.getContext('2d').getImageData(0,0,w,h).data;const n=w*h*3;const tags=[[256,3,w],[257,3,h],[258,3,'bps'],[259,3,1],[262,3,2],[273,4,'strip'],[277,3,3],[278,3,h],[279,4,n],[282,5,'xres'],[283,5,'yres'],[296,3,2]];
+  const ifd=8,ifdLen=2+tags.length*12+4,bpsAt=ifd+ifdLen,resAt=bpsAt+6,dataAt=resAt+16;const b=new Uint8Array(dataAt+n),dv=new DataView(b.buffer);b[0]=73;b[1]=73;dv.setUint16(2,42,true);dv.setUint32(4,ifd,true);dv.setUint16(ifd,tags.length,true);
+  tags.forEach(([t,ty,v],i)=>{const o=ifd+2+i*12;dv.setUint16(o,t,true);dv.setUint16(o+2,ty,true);dv.setUint32(o+4,t===258?3:1,true);const val=v==='bps'?bpsAt:v==='strip'?dataAt:v==='xres'?resAt:v==='yres'?resAt+8:v;if(ty===3&&t!==258)dv.setUint16(o+8,val,true);else dv.setUint32(o+8,val,true)});
+  for(let k=0;k<3;k++)dv.setUint16(bpsAt+k*2,8,true);for(const o of [resAt,resAt+8]){dv.setUint32(o,dpi,true);dv.setUint32(o+4,1,true)}
+  let o=dataAt;for(let p=0;p<px.length;p+=4){const a=px[p+3]/255;b[o++]=Math.round(px[p]*a+255*(1-a));b[o++]=Math.round(px[p+1]*a+255*(1-a));b[o++]=Math.round(px[p+2]*a+255*(1-a))}return b}
+async function imageFor(ext,useSel,opt){opt=opt||expPrefs();const dpi=opt.dpi||300;let scale=px100()*dpi/96;let ex=exportSVG(scale,useSel);if(!ex)return null;
+  if(ext!=='svg'){const big=Math.max(ex.w,ex.h)/12000,area=ex.w*ex.h/1.2e8,f=Math.max(big,Math.sqrt(area));if(f>1){scale/=f;ex=exportSVG(scale,useSel)}}
+  const clear=opt.transparent&&(ext==='png'||ext==='svg');if(clear)ex={...ex,svg:ex.svg.replace(/<rect [^>]*fill="#ffffff"\/>/,'')};
+  if(ext==='svg')return ex.svg;
+  const c=await svgCanvas(ex,clear?null:'#ffffff');
+  if(ext==='png'){let u=new Uint8Array(await (await canvasBlob(c,'image/png')).arrayBuffer());u=pngSetDPI(u,dpi);try{const pl=copyPayload();if(pl)u=pngAddText(u.buffer,'ZMDraw',pl)}catch(e){}return u}
+  if(ext==='jpg')return jpegSetDPI(new Uint8Array(await (await canvasBlob(c,'image/jpeg',0.95)).arrayBuffer()),dpi);
+  if(ext==='bmp')return bmpFrom(c,dpi);if(ext==='tif')return tiffFrom(c,dpi);return null}
+/* builds the file contents for a format; whole drawing, or the selection when useSel and something is selected */
+async function buildExport(ext,useSel,opt){const sub=useSel&&sel.size?selSubset():allSubset();
+  switch(ext){case 'od':case 'zmd':return JSON.stringify({app:'OpenDraw',v:1,...D});
+    case 'cdxml':return toCDXML(sub);case 'cdx':return cdxmlToCDX(toCDXML(sub));
+    case 'mol':return [...sub.a].length?molBlockFor(sub,(compInfo(sub).name)||''):null;
+    case 'sdf':return sdfFor(sub);case 'smi':return smiFor(sub);
+    default:return imageFor(ext,useSel&&sel.size>0,opt)}}
+const docBase=()=>(DOCNAME||ZHX('drawing','绘图')).replace(/\.[^.]*$/,'');
+/* writes one format; target is a path (desktop Save As) or null (download / own save dialog) */
+async function writeFormat(f,target,useSel,opt){
+  if(f.k==='pdf'){await exportPDF(target||undefined);return 'export'}
+  let data;try{data=await buildExport(f.ext,useSel,opt)}catch(e){console.error(e);toast(ZHX('Could not create the file: ','无法生成文件：')+(e.message||e));return false}
+  if(data==null){toast(f.k==='chem'?ZHX('Draw a structure first','请先画一个结构'):ZHX('Nothing to save','没有可保存的内容'));return false}
+  let r;if(target){r=await window.zmNative.writePath(target,data)?target:false}else{r=await saveFile(docBase()+'.'+f.ext,typeof data==='string'?data:new Blob([data],{type:f.mime}),f.mime)}
+  if(!r){if(target)toast(ZHX('That file could not be written','无法写入这个文件'));return false}
+  const where=typeof r==='string'?r:docBase()+'.'+f.ext;
+  if(f.k==='doc'&&!useSel){markClean(where.split(/[\\/]/).pop(),typeof r==='string'?r:'');toast(ZHX('Saved ','已保存 ')+DOCNAME)}else toast(ZHX('Saved ','已保存 ')+where.split(/[\\/]/).pop());return true}
+async function saveAsCmd(){closeMenus();const N=window.zmNative;const cur=fmtOf(DOCNAME)||EXPF[0];
+  if(N&&N.saveAsDialog){const order=[cur,...EXPF.filter(f=>f!==cur)];const filters=order.map(f=>({name:`${ZHX(f.en,f.zh)} (*.${f.ext})`,extensions:f.ext==='jpg'?['jpg','jpeg']:f.ext==='tif'?['tif','tiff']:[f.ext]}));
+    const p=await N.saveAsDialog(docBase()+'.'+cur.ext,filters);if(!p)return false;const f=fmtOf(p);if(!f){toast(ZHX('Unknown file type: ','不支持的文件类型：')+p.split(/[\\/]/).pop());return false}
+    return await writeFormat(f,p,false)}
+  return await saveAsWeb(false)}
+function saveAsWeb(useSel,pick){return new Promise(done=>{const p=expPrefs();const cur=pick||fmtOf(DOCNAME)||EXPF[0];const Z=ZHX;
+  const grp=(k,en,zh)=>`<optgroup label="${Z(en,zh)}">`+EXPF.filter(f=>f.k===k||(k==='img'&&f.k==='pdf')).map(f=>`<option value="${f.ext}"${f===cur?' selected':''}>${Z(f.en,f.zh)} (.${f.ext})</option>`).join('')+'</optgroup>';
+  modal(`<h3>${useSel?Z('Export','导出'):Z('Save as','另存为')}</h3><div style="display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;min-width:360px">
+    <label>${Z('File name','文件名')}</label><input id="saName" value="${esc(docBase())}">
+    <label>${Z('Format','格式')}</label><select id="saFmt">${grp('doc','Drawing','绘图文件')}${grp('chem','Chemistry','化学结构')}${grp('img','Picture','图片')}</select>
+    <label class="saImg">${Z('Resolution','分辨率')}</label><select id="saDpi" class="saImg">${[72,96,150,300,600].map(d=>`<option value="${d}"${d===p.dpi?' selected':''}>${d} dpi</option>`).join('')}</select>
+    <span class="saImg"></span><label class="saImg"><input type="checkbox" id="saTr"${p.transparent?' checked':''}> ${Z('Transparent background (PNG, SVG)','透明背景（PNG、SVG）')}</label></div>
+    <p id="saNote" style="color:var(--mute);font-size:12px;margin:10px 0 0"></p>
+    <div style="text-align:right;margin-top:12px"><button class="btn" id="mClose">${Z('Cancel','取消')}</button> <button class="btn pri" id="saGo">${Z('Save','保存')}</button></div>`);
+  const upd=()=>{const f=EXPF.find(x=>x.ext===$('#saFmt').value);for(const e of document.querySelectorAll('.saImg'))e.style.display=f.k==='img'?'':'none';
+    $('#saNote').textContent=f.ext==='cdx'||f.ext==='cdxml'?Z('Structures, arrows, text, boxes, circles and brackets are kept. Equipment drawings, pictures and tables are kept only in OpenDraw (.od) files.','保存结构、箭头、文字、方框、圆和括号。设备图、图片和表格只有 OpenDraw（.od）格式能保存。'):f.ext==='sdf'?Z('One record per structure, with name, SMILES, formula and MW.','每个结构一条记录，附名称、SMILES、分子式和分子量。'):f.ext==='smi'?Z('One line per structure.','每个结构一行。'):f.ext==='pdf'?Z('Saves the page as laid out in Page setup.','按页面设置保存整页。'):''};
+  $('#saFmt').onchange=upd;upd();$('#saName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#saGo').click()}};setTimeout(()=>{const n=$('#saName');if(n){n.focus();n.select()}},30);$('#mClose').onclick=()=>{closeModal();done(false)};
+  $('#saGo').onclick=async()=>{if(!$('#modal').classList.contains('show'))return;const f=EXPF.find(x=>x.ext===$('#saFmt').value);const opt={dpi:+$('#saDpi').value,transparent:$('#saTr').checked};setExpPrefs(opt);const nm=$('#saName').value.trim();closeModal();
+    const oldName=DOCNAME;if(nm)DOCNAME=nm+'.'+f.ext;const ok=await writeFormat(f,null,useSel,opt);if(!ok||f.k!=='doc'||useSel)DOCNAME=oldName;if(DOCNAME!==oldName||ok)setTitle();done(ok)}})}
+/* File > Export > one format: the selection if there is one, else the whole drawing */
+async function exportCmd(ext){closeMenus();const f=EXPF.find(x=>x.ext===ext);if(!f)return;if(f.k==='pdf'){exportPDF();return}
+  if(!(window.zmNative&&window.zmNative.saveFile)&&f.k==='img'){await saveAsWeb(true,f);return}
+  await writeFormat(f,null,true)}
+function exportOptions(){closeMenus();const p=expPrefs();const Z=ZHX;
+  modal(`<h3>${Z('Picture export settings','图片导出设置')}</h3><p><label>${Z('Resolution','分辨率')} <select id="eoDpi">${[72,96,150,300,600].map(d=>`<option value="${d}"${d===p.dpi?' selected':''}>${d} dpi</option>`).join('')}</select></label></p>
+    <p><label><input type="checkbox" id="eoTr"${p.transparent?' checked':''}> ${Z('Transparent background (PNG, SVG)','透明背景（PNG、SVG）')}</label></p><p style="color:var(--mute);font-size:12px">${Z('Pictures are saved at the drawing\'s real size at this resolution.','图片按绘图的实际尺寸和这个分辨率保存。')}</p>
+    <div style="text-align:right"><button class="btn" id="mClose">${Z('Cancel','取消')}</button> <button class="btn pri" id="eoOk">${Z('OK','确定')}</button></div>`);
+  $('#eoOk').onclick=()=>{setExpPrefs({dpi:+$('#eoDpi').value,transparent:$('#eoTr').checked});closeModal()}}
+async function saveCmd(as){closeMenus();if(window.__zmOle&&window.__zmOleSave){await window.__zmOleSave();toast(ZHX('Updated in the document','已更新到文档'));return true}
+  if(as)return await saveAsCmd();const N=window.zmNative;const f=fmtOf(DOCPATH||DOCNAME);const docf=f&&f.k==='doc'?f:EXPF[0];
+  if(N&&N.writePath&&DOCPATH&&f&&f.k==='doc')return await writeFormat(f,DOCPATH,false);
+  if(N&&N.saveAsDialog)return await saveAsCmd();
+  // web: the first save asks for name and format (.od, CDX, CDXML, MOL, SDF, SMILES, pictures, PDF); later saves reuse that format
+  if(f&&f.k==='doc')return await writeFormat(docf,null,false);
+  return await saveAsWeb(false)}
+window.addEventListener('beforeunload',e=>{if(window.__zmOle)return;if(DIRTY&&!docEmpty()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('pagehide',()=>{if(window.__zmOle)return;try{recSave();localStorage.setItem(CLOSEDK+WINID,String(Date.now()))}catch(e){}});
+setInterval(recBeat,5000);
+if(window.zmNative&&window.zmNative.onSaveAndClose)window.zmNative.onSaveAndClose(async()=>{const ok=await saveCmd(false);if(ok){DIRTY=false;window.zmNative.closeNow()}});
+if(window.zmNative&&window.zmNative.onOpenPath)window.zmNative.onOpenPath(p=>{if(docEmpty()&&!DIRTY)openPath(p);else openWindow({open:p})});
+// what this window starts with: its own drawing after a reload, a drawing to recover or a file to open (new window), or an old single-window autosave
+function recStart(){const q=new URLSearchParams(location.search);let mine=recGet(WINID);try{localStorage.removeItem(CLOSEDK+WINID)}catch(e){}
+  if(mine&&mine.doc&&!q.get('recover')&&!q.get('open')){D=mine.doc;DOCNAME=mine.name||'';DOCPATH=mine.path||'';DIRTY=!!mine.dirty;return 'mine'}
+  const rid=q.get('recover');if(rid){const r=recGet(rid);if(r&&r.doc){D=r.doc;DOCNAME=r.name||'';DOCPATH=r.path||'';DIRTY=true;recDrop(rid);return 'recover'}}
+  if(q.get('open'))return 'open';
+  try{const s=localStorage.getItem('zmdraw.doc');if(s){localStorage.removeItem('zmdraw.doc');const d=JSON.parse(s);if(d&&!docEmpty(d)){const id='old'+Date.now().toString(36);localStorage.setItem(RECK+id,JSON.stringify({t:Date.now(),name:ZHX('Last drawing','上次的绘图'),path:'',dirty:true,doc:d}));localStorage.setItem(BEATK+id,'0')}}}catch(e){}
+  try{if(!localStorage.getItem('zmdraw.seen')){localStorage.setItem('zmdraw.seen','1');return 'first'}}catch(e){}
+  return 'blank'}
+
+const START=recStart();let restored=START==='mine'||START==='recover';try{LANG=localStorage.getItem('zmdraw.lang')||'zh'}catch(e){}
 $('#lang').value=LANG;
 try{if(localStorage.getItem('zmdraw.noside')!=='0')document.body.classList.add('noside')}catch(e){document.body.classList.add('noside')}
-applyStyle(D.style);reindex();if(!restored){sampleDoc();try{cleanReaction(null)}catch(e){}}applyLang();draw();startView();zhInit();updViewMenu();updViewMenu2();updViewMenu3();
+applyStyle(D.style);reindex();if(START==='first'){sampleDoc();try{cleanReaction(null)}catch(e){}}applyLang();draw();startView();zhInit();updViewMenu();updViewMenu2();updViewMenu3();
 /* ========= Office embedding (Windows desktop): copy as editable object, edit objects from Word / Outlook ========= */
 async function oleSnapshot(){const keepSel=[...sel];sel.clear();try{const ex1=exportSVG(px100(),false);if(!ex1)return null;const cx=Math.round(ex1.w*2540/96),cy=Math.round(ex1.h*2540/96);
     const ex3=exportSVG(px100()*3,false);const png=new Uint8Array(await (await pngBlob(ex3)).arrayBuffer());return {png,json:copyPayload(),cx,cy}}finally{for(const k of keepSel)sel.add(k)}}
@@ -2589,9 +2946,96 @@ async function copyAsObject(){if(!(window.zmNative&&window.zmNative.copyOle))ret
   let last='',busy=false;const save=async()=>{if(busy)return;const cur=JSON.stringify([D.atoms,D.bonds,D.arrows,D.texts,D.shapes]);if(cur===last)return;busy=true;try{const s=await oleSnapshot();if(s){await Z.oleSave(s.json,s.png,s.cx,s.cy);last=cur}}catch(e){console.error(e)}busy=false};
   last=JSON.stringify([D.atoms,D.bonds,D.arrows,D.texts,D.shapes]);setInterval(save,1500);window.__zmOleSave=async()=>{last='';busy=false;await save()};
   if(Z.onOleFinal)Z.onOleFinal(async()=>{try{await save()}catch(e){}Z.oleDone()})})();
-if(!restored)$('#sample').textContent=LANG==='zh'?'示例绘图：可直接编辑，或在“文件”中新建。':'Sample drawing. Edit it, or start fresh from File, New drawing.';
+setTitle();recSave();if(START==='open'&&window.zmNative&&window.zmNative.readPath)openPath(new URLSearchParams(location.search).get('open'));
+if(!window.__zmOle)setTimeout(()=>recDialog(recOrphans()),800);
+if(START==='first')$('#sample').textContent=LANG==='zh'?'示例绘图：可直接编辑，或在“文件”中新建。':'Sample drawing. Edit it, or start fresh from File, New drawing.';
+/* ========= w22: collapsible side panel, compound info (paste under structures), floating compound-info window with MS plot ========= */
+const CIF=[['name','Name','名称'],['formula','Formula','分子式'],['mw','Mol. weight','分子量'],['exact','Exact mass','精确质量'],['mh','[M+H]⁺','[M+H]⁺'],['mna','[M+Na]⁺','[M+Na]⁺'],['mmh','[M−H]⁻','[M−H]⁻'],['iso','MS isotope peaks','MS 同位素峰'],['ea','Elemental analysis','元素分析'],['logp','cLogP','cLogP'],['tpsa','tPSA','tPSA']];
+const ELEC=0.000548579909,HPLUS=1.00727646688;
+function ciPrefs(){let p={};try{p=JSON.parse(localStorage.getItem('zmdraw.cinfo')||'{}')}catch(e){}return {f:Array.isArray(p.f)?p.f:['formula','mw','exact','mh'],dp:Number.isInteger(p.dp)?p.dp:4,ion:p.ion||'auto',lang:p.lang==='en'||p.lang==='zh'?p.lang:'ui'}}
+function ciSave(p){try{localStorage.setItem('zmdraw.cinfo',JSON.stringify(p))}catch(e){}}
+// everything about one compound (or the whole selection): formula, masses, adduct m/z, isotope pattern for each ion
+function compInfo(s){const {c,unk,chg}=composition(s);const H=hill(c);if(!H.length)return null;let mw=0,ex=0;for(const [e,n] of H){mw+=(MW[e]||0)*n;ex+=(EX[e]??MW[e]??0)*n}
+  const z=Math.abs(chg)||1;const add=(el,d)=>{const c2={...c};c2[el]=(c2[el]||0)+d;return hill(c2)};
+  const ions={M:{lab:chg?`M${chg>0?'⁺':'⁻'}`:'M',H,shift:-chg*ELEC,z},mh:{lab:'[M+H]⁺',H:add('H',1),shift:-ELEC,z:1},mna:{lab:'[M+Na]⁺',H:add('Na',1),shift:-ELEC,z:1},mmh:{lab:'[M−H]⁻',H:c.H?add('H',-1):null,shift:ELEC,z:1}};
+  const mz={M:(ex-chg*ELEC)/z,mh:ex+HPLUS,mna:ex+22.98976966-ELEC,mmh:ex-HPLUS};
+  let name='';try{if(typeof iupacName==='function'){const ri=rdInfo(s);const r=iupacName(chemGraph(s),ri&&ri.stereo);if(r&&r.name)name=r.name}}catch(e){}
+  const rd=rdInfo(s);return {H,chg,mw,ex,mz,ions,unk,name,rd,ea:H.map(([e,n])=>[e,100*(MW[e]||0)*n/mw])}}
+function ciIso(I,ion){const o=I.ions[ion];if(!o||!o.H)return [];const p=isoPattern(o.H)||[];return p.map(x=>({m:(x.m+o.shift)/o.z,r:x.r}))}
+const ciFormula=(I,mark)=>I.H.map(([e,n])=>e+(n>1?(mark?`_{${n}}`:`<sub>${n}</sub>`):'')).join('')+(I.chg?(mark?`^{${chgStr(I.chg)}}`:`<sup>${chgStr(I.chg)}</sup>`):'');
+const ciIonMark=l=>l.replace('⁺','^{+}').replace('⁻','^{−}');
+// lines of text for the chosen fields, in the text markup the canvas uses (_{} subscript, ^{} superscript)
+function ciLines(I,p){const zh=(p.lang&&p.lang!=='ui'?p.lang:LANG)==='zh',L=[],dp=p.dp;const lab=(en,z)=>zh?z+'：':en+': ';
+  for(const k of p.f){if(k==='name'&&I.name)L.push(I.name);else if(k==='formula')L.push(lab('Chemical Formula','分子式')+ciFormula(I,true));else if(k==='mw')L.push(lab('Molecular Weight','分子量')+I.mw.toFixed(2));
+    else if(k==='exact')L.push(lab('Exact Mass','精确质量')+I.ex.toFixed(dp));
+    else if(k==='mh'||k==='mna'||k==='mmh'){if(k==='mmh'&&!I.ions.mmh.H)continue;if(I.chg&&k!=='mmh'&&k!=='mna'&&k!=='mh')continue;L.push('MS (ESI) m/z: '+I.mz[k].toFixed(dp)+' '+ciIonMark(I.ions[k].lab))}
+    else if(k==='iso'){const ion=ciIon(I,p);const pk=ciIso(I,ion).slice(0,4);if(pk.length)L.push(`m/z ${ciIonMark(I.ions[ion].lab)}: `+pk.map(x=>`${x.m.toFixed(dp)} (${x.r.toFixed(0)}%)`).join(', '))}
+    else if(k==='ea')L.push(lab('Anal. Calcd','元素分析计算值')+I.ea.filter(([e])=>e!=='O').map(([e,v])=>`${e}, ${v.toFixed(2)}`).join('; '));
+    else if(k==='logp'&&I.rd)L.push('cLogP: '+I.rd.desc.CrippenClogP.toFixed(2));else if(k==='tpsa'&&I.rd)L.push('tPSA: '+I.rd.desc.tpsa.toFixed(2)+' Å^{2}')}
+  return L}
+const ciIon=(I,p)=>p.ion&&p.ion!=='auto'&&I.ions[p.ion]&&I.ions[p.ion].H?p.ion:(I.chg?'M':'mh');
+// Structure > Add compound info: under each selected compound (or every compound when nothing is selected) a centred caption with the chosen fields
+function addCompInfo(){closeMenus();const p=ciPrefs();if(!p.f.length){toast(ZHX('Choose what to show in View > Compound info','请在 视图 > 化合物信息 里勾选要显示的内容'));return}
+  const ss=selSubset();const comps=components().filter(c=>!ss||![...ss.a].length||[...c.a].some(id=>ss.a.has(id)));if(!comps.length){toast(ZHX('Draw or select a structure first','请先画或选中一个结构'));return}
+  snap();let n=0;const added=[];for(const c of comps){const s={a:c.a,r:new Set(),t:new Set(),s:new Set()};const I=compInfo(s);if(!I)continue;const b=bbox(s);if(!b)continue;
+    // replace info added earlier under the same compound
+    D.texts=D.texts.filter(t=>{if(!t.ci)return true;const B=textLayout(t).box,cx=(B.x1+B.x2)/2;return !(cx>=b.x1-BL&&cx<=b.x2+BL&&B.y1>=b.y2-BL*0.5&&B.y1<=b.y2+BL*3)});
+    const lines=ciLines(I,p);if(!lines.length)continue;const t={id:uid++,x:0,y:0,t:lines.join('\n'),plain:true,al:'c',ci:1,fs:0.75};const B=textLayout(t).box;
+    const caps=D.texts.filter(x=>!x.ci&&(()=>{const C=textLayout(x).box,cx=(C.x1+C.x2)/2;return cx>=b.x1-BL*0.4&&cx<=b.x2+BL*0.4&&C.y1>=b.y2-BL*0.3&&C.y1<=b.y2+BL*2.2})());
+    const y0=Math.max(b.y2,...caps.map(x=>textLayout(x).box.y2))+BL*0.35;t.x=(b.x1+b.x2)/2-(B.x2-B.x1)/2;t.y=y0;D.texts.push(t);n++;added.push(t)}
+  // info blocks wider than the gap between compounds of a reaction: re-space the scheme (the blocks travel with their compounds)
+  let spaced=false;const boxes=added.map(t=>textLayout(t).box),ov=(a,c)=>a.x1<c.x2&&c.x1<a.x2&&a.y1<c.y2&&c.y1<a.y2;
+  const others=[...components().map(c=>bbox(c)),...D.texts.filter(t=>!added.includes(t)).map(t=>textLayout(t).box),...boxes];
+  if(D.arrows.length&&boxes.some(B=>others.some(O=>O&&O!==B&&ov(B,O)&&!(O.x1>=B.x1-0.01&&O.x2<=B.x2+0.01&&O.y2<=B.y1+0.01)))){spaced=cleanReaction(null)>0}
+  draw();toast(n?ZHX(`Added info under ${n} compound${n>1?'s':''}`+(spaced?' and re-spaced the reaction':''),`已在 ${n} 个化合物下方加上信息`+(spaced?'，并拉开了反应式间距':'')):ZHX('Nothing to add','没有可添加的信息'))}
+// ---- floating window ----
+var CIWIN=false;
+function ciToggle(force){closeMenus();CIWIN=force==null?!CIWIN:!!force;let w=$('#ciwin');
+  if(!w){w=document.createElement('div');w.id='ciwin';$('#stage').appendChild(w);
+    w.addEventListener('pointerdown',e=>{const h=e.target.closest('.cihead');if(!h||e.target.closest('button'))return;e.preventDefault();const r=w.getBoundingClientRect(),st=$('#stage').getBoundingClientRect();const ox=e.clientX-r.left,oy=e.clientY-r.top;
+      const mv=ev=>{w.style.left=Math.max(0,Math.min(st.width-60,ev.clientX-st.left-ox))+'px';w.style.top=Math.max(0,Math.min(st.height-30,ev.clientY-st.top-oy))+'px';w.style.right='auto'};
+      const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);try{localStorage.setItem('zmdraw.ciwinpos',JSON.stringify([w.style.left,w.style.top]))}catch(e){}};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+    w.addEventListener('change',e=>{const p=ciPrefs();const t=e.target;if(t.dataset.f){p.f=CIF.map(f=>f[0]).filter(k=>k===t.dataset.f?t.checked:p.f.includes(k))}else if(t.id==='ciDp')p.dp=+t.value;else if(t.id==='ciLang')p.lang=t.value;else if(t.id==='ciIon')p.ion=t.value;ciSave(p);ciRender()});
+    w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ciX')ciToggle(false);else if(b.id==='ciAdd')addCompInfo();else if(b.id==='ciCopy')ciCopy();else if(b.id==='ciMS')ciPasteMS();else if(b.id==='ciOpt'){w.classList.toggle('noopt')}});
+    try{const pos=JSON.parse(localStorage.getItem('zmdraw.ciwinpos')||'null');if(pos){w.style.left=pos[0];w.style.top=pos[1];w.style.right='auto'}}catch(e){}}
+  w.style.display=CIWIN?'block':'none';if(CIWIN)ciRender();const m=$('#vCInfo');if(m)m.textContent=CIWIN?ZHX('Hide compound info','隐藏化合物信息'):ZHX('Compound info…','化合物信息…')}
+function ciScope(){const ss=selSubset();return ss&&[...ss.a].length?ss:null}
+function msSVG(pk,dp,ionLab,W=300,Hh=150){if(!pk.length)return '';const m1=Math.min(...pk.map(x=>x.m)),m2=Math.max(...pk.map(x=>x.m));const lo=Math.floor(m1-1),hi=Math.ceil(m2+1.5);const L=34,R=W-8,T=22,B=Hh-24;
+  const X=m=>L+(m-lo)/(hi-lo)*(R-L),Y=r=>B-(r/100)*(B-T);let o=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" font-family="Arial,Helvetica,sans-serif" font-size="9.5"><rect width="${W}" height="${Hh}" fill="#fff"/>`;
+  o+=`<path d="M${L} ${T-4}V${B}H${R}" fill="none" stroke="#333" stroke-width="0.8"/>`;for(const r of [0,50,100])o+=`<path d="M${L-3} ${Y(r)}H${L}" stroke="#333" stroke-width="0.8"/><text x="${L-5}" y="${Y(r)+3}" text-anchor="end" fill="#333">${r}</text>`;
+  const step=hi-lo>12?2:1;for(let m=lo;m<=hi;m+=step)o+=`<path d="M${X(m)} ${B}v3" stroke="#333" stroke-width="0.8"/><text x="${X(m)}" y="${B+12}" text-anchor="middle" fill="#555">${m}</text>`;
+  for(const p of pk){const x=X(p.m);o+=`<path d="M${x.toFixed(1)} ${B}V${Y(p.r).toFixed(1)}" stroke="#0b4f8a" stroke-width="2"/>`;if(p.r>=3)o+=`<text x="${x.toFixed(1)}" y="${(Y(p.r)-3).toFixed(1)}" text-anchor="middle" fill="#0b4f8a">${p.m.toFixed(dp)}</text>`}
+  o+=`<text x="${R}" y="12" text-anchor="end" fill="#333" font-weight="bold">${esc(ionLab)}</text><text x="${(L+R)/2}" y="${Hh-2}" text-anchor="middle" fill="#555">m/z</text><text x="9" y="${(T+B)/2}" text-anchor="middle" fill="#555" transform="rotate(-90 9 ${(T+B)/2})">%</text></svg>`;return o}
+function ciRender(){if(!CIWIN)return;const w=$('#ciwin');if(!w)return;const p=ciPrefs();const Z=ZHX;const s=ciScope();const I=compInfo(s);
+  const opts=`<div class="ciopts"><div class="cisub">${Z('Add under structures','加到结构下方的内容')}</div>`+CIF.map(([k,en,zh])=>`<label><input type="checkbox" data-f="${k}"${p.f.includes(k)?' checked':''}> ${Z(en,zh)}</label>`).join('')+`<label class="cilang">${Z('Language of the added text','添加和复制的文字语言')} <select id="ciLang">${[['ui',Z('Same as the interface','跟随界面')],['zh','中文'],['en','English']].map(([k,l])=>`<option value="${k}"${p.lang===k?' selected':''}>${l}</option>`).join('')}</select></label></div>`;
+  const head=`<div class="cihead"><b>${Z('Compound info','化合物信息')}</b><span>${s?Z('selection','所选'):Z('whole drawing','整个绘图')}</span><button id="ciOpt" title="${Z('Choose fields','选择内容')}">⚙</button><button id="ciX" title="${Z('Close','关闭')}">×</button></div>`;
+  if(!I){w.innerHTML=head+`<div class="cibody" style="color:var(--mute)">${Z('Select a structure','请选中一个结构')}</div>`+opts;return}
+  const ion=ciIon(I,p),pk=ciIso(I,ion),dp=p.dp;
+  const rows=[[Z('Formula','分子式'),ciFormula(I,false)],[Z('Mol. weight','分子量'),I.mw.toFixed(2)],[Z('Exact mass','精确质量'),I.ex.toFixed(dp)]];
+  for(const k of ['mh','mna','mmh'])if(I.ions[k].H)rows.push([I.ions[k].lab,I.mz[k].toFixed(dp)]);if(I.chg)rows.push([I.ions.M.lab,I.mz.M.toFixed(dp)]);
+  rows.push([Z('Elem. anal.','元素分析'),I.ea.map(([e,v])=>`${e} ${v.toFixed(2)}`).join(', ')]);if(I.rd)rows.push(['cLogP',I.rd.desc.CrippenClogP.toFixed(2)],['tPSA',I.rd.desc.tpsa.toFixed(2)+' Å²']);
+  const ionSel=`<select id="ciIon">${[['auto',Z('Auto','自动')],...Object.entries(I.ions).filter(([k,o])=>o.H&&(k!=='M'||I.chg||true)).map(([k,o])=>[k,o.lab])].map(([k,l])=>`<option value="${k}"${(p.ion||'auto')===k?' selected':''}>${l}</option>`).join('')}</select>`;
+  const dpSel=`<select id="ciDp">${[0,1,2,3,4,5,6].map(d=>`<option value="${d}"${d===dp?' selected':''}>${d}</option>`).join('')}</select>`;
+  w.innerHTML=head+`<div class="cibody">${I.name?`<div class="ciname">${esc(I.name)}</div>`:''}<table>${rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>
+    <div class="cims"><span>MS ${ionSel}</span><span>${Z('Decimals','小数位')} ${dpSel}</span></div>${msSVG(pk,dp,I.ions[ion].lab)}
+    <table class="cipk">${pk.map(x=>`<tr><td>${x.m.toFixed(dp)}</td><td>${x.r.toFixed(1)}%</td></tr>`).join('')}</table>
+    <div class="cibtn"><button class="btn" id="ciAdd">${Z('Add under structure','加到结构下方')}</button><button class="btn" id="ciCopy">${Z('Copy text','复制文字')}</button><button class="btn" id="ciMS">${Z('Paste MS plot','MS 图贴到画布')}</button></div></div>`+opts}
+function ciCopy(){const I=compInfo(ciScope());if(!I)return;const p=ciPrefs();const t=ciLines(I,p.f.length?p:{...p,f:['formula','mw','exact','mh']}).map(l=>l.replace(/_\{([^}]*)\}/g,'$1').replace(/\^\{([^}]*)\}/g,'$1')).join('\n');copyText(t,ZHX('Copied','已复制'))}
+function ciPasteMS(){const s=ciScope();const I=compInfo(s);if(!I)return;const p=ciPrefs();const ion=ciIon(I,p);const svgS=msSVG(ciIso(I,ion),p.dp,I.ions[ion].lab,300,150);if(!svgS)return;
+  const url='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svgS)));const b=bbox(s||undefined);const W=BL*7,Hh=BL*3.5;snap();
+  let yb=b?b.y2:0;if(b)for(const t of D.texts){const B=textLayout(t).box,cx=(B.x1+B.x2)/2;if(cx>=b.x1-BL&&cx<=b.x2+BL&&B.y1>=yb-BL*0.5&&B.y1<=yb+BL*2.5)yb=Math.max(yb,B.y2)}
+  const sh={id:uid++,kind:'img',src:url,x:b?(b.x1+b.x2)/2-W/2:0,y:yb+BL*0.4,w:W,h:Hh};D.shapes.push(sh);sel.clear();sel.add('s'+sh.id);draw()}
+// ---- side panel: each heading folds its section; the open/closed state is remembered ----
+function sectionize(){const aside=document.querySelector('aside');if(!aside||aside.dataset.sec)return;aside.dataset.sec='1';let st={};try{st=JSON.parse(localStorage.getItem('zmdraw.secs')||'{}')}catch(e){}
+  const DEF={analysis:true,check:true,smiles:true,byname:false,tplmol:false,tplcmc:false};
+  for(const h of [...aside.querySelectorAll(':scope > h2')]){const key=h.dataset.i||h.textContent.trim().toLowerCase();const d=document.createElement('details');d.className='sec';d.dataset.k=key;
+    d.open=key in st?!!st[key]:(key in DEF?DEF[key]:true);const sm=document.createElement('summary');h.before(d);d.appendChild(sm);sm.appendChild(h);
+    let n=d.nextSibling;while(n&&!(n.nodeType===1&&(n.tagName==='H2'||n.tagName==='DETAILS'))){const nx=n.nextSibling;d.appendChild(n);n=nx}
+    d.addEventListener('toggle',()=>{st[key]=d.open;try{localStorage.setItem('zmdraw.secs',JSON.stringify(st))}catch(e){}})}}
+sectionize();
+
 setTool('bond','1');loadRDKit();
-window.ZM={iupacName,chemGraph,toCDXML,cdxToCDXML,RD:()=>RD,addFrag,addShapeTpl,TPLS,cdxmlImport,layout:(s)=>{const M=parseSMILES(s);kekulize(M);return {P:layoutMol(M),bd:M.bd}},get D(){return D},addSMILES:(s,at)=>{addSMILES(s,at);draw()},toSMILES:()=>toSMILES(null),toMOL:()=>toMOL(null),exportSVG,importText,draw,fit,_t:{get V(){return V},sel,svg,components,gA,structTableDialog,arrowCurvDlg,pngBlob,pngGetText}};
+window.ZM={iupacName,chemGraph,toCDXML,cdxToCDXML,RD:()=>RD,addFrag,addShapeTpl,TPLS,cdxmlImport,layout:(s)=>{const M=parseSMILES(s);kekulize(M);return {P:layoutMol(M),bd:M.bd}},get D(){return D},addSMILES:(s,at)=>{addSMILES(s,at);draw()},toSMILES:()=>toSMILES(null),toMOL:()=>toMOL(null),exportSVG,importText,draw,fit,_t:{get V(){return V},sel,svg,components,gA,structTableDialog,arrowCurvDlg,pngBlob,pngGetText,buildExport,cdxmlToCDX,saveAsCmd,saveAsWeb,exportCmd,saveCmd,sdfFor,smiFor,allSubset,openPath}};
 }
 </script>
 </body>

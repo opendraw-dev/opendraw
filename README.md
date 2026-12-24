@@ -14,12 +14,16 @@ OpenDraw 是一个免费、开源、可离线使用的化学结构绘图软件�
 
 - 绘制结构式：键、环、链、原子标签、立体键、电荷、自由基、反应箭头（含弯曲箭头）、加号、文字、表格、框和括号
 - 默认使用 ACS Document 1996 样式，也可以给单个对象套用其他期刊样式
-- 复制 / 粘贴 SMILES、MOL；导出 PNG、SVG、PDF、CDXML；打开 `.cdx` / `.cdxml` 文件
+- 复制 / 粘贴 SMILES、MOL；打开 `.cdx` / `.cdxml` 文件
+- 另存为 / 导出多种格式：OpenDraw（`.od`）、CDX、CDXML、MOL、SDF、SMILES、PNG、JPEG、BMP、TIFF、SVG、PDF（图片默认 300 dpi，可选透明背景）
 - 离线 IUPAC 命名（含 R/S、E/Z）、分子式、分子量、cLogP、tPSA、InChIKey、结构检查（基于 RDKit）
-- 复制到 Word / Outlook：PNG 里带有结构数据，可以贴回 OpenDraw 继续编辑；Windows 上还支持在 Office 里双击嵌入对象编辑（`ole/`，尚在测试）
+- 化合物信息：在结构下方加分子式、分子量、精确质量、元素分析（中文或英文），并可显示质谱同位素峰图
+- 复制到 Word / Outlook：复制出去的图片里带有结构数据，可以贴回 OpenDraw 继续编辑；Windows 上还可以在 Word 里双击嵌入对象直接编辑（`ole/`）
 - CMC 设备模板（反应釜、离心机等），用于简单的工艺流程图
 - 中文界面（默认），可切换英文；支持中文文字标注
-- 多页、页面设置、打印、标尺、对齐、快捷键
+- 结构模板、反应式一键整理
+- 多页、页面设置（含 PPT 尺寸）、打印预览、标尺、对齐、快捷键
+- 多窗口、崩溃后自动恢复未保存的绘图
 
 ### 使用
 
@@ -32,7 +36,7 @@ npm install
 npm start
 ```
 
-已打包的 Windows / macOS 版本会发布在 [Releases](../../releases) 页面。如果 Windows 版一打开就闪退，可用 `OpenDraw.exe --safe-mode` 启动（关闭 GPU 和沙盒）；上次启动失败时程序也会自动进入安全模式。Windows 安装说明见 [docs/INSTALL-Windows-zh.txt](docs/INSTALL-Windows-zh.txt)。
+已打包的 Windows / macOS 版本在 [Releases](../../releases) 页面下载，版本变化见 [CHANGELOG.md](CHANGELOG.md)。如果 Windows 版一打开就闪退，可用 `OpenDraw.exe --safe-mode` 启动（关闭 GPU 和沙盒）；上次启动失败时程序也会自动进入安全模式。Windows 安装说明见 [docs/INSTALL-Windows-zh.txt](docs/INSTALL-Windows-zh.txt)。
 
 ### 目录结构
 
@@ -63,12 +67,16 @@ OpenDraw is a free, open-source, offline chemical structure drawing app for ever
 
 - Draw structures: bonds, rings, chains, atom labels, stereo bonds, charges, radicals, reaction arrows (including curved arrows), plus signs, text, tables, frames and brackets
 - ACS Document 1996 style by default; other journal styles can be applied per object
-- Copy / paste SMILES and MOL; export PNG, SVG, PDF and CDXML; open `.cdx` / `.cdxml` files
+- Copy / paste SMILES and MOL; open `.cdx` / `.cdxml` files
+- Save As / export to OpenDraw (`.od`), CDX, CDXML, MOL, SDF, SMILES, PNG, JPEG, BMP, TIFF, SVG and PDF (images default to 300 dpi, optional transparent background)
 - Offline IUPAC naming (with R/S and E/Z), formula, molecular weight, cLogP, tPSA, InChIKey and structure checks (powered by RDKit)
-- Copy into Word / Outlook: exported PNGs carry the structure data, so they can be pasted back into OpenDraw for editing. On Windows, double-click editing of embedded Office objects is available via `ole/` (experimental)
+- Compound info: formula, molecular weight, exact mass and elemental analysis under each structure (Chinese or English), plus a mass-spec isotope pattern
+- Copy into Word / Outlook: copied pictures carry the structure data, so they can be pasted back into OpenDraw for editing. On Windows, embedded objects in Word can be edited by double-clicking them (`ole/`)
 - CMC equipment templates (reactors, centrifuges, etc.) for simple process flow diagrams
 - Chinese UI by default, switchable to English; Chinese text in drawings
-- Multiple pages, page setup, printing, rulers, alignment, keyboard shortcuts
+- Structure templates and one-click reaction clean-up
+- Multiple pages, page setup (including slide sizes), print preview, rulers, alignment, keyboard shortcuts
+- Multiple windows and automatic recovery of unsaved drawings after a crash
 
 ### Getting started
 
@@ -81,7 +89,7 @@ npm install
 npm start
 ```
 
-Packaged Windows / macOS builds are published on the [Releases](../../releases) page.
+Packaged Windows / macOS builds are on the [Releases](../../releases) page; see [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 If the Windows app closes right after launch, start it with `OpenDraw.exe --safe-mode` (turns off the GPU and sandbox). It also switches to safe mode by itself after a failed start.
 
