@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>OpenDraw 识图</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;cursor:crosshair;user-select:none;background:#000}
+#shot{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#veil{position:fixed;inset:0;background:rgba(0,0,0,.38)}
+#sel{position:fixed;display:none;border:2px solid #f28c28;box-shadow:0 0 0 9999px rgba(0,0,0,.38);background:transparent}
+#hint{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:rgba(20,33,61,.92);color:#fff;font:15px "Microsoft YaHei","PingFang SC",system-ui,sans-serif;padding:8px 16px;border-radius:6px;pointer-events:none}
+</style></head>
+<body><img id="shot" alt=""><div id="veil"></div><div id="sel"></div><div id="hint">拖框选中一个结构 · Esc 或右键取消 &nbsp;|&nbsp; Drag around one structure · Esc to cancel</div>
+<script>
+{
+const N = window.zmNative, sel = document.getElementById('sel'), veil = document.getElementById('veil');
+N.snipImage().then(u => { if (u) document.getElementById('shot').src = u; else N.snipDone(null); });
+let st = null, r = null;
+addEventListener('pointerdown', e => { if (e.button === 2) { N.snipDone(null); return; } st = { x: e.clientX, y: e.clientY }; r = null; });
+addEventListener('pointermove', e => {
+  if (!st) return;
+  const x = Math.min(st.x, e.clientX), y = Math.min(st.y, e.clientY), w = Math.abs(e.clientX - st.x), h = Math.abs(e.clientY - st.y);
+  r = { x, y, w, h }; veil.style.display = 'none';
+  Object.assign(sel.style, { display: 'block', left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+});
+addEventListener('pointerup', () => { if (!st) return; st = null; if (r && r.w > 4 && r.h > 4) N.snipDone(r); else { sel.style.display = 'none'; veil.style.display = ''; } });
+addEventListener('keydown', e => { if (e.key === 'Escape') N.snipDone(null); });
+addEventListener('contextmenu', e => e.preventDefault());
+}
+</script></body></html>

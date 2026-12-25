@@ -17,7 +17,7 @@
     const so = { executionProviders: opts.providers || ['wasm'], graphOptimizationLevel: 'all' };
     const get = async (n) => (opts.fetchModel ? opts.fetchModel(n) : base + n);
     const [vocab, enc, dec, edge] = await Promise.all([
-      fetch(base + 'vocab.json').then(r => r.json()),
+      opts.vocab ? Promise.resolve(opts.vocab) : fetch(base + 'vocab.json').then(r => r.json()),
       ort.InferenceSession.create(await get(opts.enc || 'enc_q8.onnx'), so),
       ort.InferenceSession.create(await get(opts.dec || 'dec_f32.onnx'), so),
       ort.InferenceSession.create(await get(opts.edge || 'edge_f32.onnx'), so),

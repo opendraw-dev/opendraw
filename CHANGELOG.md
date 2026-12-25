@@ -4,7 +4,7 @@
 
 **中文**
 
-- 识图：工具栏“识图”按钮（或 结构 > 识图），从截图或图片识别结构式（含立体化学），变成可编辑结构；离线运行，第一次使用时加载模型。
+- 识图：工具栏“识图”按钮（或 结构 > 识图），从截图或图片识别结构式（含立体化学），变成可编辑结构；桌面版点按钮后 OpenDraw 窗口自动隐藏，直接框选屏幕区域识别；网页版先截图再粘贴。离线运行，第一次使用时加载模型。
 - NMR 预测：视图 > 谱图预测，1H / 13C 预测谱图，可缩放；点峰或表格行会在结构上高亮对应原子；位移可标到结构上或复制成文字。数据来自 nmrshiftdb2。
 - 质谱：18 种离子（[M+H]+、[M+Na]+、[M-H]- 等）、同位素精细结构、可选分辨率，可贴到画布。
 - CB 搜索：选中化合物点工具栏“CB 搜索”，按 CAS 号或名称打开 ChemicalBook 搜索（需联网）。
@@ -16,7 +16,7 @@
 
 **English**
 
-- Structure from picture: the toolbar button 识图 (or Structure > 识图) turns a screenshot or image of a structure, stereochemistry included, into an editable structure. Runs offline; the model loads on first use.
+- Structure from picture: the toolbar button 识图 (or Structure > 识图) turns a screenshot or image of a structure, stereochemistry included, into an editable structure. On the desktop, OpenDraw hides itself so you can snip any part of the screen; on the web, take a screenshot and paste it. Runs offline; the model loads on first use.
 - NMR prediction: View > Spectrum prediction shows zoomable 1H / 13C spectra; clicking a peak or table row highlights its atoms; shifts can be written onto the structure or copied as text. Data from nmrshiftdb2.
 - Mass spectra: 18 ion types ([M+H]+, [M+Na]+, [M-H]-, …), fine isotope structure, selectable resolution, can be placed on the canvas.
 - CB search: select a compound and click "CB 搜索" to search ChemicalBook by CAS number or name (online).

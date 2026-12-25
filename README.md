@@ -46,7 +46,7 @@ npm start
 | 文件 | 说明 |
 |---|---|
 | `index.html` | 整个绘图程序（单文件，HTML + JS + CSS） |
-| `main.js`, `preload.js` | Electron 桌面外壳（剪贴板、保存、打印、Office 嵌入） |
+| `main.js`, `preload.js`, `snip.html` | Electron 桌面外壳（剪贴板、保存、打印、Office 嵌入、截屏识图） |
 | `RDKit_minimal.js`, `rdkit-wasm.js` | RDKit WebAssembly 版（BSD 许可，第三方） |
 | `nmrdb.js` | NMR 位移数据表，来自 nmrshiftdb2（nmrshiftdb2 数据库许可，不是 MIT） |
 | `nmr/` | 生成 `nmrdb.js` 的工具和格式说明 |
@@ -107,7 +107,7 @@ If the Windows app closes right after launch, start it with `OpenDraw.exe --safe
 | File | Purpose |
 |---|---|
 | `index.html` | The whole drawing app (single file: HTML + JS + CSS) |
-| `main.js`, `preload.js` | Electron desktop shell (clipboard, save, print, Office embedding) |
+| `main.js`, `preload.js`, `snip.html` | Electron desktop shell (clipboard, save, print, Office embedding, screen snip for recognition) |
 | `RDKit_minimal.js`, `rdkit-wasm.js` | RDKit WebAssembly build (BSD, third party) |
 | `nmrdb.js` | NMR shift tables derived from nmrshiftdb2 (nmrshiftdb2 Database License, not MIT) |
 | `nmr/` | Tools that build `nmrdb.js`, and its format |

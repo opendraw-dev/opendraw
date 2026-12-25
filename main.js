@@ -90,6 +90,41 @@ ipcMain.handle('oleSelfTest',async()=>{const s=await runOle(['--selftest'],18000
   try{const r=JSON.parse(s.out+'}');r.stoppedAfter45s=true;r.stoppedAfter3min=true;return r}catch(err){return {raw:s.out,code:s.code,err:s.err}}});
 ipcMain.handle('clipFormats',()=>{try{return clipboard.availableFormats()}catch(err){return []}});
 ipcMain.handle('readPNG',()=>{for(const f of ['PNG','public.png','image/png']){try{const b=clipboard.readBuffer(f);if(b&&b.length>8&&b[0]===0x89)return new Uint8Array(b)}catch(err){}}return null});
+// ---- 识图: hide OpenDraw, let the user drag over a screen area, return it as PNG (recognition runs in the page)
+const {desktopCapturer,screen,systemPreferences}=electron;let SNIP=null;
+ipcMain.handle('ocrFile',(e,name)=>{if(!/^[\w.\-]+$/.test(String(name)))return null;try{return new Uint8Array(fs.readFileSync(path.join(__dirname,'ocr',name)))}catch(err){return null}});
+ipcMain.handle('snipImage',()=>SNIP?SNIP.img:null);
+ipcMain.on('snipDone',(e,r)=>{if(!SNIP)return;const s=SNIP;SNIP=null;s.res(r&&r.w>4&&r.h>4?r:null);try{s.ov.destroy()}catch(err){}});
+ipcMain.handle('snipScreen',async e=>{
+  if(SNIP)return {error:'busy'};
+  if(process.platform==='darwin'){try{const st=systemPreferences.getMediaAccessStatus('screen');if(st==='denied'||st==='restricted')return {error:'permission'}}catch(err){}}
+  const owner=winOf(e);const wins=BrowserWindow.getAllWindows().filter(w=>!w.isDestroyed()&&w.isVisible());
+  const d=screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+  const restore=()=>{for(const w of wins){try{w.show()}catch(err){}}try{owner.focus()}catch(err){}};
+  wins.forEach(w=>w.hide());
+  try{
+    await new Promise(r=>setTimeout(r,process.platform==='darwin'?500:350)); // let the windows disappear before the grab
+    const size={width:Math.round(d.bounds.width*d.scaleFactor),height:Math.round(d.bounds.height*d.scaleFactor)};
+    const srcs=await desktopCapturer.getSources({types:['screen'],thumbnailSize:size});
+    const src=srcs.find(s=>String(s.display_id)===String(d.id))||srcs[0];
+    if(!src||src.thumbnail.isEmpty()){restore();return {error:process.platform==='darwin'?'permission':'capture'}}
+    const shot=src.thumbnail;
+    const rect=await new Promise(res=>{
+      const ov=new BrowserWindow({x:d.bounds.x,y:d.bounds.y,width:d.bounds.width,height:d.bounds.height,frame:false,show:false,resizable:false,movable:false,minimizable:false,maximizable:false,fullscreenable:false,
+        skipTaskbar:true,alwaysOnTop:true,hasShadow:false,enableLargerThanScreen:true,backgroundColor:'#000000',webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,nodeIntegration:false}});
+      SNIP={ov,res,img:shot.toDataURL()};
+      try{ov.setAlwaysOnTop(true,'screen-saver');ov.setVisibleOnAllWorkspaces(true,{visibleOnFullScreen:true})}catch(err){}
+      ov.loadFile(path.join(__dirname,'snip.html'));
+      ov.once('ready-to-show',()=>{ov.setBounds(d.bounds);ov.show();ov.focus()});
+      ov.on('closed',()=>{if(SNIP&&SNIP.ov===ov){const s=SNIP;SNIP=null;s.res(null)}});
+    });
+    restore();
+    if(!rect)return {cancel:true};
+    const k=shot.getSize().width/d.bounds.width;
+    const img=shot.crop({x:Math.max(0,Math.round(rect.x*k)),y:Math.max(0,Math.round(rect.y*k)),width:Math.round(rect.w*k),height:Math.round(rect.h*k)});
+    return {png:new Uint8Array(img.toPNG())};
+  }catch(err){SNIP=null;restore();return {error:String(err&&err.message||err)}}
+});
 // one OpenDraw process, many windows: starting OpenDraw again opens another window in the running one
 const SINGLE=OLE_DIR?true:app.requestSingleInstanceLock();
 if(!SINGLE)app.quit();

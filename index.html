@@ -41,7 +41,7 @@ main{flex:1;display:flex;min-height:0}
 #cv.pan{cursor:grab}
 #info{position:absolute;right:12px;top:8px;font-size:12.5px;color:var(--pru);pointer-events:none}
 #hint{position:absolute;left:10px;bottom:8px;right:10px;color:var(--mute);font-size:12.5px;pointer-events:none}
-#sample{position:absolute;top:8px;left:10px;font-size:12.5px;color:var(--mute)}
+#sample{position:absolute;bottom:20px;left:10px;font-size:12.5px;color:var(--mute);z-index:4;pointer-events:none}#sample:empty{display:none}
 #ed{position:absolute;z-index:5;font:20px Arial,"Microsoft YaHei",sans-serif;border:1.5px solid var(--pru);border-radius:4px;padding:2px 4px;background:var(--bg);resize:none;min-width:80px;display:none}
 aside{width:300px;flex:none;border-inline-start:1px solid var(--line);overflow-y:auto;padding:12px 14px 24px}
 aside h2{font:600 15px/1.2 Literata,Georgia,serif;margin:16px 0 8px}
@@ -2587,7 +2587,7 @@ function clearNumbers(){if(!D.texts.some(t=>t.autonum)){toast(ZHX('No compound n
 function n2sDialog(){const Z=ZHX;modal(`<p style="margin-top:0"><b>${Z('Name or CAS to structure','名称 / CAS 号转结构')}</b></p><input id="n2sIn" class="in" placeholder="${Z('e.g. ibuprofen, 50-78-2','例如 ibuprofen、50-78-2')}"><p style="color:var(--mute);font-size:13px">${Z('Looks the name up in PubChem (needs internet).','通过 PubChem 查询（需要联网）。')}</p><div class="row"><button class="btn" id="n2sOK">${Z('Draw','绘制')}</button><button class="btn" id="mClose">${Z('Cancel','取消')}</button></div>`);
   const i=$('#n2sIn');i.focus();const go=()=>{const v=i.value.trim();if(!v)return;$('#modal').classList.remove('show');$('#nm').value=v;$('#bNameAdd').click()};$('#n2sOK').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
 function helpKeys(){modal(`<p style="margin-top:0"><b>${ZHX('OpenDraw hotkeys and shortcuts','OpenDraw 热键与快捷键')}</b></p>${keySheet()}<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`);$('#mbody').style.maxWidth='760px';return;modal(`<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
-function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.6.22</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
+function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.7.0</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
 let UI={rail:true,tbar:true};try{Object.assign(UI,JSON.parse(localStorage.getItem('zmdraw.ui')||'{}'))}catch(e){}
 function applyUI(){document.body.classList.toggle('norail',!UI.rail);document.body.classList.toggle('notbar',!UI.tbar);const a=$('#vRail'),b=$('#vTbar');if(a)a.textContent=UI.rail?ZHX('Hide main toolbar','隐藏主工具栏'):ZHX('Show main toolbar','显示主工具栏');if(b)b.textContent=UI.tbar?ZHX('Hide style toolbar','隐藏样式工具栏'):ZHX('Show style toolbar','显示样式工具栏')}
 function toggleUI(k){closeMenus();UI[k]=!UI[k];try{localStorage.setItem('zmdraw.ui',JSON.stringify(UI))}catch(e){}applyUI()}
@@ -3674,13 +3674,23 @@ function load() {
     if (!window.ort) await addScript(BASE + 'ort.wasm.min.js');
     if (!window.OCSR) await addScript(BASE + 'ocsr.js');
     got = 0;
+    const N = window.zmNative;
+    if (N && N.ocrFile) {
+      // desktop app: the page is a file:// page, where fetch() cannot read files, so the main process hands over the bytes
+      const rd = async n => { const b = await N.ocrFile(n); if (!b) throw new Error(n); got += b.byteLength; bar(got / (SIZE + 14848852)); return new Uint8Array(b); };
+      const blob = (b, t) => URL.createObjectURL(new Blob([b], { type: t }));
+      ort.env.wasm.wasmPaths = { mjs: blob(await rd('ort-wasm-simd-threaded.mjs'), 'text/javascript'), wasm: blob(await rd('ort-wasm-simd-threaded.wasm'), 'application/wasm') };
+      const vocab = JSON.parse(new TextDecoder().decode(await rd('vocab.json')));
+      const enc = async () => { const ps = []; for (const p of PARTS) ps.push(await rd(p)); const b = new Uint8Array(ps.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of ps) { b.set(p, o); o += p.length; } return b; };
+      await OCSR.load({ base: BASE, vocab, enc: 'enc_q8.onnx', dec: 'dec_q8.onnx', edge: 'edge_f32.onnx', fetchModel: n => n === 'enc_q8.onnx' ? enc() : rd(n), threads: 1 });
+    } else
     await OCSR.load({ base: BASE, enc: 'enc_q8.onnx', dec: 'dec_q8.onnx', edge: 'edge_f32.onnx', fetchModel: model, threads: self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1 });
     ready = true;
   })().catch(e => { loading = null; throw e; });
   return loading;
 }
 
-function setImg(src) {
+function setImg(src, auto) {
   const im = new Image();
   im.onload = () => {
     img = im; selR = null; $o('ocrSel').style.display = 'none';
@@ -3688,6 +3698,7 @@ function setImg(src) {
     const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0);
     cv.style.display = 'block'; $o('ocrHint').style.display = 'none'; $o('ocrGo').disabled = false;
     msg(ready ? Z('Drag a box around one structure if the picture holds more, then click Recognize.', '图里有多个结构时，可拖框只选一个，然后点“识别并插入”。') : $o('ocrMsg').textContent);
+    if (auto) recognize();
   };
   im.src = src;
 }
@@ -3718,14 +3729,15 @@ async function recognize() {
   finally { busy = false; const g = $o('ocrGo'); if (g) g.disabled = !img; }
 }
 
-window.ocrDialog = function () {
+function openDlg(first, auto) {
   if (typeof closeMenus === 'function') closeMenus();
   img = null; selR = null;
+  const desk = !!(window.zmNative && window.zmNative.snipScreen);
   modal(`<p style="margin-top:0"><b>${Z('Recognize structure from picture', '图片识别结构')}</b></p>
 <div id="ocrBox" tabindex="0"><p id="ocrHint">${Z('Press <b>Ctrl+V</b> to paste a screenshot (Windows: Win+Shift+S),<br>or drop a picture here.', '按 <b>Ctrl+V</b> 粘贴截图（Windows：Win+Shift+S 截图），<br>或把图片拖到这里。')}</p><canvas id="ocrCv"></canvas><div id="ocrSel"></div></div>
 <div id="ocrBar"><i></i></div><div id="ocrMsg"></div>
 <p style="color:var(--mute);font-size:12.5px;margin:4px 0 10px">${Z('Runs offline on this computer; the picture is not uploaded. Best for one clear black-and-white structure. Check the result.', '在本机离线运行，图片不会上传。最适合单个、清晰、黑白的结构图。识别后请核对。')}</p>
-<div class="row"><label class="btn" style="position:relative">${Z('Choose picture…', '选择图片…')}<input type="file" id="ocrFile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label><button class="btn" id="ocrGo" disabled>${Z('Recognize and insert', '识别并插入')}</button><button class="btn" id="mClose">${Z('Cancel', '取消')}</button></div>`);
+<div class="row"><label class="btn" style="position:relative">${Z('Choose picture…', '选择图片…')}<input type="file" id="ocrFile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label>${desk ? `<button class="btn" id="ocrSnap">${Z('Snip screen again', '重新截图')}</button>` : ''}<button class="btn" id="ocrGo" disabled>${Z('Recognize and insert', '识别并插入')}</button><button class="btn" id="mClose">${Z('Cancel', '取消')}</button></div>`);
   $o('mbody').style.maxWidth = '720px';
   const box = $o('ocrBox'), cv = $o('ocrCv');
   box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('over'); });
@@ -3733,6 +3745,7 @@ window.ocrDialog = function () {
   box.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); box.classList.remove('over'); fromFile(e.dataTransfer.files[0]); });
   $o('ocrFile').addEventListener('change', e => fromFile(e.target.files[0]));
   $o('ocrGo').addEventListener('click', recognize);
+  if (desk) $o('ocrSnap').addEventListener('click', () => { document.getElementById('modal').classList.remove('show'); snip(); });
   let st = null;
   const pos = e => { const r = cv.getBoundingClientRect(); return { x: Math.max(0, Math.min(r.width, e.clientX - r.left)), y: Math.max(0, Math.min(r.height, e.clientY - r.top)), r }; };
   cv.addEventListener('pointerdown', e => { st = pos(e); cv.setPointerCapture(e.pointerId); });
@@ -3745,11 +3758,28 @@ window.ocrDialog = function () {
   cv.addEventListener('pointerup', () => { st = null; if (selR && (selR.w < 8 || selR.h < 8)) { selR = null; $o('ocrSel').style.display = 'none'; } });
   box.focus();
   // a picture selected in the drawing is used directly
-  try { const S = ZM._t.sel, s = ZM.D.shapes.find(s => s.kind === 'img' && S.has('s' + s.id)); if (s) setImg(s.src); } catch (e) {}
+  if (first) setImg(first, auto);
+  else try { const S = ZM._t.sel, s = ZM.D.shapes.find(s => s.kind === 'img' && S.has('s' + s.id)); if (s) setImg(s.src); } catch (e) {}
   if (ready) msg(img ? '' : Z('Model ready.', '模型已就绪。'));
   else load().then(() => { bar(1); msg(img ? Z('Model ready. Click Recognize.', '模型已就绪，请点“识别并插入”。') : Z('Model ready. Paste or drop a picture.', '模型已就绪。请粘贴或拖入图片。')); })
     .catch(e => msg(Z('Could not load the recognition model: ', '识别模型加载失败：') + e.message, true));
 };
+
+// desktop: hide OpenDraw, drag over the structure, recognise it, come back
+async function snip() {
+  if (typeof closeMenus === 'function') closeMenus();
+  const N = window.zmNative; load().catch(() => {}); // start loading the model while the user snips
+  let r; try { r = await N.snipScreen(); } catch (e) { r = { error: e.message }; }
+  if (!r || r.cancel) return;
+  if (r.error) {
+    if (r.error === 'permission') modal(`<p style="margin-top:0"><b>${Z('Screen recording permission needed', '需要“屏幕录制”权限')}</b></p><p>${Z('macOS: System Settings > Privacy & Security > Screen Recording, turn on OpenDraw, then restart OpenDraw. Meanwhile you can paste a screenshot instead.', 'macOS：系统设置 > 隐私与安全性 > 屏幕录制，打开 OpenDraw，然后重启 OpenDraw。在此之前可以先截图再粘贴。')}</p><div class="row"><button class="btn" id="ocrPaste">${Z('Paste a picture instead', '改为粘贴图片')}</button><button class="btn" id="mClose">${Z('Close', '关闭')}</button></div>`), $o('ocrPaste').onclick = () => openDlg();
+    else { toast(Z('Screen capture failed: ', '截屏失败：') + r.error); openDlg(); }
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([r.png], { type: 'image/png' }));
+  openDlg(url, true);
+}
+window.ocrDialog = function () { if (window.zmNative && window.zmNative.snipScreen) snip(); else openDlg(); };
 }
 </script>
 
