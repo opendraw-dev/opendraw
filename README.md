@@ -19,15 +19,18 @@ OpenDraw 是一个免费、开源、可离线使用的化学结构绘图软件�
 - 离线 IUPAC 命名（含 R/S、E/Z）、分子式、分子量、cLogP、tPSA、InChIKey、结构检查（基于 RDKit）
 - 化合物信息：在结构下方加分子式、分子量、精确质量、元素分析（中文或英文），并可显示质谱同位素峰图
 - 复制到 Word / Outlook：复制出去的图片里带有结构数据，可以贴回 OpenDraw 继续编辑；Windows 上还可以在 Word 里双击嵌入对象直接编辑（`ole/`）
-- CMC 设备模板（反应釜、离心机等），用于简单的工艺流程图
+- NMR 预测（1H / 13C，基于 nmrshiftdb2 实验数据）和质谱图（多种离子、同位素精细结构），可点峰在结构上高亮
+- 识图：从截图或图片识别结构式，变成可编辑结构（离线，基于 MolScribe 模型）
+- CMC 设备模板（反应釜、冷凝器、离心机、制剂设备等），设备有接口，可用管线连接、旋转，用于简单的工艺流程图
+- 按结构到 ChemicalBook 搜索（需联网，CAS 号来自 PubChem）
 - 中文界面（默认），可切换英文；支持中文文字标注
 - 结构模板、反应式一键整理
 - 多页、页面设置（含 PPT 尺寸）、打印预览、标尺、对齐、快捷键
-- 多窗口、崩溃后自动恢复未保存的绘图
+- 多窗口、崩溃后自动恢复未保存的绘图、滚动条、可改页面背景色
 
 ### 使用
 
-**浏览器：** 下载本仓库，双击 `index.html` 即可（`RDKit_minimal.js` 和 `rdkit-wasm.js` 必须和它放在同一个文件夹）。
+**浏览器：** 下载本仓库，双击 `index.html` 即可（`RDKit_minimal.js`、`rdkit-wasm.js`、`nmrdb.js` 和 `ocr/` 文件夹必须和它放在同一个文件夹）。
 
 **桌面版（开发运行）：**
 
@@ -43,8 +46,11 @@ npm start
 | 文件 | 说明 |
 |---|---|
 | `index.html` | 整个绘图程序（单文件，HTML + JS + CSS） |
-| `main.js`, `preload.js` | Electron 桌面外壳（剪贴板、保存、打印、Office 嵌入） |
+| `main.js`, `preload.js`, `snip.html` | Electron 桌面外壳（剪贴板、保存、打印、Office 嵌入、截屏识图） |
 | `RDKit_minimal.js`, `rdkit-wasm.js` | RDKit WebAssembly 版（BSD 许可，第三方） |
+| `nmrdb.js` | NMR 位移数据表，来自 nmrshiftdb2（nmrshiftdb2 数据库许可，不是 MIT） |
+| `nmr/` | 生成 `nmrdb.js` 的工具和格式说明 |
+| `ocr/` | 识图模型（MolScribe，MIT）和 ONNX Runtime Web（MIT），编码器分成 4 个文件 |
 | `ole/` | Windows Office 嵌入辅助程序（C#，.NET Framework 4.8） |
 | `opendraw.png`, `assets/icons/` | 程序图标（SVG、PNG、ICO、ICNS） |
 | `docs/` | 说明文档 |
@@ -53,7 +59,7 @@ npm start
 
 ### 许可
 
-OpenDraw 采用 [MIT 许可](LICENSE)。第三方组件（RDKit、Electron 等）的许可见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
+OpenDraw 采用 [MIT 许可](LICENSE)。第三方组件（RDKit、Electron、MolScribe、ONNX Runtime）和 nmrshiftdb2 数据的许可见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
 
 本项目与任何商业化学软件厂商无关。CDX / CDXML 仅作为文件格式提及，以便互通。
 
@@ -72,15 +78,18 @@ OpenDraw is a free, open-source, offline chemical structure drawing app for ever
 - Offline IUPAC naming (with R/S and E/Z), formula, molecular weight, cLogP, tPSA, InChIKey and structure checks (powered by RDKit)
 - Compound info: formula, molecular weight, exact mass and elemental analysis under each structure (Chinese or English), plus a mass-spec isotope pattern
 - Copy into Word / Outlook: copied pictures carry the structure data, so they can be pasted back into OpenDraw for editing. On Windows, embedded objects in Word can be edited by double-clicking them (`ole/`)
-- CMC equipment templates (reactors, centrifuges, etc.) for simple process flow diagrams
+- NMR prediction (1H / 13C, from nmrshiftdb2 experimental data) and mass spectra (many ion types, fine isotope structure); click a peak to highlight its atoms
+- Structure from picture: recognise structures in screenshots or images as editable structures (offline, MolScribe model)
+- CMC equipment templates (reactors, condensers, centrifuges, formulation equipment, etc.) with ports, pipes and rotation, for simple process flow diagrams
+- Search ChemicalBook for a drawn structure (online; CAS numbers from PubChem)
 - Chinese UI by default, switchable to English; Chinese text in drawings
 - Structure templates and one-click reaction clean-up
 - Multiple pages, page setup (including slide sizes), print preview, rulers, alignment, keyboard shortcuts
-- Multiple windows and automatic recovery of unsaved drawings after a crash
+- Multiple windows, automatic recovery of unsaved drawings after a crash, scroll bars, page background colour
 
 ### Getting started
 
-**Browser:** download the repository and open `index.html` (`RDKit_minimal.js` and `rdkit-wasm.js` must sit in the same folder).
+**Browser:** download the repository and open `index.html` (`RDKit_minimal.js`, `rdkit-wasm.js`, `nmrdb.js` and the `ocr/` folder must sit in the same folder).
 
 **Desktop (development):**
 
@@ -98,8 +107,11 @@ If the Windows app closes right after launch, start it with `OpenDraw.exe --safe
 | File | Purpose |
 |---|---|
 | `index.html` | The whole drawing app (single file: HTML + JS + CSS) |
-| `main.js`, `preload.js` | Electron desktop shell (clipboard, save, print, Office embedding) |
+| `main.js`, `preload.js`, `snip.html` | Electron desktop shell (clipboard, save, print, Office embedding, screen snip for recognition) |
 | `RDKit_minimal.js`, `rdkit-wasm.js` | RDKit WebAssembly build (BSD, third party) |
+| `nmrdb.js` | NMR shift tables derived from nmrshiftdb2 (nmrshiftdb2 Database License, not MIT) |
+| `nmr/` | Tools that build `nmrdb.js`, and its format |
+| `ocr/` | Structure recognition model (MolScribe, MIT) and ONNX Runtime Web (MIT); the encoder is split into 4 parts |
 | `ole/` | Windows Office embedding helper (C#, .NET Framework 4.8) |
 | `opendraw.png`, `assets/icons/` | App icons (SVG, PNG, ICO, ICNS) |
 | `docs/` | Documentation |
@@ -108,6 +120,6 @@ Build `ole/` with `dotnet build ole/ZMOle.csproj -c Release` (.NET SDK 8) and pl
 
 ### License
 
-OpenDraw is released under the [MIT License](LICENSE). Third-party components (RDKit, Electron, etc.) keep their own licenses; see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+OpenDraw is released under the [MIT License](LICENSE). Third-party components (RDKit, Electron, MolScribe, ONNX Runtime) and the nmrshiftdb2 data keep their own licenses; see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
 OpenDraw is not affiliated with any commercial chemistry software vendor. CDX / CDXML are mentioned only as file formats for interoperability.

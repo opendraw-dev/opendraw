@@ -1,5 +1,31 @@
 # Changelog / 更新记录
 
+## 4.7.0 (2026-12-25)
+
+**中文**
+
+- 识图：工具栏“识图”按钮（或 结构 > 识图），从截图或图片识别结构式（含立体化学），变成可编辑结构；桌面版点按钮后 OpenDraw 窗口自动隐藏，直接框选屏幕区域识别；网页版先截图再粘贴。离线运行，第一次使用时加载模型。
+- NMR 预测：视图 > 谱图预测，1H / 13C 预测谱图，可缩放；点峰或表格行会在结构上高亮对应原子；位移可标到结构上或复制成文字。数据来自 nmrshiftdb2。
+- 质谱：18 种离子（[M+H]+、[M+Na]+、[M-H]- 等）、同位素精细结构、可选分辨率，可贴到画布。
+- CB 搜索：选中化合物点工具栏“CB 搜索”，按 CAS 号或名称打开 ChemicalBook 搜索（需联网）。
+- 工艺流程图：新增冷凝器和制剂设备（喷雾干燥、热熔挤出、湿法制粒、流化床、整粒、总混、压片、胶囊填充、包衣、干法制粒、装瓶、泡罩、装盒）；设备有投料口、蒸馏口、底阀等接口，可用管线连接，移动设备时管线自动重排；设备可旋转（立式 / 卧式），拖动时自动对齐。
+- 右键菜单太长时可折叠、可滚动，不再超出屏幕。
+- 画布右侧和下方有滚动条；可改页面背景色（可选是否用于导出和打印）。
+- 浮动窗口不会再被右侧面板挡住。
+- 修复：自动保存的绘图里有管线时，重新打开网页会变成空白。
+
+**English**
+
+- Structure from picture: the toolbar button 识图 (or Structure > 识图) turns a screenshot or image of a structure, stereochemistry included, into an editable structure. On the desktop, OpenDraw hides itself so you can snip any part of the screen; on the web, take a screenshot and paste it. Runs offline; the model loads on first use.
+- NMR prediction: View > Spectrum prediction shows zoomable 1H / 13C spectra; clicking a peak or table row highlights its atoms; shifts can be written onto the structure or copied as text. Data from nmrshiftdb2.
+- Mass spectra: 18 ion types ([M+H]+, [M+Na]+, [M-H]-, …), fine isotope structure, selectable resolution, can be placed on the canvas.
+- CB search: select a compound and click "CB 搜索" to search ChemicalBook by CAS number or name (online).
+- Process flow diagrams: new condenser and formulation equipment (spray dryer, hot-melt extruder, wet granulator, fluid bed, cone mill, bin blender, tablet press, capsule filler, coating pan, roller compactor, bottler, blister, cartoner); equipment has ports (charging port, distillation outlet, bottom valve, …) joined by pipes that reroute when equipment moves; equipment can be rotated (vertical / horizontal) and snaps into alignment while dragging.
+- Long context menus fold and scroll instead of running off the screen.
+- Scroll bars on the right and bottom of the canvas; page background colour (optionally used for export and print).
+- Floating windows are no longer hidden under the side panel.
+- Fixed: the web page went blank on reload when the autosaved drawing contained pipes.
+
 ## 4.6.11 (2026-12-24)
 
 **中文**

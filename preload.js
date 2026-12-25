@@ -22,5 +22,9 @@ contextBridge.exposeInMainWorld('zmNative',{
   oleInfo:()=>ipcRenderer.sendSync('oleInfo'),
   oleSave:(json,png,cx,cy)=>ipcRenderer.invoke('oleSave',json,png,cx,cy),
   oleDone:()=>ipcRenderer.send('oleDone'),
-  onOleFinal:(cb)=>ipcRenderer.on('ole-final',()=>cb())
+  onOleFinal:(cb)=>ipcRenderer.on('ole-final',()=>cb()),
+  snipScreen:()=>ipcRenderer.invoke('snipScreen'),
+  snipImage:()=>ipcRenderer.invoke('snipImage'),
+  snipDone:(r)=>ipcRenderer.send('snipDone',r),
+  ocrFile:(name)=>ipcRenderer.invoke('ocrFile',name)
 });
