@@ -85,7 +85,7 @@ textarea.in{height:58px;resize:vertical;font-family:Consolas,monospace;font-size
 .cf{border-radius:4px;padding:0 5px;font-size:11px}.cf.hi{background:#dcfce7;color:#166534}.cf.md{background:#fef9c3;color:#854d0e}.cf.lo{background:#ffedd5;color:#9a3412}.cf.vl{background:#fee2e2;color:#991b1b}
 .spcols{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}.spsub{font-weight:600;margin:4px 0 2px}
 .sptxt{margin:8px 0;padding:6px 8px;border:1px dashed var(--line);border-radius:6px;user-select:text;word-break:break-word}.spwarn{color:#9a3412;margin-top:4px}
-.spbtn{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px}.spnote{padding:0 10px 8px;color:var(--mute);font-size:11.5px;max-height:4.6em;overflow:auto}.spnote a{color:inherit}.spmsg{padding:20px 12px;color:var(--mute)}
+.spbtn{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px}.sppred{margin:4px 10px 0;padding:5px 9px;border-radius:6px;background:#fff4d6;border:1px solid #f0c36d;color:#6b4a00;font-size:12px;line-height:1.35}.spnote{padding:0 10px 8px;color:var(--mute);font-size:11.5px;max-height:6em;overflow:auto}.spnote a{color:inherit}.spmsg{padding:20px 12px;color:var(--mute)}
 .ciopts{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;padding:6px 10px 10px;border-top:1px solid var(--line)}#ciwin.noopt .ciopts{display:none}.cisub{grid-column:1/-1;font-weight:600;margin-bottom:2px}.cilang{grid-column:1/-1;margin-top:6px}.cilang select{font:inherit}
 aside details.sec{margin:0;font-size:inherit}
 aside details.sec>summary,details.tcat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;user-select:none}
@@ -375,9 +375,9 @@ const ZHD={'Table from selected compounds…':'用所选化合物生成表格…
 'Ring sulfoxides and sulfones are not handled offline yet':'离线命名暂不支持环亚砜和环砜','Several acid halide groups are not handled offline':'离线命名不支持多个酰卤基团','Several carbamate or urea groups are not handled offline yet':'离线命名暂不支持多个氨基甲酸酯或脲基团',
 'Several sulfonyl halide groups are not handled offline':'离线命名不支持多个磺酰卤基团','Spiro or bridged ring systems are not handled offline yet':'离线命名暂不支持螺环或桥环','This ring system is not in the offline namer yet':'离线命名暂不认识这个环系','Triple-bonded substituents are not handled offline yet':'离线命名暂不支持三键取代基',
 'Unsupported substituent':'不支持的取代基','Unusual carbonyl group':'不常见的羰基','Unusual halogen':'不常见的卤素','Unusual nitrogen group':'不常见的含氮基团','Unusual oxygen group':'不常见的含氧基团','Unusual sulfur group':'不常见的含硫基团','Unusual valence':'价态异常',
-'Could not name this structure':'无法为这个结构命名','Contains an unknown label':'含有无法识别的标签'
+'Could not name this structure':'无法为这个结构命名','Could not name one part of this mixture':'混合物中有一个组分无法命名','Isotope labels are not named offline yet':'离线命名暂不支持同位素标记','Inorganic phosphorus compounds are not named offline':'离线命名不处理无机磷化合物','Phosphorus rings are not handled offline yet':'离线命名暂不支持含磷环','Several phosphorus groups are not handled offline yet':'离线命名暂不支持多个含磷基团','Several sulfonate ester groups are not handled offline yet':'离线命名暂不支持多个磺酸酯基团','This phosphorus group is not handled offline yet':'离线命名暂不支持这种含磷基团','No offline name:':'无法生成离线名称：','The offline namer gives no name rather than a name that may be wrong.':'离线命名在没有把握时不给名称，以免给出错误名称。','Contains an unknown label':'含有无法识别的标签'
 };
-const ZHP=[[/^(.+?) (\[[^\]]+\])$/,m=>{const v=zhT(m[1]);return v===m[1]?null:v+' '+m[2]}],[/^Element (\S+)$/,m=>`元素 ${m[1]}`],[/^Click atoms to make them (\S+)$/,m=>`单击原子将其改为 ${m[1]}`],[/^Contains (\S+), which the offline namer does not handle$/,m=>`含有 ${m[1]}，离线命名暂不支持`],
+const ZHP=[[/^Contains (\S+), which the offline namer does not handle$/,m=>`含有离线命名不支持的元素 ${m[1]}`],[/^(.+?) (\[[^\]]+\])$/,m=>{const v=zhT(m[1]);return v===m[1]?null:v+' '+m[2]}],[/^Element (\S+)$/,m=>`元素 ${m[1]}`],[/^Click atoms to make them (\S+)$/,m=>`单击原子将其改为 ${m[1]}`],[/^Contains (\S+), which the offline namer does not handle$/,m=>`含有 ${m[1]}，离线命名暂不支持`],
  [/^(⚠ )?(\S+) atom has too many bonds \(valence error\)$/,m=>`${m[1]||''}${m[2]} 原子连接的键太多（价态错误）`],[/^(⚠ )?"(.+)" is not a known label or nickname$/,m=>`${m[1]||''}“${m[2]}”不是已知的标签或缩写`],
  [/^(⚠ )?A (wedge|hashed) bond starts at an atom that is not a stereocentre$/,m=>`${m[1]||''}${m[2]==='wedge'?'楔形键':'虚楔形键'}起点的原子不是手性中心`],[/^(\d+) \((\d+) undefined\)$/,m=>`${m[1]}（${m[2]} 个未定义）`],[/^(\d+) violations?$/,m=>`违反 ${m[1]} 条`],
  [/^Added (\d+) structures$/,m=>`已添加 ${m[1]} 个结构`],[/^Added (.+)$/,m=>`已添加 ${m[1]}`],[/^Opened (.+)$/,m=>`已打开 ${m[1]}`],[/^Saved (.+)$/,m=>`已保存 ${m[1]}`],[/^Looking up (.+)…$/,m=>`正在查询 ${m[1]}…`],[/^Style: (.+)$/,m=>`样式：${m[1]}`],
@@ -561,7 +561,7 @@ function bracketPath(s){const x=s.x,y=s.y,w=s.w,h=s.h,X=x+w,Y=y+h,m=y+h/2,l=Math
   if(s.kind==='rbracket')return `M${F(x+l)} ${F(y)} Q${F(x-l*0.9)} ${F(m)} ${F(x+l)} ${F(Y)} M${F(X-l)} ${F(y)} Q${F(X+l*0.9)} ${F(m)} ${F(X-l)} ${F(Y)}`;
   if(s.kind==='cbracket'){const c=(a,d)=>`M${F(a+d*l)} ${F(y)} Q${F(a)} ${F(y)} ${F(a)} ${F(y+l)} V${F(m-l*0.6)} Q${F(a)} ${F(m)} ${F(a-d*l*0.7)} ${F(m)} Q${F(a)} ${F(m)} ${F(a)} ${F(m+l*0.6)} V${F(Y-l)} Q${F(a)} ${F(Y)} ${F(a+d*l)} ${F(Y)}`;return c(x+l*0.7,1)+' '+c(X-l*0.7,-1)}
   return `M${F(x+l)} ${F(y)} H${F(x)} V${F(Y)} H${F(x+l)} M${F(X-l)} ${F(y)} H${F(X)} V${F(Y)} H${F(X-l)}`}
-function shapeSVG(s,ink){const c=s.c||ink;if(s.kind==='img')return imgSVG(s);if(s.kind==='table')return tableSVG(s,c);if(BOXK[s.kind])return boxSVG(s,c);if(s.kind==='grid')return gridSVG(s,c);if(s.kind==='curve')return curveSVG(s,c);if(s.kind==='pipe')return pipeSVG(s,c);const e=EQ[s.kind];if(!e)return'';if(s.kind==='tlc')return tlcSVG(s,c);const sx=s.w/e[0],sy=s.h/e[1];
+function shapeSVG(s,ink){const c=s.c||ink;if(window.FLOWALL&&FLOWALL[s.kind]&&typeof flowSVG==='function')return flowSVG(s,c);if(s.kind==='img')return imgSVG(s);if(s.kind==='table')return tableSVG(s,c);if(BOXK[s.kind])return boxSVG(s,c);if(s.kind==='grid')return gridSVG(s,c);if(s.kind==='curve')return curveSVG(s,c);if(s.kind==='pipe')return pipeSVG(s,c);const e=EQ[s.kind];if(!e)return'';if(s.kind==='tlc')return tlcSVG(s,c);const sx=s.w/e[0],sy=s.h/e[1];
   const tr=`transform="translate(${f2(s.x)} ${f2(s.y)}) scale(${f2(sx*1e3)/1e3} ${f2(sy*1e3)/1e3})"`;const RO=typeof rotOf==='function'?rotOf(s):0,RG=x=>RO?`<g transform="rotate(${RO} ${f2(s.x+s.w/2)} ${f2(s.y+s.h/2)})">${x}</g>`:x;
   if(e[4]){const fo=`<path d="${e[4]}" ${tr} fill="${c}" fill-opacity="0.8" stroke="none"/>`;const so=`<path d="${e[2]}" ${tr} fill="none" stroke="${c}" stroke-width="${f2(LW*1.4)}" vector-effect="non-scaling-stroke"/>`;return RG(fo+so)}
   if(/bracket$/.test(s.kind)){let o=`<path d="${bracketPath(s)}" fill="none" stroke="${c}" stroke-width="${f2(LW*1.2)}" vector-effect="non-scaling-stroke" stroke-linecap="square"/>`;if(s.label)o+=`<text x="${f2(s.x+s.w+2)}" y="${f2(s.y+s.h+FS*0.2)}" font-family='${FONT}' font-size="${f2(FS*0.8)}" font-style="italic" fill="${c}">${esc(s.label)}</text>`;return o}
@@ -594,7 +594,7 @@ function renderStr(ink,subset){
     o+=`<line x1="${f2(e1.x)}" y1="${f2(e1.y)}" x2="${f2(e2.x)}" y2="${f2(e2.y)}" stroke="${ink}" stroke-width="${f2(LW)}" stroke-dasharray="${f2(PT*2)} ${f2(PT*1.5)}"/>`;if(ring){continue}
     const other=new Set();for(const a of D.atoms){if(side.has(a.id))continue;const q=[B];}const sB=new Set([B.id]);const st2=[B];while(st2.length){const x=st2.pop();for(const {b:bb,o:y} of nb(x)){if(bb===b)continue;if(!sB.has(y.id)){sB.add(y.id);st2.push(y)}}}
     for(const [S,dir] of [[side,-1],[sB,1]]){const {c}=composition({a:S,r:new Set(),t:new Set(),s:new Set()});buildNB();const H=hill(c);let ex=0;for(const [el,k] of H)ex+=(EX[el]??MW[el]??0)*k;const txt=H.map(([el,k])=>el+(k>1?k:'')).join('');
-      const pos=add(add(m,u,dir*BL*0.5),n,BL*0.95);const sz=FS*0.65;let x=pos.x-(tw(txt,sz)/2);let it='';for(const sg of segsOf(txt)){const size=sg[1]==='n'?sz:sz*SUBF;it+=`<text x="${f2(x)}" y="${f2(sg[1]==='sub'?pos.y+sz*0.2:pos.y)}" font-family='${FONT}' font-size="${f2(size)}" fill="${ink}">${esc(sg[0])}</text>`;x+=tw(sg[0],size)}
+      const sz=FS*0.65;const lw=Math.max(tw(txt,sz),tw(ex.toFixed(4),sz)),lh=sz*2.3;let cx=0,cy=0,cn=0;for(const id of [...side,...sB]){const q=gA(id);if(q){cx+=q.x;cy+=q.y;cn++}}const ns=cn&&((cx/cn-m.x)*n.x+(cy/cn-m.y)*n.y)>0?-1:1;const P=add(m,n,ns*(BL*0.85+Math.abs(n.x)*lw/2+Math.abs(n.y)*lh/2));const pos={x:P.x,y:P.y-lh*0.25};if(Math.abs(u.x)>=0.3)pos.x+=Math.sign(dir*u.x)*(lw/2+BL*0.15);else pos.y+=Math.sign(dir*u.y)*(lh/2+BL*0.1);let x=pos.x-(tw(txt,sz)/2);let it='';for(const sg of segsOf(txt)){const size=sg[1]==='n'?sz:sz*SUBF;it+=`<text x="${f2(x)}" y="${f2(sg[1]==='sub'?pos.y+sz*0.2:pos.y)}" font-family='${FONT}' font-size="${f2(size)}" fill="${ink}">${esc(sg[0])}</text>`;x+=tw(sg[0],size)}
       o+=it+`<text x="${f2(pos.x)}" y="${f2(pos.y+sz*1.15)}" font-family='${FONT}' font-size="${f2(sz)}" text-anchor="middle" fill="${ink}">${ex.toFixed(4)}</text>`}}
   if(showStereo&&RD){const r=rdInfo(null);if(r){const sz=FS*0.72;for(const [i,t] of r.stereo.CIP_atoms){if(t==='(?)')continue;const g=r.g.at[i];if(g.doc==null)continue;const a=gA(g.doc);if(!a||(subset&&!subset.a.has(a.id)))continue;const ang=freeAngle(a),L=LB.get(a.id),d=L?FS*0.9:BL*0.42;
       o+=`<text x="${f2(a.x+Math.cos(ang)*d)}" y="${f2(a.y+Math.sin(ang)*d+sz*0.35)}" font-family='${FONT}' font-size="${f2(sz)}" font-style="italic" text-anchor="middle" fill="${ink}">${esc(t)}</text>`}
@@ -630,9 +630,9 @@ function hit(p){const tol=Math.max(BL*0.28,7/V.k);let best=null,bd=tol;
   for(const r of D.arrows){let d;if(arrowCurved(r)){d=1e9;const pts=curvePts(r);for(let i=1;i<pts.length;i++)d=Math.min(d,segDist(p,pts[i-1],pts[i]))}else d=segDist(p,{x:r.x1,y:r.y1},{x:r.x2,y:r.y2});if(d<bd+3){bd=d;best={t:'r',id:r.id}}}if(best)return best;
   for(const t of D.texts){const B=textLayout(t).box;if(p.x>=B.x1-3&&p.x<=B.x2+3&&p.y>=B.y1-3&&p.y<=B.y2+3)return {t:'t',id:t.id}}
   for(let i=D.shapes.length-1;i>=0;i--){const s=D.shapes[i],B=shapeBox(s);if(s.kind==='pipe'){if(pipeDist(s,p)<=Math.max(BL*0.22,7/V.k))return {t:'s',id:s.id};continue}if(p.x>=B.x1&&p.x<=B.x2&&p.y>=B.y1&&p.y<=B.y2){
-      if(isFrame(s)){const e=Math.max(BL*0.22,7/V.k);if(Math.min(p.x-B.x1,B.x2-p.x,p.y-B.y1,B.y2-p.y)>e)continue}return {t:'s',id:s.id}}}
+      if(isFrame(s)){const e=Math.max(BL*0.22,7/V.k);if(Math.min(p.x-B.x1,B.x2-p.x,p.y-B.y1,B.y2-p.y)>e&&!(s.kind==='pfzone'&&typeof zoneLabelHit==='function'&&zoneLabelHit(s,p)))continue}return {t:'s',id:s.id}}}
   return null}
-function isFrame(s){return !!(s&&(BOXK[s.kind]||s.kind==='ellipse'||/bracket$/.test(s.kind)))}
+function isFrame(s){return !!(s&&(BOXK[s.kind]||s.kind==='ellipse'||s.kind==='pfzone'||/bracket$/.test(s.kind)))}
 function curvePts(r){const p={x:r.x1,y:r.y1},q={x:r.x2,y:r.y2},L=Math.hypot(q.x-p.x,q.y-p.y)||1,c=arrowCP(r);const o=[];for(let i=0;i<=12;i++){const t=i/12;o.push({x:(1-t)**2*p.x+2*(1-t)*t*c.x+t*t*q.x,y:(1-t)**2*p.y+2*(1-t)*t*c.y+t*t*q.y})}return o}
 function segDist(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1;let t=((p.x-a.x)*dx+(p.y-a.y)*dy)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
 function fragmentOf(h){const base=fragmentOf0(h);const gids=new Set();for(const k of base){const o=objOf(k);if(o&&o.g&&!groupHasFrame(o.g))gids.add(o.g)}if(!gids.size)return base;
@@ -772,7 +772,7 @@ function layoutMol(M){const n=M.at.length,adj=[...Array(n)].map(()=>[]);M.bd.for
     if(before.size){let minX=1e9;pos.forEach((p,i)=>{if(!before.has(i))minX=Math.min(minX,p.x)});const dx=maxX+BL*1.5-minX;pos.forEach((p,i)=>{if(!before.has(i))p.x+=dx})}}
   return pos}
 function molToDoc(M,pos,cx,cy){let x1=1e9,x2=-1e9,y1=1e9,y2=-1e9;for(const p of pos){x1=Math.min(x1,p.x);x2=Math.max(x2,p.x);y1=Math.min(y1,p.y);y2=Math.max(y2,p.y)}
-  const ox=cx-(x1+x2)/2,oy=cy-(y1+y2)/2;const ids=M.at.map((a,i)=>{const A=addAtom(pos[i].x+ox,pos[i].y+oy,a.el==='*'?'C':a.el);if(a.el==='*')A.lbl=a.lbl||'R';else if(a.lbl)A.lbl=a.lbl;if(a.chg)A.chg=a.chg;return A});
+  const ox=cx-(x1+x2)/2,oy=cy-(y1+y2)/2;const ids=M.at.map((a,i)=>{const A=addAtom(pos[i].x+ox,pos[i].y+oy,a.el==='*'?'C':a.el);if(a.el==='*')A.lbl=a.lbl||'R';else if(a.lbl)A.lbl=a.lbl;if(a.chg)A.chg=a.chg;if(a.iso)A.iso=a.iso;return A});
   for(const b of M.bd){const nb_=addBond(ids[b.a],ids[b.b],b.o==='ar'?1:b.o,b.s||0)}return ids}
 function freeSpot(w){const b=bbox();if(!b){const r=svg.getBoundingClientRect();return {x:(r.width/2-V.x)/V.k,y:(r.height/2-V.y)/V.k}}return {x:b.x2+BL*1.5+w/2,y:(b.y1+b.y2)/2}}
 function addSMILES(s,at){let M,pos;const T0=tplMol(s.trim().split(/\s+/)[0]);const mb=!T0&&RD&&rdMolblockFromSMILES(s.trim().split(/\s+/)[0]);if(T0){M=T0.M;pos=T0.P}else if(mb){const r=parseMOL(mb);M=r.M;pos=r.P}else{M=parseSMILES(s);if(!M)throw new Error('bad');kekulize(M);pos=layoutMol(M)}let x1=1e9,x2=-1e9;for(const p of pos){x1=Math.min(x1,p.x);x2=Math.max(x2,p.x)}
@@ -792,7 +792,7 @@ const ABBR_CACHE={};
 function abbrGraph(name){if(ABBR_CACHE[name])return ABBR_CACHE[name];const ab=ABBR[name];if(!ab)return null;const M=parseSMILES(ab[0]);if(!M)return null;kekulize(M);const P=layoutMol(M);ABBR_CACHE[name]={M,P};return ABBR_CACHE[name]}
 function chemGraph(subset){const oNB=NB;buildNB();const atoms=D.atoms.filter(a=>!subset||subset.a.has(a.id));const idx=new Map();const at=[],bd=[];let unknown=[];
   for(const a of atoms){idx.set(a.id,at.length);if(a.lbl){const g=abbrGraph(a.lbl);if(g){const o=g.P[0];const base=at.length;g.M.at.forEach((x,i)=>at.push({el:x.el==='*'?'C':x.el,chg:x.chg||0,x:a.x+(g.P[i].x-o.x)*0.3,y:a.y+(g.P[i].y-o.y)*0.3,doc:i?null:a.id,ab:a.id}));g.M.bd.forEach(b=>bd.push({a:base+b.a,b:base+b.b,o:b.o==='ar'?1:b.o,s:0,doc:null}));continue}unknown.push(a.lbl);at.push({el:'*',chg:0,x:a.x,y:a.y,doc:a.id});continue}
-    at.push({el:a.el,chg:a.chg||0,rad:a.rad,x:a.x,y:a.y,doc:a.id})}
+    at.push({el:a.el,chg:a.chg||0,rad:a.rad,iso:a.iso,x:a.x,y:a.y,doc:a.id})}
   for(const b of D.bonds){if(!idx.has(b.a)||!idx.has(b.b))continue;bd.push({a:idx.get(b.a),b:idx.get(b.b),o:b.o===4?1:b.o,s:b.o===1?b.s:0,doc:b.id})}
   NB=oNB;return {at,bd,unknown}}
 function molFromGraph(g){const p=(v,w)=>String(v).padStart(w);const fx=v=>v.toFixed(4).padStart(10);const sc=1.5/BL;
@@ -813,7 +813,7 @@ function rdMolblockFromSMILES(s){if(!RD)return null;try{const m=RD.get_mol(s);if
 function parseMOL(t){const L=t.split(/\r?\n/);const ci=L.findIndex(l=>/V2000/.test(l));if(ci<0)return null;const na=+L[ci].slice(0,3),nbn=+L[ci].slice(3,6);const at=[],bd=[],pos=[];
   for(let i=0;i<na;i++){const l=L[ci+1+i];pos.push({x:+l.slice(0,10),y:-l.slice(10,20)});const el=l.slice(31,34).trim();const cc=+l.slice(36,39)||0;at.push({el:el==='R'||el==='R#'||el==='*'?'*':el,chg:cc?4-cc:0})}
   for(let i=0;i<nbn;i++){const l=L[ci+1+na+i];const o=+l.slice(6,9),st=+l.slice(9,12)||0;bd.push({a:+l.slice(0,3)-1,b:+l.slice(3,6)-1,o:o===4?'ar':o>3?1:o,s:st===1?1:st===6?2:st===4?3:0})}
-  for(let i=ci+1+na+nbn;i<L.length;i++){const l=L[i];if(l.startsWith('M  CHG')){const k=+l.slice(6,9);for(let j=0;j<k;j++){const a=+l.slice(10+j*8,13+j*8)-1,c=+l.slice(14+j*8,17+j*8);if(at[a])at[a].chg=c}}if(l.startsWith('A  ')){const a=+l.slice(3,6)-1;if(at[a])at[a].lbl=(L[i+1]||'').trim();i++}}
+  for(let i=ci+1+na+nbn;i<L.length;i++){const l=L[i];if(l.startsWith('M  CHG')){const k=+l.slice(6,9);for(let j=0;j<k;j++){const a=+l.slice(10+j*8,13+j*8)-1,c=+l.slice(14+j*8,17+j*8);if(at[a])at[a].chg=c}}if(l.startsWith('M  ISO')){const k=+l.slice(6,9);for(let j=0;j<k;j++){const a=+l.slice(10+j*8,13+j*8)-1,m=+l.slice(14+j*8,17+j*8);if(at[a]&&m)at[a].iso=m}}if(l.startsWith('A  ')){const a=+l.slice(3,6)-1;if(at[a])at[a].lbl=(L[i+1]||'').trim();i++}}
   if(bd.some(b=>b.o==='ar')){at.forEach((a,i)=>{a.ar=bd.some(b=>b.o==='ar'&&(b.a===i||b.b===i))});kekulize({at,bd})}
   let ls=[];for(const b of bd)ls.push(Math.hypot(pos[b.a].x-pos[b.b].x,pos[b.a].y-pos[b.b].y));ls.sort((a,b)=>a-b);const med=ls.length?ls[ls.length>>1]:1.5;const allZero=pos.every(p=>!p.x&&!p.y);
   const M={at,bd};const P=allZero?layoutMol(M):pos.map(p=>({x:p.x*BL/(med||1.5),y:p.y*BL/(med||1.5)}));return {M,P}}
@@ -1048,14 +1048,23 @@ function iupacName(g,stereo){try{return iupacName0(g,stereo)}catch(e){return {er
 function iupacName0(g,stereo){
   class NE extends Error{constructor(m){super(m);this.zmName=true}}
   const fail=m=>{throw new NE(m)};
+  /* P-16.5.4 nesting order {[({[( )]})]}; added indicated hydrogen (P-16.5.4.1.1), fusion and von Baeyer brackets (P-16.5.4.1.2) and adduct ratios are ignored */
+  const nestMarks=t=>{const ch=[...t];const st=[],pairs=[];
+    for(let k=0;k<ch.length;k++){const c=ch[k];if(c==='['){k=t.indexOf(']',k);continue}
+      if(c==='(')st.push(k);else if(c===')'){const o=st.pop();const inner=t.slice(o+1,k);const prot=(/^\d+[a-z]?H(,\d+[a-z]?H)*$/.test(inner)&&o>0&&/[\da-z]/.test(t[o-1]))||/^\d+(\/\d+)+$/.test(inner);pairs.push({o,c:k,prot})}}
+    const lvl=new Map();pairs.sort((x,y)=>(x.c-x.o)-(y.c-y.o));
+    for(const P of pairs){if(P.prot)continue;let L=1;for(const Q of pairs)if(!Q.prot&&Q.o>P.o&&Q.c<P.c)L=Math.max(L,lvl.get(Q)+1);lvl.set(P,L)}
+    const O=['(','[','{'],C=[')',']','}'];for(const P of pairs){if(P.prot)continue;const L=(lvl.get(P)-1)%3;ch[P.o]=O[L];ch[P.c]=C[L]}return ch.join('')};
   const STEM=['meth','eth','prop','but','pent','hex','hept','oct','non','dec','undec','dodec','tridec','tetradec','pentadec','hexadec','heptadec','octadec','nonadec','icos'];
   const MUL=['','','di','tri','tetra','penta','hexa','hepta','octa','nona','deca','undeca','dodeca','trideca','tetradeca','pentadeca','hexadeca','heptadeca','octadeca','nonadeca','icosa'];
   const MULB=['','','bis','tris','tetrakis','pentakis','hexakis','heptakis','octakis'];
   const HAL={F:'fluoro',Cl:'chloro',Br:'bromo',I:'iodo'},HALIDE={F:'fluoride',Cl:'chloride',Br:'bromide',I:'iodide'};
-  const OK=new Set(['C','H','N','O','S','F','Cl','Br','I']);
+  const OK=new Set(['C','H','N','O','S','P','F','Cl','Br','I']);
   /* ---------- atoms ---------- */
   let A=g.at.map((a,i)=>({el:a.el,chg:a.chg||0,nb:[],i}));
   for(const b of g.bd){if(b.a===b.b)continue;const o=b.o>3?1:b.o;A[b.a].nb.push({j:b.b,o});A[b.b].nb.push({j:b.a,o})}
+  /* P-82: isotopically modified compounds need nuclide descriptors; refused rather than named as the unlabelled compound */
+  if(g.at.some(a=>a.iso||a.el==='D'||a.el==='T'))fail('Isotope labels are not named offline yet');
   for(const a of A)if(!OK.has(a.el))fail(a.el==='*'?'Contains an unknown label':`Contains ${a.el}, which the offline namer does not handle`);
   // fold explicit hydrogens
   const keep=A.filter(a=>!(a.el==='H'&&a.nb.length===1&&!a.chg&&A[a.nb[0].j].el!=='H'));const remap=new Map(keep.map((a,k)=>[a.i,k]));
@@ -1063,21 +1072,30 @@ function iupacName0(g,stereo){
   const stB=[];if(stereo&&stereo.CIP_bonds)for(const [i,j,l] of stereo.CIP_bonds)if(remap.has(i)&&remap.has(j)&&/[EZ]/.test(l))stB.push([remap.get(i),remap.get(j),l.replace(/[()]/g,'')]);
   A=keep.map((a,k)=>({el:a.el,chg:a.chg,i:k,nb:a.nb.filter(n=>remap.has(n.j)).map(n=>({j:remap.get(n.j),o:n.o}))}));
   const N=A.length;if(!N)fail('Nothing to name');
+  {const hal=A.filter(a=>['Cl','Br','I'].includes(a.el)&&a.chg===-1&&!a.nb.length);const nh=A.filter(a=>a.el==='N'&&a.chg===1&&a.nb.reduce((t,n)=>t+n.o,0)<4&&!a.nb.some(n=>A[n.j].el==='O'));
+    if(hal.length&&hal.length===nh.length){for(const a of hal)a.chg=0;for(const a of nh)a.chg=0}}
   for(const a of A){const s=a.nb.reduce((t,n)=>t+n.o,0);let v;
-    if(a.el==='C')v=4;else if(a.el==='N')v=a.chg===1?4:(s>3?5:3);else if(a.el==='O')v=a.chg===-1?1:2;else if(a.el==='S')v=s<=2?2:s<=4?4:6;else v=1;
-    if(a.chg&&!((a.el==='N'&&a.chg===1)||(a.el==='O'&&a.chg===-1)))fail('Charged atoms are not handled offline yet');
+    if(a.el==='C')v=4;else if(a.el==='N')v=a.chg===1?4:(s>3?5:3);else if(a.el==='O')v=a.chg===-1?1:2;else if(a.el==='S')v=s<=2?2:s<=4?4:6;else if(HAL[a.el]&&a.chg===-1)v=0;else if(a.el==='P')v=s<=3?3:5;else v=1;
+    if(a.chg&&!((a.el==='N'&&a.chg===1)||(a.el==='O'&&a.chg===-1)||(HAL[a.el]&&a.chg===-1&&!a.nb.length)))fail('Charged atoms are not handled offline yet');
     a.h=v-s;if(a.h<0)fail('Unusual valence');a.deg=a.nb.length}
   // only nitro-type charges allowed
-  for(const a of A){if(a.el==='N'&&a.chg===1){const os=a.nb.filter(n=>A[n.j].el==='O');if(os.length!==2||!os.some(n=>A[n.j].chg===-1))fail('Charged atoms are not handled offline yet')}
+  for(const a of A){if(a.el==='N'&&a.chg===1){const os=a.nb.filter(n=>A[n.j].el==='O');if(!os.length&&a.nb.every(n=>n.o===1&&A[n.j].el==='C'))continue;if(os.length!==2||a.nb.length!==3||!os.every(n=>A[n.j].nb.length===1)||!os.some(n=>A[n.j].chg===-1))fail('Charged atoms are not handled offline yet')}
     if(a.el==='O'&&a.chg===-1&&!(a.nb.length===1&&A[a.nb[0].j].chg===1))fail('Charged atoms are not handled offline yet')}
   const bo=(i,j)=>{const n=A[i].nb.find(n=>n.j===j);return n?n.o:0};
   /* ---------- components and salts ---------- */
   const comp=new Array(N).fill(-1);let nc=0;for(let i=0;i<N;i++){if(comp[i]>=0)continue;const st=[i];comp[i]=nc;while(st.length){const x=st.pop();for(const n of A[x].nb)if(comp[n.j]<0){comp[n.j]=nc;st.push(n.j)}}nc++}
   const extras=[];let main=0;
   if(nc>1){const groups=[...Array(nc)].map((_,c)=>A.filter(a=>comp[a.i]===c));const org=[];
-    groups.forEach((G,c)=>{if(G.length===1&&G[0].el==='Cl'&&G[0].h===1)extras.push('hydrochloride');else if(G.length===1&&G[0].el==='Br'&&G[0].h===1)extras.push('hydrobromide');else if(G.length===1&&G[0].el==='O'&&G[0].h===2)extras.push('hydrate');else org.push(c)});
+    groups.forEach((G,c)=>{if(G.length===1&&G[0].el==='Cl'&&G[0].h===1)extras.push('hydrochloride');else if(G.length===1&&G[0].el==='Br'&&G[0].h===1)extras.push('hydrobromide');else if(G.length===1&&G[0].el==='I'&&G[0].h===1)extras.push('hydroiodide');else if(G.length===1&&HAL[G[0].el]&&G[0].chg===-1)extras.push(HALIDE[G[0].el]);else if(G.length===1&&G[0].el==='O'&&G[0].h===2)extras.push('hydrate');else org.push(c)});
+    if(org.length===2&&!g.__sub){const parts=org.map(c=>{const ids=A.filter(a=>comp[a.i]===c).map(a=>a.i);const m=new Map(ids.map((x,k)=>[x,k]));const at=ids.map(x=>({el:A[x].el,chg:A[x].chg}));const bd=[];
+        for(const x of ids)for(const n of A[x].nb)if(x<n.j)bd.push({a:m.get(x),b:m.get(n.j),o:n.o});
+        const st={CIP_atoms:Object.entries(stMap).filter(([i])=>m.has(+i)).map(([i,l])=>[m.get(+i),'('+l+')']),CIP_bonds:stB.filter(([i,j])=>m.has(i)&&m.has(j)).map(([i,j,l])=>[m.get(i),m.get(j),'('+l+')'])};
+        const r=iupacName0({at,bd,__sub:true},st);if(!r.name)fail(r.err||'Could not name one part of this mixture');return {n:r.name,size:ids.length,cls:r.cls}});
+      parts.sort((a,b)=>(a.cls<0?99:a.cls)-(b.cls<0?99:b.cls)||b.size-a.size||(a.n<b.n?-1:1));if(parts[0].n===parts[1].n)fail('Mixtures and salts with more than one organic part are not named offline yet');
+      let name=parts[0].n+'—'+parts[1].n+' (1/1)';if(extras.length){const c={};for(const e of extras)c[e]=(c[e]||0)+1;name+=' '+Object.entries(c).map(([e,n])=>(n>1?MUL[n]:'')+e).join(' ')}return {name}}
     if(org.length!==1)fail('Mixtures and salts with more than one organic part are not named offline yet');main=org[0]}
   const inMain=i=>comp[i]===main;
+  for(const a of A)if(a.el==='P'){const dO=a.nb.filter(n=>n.o===2&&A[n.j].el==='O'&&A[n.j].nb.length===1);if(a.chg||dO.length!==1||a.nb.length!==4||a.nb.some(n=>n.o===2&&n!==dO[0]))fail('This phosphorus group is not handled offline yet')}
   /* ---------- rings ---------- */
   // bridges via DFS lowlink
   const disc=new Array(N).fill(-1),low=new Array(N).fill(0);let t=0;const bridge=new Set();const ek=(i,j)=>i<j?i+'_'+j:j+'_'+i;
@@ -1123,6 +1141,32 @@ function iupacName0(g,stereo){
   tpl('fluorene',null,1,LF,LF.map(()=>'C'),BF);tpl('carbazole',null,1,LF,LF.map(l=>l==='9'?'N':'C'),BF);
   const LA=['1','2','3','4','4a','10','10a','5','6','7','8','8a','9','9a'];tpl('anthracene',null,0,LA,LA.map(()=>'C'),'1-2,2-3,3-4,4-4a,4a-10,10-10a,10a-5,5-6,6-7,7-8,8-8a,8a-9,9-9a,9a-1,4a-9a,8a-10a');
   const LP=['1','2','3','4','4a','4b','5','6','7','8','8a','9','10','10a'];tpl('phenanthrene',null,0,LP,LP.map(()=>'C'),'1-2,2-3,3-4,4-4a,4a-4b,4b-5,5-6,6-7,7-8,8-8a,8a-9,9-10,10-10a,10a-1,4a-10a,4b-8a');
+  /* more fused systems (v4.7.1 name check) */
+  tpl('acridine',null,0,LA,LA.map(l=>l==='10'?'N':'C'),'1-2,2-3,3-4,4-4a,4a-10,10-10a,10a-5,5-6,6-7,7-8,8-8a,8a-9,9-9a,9a-1,4a-9a,8a-10a');
+  tpl('xanthene',null,1,LA,LA.map(l=>l==='10'?'O':'C'),'1-2,2-3,3-4,4-4a,4a-10,10-10a,10a-5,5-6,6-7,7-8,8-8a,8a-9,9-9a,9a-1,4a-9a,8a-10a');
+  tpl('thioxanthene',null,1,LA,LA.map(l=>l==='10'?'S':'C'),'1-2,2-3,3-4,4-4a,4a-10,10-10a,10a-5,5-6,6-7,7-8,8-8a,8a-9,9-9a,9a-1,4a-9a,8a-10a');
+  const LPT=['1','2','3','4','4a','5','5a','6','7','8','9','9a','10','10a'],BPT='1-2,2-3,3-4,4-4a,4a-5,5-5a,5a-6,6-7,7-8,8-9,9-9a,9a-10,10-10a,10a-1,4a-10a,5a-9a';
+  tpl('phenothiazine',null,1,LPT,LPT.map(l=>l==='5'?'S':l==='10'?'N':'C'),BPT);tpl('phenoxazine',null,1,LPT,LPT.map(l=>l==='5'?'O':l==='10'?'N':'C'),BPT);tpl('phenazine',null,0,LPT,LPT.map(l=>l==='5'||l==='10'?'N':'C'),BPT);
+  const LDA=['1','2','3','4','4a','5','5a','6','7','8','9','9a','10','11','11a'],BDA='1-2,2-3,3-4,4-4a,4a-5,5-5a,5a-6,6-7,7-8,8-9,9-9a,9a-10,10-11,11-11a,11a-1,4a-11a,5a-9a';
+  tpl('dibenzo[b,f]azepine',null,1,LDA,LDA.map(l=>l==='5'?'N':'C'),BDA);tpl('dibenzo[a,d][7]annulene',null,1,LDA,LDA.map(()=>'C'),BDA);
+  tpl('dibenzo[b,f][1,4]oxazepine',null,0,['1','2','3','4','4a','5','5a','6','7','8','9','9a','10','11','11a'],['C','C','C','C','C','O','C','C','C','C','C','C','N','C','C'],BDA);
+  const LBZ=['1','2','3','4','5','5a','6','7','8','9','9a'],BBZ='1-2,2-3,3-4,4-5,5-5a,5a-6,6-7,7-8,8-9,9-9a,9a-1,5a-9a';
+  tpl('1,4-benzodiazepine',null,1,LBZ,LBZ.map(l=>l==='1'||l==='4'?'N':'C'),BBZ);tpl('1,5-benzodiazepine',null,1,LBZ,LBZ.map(l=>l==='1'||l==='5'?'N':'C'),BBZ);
+  tpl('1-benzazepine',null,1,LBZ,LBZ.map(l=>l==='1'?'N':'C'),BBZ);tpl('3-benzazepine',null,1,LBZ,LBZ.map(l=>l==='3'?'N':'C'),BBZ);
+  tpl('2,1,3-benzoxadiazole',null,0,L65,e65({1:'N',2:'O',3:'N'}),B65);tpl('2,1,3-benzothiadiazole',null,0,L65,e65({1:'N',2:'S',3:'N'}),B65);
+  tpl('1,2,5-oxadiazole',null,0,M5,el(5,{1:'O',2:'N',5:'N'}),B5);tpl('1,2,5-thiadiazole',null,0,M5,el(5,{1:'S',2:'N',5:'N'}),B5);tpl('1,2,3-thiadiazole',null,0,M5,el(5,{1:'S',2:'N',3:'N'}),B5);tpl('1,2,4-thiadiazole',null,0,M5,el(5,{1:'S',2:'N',4:'N'}),B5);
+  const LIP=['1','2','3','4','5','6','7','8','8a'],BIP='1-2,2-3,3-4,4-5,5-6,6-7,7-8,8-8a,8a-1,4-8a';
+  tpl('imidazo[1,2-a]pyridine',null,0,LIP,LIP.map(l=>l==='1'||l==='4'?'N':'C'),BIP);tpl('indolizine',null,0,LIP,LIP.map(l=>l==='4'?'N':'C'),BIP);tpl('[1,2,4]triazolo[4,3-a]pyridine',null,0,LIP,LIP.map(l=>l==='1'||l==='2'||l==='4'?'N':'C'),BIP);
+  /* von Baeyer (bridged) parents: saturated name, double bonds as -ene */
+  const vb=(name,n,map,bonds)=>tpl(name,name,null,[...Array(n)].map((_,i)=>String(i+1)),el(n,map),bonds,{vb:true});
+  vb('adamantane',10,{},'1-2,2-3,3-4,4-5,5-6,6-7,7-8,8-1,1-9,9-5,3-10,10-7');
+  vb('1-azabicyclo[2.2.2]octane',8,{1:'N'},'1-2,2-3,3-4,4-5,5-6,6-1,4-7,7-8,8-1');vb('1,4-diazabicyclo[2.2.2]octane',8,{1:'N',4:'N'},'1-2,2-3,3-4,4-5,5-6,6-1,4-7,7-8,8-1');vb('bicyclo[2.2.2]octane',8,{},'1-2,2-3,3-4,4-5,5-6,6-1,4-7,7-8,8-1');
+  vb('bicyclo[2.2.1]heptane',7,{},'1-2,2-3,3-4,4-5,5-6,6-1,1-7,7-4');vb('7-oxabicyclo[2.2.1]heptane',7,{7:'O'},'1-2,2-3,3-4,4-5,5-6,6-1,1-7,7-4');vb('7-azabicyclo[2.2.1]heptane',7,{7:'N'},'1-2,2-3,3-4,4-5,5-6,6-1,1-7,7-4');
+  vb('bicyclo[3.1.1]heptane',7,{},'1-2,2-3,3-4,4-5,5-6,6-1,1-7,7-5');
+  vb('bicyclo[3.2.1]octane',8,{},'1-2,2-3,3-4,4-5,5-6,6-7,7-1,1-8,8-5');vb('8-azabicyclo[3.2.1]octane',8,{8:'N'},'1-2,2-3,3-4,4-5,5-6,6-7,7-1,1-8,8-5');vb('8-oxabicyclo[3.2.1]octane',8,{8:'O'},'1-2,2-3,3-4,4-5,5-6,6-7,7-1,1-8,8-5');
+  vb('9-azabicyclo[3.3.1]nonane',9,{9:'N'},'1-2,2-3,3-4,4-5,5-6,6-7,7-8,8-1,1-9,9-5');vb('bicyclo[3.3.1]nonane',9,{},'1-2,2-3,3-4,4-5,5-6,6-7,7-8,8-1,1-9,9-5');
+  vb('4-thia-1-azabicyclo[3.2.0]heptane',7,{1:'N',4:'S'},'1-2,2-3,3-4,4-5,5-6,6-7,7-1,1-5');vb('4-oxa-1-azabicyclo[3.2.0]heptane',7,{1:'N',4:'O'},'1-2,2-3,3-4,4-5,5-6,6-7,7-1,1-5');vb('1-azabicyclo[3.2.0]heptane',7,{1:'N'},'1-2,2-3,3-4,4-5,5-6,6-7,7-1,1-5');
+  vb('5-thia-1-azabicyclo[4.2.0]octane',8,{1:'N',5:'S'},'1-2,2-3,3-4,4-5,5-6,6-7,7-8,8-1,1-6');vb('5-oxa-1-azabicyclo[4.2.0]octane',8,{1:'N',5:'O'},'1-2,2-3,3-4,4-5,5-6,6-7,7-8,8-1,1-6');vb('1-azabicyclo[4.2.0]octane',8,{1:'N'},'1-2,2-3,3-4,4-5,5-6,6-7,7-8,8-1,1-6');
   const locNum=l=>{const m=/^(\d+)([a-z]?)$/.exec(l);return m?+m[1]+(m[2]?(m[2].charCodeAt(0)-96)*0.1:0):99};
   /* ring system analysis: returns {kind, numberings:[{loc:Map(atom->label)}], ...} */
   const rsInfo=RS.map(R=>{
@@ -1165,9 +1209,9 @@ function iupacName0(g,stereo){
     return {type:'other',c}}
   function sulfonylClass(s){const a=A[s];if(a.el!=='S'||isRing[s])return null;const os=a.nb.filter(n=>n.o===2&&A[n.j].el==='O'&&A[n.j].deg===1);if(os.length!==2||a.deg!==4)return null;const rest=a.nb.filter(n=>n.o===1);
     const cs=rest.filter(n=>A[n.j].el==='C');if(cs.length!==1)return null;const o=rest.find(n=>A[n.j].el!=='C');if(!o)return {type:'sulfone',s};const x=A[o.j];
-    if(x.el==='O'&&x.deg===1&&x.h===1)return {type:'sacid',s,att:cs[0].j,cons:[...os.map(n=>n.j),o.j]};if(x.el==='N'&&!isRing[x.i]&&!x.chg)return {type:'sulfonamide',s,att:cs[0].j,N:o.j,cons:[...os.map(n=>n.j),o.j]};
+    if(x.el==='O'&&x.deg===1&&x.h===1)return {type:'sacid',s,att:cs[0].j,cons:[...os.map(n=>n.j),o.j]};if(x.el==='O'&&x.deg===2&&!isRing[x.i]){const r=x.nb.find(n=>n.j!==s).j;if(A[r].el==='C'&&!acylClass(r))return {type:'sester',s,att:cs[0].j,os:o.j,rp:r,cons:[...os.map(n=>n.j),o.j]}}if(x.el==='N'&&!isRing[x.i]&&!x.chg)return {type:'sulfonamide',s,att:cs[0].j,N:o.j,cons:[...os.map(n=>n.j),o.j]};
     if(HAL[x.el])return {type:'sulfonylhal',s,att:cs[0].j,X:o.j,cons:[...os.map(n=>n.j),o.j]};return null}
-  const RANK=['acid','sacid','ester','carbamate','acylhal','sulfonylhal','amide','urea','sulfonamide','nitrile','aldehyde','ketone','alcohol','thiol','amine'];
+  const RANK=['aminium','acid','sacid','ester','sester','carbamate','acylhal','sulfonylhal','amide','urea','sulfonamide','nitrile','aldehyde','ketone','alcohol','thiol','amine'];
   // all units in main component
   const units=[];
   for(const a of A){if(!inMain(a.i))continue;
@@ -1182,11 +1226,14 @@ function iupacName0(g,stereo){
     if(a.el==='S'){const k=sulfonylClass(a.i);if(k&&k.type!=='sulfone')units.push({type:k.type,s:a.i,at:k.att,cons:[a.i,...k.cons],k,N:k.N})}
     if(a.el==='O'&&a.deg===1&&a.h===1&&!a.chg){const c=a.nb[0].j;if(A[c].el==='C'&&!dblO(c)&&a.nb[0].o===1&&!isNitrileC(c))units.push({type:'alcohol',at:c,cons:[a.i]})}
     if(a.el==='S'&&a.deg===1&&a.h===1){const c=a.nb[0].j;if(A[c].el==='C')units.push({type:'thiol',at:c,cons:[a.i]})}
-    if(a.el==='N'&&!isRing[a.i]&&!a.chg&&a.nb.every(n=>n.o===1&&A[n.j].el==='C'&&!acylClass(n.j)&&!isNitrileC(n.j))&&a.deg>=1){units.push({type:'amine',N:a.i,cons:[a.i]})}}
+    if(a.el==='N'&&!isRing[a.i]&&!a.chg&&a.nb.every(n=>n.o===1&&A[n.j].el==='C'&&!acylClass(n.j)&&!isNitrileC(n.j))&&a.deg>=1){units.push({type:'amine',N:a.i,cons:[a.i]})}
+    if(a.el==='N'&&!isRing[a.i]&&a.chg===1&&a.deg>=1&&a.nb.every(n=>n.o===1&&A[n.j].el==='C'&&!acylClass(n.j)&&!isNitrileC(n.j)))units.push({type:'aminium',N:a.i,cons:[a.i]})}
+  if(units.filter(u=>u.type==='sester').length>1)for(let k=units.length-1;k>=0;k--)if(units[k].type==='sester')units.splice(k,1);
+  for(const a of A)if(a.el==='N'&&a.chg===1&&inMain(a.i)&&!a.nb.some(n=>A[n.j].el==='O')&&!units.some(u=>u.type==='aminium'&&u.N===a.i))fail('Charged atoms are not handled offline yet');
   /* ---------- naming engine ---------- */
   const memo=new Map();
   const wrap=s=>(s.compound&&(/[(]/.test(s.name)||/^\d[\d,]*-[a-z]/.test(s.name)||/^(di|tri|tetra)/.test(s.name)))?`(${s.name})`:s.name;
-  const alphaKey=n=>n.replace(/\(([RSEZ]|\d+[RSEZ])(,\d*[RSEZ])*\)-/g,'').replace(/\d+[a-z]?H-/g,'').replace(/(^|[^A-Za-z])(tert|sec)-/g,'$1').replace(/(^|[^A-Za-z])N\d*('|′)?(,N\d*('|′)?)*-/g,'$1').replace(/[^A-Za-z]/g,'').toLowerCase();
+  const alphaKey=n=>n.replace(/\(([RSEZ]|\d+[a-z]?[RSEZ])(,\d+[a-z]?[RSEZ])*\)-/g,'').replace(/\d+[a-z]?H-/g,'').replace(/(^|[^A-Za-z])(tert|sec)-/g,'$1').replace(/(^|[^A-Za-z])N\d*('|′)?(,N\d*('|′)?)*-/g,'$1').replace(/[^A-Za-z]/g,'').toLowerCase();
   const elide=(base,suf)=>/^[aeiouy]/.test(suf)&&base.endsWith('e')?base.slice(0,-1):base;
   const cmpArr=(a,b)=>{for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])return a[i]-b[i];return a.length-b.length};
   /* Build the descriptor and name for one parent with one numbering.
@@ -1198,7 +1245,7 @@ function iupacName0(g,stereo){
     if(ctx.mode==='B'||P.kind==='ring')for(const u of ctx.units)if(u.c!=null&&!set.has(u.c))cons.add(u.c);
     if(ctx.fvFrom!=null)cons.add(ctx.fvFrom);
     // PCG locants
-    const pcgAt=ctx.units.map(u=>{if(u.c!=null&&set.has(u.c))return u.c;if(u.type==='amine')return A[u.N].nb.map(n=>n.j).find(j=>set.has(j));if(u.at!=null&&set.has(u.at))return u.at;if(u.att!=null&&set.has(u.att))return u.att;return null});
+    const pcgAt=ctx.units.map(u=>{if(u.c!=null&&set.has(u.c))return u.c;if((u.type==='amine'||u.type==='aminium'))return A[u.N].nb.map(n=>n.j).find(j=>set.has(j));if(u.at!=null&&set.has(u.at))return u.at;if(u.att!=null&&set.has(u.att))return u.att;return null});
     if(pcgAt.some(x=>x==null))return null;
     const pcgL=pcgAt.map(lv);if(ctx.fv!=null&&ctx.type==='yl')pcgL.push(lv(ctx.fv));pcgL.sort((a,b)=>a-b);
     // ring hydrogenation analysis
@@ -1207,7 +1254,10 @@ function iupacName0(g,stereo){
       const X=R.at.filter(x=>!nbR(x).some(n=>n.o===2)&&!(['O','S'].includes(A[x].el)));
       const exo=x=>A[x].nb.some(n=>!R.set.has(n.j)&&n.o===2);
       const allSat=R.at.every(x=>!nbR(x).some(n=>n.o===2));
-      if(allSat&&T.sat){P.base=T.sat;P.satUsed=true}
+      if(T.vb){const seen=new Set();for(const x of R.at)for(const n of nbR(x)){if(n.o<2)continue;const kk=ek(x,n.j);if(seen.has(kk))continue;seen.add(kk);const a=lv(x),b=lv(n.j);if(Math.abs(a-b)!==1)return null;(n.o===2?ene:yne).push(Math.min(a,b))}
+        ene.sort((a,b)=>a-b);yne.sort((a,b)=>a-b);if(yne.length)return null;
+        P.base=ene.length?T.sat.replace(/ane$/,(ene.length>1?'a':'')+'-'+ene.join(',')+'-'+MUL[ene.length]+'ene'):T.sat}
+      else if(allSat&&T.sat){P.base=T.sat;P.satUsed=true}
       else{if(T.k===null){if(allSat)P.base=T.sat;else return null}else{
         const k=T.k;if(X.length<k)return null;const byL=[...X].sort((a,b)=>lv(a)-lv(b));
         const tryI=I=>{const exR=X.filter(x=>exo(x)&&!I.includes(x)),nonR=X.filter(x=>!exo(x)&&!I.includes(x)).sort((a,b)=>lv(a)-lv(b));
@@ -1224,22 +1274,30 @@ indH=I.map(lv);addH=AH.map(lv);hydro=HY.map(lv);P.base=T.name;P.indHl=I.map(x=>L
     // prefixes
     const items=[];
     for(const x of P.atoms){for(const n of A[x].nb){const y=n.j;if(set.has(y)||cons.has(y))continue;
-        let s;if(n.o===2){const Y=A[y];if(Y.deg===1&&Y.el==='O')s={name:'oxo'};else if(Y.deg===1&&Y.el==='S')s={name:'thioxo'};else if(Y.deg===1&&Y.el==='N')s={name:'imino'};else if(Y.el==='C'&&Y.deg===1)s={name:'methylidene'};else fail('Double-bonded substituents (ylidene groups) are not handled offline yet')}
+        let s;if(n.o===2){const Y=A[y];if(Y.deg===1&&Y.el==='O')s={name:'oxo'};else if(Y.deg===1&&Y.el==='S')s={name:'thioxo'};else if(Y.deg===1&&Y.el==='N')s={name:'imino'};else if(Y.el==='C'&&Y.deg===1)s={name:'methylidene'};
+          else if(Y.el==='N'&&Y.deg===2&&!Y.chg&&!isRing[y]){const z=Y.nb.find(m=>m.j!==x);if(z.o!==1||!['O','C'].includes(A[z.j].el))fail('Imines, azo and similar groups are not handled offline yet');const r=subName(z.j,y);s=r.name==='hydroxy'?{name:'hydroxyimino'}:{name:`(${r.name})imino`,compound:true}}
+          else if(Y.el==='C'&&!isRing[y]){const r=nameScope(comps(y,x),'yl',[],y,x,null);let nm=r.name.replace(/yl$/,'ylidene');if(nm===r.name)fail('Double-bonded substituents (ylidene groups) are not handled offline yet');if(nm==='phenylmethylidene')nm='benzylidene';s={name:nm,compound:/[\d(]/.test(nm)||r.d.items.length>0}}
+          else fail('Double-bonded substituents (ylidene groups) are not handled offline yet')}
         else if(n.o===3)fail('Triple-bonded substituents are not handled offline yet');
         else{s=subName(y,x);if(P.kind==='ring'&&isRing[y]&&rsInfo[rsOf[y]]&&P.ri&&rsInfo[rsOf[y]].kind===P.ri.kind&&(P.ri.kind!=='tpl'||rsInfo[rsOf[y]].T===P.ri.T)&&(P.ri.kind!=='cyclo'||rsInfo[rsOf[y]].n===P.ri.n))fail('Ring assemblies such as biphenyl are not handled offline yet')}
         items.push({l:lv(x),ls:L.get(x),s})}}
     // N-substituents of principal amide / amine / sulfonamide units
-    const nUnits=ctx.units.filter(u=>['amide','amine','sulfonamide'].includes(u.type));const multiN=nUnits.filter(u=>{const Nn=u.type==='amide'?u.k.N:u.N;return A[Nn].nb.some(n=>n.j!==(u.c!=null?u.c:u.s)&&!set.has(n.j))}).length>1;
+    const nUnits=ctx.units.filter(u=>['amide','amine','aminium','sulfonamide'].includes(u.type));const multiN=nUnits.filter(u=>{const Nn=u.type==='amide'?u.k.N:u.N;return A[Nn].nb.some(n=>n.j!==(u.c!=null?u.c:u.s)&&!set.has(n.j))}).length>1||(nUnits.length>1&&nUnits.some(u=>{const Nn=u.type==='amide'?u.k.N:u.N;return A[Nn].nb.some(n=>n.j!==(u.c!=null?u.c:u.s)&&!set.has(n.j))}));
     for(const u of nUnits){const Nn=u.type==='amide'?u.k.N:u.N;const own=u.type==='amide'?u.c:u.type==='sulfonamide'?u.s:A[Nn].nb.map(n=>n.j).find(j=>set.has(j));
-      const tag=multiN?'N'+L.get(u.type==='amine'?own:(set.has(u.c)?u.c:(u.att??u.at))):'N';
-      for(const n of A[Nn].nb){if(n.j===own||(u.type==='amine'&&set.has(n.j)))continue;items.push({l:null,ls:tag,s:subName(n.j,Nn)})}}
+      const tag=multiN?'N'+L.get((u.type==='amine'||u.type==='aminium')?own:(set.has(u.c)?u.c:(u.att??u.at))):'N';
+      for(const n of A[Nn].nb){if(n.j===own||((u.type==='amine'||u.type==='aminium')&&set.has(n.j)))continue;items.push({l:null,ls:tag,s:subName(n.j,Nn)})}}
     // stereo on parent
     const sd=[];for(const x of P.atoms)if(stMap[x]){sd.push([lv(x),L.get(x)+stMap[x]]);covered.add('a'+x)}
+    for(const [i,j,lab] of stB)if(set.has(i)!==set.has(j)&&!covered.has('b'+ek(i,j))&&bo(i,j)===2&&!(set.has(i)?isRing[j]&&rsOf[j]===rsOf[i]:false)){const x=set.has(i)?i:j;sd.push([lv(x),L.get(x)+lab]);covered.add('b'+ek(i,j))}
     for(const [i,j,lab] of stB)if(set.has(i)&&set.has(j)){const l=Math.min(lv(i),lv(j));sd.push([l,(L.get(lv(i)===l?i:j))+lab]);covered.add('b'+ek(i,j))}
     sd.sort((a,b)=>a[0]-b[0]);
     const prefL=items.filter(i=>i.l!=null).map(i=>i.l).sort((a,b)=>a-b);
     return {P,ctx,pcgL,indH,addH,unsat,ene,prefL,items,sd,nPref:items.length,base:P.base}}
   let covered=new Set();
+  let nSt=null;const nStereo=()=>{if(nSt!=null)return nSt;let r=A.map(a=>a.el+a.deg+'.'+a.h+'.'+a.chg);for(let it=0;it<N;it++){const nr=A.map((a,i)=>r[i]+'|'+a.nb.map(n=>n.o+r[n.j]).sort().join(','));const u=[...new Set(nr)].sort();const m=new Map(u.map((v,k)=>[v,String(k)]));const nx=nr.map(v=>m.get(v));const same=new Set(nx).size===new Set(r).size;r=nx;if(same&&it>1)break}
+    let c=0;for(const a of A){if(!inMain(a.i))continue;if(a.el==='C'&&a.deg+a.h===4&&a.h<=1&&a.nb.every(n=>n.o===1)){const ks=a.nb.map(n=>r[n.j]);if(a.h)ks.push('H');if(new Set(ks).size===4)c++}}
+    for(const a of A)for(const n of a.nb){if(n.o!==2||n.j<a.i||A[n.j].el!=='C'||a.el!=='C')continue;if(isRing[a.i]&&isRing[n.j]&&rsOf[a.i]===rsOf[n.j]&&RS[rsOf[a.i]].at.length<8)continue;const ok=x=>{const o=A[x].nb.filter(m=>m.j!==(x===a.i?n.j:a.i));return o.length===2?r[o[0].j]!==r[o[1].j]:o.length===1&&A[x].h===1};if(ok(a.i)&&ok(n.j))c++}
+    return nSt=c};
   function compareDesc(a,b){return cmpArr(a.indH,b.indH)||cmpArr(a.pcgL,b.pcgL)||cmpArr(a.addH,b.addH)||cmpArr(a.unsat,b.unsat)||cmpArr(a.ene,b.ene)||(b.nPref-a.nPref)||cmpArr(a.prefL,b.prefL)}
   function groupItems(items){const gm=new Map();for(const it of items){const k=it.s.name;if(!gm.has(k))gm.set(k,{s:it.s,ls:[],l:[]});const G=gm.get(k);G.ls.push(it.ls);G.l.push(it.l)}
     const gs=[...gm.values()];for(const G of gs){const o=G.ls.map((s,i)=>[s,G.l[i]]).sort((a,b)=>(a[1]==null?-1:a[1])-(b[1]==null?-1:b[1])||String(a[0]).localeCompare(String(b[0])));G.ls=o.map(x=>x[0]);G.l=o.map(x=>x[1])}
@@ -1257,7 +1315,7 @@ indH=I.map(lv);addH=AH.map(lv);hydro=HY.map(lv);P.base=T.name;P.indHl=I.map(x=>L
     // ---- parent stem + unsaturation
     let base,stemEndsWithLoc=false;let retained=null;
     const L=P.num;const loc=x=>L.get(x);
-    const pcgLabels=ctx.units.map(u=>{if(u.c!=null&&P.set.has(u.c))return loc(u.c);if(u.type==='amine')return loc(A[u.N].nb.map(n=>n.j).find(j=>P.set.has(j)));if(u.at!=null&&P.set.has(u.at))return loc(u.at);return loc(u.att)});
+    const pcgLabels=ctx.units.map(u=>{if(u.c!=null&&P.set.has(u.c))return loc(u.c);if((u.type==='amine'||u.type==='aminium'))return loc(A[u.N].nb.map(n=>n.j).find(j=>P.set.has(j)));if(u.at!=null&&P.set.has(u.at))return loc(u.at);return loc(u.att)});
     if(ctx.fv!=null&&type==='yl')pcgLabels.push(loc(ctx.fv));
     const pcgSorted=[...pcgLabels].sort((a,b)=>locNum(a)-locNum(b));
     let suffix='';
@@ -1282,14 +1340,14 @@ indH=I.map(lv);addH=AH.map(lv);hydro=HY.map(lv);P.base=T.name;P.indHl=I.map(x=>L
         if(!eL.length&&!yL.length)base=stem+'ane';else{const showL=!(eL.length+yL.length===1&&totalItems===0);let s=stem;if((eL.length||yL.length)>1)s+='a';
           if(eL.length)s+=(showL?'-'+eL.join(',')+'-':'')+MUL[eL.length]+(yL.length?'en':'ene');if(yL.length)s+=(showL?'-'+yL.join(',')+'-':'')+MUL[yL.length]+'yne';base=s}}
       else base=P.base;
-      if(ri.kind==='benzene'&&nU===1){const BZ={acid:'benzoic acid',ester:'benzoate',amide:'benzamide',nitrile:'benzonitrile',aldehyde:'benzaldehyde',alcohol:'phenol',amine:'aniline',yl:'phenyl',oyl:'benzoyl'};
+      if(ri.kind==='benzene'&&nU===1){const BZ={acid:'benzoic acid',ester:'benzoate',amide:'benzamide',nitrile:'benzonitrile',aldehyde:'benzaldehyde',alcohol:'phenol',amine:'aniline',aminium:'anilinium',yl:'phenyl',oyl:'benzoyl'};
         if(type==='acylhal')retained='benzoyl '+HALIDE[A[ctx.units[0].k.X].el];else if(BZ[type])retained=BZ[type]}
     }
     // ---- suffix
     const n=nU;const showSufL=!omit&&!(isChain&&chainC);const LS=pcgSorted.join(',');
     const addHs=P.addHl&&P.addHl.length?`(${P.addHl.map(l=>l+'H').join(',')})`:'';
     const W={acid:chainC?['oic acid','dioic acid']:['carboxylic acid','dicarboxylic acid'],ester:chainC?['oate','dioate']:['carboxylate','dicarboxylate'],amide:chainC?['amide','diamide']:['carboxamide','dicarboxamide'],
-      nitrile:chainC?['nitrile','dinitrile']:['carbonitrile','dicarbonitrile'],aldehyde:chainC?['al','dial']:['carbaldehyde','dicarbaldehyde'],ketone:['one','dione'],alcohol:['ol','diol'],thiol:['thiol','dithiol'],amine:['amine','diamine'],
+      nitrile:chainC?['nitrile','dinitrile']:['carbonitrile','dicarbonitrile'],aldehyde:chainC?['al','dial']:['carbaldehyde','dicarbaldehyde'],ketone:['one','dione'],alcohol:['ol','diol'],thiol:['thiol','dithiol'],amine:['amine','diamine'],aminium:['aminium','diaminium'],
       sacid:['sulfonic acid','disulfonic acid'],sulfonamide:['sulfonamide','disulfonamide'],yl:['yl'],oyl:chainC?['oyl']:['carbonyl']};
     if(type==='acylhal'){const X=HALIDE[A[ctx.units[0].k.X].el];if(n>1)fail('Several acid halide groups are not handled offline');W.acylhal=[chainC?'oyl '+X:'carbonyl '+X]}
     if(type==='sulfonylhal'){const X=HALIDE[A[ctx.units[0].k.X].el];if(n>1)fail('Several sulfonyl halide groups are not handled offline');W.sulfonylhal=['sulfonyl '+X]}
@@ -1301,21 +1359,22 @@ indH=I.map(lv);addH=AH.map(lv);hydro=HY.map(lv);P.base=T.name;P.indHl=I.map(x=>L
     else if(!word){parent=base}
     else if(type==='yl'&&isChain&&!omit&&pcgSorted.length===1&&pcgSorted[0]==='1'&&!d.unsat.length){parent=STEM[len-1]+'yl'}
     else if(type==='yl'&&P.kind==='ring'&&P.ri.kind==='cyclo'&&/ane$/.test(base)&&pcgSorted.length===1&&pcgSorted[0]==='1'){parent=base.replace(/ane$/,'yl')}
-    else if(type==='yl'&&omit){parent=(isChain?STEM[len-1]+'yl':elide(base,'yl')+'yl')}
+    else if(type==='yl'&&omit){parent=(isChain&&!/(ene|yne)$/.test(base)?STEM[len-1]+'yl':elide(base,'yl')+'yl')}
     else{const locPart=showSufL&&!(type==='yl'&&false)?`-${LS}${addHs}-`:(addHs?`-${addHs}-`:'');
       const b2=locPart?(/^[aeiouy]/.test(word)?elide(base,word):base):elide(base,word);parent=b2+locPart+word}
     // ---- prefixes
     const gs=groupItems(d.items);
-    const showPL=!omit;
-    const parts=gs.map((G,gi)=>{const cnt=G.ls.length;let nm=G.s.compound?(cnt>1?MULB[cnt]:'')+`(${G.s.name})`:(cnt>1?MUL[cnt]:'')+G.s.name;
+    const noLocAcetic=isChain&&len===2&&!!retained&&type!=='amide'&&!d.sd.length&&d.items.every(i=>i.l==null||i.l===2);
+    const showPL=!omit||(d.items.some(i=>i.l==null)&&d.items.some(i=>i.l!=null));
+    const parts=gs.map((G,gi)=>{const cnt=G.ls.length;let nm=G.s.compound?(cnt>1?MULB[cnt]:'')+`(${G.s.name})`:(cnt>1?MUL[cnt]+(/^(tert|sec)-/.test(G.s.name)?'-':''):'')+G.s.name;
       if(!G.s.compound&&cnt>1&&/^(tri|tetra|penta|hexa)/.test(MUL[cnt])&&false)nm=nm;
-      const nOnly=G.ls.every(l=>/^N/.test(l));const lp=(showPL||nOnly)?G.ls.join(',')+'-':'';
-      if(!lp&&gi>0&&!G.s.compound&&gs.length>1)nm=`(${nm})`;return lp+nm});
+      const nOnly=G.ls.every(l=>/^N/.test(l));const lp=nOnly||(showPL&&!noLocAcetic)?G.ls.join(',')+'-':'';
+      if(!lp&&gi>0&&!G.s.compound&&gs.length>1)nm=(cnt>1?MUL[cnt]:'')+`(${G.s.name})`;return lp+nm});
     let pre='';for(const p of parts)pre+=(pre&&/^[\dN]/.test(p)?'-':'')+p;
     let hyd='';if(P.hydroL&&P.hydroL.length)hyd=P.hydroL.join(',')+'-'+MUL[P.hydroL.length]+'hydro';
     let ind='';if(P.indHl&&P.indHl.length&&!(retained&&!addHs))ind=P.indHl.map(l=>l+'H').join(',')+'-';
     let s=pre;if(hyd)s+=(s&&/^\d/.test(hyd)?'-':'')+hyd;if(ind)s+=(s?'-':'')+ind;s+=(s&&/[A-Za-z)\]]$/.test(s)&&/^\d/.test(parent)?'-':'')+parent; // a locant after a prefix needs a hyphen: 2-chloro-1,3-thiazole
-    if(d.sd.length){const st=d.sd.length===1?d.sd[0][1].replace(/^[\dA-Za-z]+?(?=[RSEZ]$)/,''):d.sd.map(x=>x[1]).join(',');s=`(${st})-`+s}
+    if(d.sd.length){const st=false?d.sd[0][1].replace(/^[\dA-Za-z]+?(?=[RSEZ]$)/,''):d.sd.map(x=>x[1]).join(',');s=`(${st})-`+s}
     return s}
   /* ---------- candidates ---------- */
   function chainPaths(atoms,must){ // atoms: Set of chainable carbons
@@ -1336,19 +1395,19 @@ indH=I.map(lv);addH=AH.map(lv);hydro=HY.map(lv);P.base=T.name;P.indHl=I.map(x=>L
   /* name a whole fragment.  scope: Set of atoms; type: principal type; units: principal units in scope; fv: free-valence atom (sub mode) */
   function nameScope(scope,type,us,fv,fvFrom,extraCons){
     const cands=[];
-    const unitOn=(u,set,mode)=>{if(u.type==='amine')return A[u.N].nb.some(n=>set.has(n.j));if(u.c!=null&&['acid','ester','acylhal','amide','nitrile','aldehyde','oyl'].includes(u.type)){if(mode==='A')return set.has(u.c);return !set.has(u.c)&&u.att!=null&&set.has(u.att)}
+    const unitOn=(u,set,mode)=>{if((u.type==='amine'||u.type==='aminium'))return A[u.N].nb.some(n=>set.has(n.j));if(u.c!=null&&['acid','ester','acylhal','amide','nitrile','aldehyde','oyl'].includes(u.type)){if(mode==='A')return set.has(u.c);return !set.has(u.c)&&u.att!=null&&set.has(u.att)}
       if(u.at!=null)return set.has(u.at);if(u.att!=null)return set.has(u.att);return false};
     // rings
     for(const ri of rsInfo){const R=ri.R;if(!R.at.every(x=>scope.has(x)))continue;if(fv!=null&&!R.set.has(fv))continue;
       const on=us.filter(u=>unitOn(u,R.set,'B'));const hasN=R.at.some(x=>A[x].el==='N'),het=R.at.filter(x=>A[x].el!=='C');
-      const key=[-on.length,0,hasN?0:1,het.length?0:1,het.some(x=>A[x].el==='O')?0:het.some(x=>A[x].el==='S')?1:2,-R.nr,-R.at.length,-het.length];
+      let dbl=0;for(const x of R.at)for(const n of A[x].nb)if(n.o===2&&R.set.has(n.j)&&x<n.j)dbl++;const key=[-on.length,0,hasN?0:1,het.length?0:1,het.some(x=>A[x].el==='O')?0:het.some(x=>A[x].el==='S')?1:2,-R.nr,-R.at.length,-het.length,-dbl];
       cands.push({kind:'ring',ri,set:R.set,atoms:R.at,on,key,mode:'B'})}
     // chains
     if(fv==null||!isRing[fv]){const ch=new Set([...scope].filter(x=>chainable(x,type)));
       if(fv!=null&&!ch.has(fv))fail('Unsupported substituent');
       const paths=allPaths(ch).filter(p=>fv==null||p.includes(fv));
       for(const p of paths){const set=new Set(p);let mult=0,dbl=0;for(let i=0;i+1<p.length;i++){const o=bo(p[i],p[i+1]);if(o>1)mult++;if(o===2)dbl++}
-        for(const mode of ['A','B']){if(mode==='B'&&!['acid','ester','amide','nitrile','aldehyde','acylhal'].includes(type))continue;
+        for(const mode of ['A','B']){if(mode==='B'&&(!['acid','ester','amide','nitrile','aldehyde','acylhal'].includes(type)||us.length<=2))continue;
           const on=us.filter(u=>unitOn(u,set,mode));if(mode==='B'&&us.some(u=>u.c!=null&&set.has(u.c)))continue;
           if(mode==='A'&&type==='oyl'&&!(p[0]===fv||p[p.length-1]===fv))continue;
           cands.push({kind:'chain',set,atoms:p,on,mode,key:[-on.length,1,-p.length,-mult,-dbl,mode==='A'?0:1]})}}}
@@ -1369,33 +1428,38 @@ indH=I.map(lv);addH=AH.map(lv);hydro=HY.map(lv);P.base=T.name;P.indHl=I.map(x=>L
     const P=bestD.P;build(P,bestD.ctx);
     return {name:bestN,d:bestD}}
   /* ---------- substituent names ---------- */
-  const SIMPLE_ALK={methyl:'methoxy',ethyl:'ethoxy',propyl:'propoxy',butyl:'butoxy',isopropyl:'isopropoxy','tert-butyl':'tert-butoxy','sec-butyl':'sec-butoxy',isobutyl:'isobutoxy',phenyl:'phenoxy'};
+  const SIMPLE_ALK={methyl:'methoxy',ethyl:'ethoxy',propyl:'propoxy',butyl:'butoxy','tert-butyl':'tert-butoxy',phenyl:'phenoxy'};
   function subName(x,from){const key=x+'|'+from;if(memo.has(key)){const m=memo.get(key);for(const c of m.cov)covered.add(c);return m.s}
     const before=new Set(covered);const s=subName0(x,from);const cov=[...covered].filter(c=>!before.has(c));memo.set(key,{s,cov});return s}
-  function subName0(x,from){const a=A[x];const others=a.nb.filter(n=>n.j!==from);const ob=bo(x,from);
+  function subName0(x,from){const a=A[x];const others=a.nb.filter(n=>n.j!==from);const ob=bo(x,from);if(ob!==1)fail(A[x].el==='N'||A[from].el==='N'?'Imines, azo and similar groups are not handled offline yet':'Double-bonded substituents (ylidene groups) are not handled offline yet');
     if(HAL[a.el]){if(!others.length)return {name:HAL[a.el]};fail('Unusual halogen')}
-    if(a.el==='O'){if(!others.length)return {name:'hydroxy'};if(others.length===1&&!isRing[x]){const y=others[0].j;const k=acylClass(y);
-        if(k){const ac=subName(y,x);const m={acetyl:'acetoxy',formyl:'formyloxy',benzoyl:'benzoyloxy'};return m[ac.name]?{name:m[ac.name],compound:ac.name!=='acetyl'}:{name:`${wrap(ac)}oxy`,compound:true}}
-        const r=subName(y,x);if(SIMPLE_ALK[r.name])return {name:SIMPLE_ALK[r.name]};if(r.compound&&/(meth|eth|prop|but)yl$/.test(r.name)&&!/(isoprop|isobut|sec-but|tert-but)yl$/.test(r.name))return {name:r.name.replace(/yl$/,'oxy'),compound:true};if(/phenyl$/.test(r.name)&&r.compound&&!/[()]/.test(r.name))return {name:r.name.replace(/phenyl$/,'phenoxy'),compound:true};return {name:`${wrap(r)}oxy`,compound:true}}
+    if(a.el==='O'){if(!others.length)return {name:'hydroxy'};if(others.length===1&&A[others[0].j].el==='O'&&!isRing[others[0].j]){const y=others[0].j;const z=A[y].nb.filter(n=>n.j!==x);if(!z.length)return {name:'hydroperoxy'};if(z.length!==1||A[z[0].j].el!=='C'||acylClass(z[0].j))fail('Unusual oxygen group');const r=subName(z[0].j,y);return {name:`${wrap(r)}peroxy`,compound:true}}if(others.length===1&&!isRing[x]){const y=others[0].j;const k=acylClass(y);
+        if(k){const ac=subName(y,x);const m={acetyl:'acetyloxy',formyl:'formyloxy',benzoyl:'benzoyloxy'};return m[ac.name]?{name:m[ac.name],compound:true}:{name:`${wrap(ac)}oxy`,compound:true}}
+        const r=subName(y,x);if(SIMPLE_ALK[r.name])return {name:SIMPLE_ALK[r.name]};if(r.compound&&/(meth|eth|prop|but)yl$/.test(r.name)&&!/(isoprop|isobut|sec-but|tert-but)yl$/.test(r.name))return {name:r.name.replace(/yl$/,'oxy'),compound:true};if(/phenyl$/.test(r.name)&&r.compound)return {name:r.name.replace(/phenyl$/,'phenoxy'),compound:true};return {name:`${wrap(r)}oxy`,compound:true}}
       if(isRing[x])return ringSub(x,from);fail('Unusual oxygen group')}
     if(a.el==='S'){if(isRing[x])return ringSub(x,from);if(!others.length)return {name:'sulfanyl'};
       const dO=others.filter(n=>n.o===2&&A[n.j].el==='O'&&A[n.j].deg===1),sg=others.filter(n=>n.o===1);
       if(sg.length!==1||sg.some(n=>n.o!==1))fail('Unusual sulfur group');const y=sg[0].j,Y=A[y];
       if(dO.length===0){const r=subName(y,x);return {name:`${wrap(r)}sulfanyl`,compound:true}}
-      if(dO.length===1){const r=subName(y,x);return {name:`${wrap(r)}sulfinyl`,compound:true}}
+      if(dO.length===1){const r=subName(y,x);const k=acylS(r);return {name:k?k+'sulfinyl':`${wrap(r)}sulfinyl`,compound:true}}
       if(dO.length===2){if(Y.el==='O'&&Y.deg===1)return {name:'sulfo'};if(HAL[Y.el])return {name:`${HAL[Y.el].replace(/o$/,'o')}sulfonyl`,compound:true};
         if(Y.el==='N'&&!isRing[y]){const subs=Y.nb.filter(n=>n.j!==x).map(n=>subName(n.j,y));return subs.length?{name:joinSubs(subs)+'sulfamoyl',compound:true}:{name:'sulfamoyl'}}
-        const r=subName(y,x);return {name:`${wrap(r)}sulfonyl`,compound:true}}
+        const r=subName(y,x);const k=acylS(r);return {name:k?k+'sulfonyl':`${wrap(r)}sulfonyl`,compound:true}}
       fail('Unusual sulfur group')}
+    if(a.el==='P'){if(isRing[x])fail('Phosphorus rings are not handled offline yet');const sg=others.filter(n=>n.o===1);const subs=sg.map(n=>subName(n.j,x));
+      if(subs.every(t=>t.name==='hydroxy'))return {name:sg.length===2?'phosphono':'hydroxyphosphoryl'};return {name:joinSubs(subs)+'phosphoryl',compound:true}}
     if(a.el==='N'){if(isRing[x])return ringSub(x,from);
-      if(a.chg===1)return {name:'nitro'};
+      if(a.chg===1){if(others.length===2&&others.every(n=>A[n.j].el==='O'&&A[n.j].deg===1))return {name:'nitro'};fail('Charged atoms are not handled offline yet')}
       if(others.some(n=>n.o!==1))fail('Imines, azo and similar groups are not handled offline yet');
       if(!others.length)return {name:'amino'};
       if(others.length===2&&others.every(n=>A[n.j].el==='O'))return {name:'nitro'};
       const acyl=others.filter(n=>acylClass(n.j)),plain=others.filter(n=>!acylClass(n.j));
       if(others.some(n=>!['C','S'].includes(A[n.j].el)))fail('Unusual nitrogen group');
       if(acyl.length===1&&plain.length===0){const ac=subName(acyl[0].j,x);const m={acetyl:'acetamido',formyl:'formamido',benzoyl:'benzamido'};return m[ac.name]?{name:m[ac.name]}:{name:ac.compound?`(${ac.name})amino`:`${ac.name}amino`,compound:true}}
-      const subs=others.map(n=>subName(n.j,x));return {name:joinSubs(subs)+'amino',compound:true}}
+      const subs=others.map(n=>subName(n.j,x));
+      if(subs.length===1&&/phenyl$/.test(subs[0].name))return {name:subs[0].name.replace(/phenyl$/,'anilino'),compound:subs[0].name!=='phenyl'};
+      if(subs.length===1&&A[others[0].j].el==='S'&&/(ane|ene|an)(-\d+[a-z]?-)?sulfonyl$/.test(subs[0].name))return {name:subs[0].name.replace(/sulfonyl$/,'sulfonamido'),compound:true};
+      return {name:joinSubs(subs)+'amino',compound:true}}
     if(a.el==='C'){if(isRing[x])return ringSub(x,from);
       if(isNitrileC(x))return {name:'cyano'};
       const od=dblO(x);
@@ -1415,13 +1479,15 @@ indH=I.map(lv);addH=AH.map(lv);hydro=HY.map(lv);P.base=T.name;P.indHl=I.map(x=>L
         fail('Unusual carbonyl group')}
       const scope=comps(x,from);const r=nameScope(scope,'yl',[],x,from,null);return fixSpecial(r.name,r.d.items.length>0)}
     fail('Unsupported substituent')}
-  function fixSpecial(n,hasPre){const M={'propan-2-yl':'isopropyl','butan-2-yl':'sec-butyl','2-methylpropyl':'isobutyl','2-methylpropan-2-yl':'tert-butyl','ethenyl':'vinyl','prop-2-en-1-yl':'allyl','phenylmethyl':'benzyl','3-methylbutyl':'isopentyl','propanoyl':'propionyl','2-methylpropanoyl':'isobutyryl','2,2-dimethylpropanoyl':'pivaloyl'};
-    if(M[n])return {name:M[n]};let m=/^\((.+)phenyl\)methyl$/.exec(n);if(m&&!/[()]/.test(m[1]))return {name:m[1]+'benzyl',compound:true};
+  function acylS(r){const n=r.name;let m;const st=STEM.indexOf(n.replace(/yl$/,''));if(/yl$/.test(n)&&st>=0)return STEM[st]+'ane';if(n==='propan-2-yl')return 'propane-2-';if(n==='butan-2-yl')return 'butane-2-';if(n==='phenyl')return 'benzene';if((m=/^(.+)phenyl$/.exec(n)))return m[1]+'benzene-1-';
+    if(r._ring&&(m=/^(.*?)(-\d+[a-z]?)-yl$/.exec(n))&&!/[)\]]$/.test(m[1])){if(/cyclo\w+$/.test(m[1]))return null;return (/(furan|pyran)$/.test(m[1])?m[1]:m[1]+'e')+m[2]+'-'}if(r._ring&&/^cyclo[a-z]+yl$/.test(n))return n.replace(/yl$/,'ane');return null}
+  function fixSpecial(n,hasPre){const M={'2-methylpropan-2-yl':'tert-butyl','phenylmethyl':'benzyl'};
+    if(M[n])return {name:M[n]};let m;
     m=/^(\w+)phenylmethyl$/.exec(n);
     return {name:n,compound:hasPre||/[\d(]/.test(n)}}
   function joinSubs(subs){const m=new Map();for(const s of subs)m.set(s.name,(m.get(s.name)||{s,c:0}));for(const s of subs)m.get(s.name).c++;
     const gs=[...m.values()].sort((a,b)=>alphaKey(a.s.name)<alphaKey(b.s.name)?-1:1);
-    return gs.map((g,i)=>{const nm=g.c>1?(g.s.compound?MULB[g.c]+`(${g.s.name})`:MUL[g.c]+g.s.name):(g.s.compound||i>0?`(${g.s.name})`:g.s.name);return nm}).join('')}
+    return gs.map((g,i)=>{const nm=g.c>1?(g.s.compound?MULB[g.c]+`(${g.s.name})`:MUL[g.c]+(/^(tert|sec)-/.test(g.s.name)?'-':'')+g.s.name):(g.s.compound||i>0?`(${g.s.name})`:g.s.name);return nm}).join('')}
   function ringSub(x,from){const n=ringScopeName(x,from,'yl',null);return {name:n,compound:/[\d(]/.test(n),_ring:true}}
   function ringScopeName(x,from,type,carbonylC){const scope=comps(x,from);
     let us=[],fv=x;if(type==='oyl'){us=[{type:'oyl',c:carbonylC,att:x,cons:[dblO(carbonylC).j]}];fv=null}
@@ -1432,6 +1498,18 @@ indH=I.map(lv);addH=AH.map(lv);hydro=HY.map(lv);P.base=T.name;P.indHl=I.map(x=>L
     const scope=new Set(A.filter(a=>inMain(a.i)).map(a=>a.i));
     const types=[...new Set(units.map(u=>u.type))].sort((a,b)=>RANK.indexOf(a)-RANK.indexOf(b));
     let ptype=types[0]||null;let name;
+    const Pc=A.filter(a=>a.el==='P'&&inMain(a.i));
+    if(Pc.length&&!['aminium','acid','sacid','ester','sester'].includes(ptype)){
+      if(Pc.length>1)fail('Several phosphorus groups are not handled offline yet');const P0=Pc[0];if(isRing[P0.i])fail('Phosphorus rings are not handled offline yet');
+      const sg=P0.nb.filter(n=>n.o===1);const Cs=sg.filter(n=>A[n.j].el==='C'),Os=sg.filter(n=>A[n.j].el==='O');if(Cs.length+Os.length!==3||Cs.length>1)fail('This phosphorus group is not handled offline yet');
+      const H=Os.filter(n=>A[n.j].nb.length===1).length;const R=Os.filter(n=>A[n.j].nb.length===2).map(n=>{const o=n.j;const c=A[o].nb.find(m=>m.j!==P0.i).j;if(A[c].el!=='C'||acylClass(c))fail('This phosphorus group is not handled offline yet');return subName(c,o).name});
+      const cnt=new Map();for(const r of R)cnt.set(r,(cnt.get(r)||0)+1);const al=[...cnt.entries()].sort((x,y)=>alphaKey(x[0])<alphaKey(y[0])?-1:1).map(([r,c])=>c>1?(/[\d(\[{ ]/.test(r)?MULB[c]+`(${r})`:MUL[c]+r):r);
+      const hyd=H?(H>1?MUL[H]:'')+'hydrogen':'';
+      if(Cs.length){const cn=subName(Cs[0].j,P0.i).name;if(/(carboxy|carbonyl|formyl)\)?$/.test(cn))fail('This phosphorus group is not handled offline yet');const cp=/[\d(\[{]/.test(cn)?`(${cn})`:cn;name=R.length?[...al,hyd].filter(Boolean).join(' ')+' '+cp+'phosphonate':cp+'phosphonic acid'}
+      else name=[...al,hyd].filter(Boolean).join(' ')+' phosphate';
+      if(!R.length&&!Cs.length)fail('Inorganic phosphorus compounds are not named offline');
+      name=nestMarks(name);if(extras.length){const c={};for(const e of extras)c[e]=(c[e]||0)+1;name+=' '+Object.entries(c).map(([e,n])=>(n>1?MUL[n]:'')+e).join(' ')}
+      return {name,cls:RANK.indexOf('ester')}}
     if(ptype==='carbamate'||ptype==='urea'){const us=units.filter(u=>u.type===ptype);if(us.length>1)fail('Several carbamate or urea groups are not handled offline yet');const u=us[0],k=u.k;
       if(ptype==='carbamate'){const r=subName(k.rp,k.os);const subs=A[k.N].nb.filter(n=>n.j!==k.c).map(n=>subName(n.j,k.N));name=`${r.name} ${subs.length?joinSubs(subs):''}carbamate`}
       else{const [n1,n3]=k.N;const s1=A[n1].nb.filter(n=>n.j!==k.c).map(n=>subName(n.j,n1)),s3=A[n3].nb.filter(n=>n.j!==k.c).map(n=>subName(n.j,n3));
@@ -1441,23 +1519,28 @@ indH=I.map(lv);addH=AH.map(lv);hydro=HY.map(lv);P.base=T.name;P.indHl=I.map(x=>L
     else{
       const us=units.filter(u=>u.type===ptype);
       let esterR=null;
-      if(ptype==='ester'){const rs=us.map(u=>u.k.rp);const ex=new Set();for(const u of us){for(const y of comps(u.k.rp,u.k.os))ex.add(y);ex.add(u.k.os)}
-        const r=nameScope(scope,'ester',us.map(u=>({...u,cons:[...u.cons,...comps(u.k.rp,u.k.os)]})),null,null,ex);
+      if(ptype==='ester'){const exOf=u=>{const e=comps(u.k.rp,u.k.os);e.add(u.k.os);return e};
+        const free=us.filter(u=>{const e=exOf(u);return !us.some(v=>v!==u&&e.has(v.c))});
+        const nameEst=U=>{const ex=new Set();for(const u of U)for(const y of exOf(u))ex.add(y);return nameScope(scope,'ester',U.map(u=>({...u,cons:[...u.cons,...comps(u.k.rp,u.k.os)]})),null,null,ex)};
+        let r;if(free.length)r=nameEst(free);else{let best=null;for(const u of us){const saved=new Set(covered);let t;try{t=nameEst([u])}catch(e){covered=saved;continue}const rn=subName(u.k.rp,u.k.os).name;const len=(rn+' '+t.name).length;if(!best||len<best.len)best={t,len,cov:new Set(covered)};covered=saved}if(!best)fail('Esters with different alcohol parts are not handled offline yet');r=best.t;covered=best.cov}
         const onP=us.filter(u=>r.d.ctx.units.includes(u)||r.d.ctx.units.some(v=>v.c===u.c));
         const names=r.d.ctx.units.map(u=>subName(u.k.rp,u.k.os).name);const uniq=[...new Set(names)];
         if(uniq.length>1)fail('Esters with different alcohol parts are not handled offline yet');
         const rn=uniq[0];const cnt=names.length;const rr=cnt>1?(/[\d(]/.test(rn)?MULB[cnt]+`(${rn})`:MUL[cnt]+rn):rn;
         name=`${rr} ${r.name}`}
+      else if(ptype==='sester'){ /* P-65.6.3.2: esters of sulfonic acids, R' R-sulfonate */
+        if(us.length!==1)fail('Several sulfonate ester groups are not handled offline yet');const u=us[0];const ex=comps(u.k.rp,u.k.os);ex.add(u.k.os);
+        const r=nameScope(scope,'sacid',[{type:'sacid',s:u.s,at:u.at,cons:[...u.cons,...ex]}],null,null,ex);const rn=subName(u.k.rp,u.k.os).name;name=`${rn} ${r.name.replace(/sulfonic acid$/,'sulfonate')}`}
       else{const r=nameScope(scope,ptype,us,null,null,null);name=r.name}}
     // stereo coverage check
     let note='';const allSt=Object.keys(stMap).length+stB.length;
     if(allSt){const miss=Object.keys(stMap).filter(i=>!covered.has('a'+i)).length+stB.filter(([i,j])=>!covered.has('b'+ek(i,j))).length;if(miss)note='Some stereo descriptors could not be placed'}
     if(extras.length){const c={};for(const e of extras)c[e]=(c[e]||0)+1;name+=' '+Object.entries(c).map(([e,n])=>(n>1?MUL[n]:'')+e).join(' ')}
-    return note?{name,note}:{name}}
+    name=nestMarks(name);return note?{name,note,cls:RANK.indexOf(ptype)}:{name,cls:RANK.indexOf(ptype)}}
   catch(e){if(e instanceof NE)return {err:e.message};return {err:'Could not name this structure ('+(e&&e.message)+')'}}
 }
 function updateOfflineName(s){const el=$('#oname');if(typeof iupacName!=='function'){el.textContent='';return}let r;try{const ri=rdInfo(s);r=iupacName(chemGraph(s),ri&&ri.stereo)}catch(e){r={err:'Could not name this structure'}}
-  if(r&&r.name){el.innerHTML=`<b>${LANG==='zh'?'名称':'Name'}:</b> ${esc(r.name)}`+(r.note?`<br><span style="color:var(--mute)">${esc(r.note)}</span>`:'');el.dataset.name=r.name}else{el.innerHTML=`<span style="color:var(--mute)">${esc(r&&r.err||'')}</span>`;el.dataset.name=''}}
+  if(r&&r.name){el.innerHTML=`<b>${LANG==='zh'?'名称':'Name'}:</b> ${esc(r.name)}`+(r.note?`<br><span style="color:var(--mute)">${esc(r.note)}</span>`:'');el.dataset.name=r.name}else{const e=r&&r.err||'';el.innerHTML=e?`<b>No offline name:</b> <span>${esc(e)}</span><br><span style="color:var(--mute)">The offline namer gives no name rather than a name that may be wrong.</span>`:'';el.dataset.name=''}}
 
 /* ========= main draw ========= */
 let saveT=0;
@@ -1510,13 +1593,13 @@ const RAIL=()=>[
  ['h',T('arrows','Arrows')],['arrow','r',IC.ar,'Reaction arrow (E)'],['arrow','dash',IC.dash,'Dashed arrow'],['arrow','eq',IC.eq,'Equilibrium'],['arrow','retro',IC.retro,'Retrosynthesis'],['arrow','res',IC.res,'Resonance'],['arrow','curve',IC.curve,'Curved arrow (electron pair)'],['arrow','fish',IC.fish,'Fishhook (one electron)'],['arrow','noreact',IC.noreact,'No reaction'],['shape','blockarrow',IC.block,'Hollow block arrow'],
  ['h',T('other','Drawing')],['text','',IC.text,'Text, captions, 中文 (T)'],['arrow','line',IC.line,'Line'],['pen','',IC.pen,'Freehand curve (pen)'],['shape','circle',IC.circle,'Circle'],['shape','ellipse','<ellipse cx="12" cy="12" rx="9" ry="6"/>','Oval'],['shape','arc',IC.arc,'Arc'],['shape','sbracket',IC.sb,'Square brackets (Shift+T)'],['shape','rbracket',IC.rb,'Parentheses'],['shape','cbracket',IC.cb,'Braces'],
  ['h',LANG==='zh'?'框':'Boxes / frames'],['shape','rect','<rect x="4" y="6" width="16" height="12"/>','Rectangle'],['shape','rrect','<rect x="4" y="6" width="16" height="12" rx="3.5"/>','Rounded rectangle'],['shape','srect','<rect x="6" y="8" width="15" height="12" fill="currentColor" stroke="none"/><rect x="3" y="5" width="15" height="12" fill="var(--rail)"/>','Shadowed rectangle'],['shape','srrect','<rect x="6" y="8" width="15" height="12" rx="3" fill="currentColor" stroke="none"/><rect x="3" y="5" width="15" height="12" rx="3" fill="var(--rail)"/>','Rounded shadowed rectangle'],['shape','drect','<rect x="4" y="6" width="16" height="12" stroke-dasharray="3 2"/>','Dashed rectangle'],['shape','drrect','<rect x="4" y="6" width="16" height="12" rx="3.5" stroke-dasharray="3 2"/>','Dashed rounded rectangle'],
- ['h','Orbitals / TLC'],['shape','sorb',IC.sorb,'s orbital'],['shape','porb',IC.porb,'p orbital (Shift+G)'],['shape','sp3orb','<path d="M12 15 C6 9 8 3 12 3 C16 3 18 9 12 15 Z"/><path d="M12 15 C15 17 14 21 12 21 C10 21 9 17 12 15 Z" fill="currentColor"/>','sp3 orbital'],['shape','dorb',IC.dorb,'d orbital'],['tlc','',IC.tlc,'TLC plate (G)'],['frag','',IC.frag,'Mass fragmentation (click a bond)']];
+ ['h','Orbitals / TLC'],['shape','sorb',IC.sorb,'s orbital'],['shape','porb',IC.porb,'p orbital (Shift+G)'],['shape','sp3orb','<path d="M12 15 C6 9 8 3 12 3 C16 3 18 9 12 15 Z"/><path d="M12 15 C15 17 14 21 12 21 C10 21 9 17 12 15 Z" fill="currentColor"/>','sp3 orbital'],['shape','dorb',IC.dorb,'d orbital'],['tlc','',IC.tlc,'TLC plate (G)'],['frag','',IC.frag,'Mass fragmentation (click a bond)'],...(typeof FLOWRAIL==='function'?FLOWRAIL():[])];
 
 function periodicTable(){const rows=['H,,,,,,,,,,,,,,,,,He','Li,Be,,,,,,,,,,,B,C,N,O,F,Ne','Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar','K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr','Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe','Cs,Ba,La,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn'];
   modal(`<p style="margin-top:0"><b>Periodic table</b> <span style="color:var(--mute)">Pick an element, then click atoms.</span></p><div style="display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;min-width:520px">${rows.map(r=>r.split(',').map(e=>e?`<button class="btn" data-pe="${e}" style="min-height:30px;padding:0;font-size:12px">${e}</button>`:'<span></span>').join('')).join('')}</div><div class="row"><button class="btn" id="mClose">Close</button></div>`);
   $('#mbody').onclick=e=>{const b=e.target.closest('[data-pe]');if(!b)return;$('#modal').classList.remove('show');setTool('el',b.dataset.pe);toast('Click atoms to make them '+b.dataset.pe)}}
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const r=RAIL()[+b.dataset.k];if(r[0]==='ptable'){periodicTable();return}setTool(r[0],r[1])});
-function setTool(t,s){tool=t;sub=s;buildRail();GH.innerHTML='';hintUpdate();svg.style.cursor=t==='select'?'default':t==='text'?'text':'crosshair'}
+function setTool(t,s){if(typeof flowAction==='function'&&flowAction(t,s))return;tool=t;sub=s;buildRail();GH.innerHTML='';hintUpdate();svg.style.cursor=t==='select'?'default':t==='text'?'text':'crosshair'}
 const HINTS={tlc:'Click or drag to place a TLC plate. Drag spots to change Rf, double-click the plate to edit lanes.',frag:'Click a bond to show the masses of the two fragments. Click again to remove.',select:'Click selects one atom or bond; drag an atom to change bond length and direction. Double-click selects the whole structure, or a whole reaction on an arrow. Drag on empty space to box-select. Shift adds to the selection.',erase:'Click or drag over atoms, bonds, arrows and text to delete them.',bond:'Click empty space for a new bond, click an atom to grow from it, drag from an atom to aim. Click a bond to change it.',chain:'Drag from an atom or empty space to draw a zig-zag chain.',ring:'Click empty space, an atom (spiro or substituent) or a bond (fused ring).',el:'Click an atom to change its element, or empty space to place one.',chg:'Click an atom to add the symbol.',arrow:'Drag to draw. Click once for a standard length arrow.',text:'Click to write text, captions or Chinese. Enter finishes, Shift+Enter adds a line. Digits after letters become subscripts.',shape:'Click or drag to place. Double-click to add a label.'};
 const HINTS_ZH={tlc:'单击或拖动放置 TLC 板；拖动斑点改变 Rf，双击板编辑泳道。',frag:'单击一个键显示两个碎片的质量，再次单击移除。',select:'单击结构即可选中，拖动可移动；在空白处拖动可框选；Alt+拖动移动单个原子；Shift 加选。',erase:'单击或拖过原子、键、箭头和文字即可删除。',bond:'单击空白处画新键，单击原子从该原子延伸，从原子拖动可定方向；单击键可改变键型。',chain:'从原子或空白处拖动以画锯齿链。',ring:'单击空白处、原子（螺环/取代）或键（稠环）。',el:'单击原子改变元素，或在空白处放置原子。',chg:'单击原子添加符号。',arrow:'拖动绘制；单击得到标准长度箭头。',text:'单击输入文字、条件或中文；回车结束，Shift+回车换行；字母后的数字自动下标。',shape:'单击或拖动放置；双击添加标签。'};
 function hintUpdate(){$('#hint').textContent=(LANG==='zh'?HINTS_ZH:HINTS)[tool]||''}
@@ -1545,8 +1628,8 @@ svg.addEventListener('pointerdown',e=>{if(ED.open)commitEditor();closeMenus();tr
       if(h.t==='a'&&!sel.has(k)&&!e.altKey&&!e.shiftKey&&!down.ctrl){const a=gA(h.id);const bs=D.bonds.filter(b=>b.a===h.id||b.b===h.id);
         if(a&&!a.g&&bs.length===1){const nb=gA(bs[0].a===h.id?bs[0].b:bs[0].a);if(nb){const L=Math.hypot(a.x-nb.x,a.y-nb.y);if(L>1e-6)down.pivot={id:h.id,c:{x:nb.x,y:nb.y},L,a0:[a.x,a.y]}}}}
       if(e.altKey&&h.t==='a'){down.mv={a:new Set([h.id]),r:new Set(),t:new Set(),s:new Set()}}else{if(!sel.has(k)){if(!e.shiftKey)sel.clear();for(const x of unit)sel.add(x)}else if(e.shiftKey&&!down.ctrl){for(const x of unit)sel.delete(x);drawHL();props();down.done=true;return}down.mv=subsetOf(sel)}
-      down.orig=captureOrig(down.mv);drawHL()}
-    else if(!e.shiftKey&&!e.altKey&&inSelBox(p)){down.mv=subsetOf(sel);down.orig=captureOrig(down.mv)}
+      if(typeof zoneMv==='function')zoneMv(down.mv);down.orig=captureOrig(down.mv);drawHL()}
+    else if(!e.shiftKey&&!e.altKey&&inSelBox(p)){down.mv=subsetOf(sel);if(typeof zoneMv==='function')zoneMv(down.mv);down.orig=captureOrig(down.mv)}
     else{down.rect=true;down.lasso=(sub==='lasso')!==!!e.altKey?[p]:null}}
   if(tool==='erase'){snap();down.snapped=true;if(h){eraseHit(h);hover=null;draw()}}
 });
@@ -1557,13 +1640,14 @@ svg.addEventListener('pointermove',e=>{let p=toW(e);if(down&&!down.pan&&!down.ha
   if(!down||!down.moved){const h=hit(p);if((h&&key(h))!==(hover&&key(hover))){hover=h;drawHL()}if(!down)ghostHover(p,h);
     // inside the selection box (or over a selected object) the pointer becomes a hand and the box lights up: press and drag to move
     const hd=(tool==='select'||sel.size)?handleAt(p):null,inBox=!hd&&tool==='select'&&!down&&(h?sel.has(key(h)):inSelBox(p));if(inBox!==SELHOT){SELHOT=inBox;drawHL()}
-    svg.style.cursor=(tool==='select'||hd)?(hd?(hd.k==='rot'?ROTCUR:'nwse-resize'):inBox?'grab':h?'move':'default'):svg.style.cursor;return}
+    const ae=!down&&typeof arrowEndAt==='function'?arrowEndAt(p):null;
+    svg.style.cursor=ae?'crosshair':(tool==='select'||hd)?(hd?(hd.k==='rot'?ROTCUR:'nwse-resize'):inBox?'grab':h?'move':'default'):(tool==='select'||tool==='arrow'||tool==='lasso')&&!hd?(tool==='select'?'default':'crosshair'):svg.style.cursor;return}
   if(down.mv&&tool==='select'&&!down.handle&&svg.style.cursor!=='grabbing')svg.style.cursor='grabbing';
   const dp={x:p.x-down.p.x,y:p.y-down.p.y};
   if(tool==='pipe'&&!down.handle){pipeGhost(down.p,p);return}
   if(tool==='select'||down.handle){if(down.done)return;
     if(down.handle){if(!down.snapped){snap();down.snapped=true}const {k,H}=down.handle;const b=H.b;
-      if(k==='rot'){const c=rotC(b);let ang=Math.atan2(p.y-c.y,p.x-c.x)-Math.atan2(down.p.y-c.y,down.p.x-c.x);if(!e.shiftKey)ang=snapAng(ang,Math.PI/36);const C=Math.cos(ang),S=Math.sin(ang);applyAffine(down.S,q=>({x:c.x+(q.x-c.x)*C-(q.y-c.y)*S,y:c.y+(q.x-c.x)*S+(q.y-c.y)*C}));info(`${Math.round(ang*180/Math.PI)}°`)}
+      if(k==='rot'){const c=rotC(b);let ang=Math.atan2(p.y-c.y,p.x-c.x)-Math.atan2(down.p.y-c.y,down.p.x-c.x);if(e.shiftKey)ang=snapAng(ang,Math.PI/12);else if(!e.altKey)ang=snapAng(ang,Math.PI/36);const C=Math.cos(ang),S=Math.sin(ang);applyAffine(down.S,q=>({x:c.x+(q.x-c.x)*C-(q.y-c.y)*S,y:c.y+(q.x-c.x)*S+(q.y-c.y)*C}));info(`${Math.round(ang*180/Math.PI)}°`)}
       else{const o=down.ctrl?{x:(b.x1+b.x2)/2,y:(b.y1+b.y2)/2}:{x:k.includes('w')?b.x2:b.x1,y:k.includes('n')?b.y2:b.y1};if(e.shiftKey){const fx=Math.max(0.1,Math.abs(p.x-o.x)/(Math.abs(down.p.x-o.x)||1)),fy=Math.max(0.1,Math.abs(p.y-o.y)/(Math.abs(down.p.y-o.y)||1));applyAffine(down.S,q=>({x:o.x+(q.x-o.x)*fx,y:o.y+(q.y-o.y)*fy}));info(`${Math.round(fx*100)}% × ${Math.round(fy*100)}%`)}else{const d0=Math.hypot(down.p.x-o.x,down.p.y-o.y)||1,d1=Math.hypot(p.x-o.x,p.y-o.y);const f=Math.max(0.1,d1/d0);applyAffine(down.S,q=>({x:o.x+(q.x-o.x)*f,y:o.y+(q.y-o.y)*f}),f);info(`${Math.round(f*100)}%`)}}
       draw();return}
     if(down.spot){const {s,sp}=down.spot;if(!down.snapped){snap();down.snapped=true}const rf=Math.max(0,Math.min(1,(sp.yo-p.y)/(sp.yo-sp.yf)));s.lanes[sp.i][sp.j]=Math.round(rf*100)/100;info('Rf '+rf.toFixed(2));draw();return}
@@ -1576,7 +1660,8 @@ svg.addEventListener('pointermove',e=>{let p=toW(e);if(down&&!down.pan&&!down.ha
   if(tool==='bond'){const s=bondStart();const end=bondEnd(s,p);GH.innerHTML=ln(s,end,'#0b4f8a',LW*1.5);info(`${(Math.hypot(end.x-s.x,end.y-s.y)/PT).toFixed(1)} pt, ${Math.round(-Math.atan2(end.y-s.y,end.x-s.x)*180/Math.PI)}°`);return}
   if(tool==='chain'){const s=bondStart();const pts=chainPts(s,p);GH.innerHTML=[s,...pts].slice(1).map((q,i)=>ln(i?pts[i-1]:s,q,'#0b4f8a',LW*1.5)).join('')+`<text x="${f2(p.x+8)}" y="${f2(p.y-8)}" font-size="12" fill="#0b4f8a" font-family="Arial">${pts.length}</text>`;return}
   if(tool==='arrow'){const q=arrowEnd(down.p,p);GH.innerHTML=arrowSVG({x1:down.p.x,y1:down.p.y,x2:q.x,y2:q.y,k:sub},'#0b4f8a');return}
-  if(tool==='shape'||tool==='equip'||tool==='tlc'){GH.innerHTML=`<rect x="${Math.min(down.p.x,p.x)}" y="${Math.min(down.p.y,p.y)}" width="${Math.abs(dp.x)}" height="${Math.abs(dp.y)}" fill="none" stroke="#0b4f8a" stroke-dasharray="4 3"/>`;return}
+  if(tool==='fconn'&&!down.handle){fconnGhost(down.p,p);return}
+  if(tool==='shape'||tool==='equip'||tool==='tlc'||tool==='flow'){GH.innerHTML=`<rect x="${Math.min(down.p.x,p.x)}" y="${Math.min(down.p.y,p.y)}" width="${Math.abs(dp.x)}" height="${Math.abs(dp.y)}" fill="none" stroke="#0b4f8a" stroke-dasharray="4 3"/>`;return}
 });
 svg.addEventListener('pointerup',e=>{svg.classList.remove('pan');if(svg.style.cursor==='grabbing')svg.style.cursor='grab';if(!down)return;const d=down;down=null;if(d.pan){if(d.rb&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<4)openCtx(e);return}let p=toW(e);if(!d.handle&&tool!=='select'&&tool!=='erase')p=clampPage(p);GH.innerHTML='';BAND.innerHTML='';info('');if(d.handle){draw();return}
   if(tool==='select'){if(d.done||d.handle||d.spot){draw();return}
@@ -1600,6 +1685,8 @@ svg.addEventListener('pointerup',e=>{svg.classList.remove('pan');if(svg.style.cu
   if(tool==='text'){if(h&&h.t==='a')openEditor({kind:'atom',id:h.id});else if(h&&h.t==='t')openEditor({kind:'text',id:h.id});else if(h&&h.t==='s')openEditor({kind:'shape',id:h.id});else openEditor({kind:'text',x:d.p.x,y:d.p.y-FS*0.8});return}
   if(tool==='tlc'){snap();let w=90,hh=130,x=d.p.x-45,y=d.p.y-65;if(d.moved){x=Math.min(d.p.x,p.x);y=Math.min(d.p.y,p.y);w=Math.max(30,Math.abs(p.x-d.p.x));hh=Math.max(40,Math.abs(p.y-d.p.y))}const nl=Math.max(1,Math.round(w/30));D.shapes.push({id:uid++,kind:'tlc',x,y,w,h:hh,lanes:[...Array(nl)].map((_,i)=>[0.2+0.15*i]),rf:true,label:''});draw();setTool('select','');return}
   if(tool==='pipe'){pipeFinish(d.p,p);return}
+  if(tool==='fconn'){fconnFinish(d.p,p);return}
+  if(tool==='flow'){flowPlace(d.p,p,d.moved);return}
   if(tool==='shape'||tool==='equip'){snap();const e=EQ[sub];let w=e[0]*0.9,hh=e[1]*0.9,x=d.p.x-w/2,y=d.p.y-hh/2;if(d.moved){x=Math.min(d.p.x,p.x);y=Math.min(d.p.y,p.y);w=Math.max(10,Math.abs(p.x-d.p.x));hh=Math.max(10,Math.abs(p.y-d.p.y))}const lab=tool==='equip'?EQNAME(sub):/bracket$/.test(sub)?'n':'';if(EQ[sub][3]&&lab&&!d.moved){const nw=Math.max(w,tw(lab,FS*0.85)+24);x-=(nw-w)/2;w=nw}{const ns={id:uid++,kind:sub,x,y,w,h:hh,label:lab};D.shapes.push(ns);if(tool==='equip'&&!d.moved&&typeof eqPlaceSnap==='function')eqPlaceSnap(ns)}draw();return}
 });
 svg.addEventListener('dblclick',e=>{const p=toW(e);const ts=tlcSpotAt(p);const h=hit(p);if(h&&h.t==='s'&&D.shapes.find(x=>x.id===h.id).kind==='tlc'){editTLC(D.shapes.find(x=>x.id===h.id));return}if(!h)return;
@@ -1616,7 +1703,7 @@ function editTLC(s){modal(`<p style="margin-top:0"><b>TLC plate</b><br><span sty
 function bondStart(){const d=down;return d.h&&d.h.t==='a'?gA(d.h.id):d.p}
 function bondEnd(s,p){const near=atomNear(p,BL*0.35,s.id?s:null);if(near&&near!==s)return near;let th=Math.atan2(p.y-s.y,p.x-s.x);if(fixedAng)th=snapAng(th);const L=fixedLen?BL:Math.max(BL*0.3,Math.hypot(p.x-s.x,p.y-s.y));return {x:s.x+L*Math.cos(th),y:s.y+L*Math.sin(th)}}
 function arrowEnd(a,p){const L=Math.hypot(p.x-a.x,p.y-a.y);const th=snapAng(Math.atan2(p.y-a.y,p.x-a.x));return {x:a.x+L*Math.cos(th),y:a.y+L*Math.sin(th)}}
-function ghostHover(p,h){if(tool==='pipe'){pipeHover(p);return}if(tool==='ring'&&!/^chair/.test(sub)){const n=parseInt(sub);const v=ringVerts(n,h,p);GH.innerHTML=`<polygon points="${v.map(P2).join(' ')}" fill="#0b4f8a10" stroke="#0b4f8a" stroke-width="${LW}" opacity=".7"/>`}else if(tool!=='bond')GH.innerHTML=''}
+function ghostHover(p,h){if(tool==='pipe'){pipeHover(p);return}if(tool==='fconn'){fconnHover(p);return}if(tool==='ring'&&!/^chair/.test(sub)){const n=parseInt(sub);const v=ringVerts(n,h,p);GH.innerHTML=`<polygon points="${v.map(P2).join(' ')}" fill="#0b4f8a10" stroke="#0b4f8a" stroke-width="${LW}" opacity=".7"/>`}else if(tool!=='bond')GH.innerHTML=''}
 function bondClick(b){const t=sub;const [o,s]=BT[t]||[1,0];
   if(t==='1'){if(b.s){b.s=0;b.o=1}else b.o=b.o%3+1}
   else if(t==='2'){if(b.o===2){const seq=[0,1,-1,2];b.side=seq[(seq.indexOf(b.side||0)+1)%4]}else{b.o=2;b.s=0}}
@@ -1645,12 +1732,12 @@ function align(dir){const groups=[];const used=new Set();for(const k of sel){if(
 const ED={open:false,target:null},edEl=$('#ed');
 function openEditor(t){ED.open=true;ED.target=t;let p,val='';
   if(t.kind==='atom'){const a=gA(t.id);p={x:a.x-FS*0.4,y:a.y-FS*0.7};val=a.lbl||(a.el==='C'&&!a.showC?'':a.el)}else if(t.kind==='newatom')p={x:t.x-FS*0.4,y:t.y-FS*0.7};
-  else if(t.kind==='text'){const tx=t.id?D.texts.find(x=>x.id===t.id):null;p=tx?{x:tx.x,y:tx.y}:{x:t.x,y:t.y};val=tx?tx.t:''}else{const s=D.shapes.find(x=>x.id===t.id);p={x:s.x,y:s.y+s.h+4};val=s.label||''}
+  else if(t.kind==='text'){const tx=t.id?D.texts.find(x=>x.id===t.id):null;p=tx?{x:tx.x,y:tx.y}:{x:t.x,y:t.y};val=tx?tx.t:''}else{const s=D.shapes.find(x=>x.id===t.id);const fq=typeof flowEdPos==='function'?flowEdPos(s):null;if(fq){p=fq.p;val=fq.v}else{p={x:s.x,y:s.y+s.h+4};val=s.label||''}}
   const S=toS(p);edEl.style.left=S.x+'px';edEl.style.top=S.y+'px';edEl.style.fontSize=Math.max(13,FS*V.k)+'px';edEl.value=val;edEl.rows=Math.max(1,val.split('\n').length);edEl.style.display='block';edEl.focus();edEl.select();ED.t0=Date.now()}
 function commitEditor(cancel){if(!ED.open)return;ED.open=false;edEl.style.display='none';if(cancel)return;const t=ED.target,v=edEl.value;
   if(t.kind==='atom'){snap();applyLabel(gA(t.id),v)}else if(t.kind==='newatom'){if(!v.trim())return;snap();applyLabel(addAtom(t.x,t.y),v)}
   else if(t.kind==='text'){const tx=t.id?D.texts.find(x=>x.id===t.id):null;if(!v.trim()){if(tx){snap();D.texts=D.texts.filter(x=>x!==tx)}draw();return}snap();if(tx)tx.t=v;else D.texts.push(Object.assign({id:uid++,x:t.x,y:t.y,t:v},TXTDEF))}
-  else{snap();D.shapes.find(x=>x.id===t.id).label=v}draw()}
+  else{snap();const s=D.shapes.find(x=>x.id===t.id);if(!(typeof flowEdSet==='function'&&flowEdSet(s,v)))s.label=v}draw()}
 edEl.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();commitEditor()}else if(e.key==='Escape')commitEditor(true);else setTimeout(()=>{edEl.rows=Math.max(1,edEl.value.split('\n').length)},0)});
 edEl.addEventListener('blur',()=>setTimeout(()=>{if(ED.open&&Date.now()-ED.t0>250&&document.activeElement!==edEl)commitEditor()},120));
 function applyLabel(a,t){t=t.trim().replace(/−/g,'-');delete a.lbl;a.showC=false;a.chg=0;if(!t){a.el='C';return}
@@ -1974,7 +2061,7 @@ ${tb(Z('File and Edit','文件与编辑'),[['Ctrl+N','新建 / New'],['Ctrl+O','
 ${tb(Z('View','视图'),[['F5',Z('Actual size','实际大小')],['F6',Z('Fit to window / page','适合窗口')],['F7',Z('Magnify','放大')],['F8',Z('Reduce','缩小')],['F9',Z('Analysis panel (outside labels)','分析面板（标签外）')],['F11',Z('Rulers','标尺')],['Ctrl+H',Z('Crosshair','十字准线')]])}
 ${tb(Z('Object','对象'),[['Ctrl+L',Z('Fixed lengths','固定键长')],['Ctrl+E',Z('Fixed angles','固定键角')],['Ctrl+G / Shift+Ctrl+G',Z('Group / ungroup','组合 / 取消组合')],['Ctrl+J',Z('Join','连接')],['F2 / F3',Z('Bring to front / send to back','置于最前 / 最后')],
 ['Shift+Ctrl+H / V',Z('Rotate 180° horizontal / vertical','水平 / 垂直翻转 180°')],['Alt+↑ / ↓',Z('Rotate 15° counter-clockwise / clockwise','逆 / 顺时针旋转 15°')],['Alt+← / →',Z('Rotate 1° counter-clockwise / clockwise','逆 / 顺时针旋转 1°')],
-['Shift+Alt+↑ ↓ ← →',Z('3D rotate 12° about the x / y axis','绕 x / y 轴三维旋转 12°')],['← → ↑ ↓',Z('Move 1 pt','移动 1 pt')],['Shift+arrows',Z('Move 10 pt','移动 10 pt')],['Ctrl+R',Z('Rotate…','旋转…')],['Ctrl+K',Z('Scale…','缩放…')],
+['Shift+Alt+↑ ↓ ← →',Z('3D rotate 12° about the x / y axis','绕 x / y 轴三维旋转 12°')],[Z('Drag an arrow end','拖动箭头一端'),Z('Moves that end only; hold Shift for 15° steps (0°, 30°, 45°, 90°…)','只移动这一端；按住 Shift 以 15° 为步长（0°、30°、45°、90°…）')],[Z('Shift + rotate handle','Shift + 旋转手柄'),Z('Rotate in 15° steps (Alt: free)','以 15° 为步长旋转（Alt：自由旋转）')],['← → ↑ ↓',Z('Move 1 pt','移动 1 pt')],['Shift+arrows',Z('Move 10 pt','移动 10 pt')],['Ctrl+R',Z('Rotate…','旋转…')],['Ctrl+K',Z('Scale…','缩放…')],
 ['Alt+Shift+Ctrl+L / C / R',Z('Align left / centres / right','左 / 居中 / 右对齐')],['Alt+Shift+Ctrl+T / M / B',Z('Align top / middle / bottom','顶 / 中 / 底对齐')],['Alt+Shift+Ctrl+H / V',Z('Distribute horizontally / vertically','水平 / 垂直分布')]])}
 ${tb(Z('Structure','结构'),[['Shift+Ctrl+K',Z('Clean up structure','整理结构')],['Shift+Ctrl+X',Z('Clean up reaction','整理反应')],['Shift+Ctrl+N',Z('Name to structure','名称转结构')],['Alt+Ctrl+N',Z('Structure to name','结构转名称')],['Alt+K',Z('Toggle aromatic display','切换芳香显示')],['Alt+D',Z('Structure perspective (then Shift+Alt+arrows)','结构透视（再用 Shift+Alt+方向键）')],['Shift+Ctrl+I',Z('Invert selection','反选')]])}
 ${tb(Z('Text','文本'),[['Shift+Ctrl+L / C / R / J / M',Z('Flush left / centre / right / justified / automatic','左 / 中 / 右 / 两端 / 自动对齐')],['Ctrl+T',Z('Plain','常规')],['Ctrl+B',Z('Bold','粗体')],['Ctrl+I',Z('Italic','斜体')],['Ctrl+U',Z('Underline','下划线')],['Ctrl+F',Z('Formula','化学式')],['F9 / F10',Z('Subscript / superscript (in a label)','下标 / 上标（标签中）')],['Alt+248',Z('Degree sign ° (in a label, Windows numpad)','度数符号 °（标签中，Windows 小键盘）')]])}
@@ -2297,7 +2384,8 @@ function rxScope(s){if(!s||!D.arrows.length)return s;const keep=new Set(sel),all
   try{for(const r of D.arrows){selectReaction(r);const ks=[...sel];if(ks.some(k=>keep.has(k)))for(const k of ks)all.add(k)}}finally{sel.clear();for(const k of keep)sel.add(k)}
   return subsetOf(all)}
 function cleanStructure(){const s=selSubset();snap();let nf=0;for(const c of components()){if(s&&![...c.a].some(id=>s.a.has(id)))continue;if(cleanFrag(c.a))nf++}
-  const nr=cleanReaction(rxScope(s));drawHL();draw();toast(ZHX(`Cleaned up ${nf} structure${nf===1?'':'s'}${nr?' and the reaction layout':''}`,`已整理 ${nf} 个结构${nr?'，并整理了反应式排版':''}`))}
+  const nr=cleanReaction(rxScope(s));let nfl=0;if(typeof flowTidy==='function'){const fs=s?[...s.s].filter(id=>{const x=D.shapes.find(y=>y.id===id);return x&&FLOWALL[x.kind]}):null;if(!s||fs.length)nfl=flowTidy(fs&&fs.length?new Set(fs):null)}
+  drawHL();draw();if(nfl&&!nf&&!nr){toast(ZHX('Flow chart tidied: rows level, columns aligned','流程图已整理：每行对齐，各列对齐'));return}toast(ZHX(`Cleaned up ${nf} structure${nf===1?'':'s'}${nr?' and the reaction layout':''}${nfl?' and the flow chart':''}`,`已整理 ${nf} 个结构${nr?'，并整理了反应式排版':''}${nfl?'，并整理了流程图':''}`))}
 function cleanReactionOnly(){closeMenus();snap();const n=cleanReaction(rxScope(selSubset()));drawHL();draw();toast(n?ZHX('Reaction layout cleaned up','反应式排版已整理'):ZHX('Draw a reaction arrow with structures on both sides first','请先画一个反应箭头，两侧放好结构'))}
 
 /* ========= wave 1: rulers, colour by element, text alignment, framing, autonumber, header/footer ========= */
@@ -2345,17 +2433,21 @@ function arrowGeneric(r,c){const p={x:r.x1,y:r.y1},q={x:r.x2,y:r.y2};const L=Mat
 const GENERIC_K=['r','dash','line','noreact','curve','fish'];
 function useGeneric(r){return GENERIC_K.includes(r.k||'r')&&(r.head!=null||r.tail!=null||r.ls||((r.bend||r.skew)&&r.k!=='curve'&&r.k!=='fish'))}
 /* arrow edit handles: ends and middle (bend) */
-function arrowHandles(){if(!sel.size||sel.size>6)return [];const out=[];for(const k of sel){if(k[0]!=='r')continue;const r=D.arrows.find(x=>x.id===+k.slice(1));if(!r||!GENERIC_K.includes(r.k||'r'))continue;
-  const p={x:r.x1,y:r.y1},q={x:r.x2,y:r.y2},L=Math.hypot(q.x-p.x,q.y-p.y)||1,n={x:-(q.y-p.y)/L,y:(q.x-p.x)/L};const cp=arrowCP(r);
-  const mid={x:0.25*p.x+0.5*cp.x+0.25*q.x,y:0.25*p.y+0.5*cp.y+0.25*q.y};out.push({r,k:'s',...p},{r,k:'e',...q},{r,k:'m',...mid})}return out}
+function arrowHandles(){if(!sel.size||sel.size>6)return [];const out=[];for(const k of sel){if(k[0]!=='r')continue;const r=D.arrows.find(x=>x.id===+k.slice(1));if(!r)continue;
+  const p={x:r.x1,y:r.y1},q={x:r.x2,y:r.y2};out.push({r,k:'s',...p},{r,k:'e',...q});if(!GENERIC_K.includes(r.k||'r'))continue;const cp=arrowCP(r);
+  const mid={x:0.25*p.x+0.5*cp.x+0.25*q.x,y:0.25*p.y+0.5*cp.y+0.25*q.y};out.push({r,k:'m',...mid})}return out}
+// any arrow end under the pointer (select or arrow tool): press and drag moves that end only
+var ARROWEND_PX=9;
+function arrowEndAt(p){if(!(tool==='select'||tool==='arrow'||tool==='lasso'))return null;const tol=ARROWEND_PX/V.k;let best=null,bd=tol;
+  for(const r of D.arrows){for(const [k,x,y] of [['s',r.x1,r.y1],['e',r.x2,r.y2]]){const d=Math.hypot(x-p.x,y-p.y);if(d<bd){bd=d;best={r,k,x,y}}}}return best}
 function arrowSnapPt(q){const tol=8/V.k;let best=null,bd=tol;for(const a of D.atoms){const d=Math.hypot(a.x-q.x,a.y-q.y);if(d<bd){bd=d;best={x:a.x,y:a.y}}}for(const b of D.bonds){const A=gA(b.a),B=gA(b.b),m={x:(A.x+B.x)/2,y:(A.y+B.y)/2};const d=Math.hypot(m.x-q.x,m.y-q.y);if(d<bd){bd=d;best=m}}return best}
-function arrowHandlesSVG(){const hs=4/V.k;return arrowHandles().map(h=>h.k==='m'?`<circle cx="${f2(h.x)}" cy="${f2(h.y)}" r="${f2(hs*1.1)}" fill="#fff" stroke="#c1121f" stroke-width="${f2(1/V.k)}"/>`:`<rect x="${f2(h.x-hs)}" y="${f2(h.y-hs)}" width="${f2(2*hs)}" height="${f2(2*hs)}" fill="#fff" stroke="#c1121f" stroke-width="${f2(1/V.k)}"/>`).join('')}
+function arrowHandlesSVG(){const hs=4/V.k;const H=arrowHandles();if(hover&&hover.t==='r'&&!sel.has('r'+hover.id)&&(tool==='select'||tool==='arrow'||tool==='lasso')){const r=D.arrows.find(x=>x.id===hover.id);if(r)H.push({r,k:'s',x:r.x1,y:r.y1},{r,k:'e',x:r.x2,y:r.y2})}return H.map(h=>h.k==='m'?`<circle cx="${f2(h.x)}" cy="${f2(h.y)}" r="${f2(hs*1.1)}" fill="#fff" stroke="#c1121f" stroke-width="${f2(1/V.k)}"/>`:`<rect x="${f2(h.x-hs)}" y="${f2(h.y-hs)}" width="${f2(2*hs)}" height="${f2(2*hs)}" fill="#fff" stroke="#c1121f" stroke-width="${f2(1/V.k)}"/>`).join('')}
 let PEN=null;
 svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const p=toW(e);
-  const h=arrowHandles().find(h=>Math.hypot(h.x-p.x,h.y-p.y)<7/V.k);
+  let h=arrowHandles().find(h=>Math.hypot(h.x-p.x,h.y-p.y)<ARROWEND_PX/V.k);if(!h){const ae=arrowEndAt(p);if(ae){h=ae;if(!e.shiftKey)sel.clear();sel.add('r'+ae.r.id);drawHL();if(typeof props==='function')props()}}
   if(h){e.stopImmediatePropagation();e.preventDefault();snap();const r=h.r;const mv=ev=>{let q=toW(ev);if(h.k==='m'){const a={x:r.x1,y:r.y1},b={x:r.x2,y:r.y2},L=Math.hypot(b.x-a.x,b.y-a.y)||1,n={x:-(b.y-a.y)/L,y:(b.x-a.x)/L};const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};let bd=-((q.x-m.x)*n.x+(q.y-m.y)*n.y)*2/L;if(Math.abs(bd)<0.04)bd=0;r.bend=Math.round(bd*100)/100;let sk=((q.x-m.x)*n.y-(q.y-m.y)*n.x)*2/L;if(ev.shiftKey||Math.abs(sk)<0.05)sk=0;sk=Math.round(sk*100)/100;if(sk)r.skew=sk;else delete r.skew;info(ZHX('Curvature ','曲度 ')+`${Math.round(Math.abs(r.bend)*100)}%`+(sk?ZHX('  skew ','  偏移 ')+Math.round(sk*100)+'%':''))}
-      else{const o=h.k==='s'?{x:r.x2,y:r.y2}:{x:r.x1,y:r.y1};const cv=r.k==='curve'||r.k==='fish';if(cv&&!ev.altKey){const sp=arrowSnapPt(q);if(sp)q=sp}else if(fixedAng&&!ev.altKey){const L=Math.hypot(q.x-o.x,q.y-o.y);const a=Math.round(Math.atan2(q.y-o.y,q.x-o.x)/(Math.PI/12))*(Math.PI/12);q={x:o.x+Math.cos(a)*L,y:o.y+Math.sin(a)*L}}if(h.k==='s'){r.x1=q.x;r.y1=q.y}else{r.x2=q.x;r.y2=q.y}info(`${(Math.hypot(r.x2-r.x1,r.y2-r.y1)/PT).toFixed(1)} pt`)}draw()};
-    const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);info('');draw()};window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);return}
+      else{const o=h.k==='s'?{x:r.x2,y:r.y2}:{x:r.x1,y:r.y1};const cv=r.k==='curve'||r.k==='fish';if(ev.shiftKey||(!cv&&fixedAng&&!ev.altKey)){const L=Math.hypot(q.x-o.x,q.y-o.y);const a=Math.round(Math.atan2(q.y-o.y,q.x-o.x)/(Math.PI/12))*(Math.PI/12);q={x:o.x+Math.cos(a)*L,y:o.y+Math.sin(a)*L}}else if(cv&&!ev.altKey){const sp=arrowSnapPt(q);if(sp)q=sp}if(h.k==='s'){r.x1=q.x;r.y1=q.y}else{r.x2=q.x;r.y2=q.y}{const dg=Math.round(-Math.atan2(r.y2-r.y1,r.x2-r.x1)*180/Math.PI*10)/10;info(`${(Math.hypot(r.x2-r.x1,r.y2-r.y1)/PT).toFixed(1)} pt  ${dg}°`+(ev.shiftKey?'':ZHX('  (Shift: 15° steps)','  （按住 Shift：15° 整数角）')))}}draw()};
+    const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);try{LASTPD=null}catch(_){}info('');draw()};window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);return}
   if(tool==='pen'&&!e.altKey&&!inPage(p)){e.stopImmediatePropagation();e.preventDefault();outsideWarn();return}
   if(tool==='pen'&&e.altKey&&e.shiftKey){e.stopImmediatePropagation();e.preventDefault();penCut(p);return}
   if(tool==='pen'){e.stopImmediatePropagation();e.preventDefault();PEN=[p];const mv=ev=>{const q=toW(ev);const l=PEN.at(-1);if(Math.hypot(q.x-l.x,q.y-l.y)>2/V.k)PEN.push(q);GH.innerHTML=`<polyline points="${PEN.map(P2).join(' ')}" fill="none" stroke="#0b4f8a" stroke-width="${f2(1.5/V.k)}"/>`};
@@ -2387,8 +2479,9 @@ function openCtx(e){ctxClose();const p=toW(e);let h=hit(p);const a=h&&h.t==='a'?
   if(t){secs.push([Z('Text','文字'),[act(Z('Bold','粗体'),mod(()=>t.b=!t.b)),act(Z('Italic','斜体'),mod(()=>t.i=!t.i)),act(Z('Underline','下划线'),mod(()=>t.u=!t.u)),act(Z('Formula','公式'),mod(()=>t.plain=!t.plain)),act(Z('Edit…','编辑…'),()=>openEditor({kind:'text',id:t.id,x:t.x,y:t.y}))]]);
     secs.push([Z('Size & alignment','字号与对齐'),[['0.8','80%'],['1','100%'],['1.25','125%'],['1.5','150%'],['2','200%']].map(([v,l])=>act(l,mod(()=>{if(v==='1')delete t.fs;else t.fs=+v}))).concat([act(Z('Left','左'),mod(()=>delete t.al)),act(Z('Centre','中'),mod(()=>t.al='c')),act(Z('Right','右'),mod(()=>t.al='r'))])])}
   if(s&&s.kind==='pipe')secs.push([Z('Pipe','管线'),[act(s.head==='none'?Z('Show arrow','显示箭头'):Z('Hide arrow','去掉箭头'),mod(()=>s.head=s.head==='none'?'full':'none')),act(s.ls==='dash'?Z('Solid','实线'):Z('Dashed','虚线'),mod(()=>s.ls=s.ls==='dash'?'':'dash')),act(s.valve?Z('Remove valve','去掉阀门'):Z('Add valve','加阀门'),mod(()=>s.valve=!s.valve)),act(Z('Reverse flow','反转流向'),mod(()=>{[s.a,s.b]=[s.b,s.a];s.pts=[...s.pts].reverse()})),act(Z('Label…','标注…'),()=>{const v=prompt(Z('Pipe label (e.g. material name)','管线标注（例如物料名称）'),s.label||'');if(v!=null){snap();if(v)s.label=v;else delete s.label;draw()}})]]);
+  if(typeof flowCtx==='function')flowCtx(s,secs,act,mod);
   if(s&&typeof canRotate==='function'&&canRotate(s))secs.push([Z('Rotate','旋转'),[act(Z('Rotate 90° left','左转 90°'),()=>rotateSel(-90)),act(Z('Rotate 90° right','右转 90°'),()=>rotateSel(90)),act(Z('Rotate 180°','旋转 180°'),()=>rotateSel(180)),act(rotOf(s)%180?Z('Upright','立式'):Z('Horizontal','卧式'),()=>rotateSel(0,rotOf(s)%180?0:90)),act(Z('Reset','复位'),()=>rotateSel(0,0))]]);
-  if(s&&s.kind!=='pipe'){secs.push([Z('Fill','填充'),[['none',Z('None','无')],['filled',Z('Filled','填充')],['faded',Z('Faded','淡色')],['shaded',Z('Shaded','渐变')]].map(([v,l])=>act(l,mod(()=>{if(v==='none')delete s.fill;else s.fill=v})))]);
+  if(s&&s.kind!=='pipe'){if(!(window.FLOWALL&&FLOWALL[s.kind]))secs.push([Z('Fill','填充'),[['none',Z('None','无')],['filled',Z('Filled','填充')],['faded',Z('Faded','淡色')],['shaded',Z('Shaded','渐变')]].map(([v,l])=>act(l,mod(()=>{if(v==='none')delete s.fill;else s.fill=v})))]);
     if(s.kind==='table')secs.push([Z('Table','表格'),[act(Z('Edit table…','编辑表格…'),()=>tableEditor(s))]]);
     if(s.kind==='curve')secs.push([Z('Curve','曲线'),[act(Z('Closed','闭合'),mod(()=>s.closed=!s.closed)),act(Z('Arrowhead','加箭头'),mod(()=>s.head=s.head?null:'full')),act(Z('Half arrowhead','半箭头'),mod(()=>s.head='half')),act(Z('Dashed','虚线'),mod(()=>s.ls=s.ls==='dash'?'':'dash'))]]);
     secs.push([Z('Order','层次'),[act(Z('Bring to front','置于顶层'),()=>order(true)),act(Z('Send to back','置于底层'),()=>order(false))]])}
@@ -2587,7 +2680,7 @@ function clearNumbers(){if(!D.texts.some(t=>t.autonum)){toast(ZHX('No compound n
 function n2sDialog(){const Z=ZHX;modal(`<p style="margin-top:0"><b>${Z('Name or CAS to structure','名称 / CAS 号转结构')}</b></p><input id="n2sIn" class="in" placeholder="${Z('e.g. ibuprofen, 50-78-2','例如 ibuprofen、50-78-2')}"><p style="color:var(--mute);font-size:13px">${Z('Looks the name up in PubChem (needs internet).','通过 PubChem 查询（需要联网）。')}</p><div class="row"><button class="btn" id="n2sOK">${Z('Draw','绘制')}</button><button class="btn" id="mClose">${Z('Cancel','取消')}</button></div>`);
   const i=$('#n2sIn');i.focus();const go=()=>{const v=i.value.trim();if(!v)return;$('#modal').classList.remove('show');$('#nm').value=v;$('#bNameAdd').click()};$('#n2sOK').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
 function helpKeys(){modal(`<p style="margin-top:0"><b>${ZHX('OpenDraw hotkeys and shortcuts','OpenDraw 热键与快捷键')}</b></p>${keySheet()}<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`);$('#mbody').style.maxWidth='760px';return;modal(`<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
-function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.7.0</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
+function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.7.1</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
 let UI={rail:true,tbar:true};try{Object.assign(UI,JSON.parse(localStorage.getItem('zmdraw.ui')||'{}'))}catch(e){}
 function applyUI(){document.body.classList.toggle('norail',!UI.rail);document.body.classList.toggle('notbar',!UI.tbar);const a=$('#vRail'),b=$('#vTbar');if(a)a.textContent=UI.rail?ZHX('Hide main toolbar','隐藏主工具栏'):ZHX('Show main toolbar','显示主工具栏');if(b)b.textContent=UI.tbar?ZHX('Hide style toolbar','隐藏样式工具栏'):ZHX('Show style toolbar','显示样式工具栏')}
 function toggleUI(k){closeMenus();UI[k]=!UI[k];try{localStorage.setItem('zmdraw.ui',JSON.stringify(UI))}catch(e){}applyUI()}
@@ -2680,7 +2773,7 @@ const LOGOSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><re
   for(const m of document.querySelectorAll('#mbar .menu'))m.firstElementChild.addEventListener('mouseenter',()=>{if(document.querySelector('#mbar .menu.open')&&!m.classList.contains('open')){closeMenus();m.classList.add('open')}});
   applyUI()})();
 /* ========= compact 2-column rail with fly-out tool groups ========= */
-const RAILVIS=[3,6,8,4,2,6,4,2,2];
+const RAILVIS=[3,6,8,4,2,6,4,2,2,8];
 function railVisible(i,items){if(RAILCFG.flat)return items.map(x=>[x,false]);const n=RAILVIS[i]??4;if(items.length<=n)return items.map(x=>[x,false]);
   const vis=items.slice(0,n-1);const act=items.find(([r])=>tool===r[0]&&sub===r[1]);let slot=act&&!vis.includes(act)?act:null;
   if(!slot){const p=(RAILCFG.pick||{})[i];slot=items.find(x=>x[1]===p&&!vis.includes(x))||items[n-1]}return vis.map(x=>[x,false]).concat([[slot,true]])}
@@ -3144,16 +3237,16 @@ function pipeRoute(A,da,B,db,sa,sb){const L=BL*0.6;const out=(P,d,s)=>{if(!s)ret
 var PSEGS=[];function pipeSegs(skip){const o=[];for(const p of D.shapes){if(p.kind!=='pipe'||p===skip)continue;const P=pipePts(p);for(let i=1;i<P.length;i++)o.push([P[i-1],P[i]])}return o}
 function pipeBox(Q){let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;for(const q of Q){x1=Math.min(x1,q.x);y1=Math.min(y1,q.y);x2=Math.max(x2,q.x);y2=Math.max(y2,q.y)}const w=Math.max(x2-x1,0.01),h=Math.max(y2-y1,0.01);return {x:x1,y:y1,w,h,pts:Q.map(q=>[(q.x-x1)/w,(q.y-y1)/h])}}
 function pipePts(s){return (s.pts||[]).map(([u,v])=>({x:s.x+u*s.w,y:s.y+v*s.h}))}
-function pipeEnd(s,e,fallback){const r=s[e];if(!r)return {p:fallback,d:null};const sh=D.shapes.find(x=>x.id===r.s);const q=sh&&portsOf(sh).find(x=>x.n===r.p);if(!q){s[e]=null;return {p:fallback,d:null}}return {p:{x:q.x,y:q.y},d:q.d,s:sh}}
-function routePipes(){const drag=!!(down&&(down.mv||down.handle));for(const s of D.shapes){if(s.kind!=='pipe')continue;const P=pipePts(s);if(P.length<2)continue;const A=pipeEnd(s,'a',P[0]),B=pipeEnd(s,'b',P.at(-1));
+function pipeEnd(s,e,fallback){const r=s[e];if(!r)return {p:fallback,d:null};const sh=D.shapes.find(x=>x.id===r.s);const q=sh&&portsOf(sh).find(x=>x.n===r.p);if(!q&&sh&&/^pf/.test(sh.kind))return {p:fallback,d:null};if(!q){s[e]=null;return {p:fallback,d:null}}return {p:{x:q.x,y:q.y},d:q.d,s:sh}}
+function routePipes(){if(typeof flowAuto==='function')flowAuto();const drag=!!(down&&(down.mv||down.handle));for(const s of D.shapes){if(s.kind!=='pipe')continue;const P=pipePts(s);if(P.length<2)continue;const A=pipeEnd(s,'a',P[0]),B=pipeEnd(s,'b',P.at(-1));
   if(!s.a&&!s.b&&!s.auto)continue; // a free pipe keeps the route it has
   const rk=[A.p.x,A.p.y,B.p.x,B.p.y].map(v=>v.toFixed(2)).join()+(A.d?A.d.x+','+A.d.y:'')+(B.d?B.d.x+','+B.d.y:'');if(drag&&s._rk===rk)continue;
   PSEGS=pipeSegs(s);Object.assign(s,pipeBox(pipeRoute(A.p,A.d,B.p,B.d,A.s,B.s)));PSEGS=[];Object.defineProperty(s,'_rk',{value:rk,enumerable:false,writable:true,configurable:true})}}
 function pipeSVG(s,c){const P=pipePts(s);if(P.length<2)return '';const w=LW*(s.lw||1.4);let o=`<polyline points="${P.map(P2).join(' ')}" fill="none" stroke="${c}" stroke-width="${f2(w)}" stroke-linejoin="miter" stroke-linecap="butt"${s.ls==='dash'?' stroke-dasharray="5 3"':''}/>`;
-  if(s.head!=='none'){const q=P.at(-1),p=P.at(-2);const L=Math.hypot(q.x-p.x,q.y-p.y)||1;o+=`<polygon points="${headPts(q,{x:(q.x-p.x)/L,y:(q.y-p.y)/L},true,1)}" fill="${c}"/>`}
+  if(s.head!=='none'){const q=P.at(-1),p=P.at(-2);const L=Math.hypot(q.x-p.x,q.y-p.y)||1;const u={x:(q.x-p.x)/L,y:(q.y-p.y)/L};if(s.fl){const hl=Math.min(FS*0.55,L*0.8),hw=FS*0.19,bx=q.x-u.x*hl,by=q.y-u.y*hl;o+=`<polygon points="${f2(q.x)},${f2(q.y)} ${f2(bx-u.y*hw)},${f2(by+u.x*hw)} ${f2(bx+u.y*hw)},${f2(by-u.x*hw)}" fill="${c}"/>`}else o+=`<polygon points="${headPts(q,u,true,1)}" fill="${c}"/>`}
   if(s.valve){const a=P[0],b=P[1];const L=Math.hypot(b.x-a.x,b.y-a.y)||1,t={x:(b.x-a.x)/L,y:(b.y-a.y)/L},n={x:-t.y,y:t.x};const r=BL*0.17,cx=a.x+t.x*Math.min(L*0.5,BL*0.45),cy=a.y+t.y*Math.min(L*0.5,BL*0.45);
     const pt=(k,m)=>({x:cx+t.x*k*r+n.x*m*r,y:cy+t.y*k*r+n.y*m*r});o+=`<polygon points="${[pt(-1,-1),pt(-1,1),pt(1,-1),pt(1,1)].map(P2).join(' ')}" fill="#fff" stroke="${c}" stroke-width="${f2(LW)}" stroke-linejoin="miter"/>`}
-  if(s.label){const i=Math.floor((P.length-1)/2),a=P[i],b=P[i+1];o+=`<text x="${f2((a.x+b.x)/2+3)}" y="${f2((a.y+b.y)/2-3)}" font-family='${FONT}' font-size="${f2(FS*0.7)}" fill="${c}">${esc(s.label)}</text>`}return o}
+  if(s.label&&s.fl&&typeof flowLblSVG==='function')o+=flowLblSVG(s,P,c);else if(s.label){const i=Math.floor((P.length-1)/2),a=P[i],b=P[i+1];o+=`<text x="${f2((a.x+b.x)/2+3)}" y="${f2((a.y+b.y)/2-3)}" font-family='${FONT}' font-size="${f2(FS*0.7)}" fill="${c}">${esc(s.label)}</text>`}return o}
 // equipment label: below the drawing unless a pipe runs there, then beside it
 function eqLabelPos(s,lines,sz){const pipes=D.shapes.filter(p=>p.kind==='pipe');if(!pipes.length||!EQPORT||!EQPORT[s.kind])return null;
   const w=Math.max(...lines.map(l=>tw(l,sz))),h=lines.length*sz*1.2,b=eqBox(s),cx=(b.x1+b.x2)/2;
@@ -3285,10 +3378,76 @@ function codes(G,i,maxL){maxL=maxL||4;const key=new Map([[i,'']]),depth=new Map(
     const nf=[];for(const [v,k] of cand){key.set(v,k);depth.set(v,L);nf.push(v)}
     out.push([...cand.values(),...clos].sort().join('|'));front=nf;if(!nf.length){for(let j=L+1;j<=maxL;j++)out.push('');break}}
   const c=centerTok(G,i);const res=[c];let acc=c;for(let L=0;L<maxL;L++){acc+='#'+out[L];res.push(acc)}return res}
+// exchangeable-proton class for an O/N/S atom with H (shift depends on solvent, concentration, H-bonding)
+function exClass(G,i){const A=G.at,a=A[i];if(!a||!a.h||!['O','N','S'].includes(a.el))return null;
+  const bo=(x,y)=>{for(const [v,bi] of A[x].nb)if(v===y)return G.bonds[bi];return null};
+  const dblO=(c)=>A[c].nb.some(([v,bi])=>(A[v].el==='O'||A[v].el==='S')&&v!==i&&!G.bonds[bi].arom&&G.bonds[bi].o===2);
+  const nbs=a.nb.map(([v])=>v);
+  if(a.chg>0)return a.el+'+';
+  if(a.el==='O'){if(!nbs.length)return 'H2O';const c=nbs[0],C=A[c];
+    if(C.el==='C'&&dblO(c))return 'COOH';
+    if(C.el==='S'||C.el==='P')return 'acidOH';
+    if(C.el==='N')return 'NOH';
+    if(C.el==='C'&&C.ar){// intramolecular H-bond to an ortho carbonyl / nitro / imine
+      for(const [o] of C.nb){if(!A[o].ar||o===i)continue;for(const [x] of A[o].nb){if(x===c||A[x].ar)continue;const X=A[x];
+        if(X.el==='C'&&X.nb.some(([v,bi])=>(A[v].el==='O'||A[v].el==='N')&&G.bonds[bi].o===2))return 'ArOH-hb';
+        if(X.el==='N'&&X.nb.some(([v])=>A[v].el==='O'))return 'ArOH-hb'}}
+      return 'ArOH'}
+    if(C.el==='C'&&C.nb.some(([v,bi])=>v!==i&&!G.bonds[bi].arom&&G.bonds[bi].o===2))return 'enol';
+    if(C.el==='C')return 'ROH';return 'OH'}
+  if(a.el==='N'){if(a.ar)return 'NHar';
+    if(nbs.some(c=>A[c].el==='S'&&A[c].nb.filter(([v])=>A[v].el==='O').length>=2))return 'SO2NH';
+    const acyl=nbs.filter(c=>A[c].el==='C'&&dblO(c)).length;if(acyl>=2)return 'imide';
+    if(acyl===1)return a.h>=2?'CONH2':'CONH';
+    if(nbs.some(c=>A[c].el==='C'&&A[c].nb.some(([v,bi])=>v!==i&&A[v].el==='N'&&G.bonds[bi].o===2)))return 'amidine';
+    if(nbs.some(c=>A[c].ar))return a.h>=2?'ArNH2':'ArNH';
+    if(nbs.some(c=>A[c].el==='N'||A[c].el==='O'))return 'NNH';
+    return a.h>=2?'RNH2':'RNH'}
+  if(a.el==='S'){return nbs.some(c=>A[c].ar)?'ArSH':'RSH'}return null}
 function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
 // tables: {keys:Uint32Array sorted, val:Int16Array (ppm*scale), cnt:Uint8Array, scale}
 function lookup(T,h){const K=T.keys;let lo=0,hi=K.length-1;while(lo<=hi){const m=(lo+hi)>>1,v=K[m];if(v===h)return m;if(v<h)lo=m+1;else hi=m-1}return -1}
 function predictAtom(T,cs){for(let L=cs.length-1;L>=0;L--){const j=lookup(T,fnv(L+':'+cs[L]));if(j>=0)return {ppm:T.val[j]/T.scale,n:T.cnt[j],level:L}}return null}
+function predictAll(T,cs){const f=[];for(let L=cs.length-1;L>=0;L--){const j=lookup(T,fnv(L+':'+cs[L]));if(j>=0)f.push({ppm:T.val[j]/T.scale,n:T.cnt[j],level:L})}return f}
+// --- shift policy (shared by the app and the test scripts) ---
+// typical absolute error [level][n=1, n>=2], 10% molecule holdout of nmrshiftdb2 (1H: non-exchangeable H only)
+var PERR={c:[[25.8,25.8],[9.6,9.6],[4.6,4.4],[2.45,2.35],[1.52,1.3],[1.18,0.75]],h:[[1.34,1.34],[0.84,0.84],[0.49,0.45],[0.26,0.24],[0.21,0.14],[0.14,0.1]]};
+// exchangeable H: typical error of the table value on the same holdout, typical range in common solvents (CDCl3 / DMSO-d6)
+var EXI={COOH:[1.1,'10–13.5',[9.5,14.5]],ROH:[0.9,'1–5.5'],ArOH:[2.1,'4.5–10'],'ArOH-hb':[0.6,'10–12.5'],enol:[2,'10–16'],NOH:[1.2,'8–11.5'],acidOH:[1.8,''],
+  CONH:[0.8,'5.5–9'],CONH2:[0.6,'5–7.5'],imide:[0.9,'8–11.5'],NHar:[1.3,'7.5–12.5'],ArNH2:[1,'3.5–5.5'],ArNH:[1.8,'3.5–8'],RNH2:[1.2,'0.5–2.5'],RNH:[2.2,'0.5–2.5'],
+  amidine:[1.3,'6–10'],SO2NH:[1,'4.5–10'],NNH:[1,'3–10'],RSH:[0.6,'1–2'],ArSH:[1,'3–4'],'N+':[2.1,'7–10'],'O+':[2,''],'S+':[2,''],H2O:[1.5,''],OH:[1.5,'']};
+function predictShift(T,G,cs,i,nuc){const f=predictAll(T,cs);if(!f.length)return null;let p=f[0];
+  const ex=nuc==='h'?exClass(G,i):null;
+  if(ex){const I=EXI[ex]||[1.5,''],w=I[2];if(w&&(p.ppm<w[0]||p.ppm>w[1])){const q=f.find(z=>z.ppm>=w[0]&&z.ppm<=w[1]);p=q||{ppm:(w[0]+w[1])/2,n:0,level:-1}}
+    return {ppm:p.ppm,n:p.n,level:p.level,err:I[0],cf:'vary',ex,range:I[1]}}
+  const err=PERR[nuc][p.level][p.n>=2?1:0];const hi=nuc==='c'?[1.35,2.5,5]:[0.15,0.3,0.55];
+  const cf=err<=hi[0]&&p.n>=2?'hi':err<=hi[1]?'md':err<=hi[2]?'lo':'vl';
+  return {ppm:p.ppm,n:p.n,level:p.level,err,cf,ex:null}}
+// --- end shift policy ---
+// --- 1H model features (shared by the app and the training scripts) ---
+function atypeML(G,v){const a=G.at[v];if(a.el==='C'){if(a.ar)return 2;let d=0,t=0;for(const [,bi] of a.nb){const b=G.bonds[bi];if(b.o===3)t++;else if(b.o===2&&!b.arom)d++}return t?3:d?1:0}
+  const m={N:a.ar?5:4,O:6,S:8,F:9,Cl:10,Br:11,I:12,P:13};let k=m[a.el];if(k==null)return 14;if(a.el==='O'){for(const [,bi] of a.nb)if(G.bonds[bi].o===2&&!G.bonds[bi].arom)return 7}return k}
+function c13ML(TC,G,v){if(G.at[v].el!=='C')return [NaN,-1];G._cc=G._cc||new Map();if(!G._cc.has(v))G._cc.set(v,codes(G,v,5));const L=predictAll(TC,G._cc.get(v));return L.length?[L[0].ppm,L[0].level]:[NaN,-1]}
+var XSML=['COOH','ROH','ArOH','ArOH-hb','enol','NOH','acidOH','CONH','CONH2','imide','NHar','ArNH2','ArNH','RNH2','RNH','amidine','SO2NH','NNH','RSH','ArSH','N+'];
+function solvML(s){return /D2O|Deuterium/i.test(s)?1:/CDCl3|Chloroform/i.test(s)?2:/DMSO/i.test(s)?3:/CD3OD|Methanol/i.test(s)?4:0}
+function hFeat(TH,TC,G,cs,i,solv){const f=[];const L=predictAll(TH,cs);const byL=new Array(6).fill(null);for(const p of L)byL[p.level]=p;
+  for(let l=0;l<6;l++){f.push(byL[l]?byL[l].ppm:NaN,byL[l]?Math.log1p(byL[l].n):0,NaN)}f.push(L.length?L[0].level:-1);
+  {const [cp,cl]=c13ML(TC,G,i);f.push(cp,cl);const nb=G.at[i].nb.map(([v])=>c13ML(TC,G,v)[0]).filter(x=>!isNaN(x));f.push(nb.length?Math.max(...nb):NaN,nb.length?Math.min(...nb):NaN,nb.length?nb.reduce((a,b)=>a+b,0)/nb.length:NaN)}
+  const a=G.at[i];f.push(['C','N','O','S'].indexOf(a.el),a.ar?1:0,a.ring?1:0,a.nb.length,a.h,a.chg);
+  let d=0,t=0;for(const [,bi] of a.nb){const b=G.bonds[bi];if(b.o===3)t++;else if(b.o===2&&!b.arom)d++}f.push(d,t);
+  let rs=0;for(const r of G.rings)if(r.includes(i)&&(!rs||r.length<rs))rs=r.length;f.push(rs);
+  const dist=new Map([[i,0]]);let fr=[i];for(let l=1;l<=4;l++){const nf=[];for(const u of fr)for(const [v] of G.at[u].nb)if(!dist.has(v)){dist.set(v,l);nf.push(v)}fr=nf}
+  const cnt=[];for(let l=1;l<=4;l++)cnt.push(new Array(15).fill(0));const hs=[0,0,0,0],rg=[0,0,0,0],ch=[0,0,0,0];
+  for(const [v,l] of dist){if(!l)continue;cnt[l-1][atypeML(G,v)]++;hs[l-1]+=G.at[v].h;if(G.at[v].ring)rg[l-1]++;if(G.at[v].chg)ch[l-1]++}
+  for(let l=0;l<4;l++)f.push(...cnt[l],hs[l],rg[l],ch[l]);
+  const bt=[0,0,0,0];for(const [,bi] of a.nb){const b=G.bonds[bi];bt[b.arom?3:b.o===3?2:b.o===2?1:0]++}f.push(...bt);
+  {const HB=new Array(96).fill(0);for(const [v,l] of dist){if(!l||l>3)continue;const q=G.at[v];HB[fnv(l+':'+(q.ar?q.el.toLowerCase():q.el)+q.h+(q.ring?'r':'')+q.nb.length)%96]++}f.push(...HB)}
+  {const xc=exClass(G,i);f.push(xc?XSML.indexOf(xc):-1)}
+  f.push(solvML(solv||''));return f}
+// boosted trees: M={base, trees:[{f:Int16Array, t:Float32Array, l:Int32Array, r:Int32Array, m:Uint8Array, v:Float32Array}]}; child <0 = leaf ~idx; m bit0 default-left, bit1 NaN-as-missing
+function treePredict(M,x){let s=M.base||0;for(const T of M.trees){let n=0;if(T.f.length===0){s+=T.v[0];continue}
+    while(n>=0){let v=x[T.f[n]];let left;if(v!==v){if(T.m[n]&2)left=!!(T.m[n]&1);else{v=0;left=v<=T.t[n]}}else left=v<=T.t[n];n=left?T.l[n]:T.r[n]}s+=T.v[~n]}return s}
+// --- end 1H model ---
 function decode(b64){const bin=typeof atob==='function'?atob(b64):Buffer.from(b64,'base64').toString('binary');const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
 function loadTable(o){const u=decode(o.data);const n=o.n;const buf=u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength);const keys=new Uint32Array(buf,0,n),val=new Int16Array(buf,n*4,n),cnt=new Uint8Array(buf,n*6,n);return {keys,val,cnt,scale:o.scale}}
 // compact form: deflate-raw of [varint key deltas][Int16 values][Uint8 counts]
@@ -3297,7 +3456,12 @@ function parseVZ(u,o){const n=o.n,keys=new Uint32Array(n);let p=0,prev=0;for(let
 async function loadTableAsync(o){if(o.enc!=='vz')return loadTable(o);const z=decode(o.data);let u;
   if(typeof DecompressionStream!=='undefined'){const ds=new DecompressionStream('deflate-raw');const r=new Blob([z]).stream().pipeThrough(ds);u=new Uint8Array(await new Response(r).arrayBuffer())}
   else u=new Uint8Array(require('zlib').inflateRawSync(Buffer.from(z)));return parseVZ(u,o)}
-const api={prep,loadTableAsync,codes,fnv,lookup,predictAtom,loadTable,centerTok,tok};
+async function loadModelAsync(o){const z=decode(o.data);let u;
+  if(typeof DecompressionStream!=='undefined'){const ds=new DecompressionStream('deflate-raw');const r=new Blob([z]).stream().pipeThrough(ds);u=new Uint8Array(await new Response(r).arrayBuffer())}
+  else u=new Uint8Array(require('zlib').inflateRawSync(Buffer.from(z)));const b=u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength);const nn=o.nn,nl=o.nl;let p=0;
+  const f=new Int16Array(b.slice(p,p+nn*2));p+=nn*2;const t=new Float32Array(b.slice(p,p+nn*4));p+=nn*4;const l=new Int32Array(b.slice(p,p+nn*4));p+=nn*4;const r=new Int32Array(b.slice(p,p+nn*4));p+=nn*4;const m=new Uint8Array(b.slice(p,p+nn));p+=nn;const v=new Float32Array(b.slice(p,p+nl*4));
+  return {trees:o.noff.map((s,k)=>{const e=k+1<o.noff.length?o.noff[k+1]:nn,ls=o.loff[k],le=k+1<o.loff.length?o.loff[k+1]:nl;return {f:f.subarray(s,e),t:t.subarray(s,e),l:l.subarray(s,e),r:r.subarray(s,e),m:m.subarray(s,e),v:v.subarray(ls,le)}})}}
+const api={loadModelAsync,hFeat,treePredict,solvML,exClass,predictAll,predictShift,PERR,EXI,prep,loadTableAsync,codes,fnv,lookup,predictAtom,loadTable,centerTok,tok};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ODNMR=api})(typeof window!=='undefined'?window:globalThis);
 
 
@@ -3307,8 +3471,10 @@ var NMRT=null,NMRLOAD=null;
 // typical absolute error by environment depth (holdout of 10% of the nmrshiftdb2 molecules, 36,760 13C and 12,782 1H shifts)
 var NMRERR={c:[25.8,9.6,4.4,2.4,1.4,0.9],h:[1.34,0.84,0.52,0.31,0.21,0.13]};
 var NMRSTAT={c:{mae:2.5,med:0.9,p90:6.4},h:{mae:0.27,med:0.09,p90:0.66}};
+// 1H model (nmrml.js beside index.html); the table alone is used if it is missing
+function nmrLoadML(){return new Promise((res,rej)=>{const go=async()=>{try{const o=window.ODNMRML;window.ODNMRML=null;res(o?await ODNMR.loadModelAsync(o):null)}catch(e){rej(e)}};if(window.ODNMRML)return go();const s=document.createElement('script');s.src='nmrml.js';s.onload=go;s.onerror=()=>res(null);document.head.appendChild(s)})}
 function nmrLoad(){if(NMRT)return Promise.resolve(NMRT);if(NMRLOAD)return NMRLOAD;
-  NMRLOAD=new Promise((res,rej)=>{const go=async()=>{try{const d=window.ODNMRDB;NMRT={c:await ODNMR.loadTableAsync(d.c),h:await ODNMR.loadTableAsync(d.h),date:d.date};window.ODNMRDB=null;res(NMRT)}catch(e){NMRLOAD=null;rej(e)}};
+  NMRLOAD=new Promise((res,rej)=>{const go=async()=>{try{const d=window.ODNMRDB;NMRT={c:await ODNMR.loadTableAsync(d.c),h:await ODNMR.loadTableAsync(d.h),date:d.date,ml:null};window.ODNMRDB=null;try{NMRT.ml=await nmrLoadML()}catch(e){console.warn('nmrml.js',e)}res(NMRT)}catch(e){NMRLOAD=null;rej(e)}};
     if(window.ODNMRDB)return go();const s=document.createElement('script');s.src='nmrdb.js';s.onload=go;s.onerror=()=>{NMRLOAD=null;rej(new Error('nmrdb.js not found'))};document.head.appendChild(s)});return NMRLOAD}
 var SUBN=n=>String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
 function nmrType(a){return a.el+(a.h?'H'+(a.h>1?SUBN(a.h):''):'')}
@@ -3318,8 +3484,8 @@ function nmrCalc(scope){const g=chemGraph(scope);if(!g.at.length)return null;con
   const G=ODNMR.prep(M);const cs=G.at.map((a,i)=>ODNMR.codes(G,i,5));const doc=G.back.map(k=>{const x=g.at[k];return x.doc!=null?x.doc:(x.ab!=null?x.ab:null)});
   const EXCH=new Set(['O','N','S']);const C=[],H=[];const gc=new Map(),gh=new Map();
   G.at.forEach((a,i)=>{const key=cs[i][cs[i].length-1];
-    if(a.el==='C'){let gr=gc.get(key);if(!gr){const p=ODNMR.predictAtom(NMRT.c,cs[i]);gr={id:'c'+C.length,atoms:[],ppm:p?p.ppm:null,n:p?p.n:0,lv:p?p.level:-1,err:p?NMRERR.c[p.level]:null,type:nmrType(a),nh:a.h};gc.set(key,gr);C.push(gr)}gr.atoms.push(i)}
-    if(a.h>0){let gr=gh.get(key);if(!gr){const p=ODNMR.predictAtom(NMRT.h,cs[i]);gr={id:'h'+H.length,atoms:[],ppm:p?p.ppm:null,n:p?p.n:0,lv:p?p.level:-1,err:p?NMRERR.h[p.level]:null,type:nmrType(a),nh:0,ex:EXCH.has(a.el)};gh.set(key,gr);H.push(gr)}gr.atoms.push(i);gr.nh+=a.h}});
+    if(a.el==='C'){let gr=gc.get(key);if(!gr){const p=ODNMR.predictShift(NMRT.c,G,cs[i],i,'c');gr={id:'c'+C.length,atoms:[],ppm:p?p.ppm:null,n:p?p.n:0,lv:p?p.level:-1,err:p?p.err:null,cf:p?p.cf:'',type:nmrType(a),nh:a.h};gc.set(key,gr);C.push(gr)}gr.atoms.push(i)}
+    if(a.h>0){let gr=gh.get(key);if(!gr){const p=ODNMR.predictShift(NMRT.h,G,cs[i],i,'h');const xc=ODNMR.exClass(G,i);if(p&&!xc&&NMRT.ml){try{const q=ODNMR.treePredict(NMRT.ml,ODNMR.hFeat(NMRT.h,NMRT.c,G,cs[i],i,spPrefs().solv));if(isFinite(q)){p.ppm=q;p.ml=true}}catch(e){console.warn(e)}}gr={id:'h'+H.length,atoms:[],ppm:p?p.ppm:null,n:p?p.n:0,lv:p?p.level:-1,err:p?p.err:null,cf:p?p.cf:'',type:nmrType(a),nh:0,ex:!!xc||EXCH.has(a.el),xc,range:p&&p.range||''};gh.set(key,gr);H.push(gr)}gr.atoms.push(i);gr.nh+=a.h}});
   // first-order multiplets: vicinal H on neighbouring heavy atoms (exchangeable H do not couple), equal J merged
   const hOf=new Map();for(const gr of H)for(const i of gr.atoms)hOf.set(i,gr);
   for(const gr of H){gr.comp=[];if(gr.ex||gr.ppm==null){gr.mult=gr.ex?'br s':'s';continue}const i=gr.atoms[0],cnt=new Map();
@@ -3485,21 +3651,22 @@ function spRender(force){if(!SPWIN)return;const w=$('#spwin');if(!w)return;const
     if(!SP.err)nmrLoad().then(()=>{SP.key='';spRender(true)}).catch(e=>{SP.err=String(e);SP.key='';spRender(true)});return}
   let R=null;try{R=nmrCalc(sc)}catch(e){console.error(e)}SP.res=R;if(!R){w.innerHTML=head+`<div class="spmsg">${Z('Nothing to predict','没有可预测的原子')}</div>`;return}
   const isH=tab==='h',grs=isH?R.H:R.C,st=NMRSTAT[tab];
-  const conf=g=>g.lv<0?['—','']:g.lv>=4?[Z('high','高'),'hi']:g.lv===3?[Z('medium','中'),'md']:g.lv===2?[Z('fair','较低'),'lo']:[Z('low','低'),'vl'];
+  const conf=g=>g.ppm==null?['—','']:g.cf==='vary'?[Z('varies','随条件变'),'vl']:g.cf==='hi'?[Z('high','高'),'hi']:g.cf==='md'?[Z('medium','中'),'md']:g.cf==='lo'?[Z('fair','较低'),'lo']:[Z('low','低'),'vl'];
   const rows=grs.map(g=>{const [cl,cc]=conf(g);const dropped=isH&&nmrDrop(g,p.solv);
     return `<tr data-g="${g.id}"${dropped?' class="dim"':''}><td class="n">${g.ppm==null?'—':g.ppm.toFixed(isH?2:1)}</td><td class="e">${g.err==null?'':'± '+(isH?g.err.toFixed(2):g.err.toFixed(1))}</td>`+
-      (isH?`<td>${g.nh}H</td><td>${g.mult}${g.comp.length&&g.mult!=='m'&&g.mult!=='s'?`, J ${g.comp.map(c=>c.J.toFixed(1)).join(', ')}`:''}</td><td>${g.type}${g.ex?' <span class="ex">'+Z('exchangeable','活泼氢')+'</span>':''}</td>`:`<td>${g.type}</td><td>${g.atoms.length>1?g.atoms.length+'C':''}</td>`)+
+      (isH?`<td>${g.nh}H</td><td>${g.mult}${g.comp.length&&g.mult!=='m'&&g.mult!=='s'?`, J ${g.comp.map(c=>c.J.toFixed(1)).join(', ')}`:''}</td><td>${g.type}${g.ex?' <span class="ex" title="'+Z('Shift depends on solvent, concentration and temperature','位移随溶剂、浓度和温度变化')+'">'+Z('exchangeable','活泼氢')+(g.range?' '+g.range:'')+'</span>':''}</td>`:`<td>${g.type}</td><td>${g.atoms.length>1?g.atoms.length+'C':''}</td>`)+
       `<td><span class="cf ${cc}">${cl}</span>${g.n?` <span class="nn">n=${g.n}</span>`:''}</td></tr>`}).join('');
   const hdr=isH?`<tr><th>δ (ppm)</th><th>${Z('typ. error','典型误差')}</th><th>${Z('Int.','积分')}</th><th>${Z('Multiplicity','峰形')}</th><th>${Z('Group','基团')}</th><th>${Z('Confidence','可信度')}</th></tr>`:`<tr><th>δ (ppm)</th><th>${Z('typ. error','典型误差')}</th><th>${Z('Carbon','碳类型')}</th><th>${Z('Count','个数')}</th><th>${Z('Confidence','可信度')}</th></tr>`;
   const mhzSel=`<select id="spMHz">${[300,400,500,600,800].map(m=>`<option value="${m}"${m===p.mhz?' selected':''}>${isH?m:Math.round(m/3.9765)} MHz</option>`).join('')}</select>`;
   const solvSel=`<select id="spSolv">${NMRSOLV.map(s=>`<option${s===p.solv?' selected':''}>${s}</option>`).join('')}</select>`;
   const miss=isH?R.missH:R.missC;const txt=nmrText(R,tab,p.mhz,p.solv);
-  w.innerHTML=head+`<div class="spctl"><label>${Z('Field','频率')} ${mhzSel}</label><label>${Z('Solvent (text only)','溶剂（仅用于文字）')} ${solvSel}</label><button id="spShow" class="tg${SP.show?' on':''}">${Z('Show shifts on structure','在结构上显示位移')}</button>${zoomB}</div>
+  w.innerHTML=head+`<div class="spctl"><label>${Z('Field','频率')} ${mhzSel}</label><label>${Z('Solvent','溶剂')} ${solvSel}</label><button id="spShow" class="tg${SP.show?' on':''}">${Z('Show shifts on structure','在结构上显示位移')}</button>${zoomB}</div>
+    <div class="sppred">⚠ ${Z('Predicted spectrum. Real spectra can differ (solvent, concentration, temperature, conformation); confirm with measured data.','预测谱图，仅供参考。实测谱图可能不同（受溶剂、浓度、温度、构象等影响），请以实测数据为准。')}</div>
     <div class="spplot"></div><div class="sprd">${spHint()}</div>
     <div class="sptab"><table class="spt nmr">${hdr}${rows}</table>${miss?`<div class="spwarn">${Z(`${miss} environment(s) have no data and are left out.`,`${miss} 个原子环境数据库里没有，未列出谱峰。`)}</div>`:''}
       <div class="sptxt">${esc(txt)}</div></div>
     <div class="spbtn"><button class="btn" id="spCopy">${Z('Copy text','复制文字')}</button><button class="btn" id="spLabel">${Z('Write shifts on structure','位移标到结构上')}</button><button class="btn" id="spPaste">${Z('Paste spectrum on canvas','谱图贴到画布')}</button></div>
-    <div class="spnote"><b>${Z('Estimates only.','预测值，仅供参考。')}</b> ${Z(`Checked on 10% of nmrshiftdb2 molecules left out of the table: mean error ${st.mae} ppm, median ${st.med} ppm, 90% of shifts within ${st.p90} ppm. Solvent, concentration, temperature, conformers and diastereotopic protons are not modelled; multiplets are first-order with typical J.`,`在建表时留出的 10% nmrshiftdb2 分子上检验：平均误差 ${st.mae} ppm，中位误差 ${st.med} ppm，90% 的位移误差在 ${st.p90} ppm 以内。不考虑溶剂、浓度、温度、构象和非对映质子；峰形按一级谱和常见 J 值估计。`)}
+    <div class="spnote"><b>${Z('Estimates only.','预测值，仅供参考。')}</b> ${Z(`Checked on 10% of nmrshiftdb2 molecules left out of the table: mean error ${st.mae} ppm, median ${st.med} ppm, 90% of shifts within ${st.p90} ppm. Solvent, concentration, temperature, conformers and diastereotopic protons are not modelled; multiplets are first-order with typical J. C–H protons use a boosted-tree model on top of the table, and it takes the selected solvent into account. Test on 100 approved drugs left out of the data: 13C 88% within 5 ppm; 1H 72% within 0.3 ppm (78% for C–H, 26% for OH/NH, whose shifts depend on solvent and concentration).`,`在建表时留出的 10% nmrshiftdb2 分子上检验：平均误差 ${st.mae} ppm，中位误差 ${st.med} ppm，90% 的位移误差在 ${st.p90} ppm 以内。不考虑溶剂、浓度、温度、构象和非对映质子；峰形按一级谱和常见 J 值估计。C–H 质子在查表基础上再用梯度提升树模型校正，并考虑所选溶剂。在 100 个不在数据中的已上市药物上检验：13C 88% 误差在 5 ppm 以内；1H 72% 在 0.3 ppm 以内（C–H 78%，OH/NH 26%，活泼氢位移随溶剂和浓度变化）。`)}
       <br>${Z('Shift data derived from','位移数据来自')} <a href="https://nmrshiftdb.nmr.uni-koeln.de" target="_blank" rel="noopener">nmrshiftdb2</a> ${Z('experimental spectra','实验谱')}，<a href="https://nmrshiftdb.nmr.uni-koeln.de/nmrshiftdbhtml/nmrshiftdb2datalicense.txt" target="_blank" rel="noopener">nmrshiftdb2 Database License</a>.</div>`;
   spDraw();nmrOverlay()}
 function spCopy(){const R=SP.res;if(!R)return;const p=spPrefs();copyText(nmrText(R,SP.tab,p.mhz,p.solv),ZHX('Copied','已复制'))}
@@ -3618,6 +3785,183 @@ function updScrollNow(){const hs=document.getElementById('hsb'),vs=document.getE
         const r=th.getBoundingClientRect(),c=ax?e.clientY:e.clientX,before=c<(ax?r.top:r.left);const scr=(ax?R.H:R.W)*0.9;if(ax)V.y+=before?scr:-scr;else V.x+=before?scr:-scr;applyView();drawHL()}});
     el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();const d=e.deltaY||e.deltaX;if(ax)V.y-=d;else V.x-=d;applyView();drawHL()},{passive:false})}
   if(window.ResizeObserver)new ResizeObserver(()=>updScroll()).observe(st);updScroll()})();
+
+/* ========= w29: process flow charts: operation / material / parameter boxes, IPC decisions, connectors, clean-room areas, tidy ========= */
+var FLOWK={pfop:1,pfin:1,pfnote:1,pfdec:1},FLOWALL={pfop:1,pfin:1,pfnote:1,pfdec:1,pfzone:1};
+(()=>{const R='M8 0 H112 Q120 0 120 8 V32 Q120 40 112 40 H8 Q0 40 0 32 V8 Q0 0 8 0 Z';
+  Object.assign(EQ,{pfop:[120,40,R,1],pfin:[120,40,R,1],pfnote:[120,40,R,1],pfdec:[150,44,'M0 22 L75 0 L150 22 L75 44 Z',1],pfzone:[300,200,'M0 0 H300 V200 H0 Z',1]});
+  Object.assign(EQN,{pfop:['Process step','操作步骤'],pfin:['Material','物料'],pfnote:['Parameter / limit','参数 / 标准'],pfdec:['IPC decision','IPC 判断'],pfzone:['Clean-room area','洁净区']});
+  const P4=(w,h)=>[['t','Top','上',w/2,0,'u'],['b','Bottom','下',w/2,h,'d'],['l','Left','左',0,h/2,'l'],['r','Right','右',w,h/2,'r']];
+  Object.assign(EQPORT,{pfop:P4(120,40),pfin:P4(120,40),pfnote:P4(120,40),pfdec:P4(150,44)})})();
+var FLOWDEF={pfop:()=>ZHX('Step','操作'),pfin:()=>ZHX('Material','物料'),pfnote:()=>ZHX('Parameter','参数'),pfdec:()=>ZHX('IPC passes?','IPC 合格？')};
+function flowFS(s){return FS*(s.fs||1)}
+function flowTextSize(s){const sz=flowFS(s),L=String(s.text||'').split('\n');let w=0;for(const l of L)w=Math.max(w,tw(l,sz));return {w,h:L.length*sz*1.25,sz,L}}
+function flowFit(s){if(!FLOWK[s.kind])return;const T=flowTextSize(s),F=FS;const cx=s.x+s.w/2,cy=s.y+s.h/2;let w,h;
+  if(s.kind==='pfdec'){h=Math.max(F*2.6,T.h/0.42);w=Math.max(F*9,T.w/Math.max(0.3,0.9-T.h/h)+F*0.6)}
+  else{w=Math.max(F*(s.kind==='pfop'?8:6),T.w+F*1.8);h=Math.max(F*2.5,T.h+F*1.2)}
+  s.w=w;s.h=h;s.x=cx-w/2;s.y=cy-h/2}
+function flowSVG(s,c){if(s.kind==='pfzone')return zoneSVG(s,c);const T=flowTextSize(s),sw=f2(LW*1.1);let o;
+  if(s.kind==='pfdec'){const cx=s.x+s.w/2,cy=s.y+s.h/2;o=`<path d="M${f2(s.x)} ${f2(cy)}L${f2(cx)} ${f2(s.y)}L${f2(s.x+s.w)} ${f2(cy)}L${f2(cx)} ${f2(s.y+s.h)}Z" style="fill:var(--paper,#fff)" stroke="${c}" stroke-width="${sw}" stroke-linejoin="miter"/>`}
+  else{const r=Math.min(s.h*0.28,s.w*0.2,FS*(s.kind==='pfnote'&&T.L.length>2?1.5:0.55));o=`<rect x="${f2(s.x)}" y="${f2(s.y)}" width="${f2(s.w)}" height="${f2(s.h)}" rx="${f2(r)}" style="fill:var(--paper,#fff)" stroke="${c}" stroke-width="${sw}"/>`}
+  const lh=T.sz*1.25,y0=s.y+s.h/2-T.h/2+lh/2+T.sz*0.35;
+  T.L.forEach((l,i)=>{if(l)o+=`<text x="${f2(s.x+s.w/2)}" y="${f2(y0+i*lh)}" font-family='${FONT}' font-size="${f2(T.sz)}" text-anchor="middle" fill="${c}">${esc(l)}</text>`});return o}
+function zoneLblBox(s){const sz=FS*(s.fs||1.3),t=String(s.text||'');const w=tw(t,sz)*1.08;const x1=s.x+FS*0.6,y2=s.y+s.h-FS*0.55;return {sz,t,x1,y1:y2-sz*1.05,x2:x1+w,y2}}
+function zoneLabelHit(s,p){if(!s.text)return false;const b=zoneLblBox(s);return p.x>=b.x1-3&&p.x<=b.x2+3&&p.y>=b.y1-3&&p.y<=b.y2+3}
+function zoneSVG(s,c){const x1=s.x,y1=s.y,x2=s.x+s.w,y2=s.y+s.h,g=s.hs===0?0:(s.hs||1)*FS*0.33;let o='';
+  if(g){let d='';for(let k=x1+y1+g;k<x2+y2;k+=g){const xa=Math.max(x1,k-y2),xb=Math.min(x2,k-y1);if(xb-xa<0.2)continue;d+=`M${f2(xa)} ${f2(k-xa)}L${f2(xb)} ${f2(k-xb)}`}
+    o+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${f2(LW*0.4)}"/>`}
+  o+=`<path d="M${f2(x1)} ${f2(y1)}H${f2(x2)}V${f2(y2)}H${f2(x1)}Z" fill="none" stroke="${c}" stroke-width="${f2(LW*1.1)}"/>`;
+  if(s.text){const b=zoneLblBox(s);if(g)o+=`<rect x="${f2(b.x1-b.sz*0.15)}" y="${f2(b.y1-b.sz*0.05)}" width="${f2(b.x2-b.x1+b.sz*0.3)}" height="${f2(b.sz*1.2)}" style="fill:var(--paper,#fff)"/>`;
+    o+=`<text x="${f2(b.x1)}" y="${f2(b.y2-b.sz*0.2)}" font-family='${FONT}' font-size="${f2(b.sz)}" font-weight="bold" fill="${c}">${esc(b.t)}</text>`}
+  return o}
+// connector label next to where the line leaves the box (是 / 否, 合格 / 不合格 or any text)
+function flowLblAt(s,P){const a=P[0],b=P[1]||P[0];const L=Math.hypot(b.x-a.x,b.y-a.y)||1,t={x:(b.x-a.x)/L,y:(b.y-a.y)/L},sz=FS*0.9;
+  if(Math.abs(t.y)>0.5)return {x:a.x+sz*0.35,y:a.y+(t.y>0?sz*1.15:-sz*0.45),an:'start',sz};return {x:a.x+t.x*sz*0.5,y:a.y-sz*0.4,an:t.x>0?'start':'end',sz}}
+function flowLblSVG(s,P,c){const q=flowLblAt(s,P);return `<text x="${f2(q.x)}" y="${f2(q.y)}" font-family='${FONT}' font-size="${f2(q.sz)}" text-anchor="${q.an}" fill="${c}">${esc(s.label)}</text>`}
+// which side a connector leaves and enters, from where the two boxes are
+function fbox(s){return {x1:s.x,y1:s.y,x2:s.x+s.w,y2:s.y+s.h,cx:s.x+s.w/2,cy:s.y+s.h/2}}
+function flowBlocked(A,B){const a=fbox(A),b=fbox(B),m=FS*0.3,x1=Math.min(a.cx,b.cx)-m,x2=Math.max(a.cx,b.cx)+m;
+  return D.shapes.some(s=>FLOWK[s.kind]&&s!==A&&s!==B&&s.x<x2&&s.x+s.w>x1&&s.y<b.y1&&s.y+s.h>a.y2)}
+function flowPorts(A,B){const a=fbox(A),b=fbox(B),e=FS*0.3;const ovx=Math.min(a.x2,b.x2)-Math.max(a.x1,b.x1)>Math.min(A.w,B.w)*0.3;
+  const vg=b.y1-a.y2,vu=a.y1-b.y2,hg=Math.max(b.x1-a.x2,a.x1-b.x2);
+  if(vg>-e&&(ovx||vg>hg))return ovx&&flowBlocked(A,B)?[a.cx<=b.cx+e?'r':'l','t']:['b','t'];
+  if(vu>-e&&(ovx||vu>hg))return ovx?['b','l']:['t',b.cx<a.cx?'r':'l'];
+  return b.cx>a.cx?['r','l']:['l','r']}
+function flowAuto(){if(!D.shapes.some(s=>s.kind==='pipe'&&s.fl))return;const ids=new Map(D.shapes.map(s=>[s.id,s]));let drop=false;
+  for(const p of D.shapes){if(p.kind!=='pipe'||!p.fl)continue;const A=p.a&&ids.get(p.a.s),B=p.b&&ids.get(p.b.s);if(!A||!B||!FLOWK[A.kind]||!FLOWK[B.kind]){if(!A||!B){p._del=1;drop=true}continue}
+    const [pa,pb]=flowPorts(A,B);if(!p.a.k)p.a.p=pa;if(!p.b.k)p.b.p=pb}
+  if(drop)D.shapes=D.shapes.filter(s=>!s._del)}
+function flowAt(p){const m=FS*0.25;for(let i=D.shapes.length-1;i>=0;i--){const s=D.shapes[i];if(FLOWK[s.kind]&&p.x>=s.x-m&&p.x<=s.x+s.w+m&&p.y>=s.y-m&&p.y<=s.y+s.h+m)return s}return null}
+function flowPortPt(s,n){const q=portsOf(s).find(x=>x.n===n);return q}
+function flowOutline(s,col){return `<rect x="${f2(s.x-3/V.k)}" y="${f2(s.y-3/V.k)}" width="${f2(s.w+6/V.k)}" height="${f2(s.h+6/V.k)}" rx="${f2(4/V.k)}" fill="#0b4f8a12" stroke="${col||'#0b4f8a'}" stroke-width="${f2(1.4/V.k)}" stroke-dasharray="${f2(4/V.k)} ${f2(3/V.k)}"/>`}
+function fconnHover(p){const s=flowAt(p);GH.innerHTML=s?flowOutline(s):''}
+function fconnRoute(A,B,p){if(B&&B!==A){const [pa,pb]=flowPorts(A,B);const qa=flowPortPt(A,pa),qb=flowPortPt(B,pb);PSEGS=pipeSegs();const Q=pipeRoute({x:qa.x,y:qa.y},qa.d,{x:qb.x,y:qb.y},qb.d,A,B);PSEGS=[];return Q}
+  const c=fbox(A),dx=p.x-c.cx,dy=p.y-c.cy;const n=Math.abs(dy)*A.w>=Math.abs(dx)*A.h?(dy>0?'b':'t'):(dx>0?'r':'l');const qa=flowPortPt(A,n);return pipeRoute({x:qa.x,y:qa.y},qa.d,p,null,A,null)}
+function fconnGhost(p0,p){const A=flowAt(p0);if(!A){GH.innerHTML=`<line x1="${f2(p0.x)}" y1="${f2(p0.y)}" x2="${f2(p.x)}" y2="${f2(p.y)}" stroke="#c1121f" stroke-width="${f2(1.2/V.k)}" stroke-dasharray="4 3"/>`;return}
+  const B=flowAt(p);const Q=fconnRoute(A,B,p);GH.innerHTML=flowOutline(A)+(B&&B!==A?flowOutline(B,'#2a9d55'):'')+`<polyline points="${Q.map(P2).join(' ')}" fill="none" stroke="#0b4f8a" stroke-width="${f2(LW*1.2)}" stroke-dasharray="5 3"/>`}
+function fconnFinish(p0,p){GH.innerHTML='';const A=flowAt(p0),B=flowAt(p);if(!A||!B||A===B){toast(ZHX('Drag from one box to another to connect them','从一个框拖到另一个框即可连线'));return}
+  if(D.shapes.some(x=>x.kind==='pipe'&&x.fl&&x.a&&x.b&&x.a.s===A.id&&x.b.s===B.id)){toast(ZHX('These two boxes are already connected','这两个框已经连过了'));return}
+  snap();const [pa,pb]=flowPorts(A,B);const Q=fconnRoute(A,B,p);const s={id:uid++,kind:'pipe',fl:1,lw:1,head:'full',auto:1,...pipeBox(Q),a:{s:A.id,p:pa},b:{s:B.id,p:pb}};
+  if(A.kind==='pfdec'){const n=D.shapes.filter(x=>x.kind==='pipe'&&x.fl&&x.a&&x.a.s===A.id).length;if(n<2)s.label=n?ZHX('Fail','不合格'):ZHX('Pass','合格')}
+  D.shapes.push(s);draw();if(s.label)toast(ZHX('Double-click the label to change it (e.g. Yes / No)','双击标注可修改（例如 是 / 否）'))}
+// place a box: click = default size with the text editor open; drag = that size
+function flowPlace(p0,p,moved){if(!moved&&sub!=='pfzone'){const ex=flowAt(p0);if(ex){sel.clear();sel.add('s'+ex.id);drawHL();openEditor({kind:'shape',id:ex.id});return}}snap();
+  if(sub==='pfzone'){let x=p0.x-FS*15,y=p0.y-FS*9,w=FS*30,h=FS*18;if(moved){x=Math.min(p0.x,p.x);y=Math.min(p0.y,p.y);w=Math.max(FS*4,Math.abs(p.x-p0.x));h=Math.max(FS*3,Math.abs(p.y-p0.y))}
+    const z={id:uid++,kind:'pfzone',x,y,w,h,text:ZHX('Clean room','洁净区')};D.shapes.unshift(z);sel.clear();sel.add('s'+z.id);draw();return}
+  const s={id:uid++,kind:sub,x:p0.x-5,y:p0.y-5,w:10,h:10,text:(FLOWDEF[sub]||(()=>''))()};flowFit(s);
+  if(moved){const x=Math.min(p0.x,p.x),y=Math.min(p0.y,p.y);s.w=Math.max(s.w,Math.abs(p.x-p0.x));s.h=Math.max(s.h,Math.abs(p.y-p0.y));s.x=x;s.y=y}
+  else{// line up with a nearby box: same column centre or same row
+    let bx=null,by=null;for(const o of D.shapes){if(!FLOWK[o.kind])continue;const c=fbox(o);if(Math.abs(c.cx-(s.x+s.w/2))<FS*3&&(bx==null||Math.abs(c.cx-(s.x+s.w/2))<Math.abs(bx-(s.x+s.w/2))))bx=c.cx;if(Math.abs(c.cy-(s.y+s.h/2))<FS*1.5)by=c.cy}
+    if(bx!=null)s.x=bx-s.w/2;if(by!=null)s.y=by-s.h/2}
+  D.shapes.push(s);sel.clear();sel.add('s'+s.id);draw();openEditor({kind:'shape',id:s.id})}
+// text editor hooks (used by openEditor / commitEditor)
+function flowEdPos(s){if(!s)return null;if(FLOWK[s.kind]){const T=flowTextSize(s);return {p:{x:s.x+s.w/2-Math.max(T.w,FS*3)/2-4,y:s.y+s.h/2-T.h/2-FS*0.2},v:s.text||''}}
+  if(s.kind==='pfzone'){const b=zoneLblBox(s);return {p:{x:b.x1,y:b.y1-FS*0.2},v:s.text||''}}
+  if(s.kind==='pipe'&&s.fl){const P=pipePts(s);const q=flowLblAt(s,P);return {p:{x:q.an==='end'?q.x-FS*3:q.x,y:q.y-q.sz},v:s.label||''}}return null}
+function flowEdSet(s,v){if(!s)return false;if(FLOWK[s.kind]){s.text=v;flowFit(s);return true}if(s.kind==='pfzone'){s.text=v;return true}
+  if(s.kind==='pipe'&&s.fl){if(v.trim())s.label=v;else delete s.label;return true}return false}
+// moving a clean-room area takes the boxes, texts and structures inside it along
+function zoneHas(z,s){const c=s.w!=null?{x:s.x+s.w/2,y:s.y+s.h/2}:{x:s.x,y:s.y};return c.x>=z.x&&c.x<=z.x+z.w&&c.y>=z.y&&c.y<=z.y+z.h}
+function zoneMv(mv){const zs=D.shapes.filter(s=>s.kind==='pfzone'&&mv.s.has(s.id));if(!zs.length)return;const ins=(z,x,y)=>x>=z.x&&x<=z.x+z.w&&y>=z.y&&y<=z.y+z.h;
+  for(const z of zs){for(const s of D.shapes){if(s===z||mv.s.has(s.id))continue;if(s.kind==='pipe'){if(s.a||s.b)continue;const P=pipePts(s);if(P.length&&P.every(q=>ins(z,q.x,q.y)))mv.s.add(s.id);continue}if(zoneHas(z,s))mv.s.add(s.id)}
+    for(const t of D.texts)if(ins(z,t.x,t.y))mv.t.add(t.id);for(const r of D.arrows)if(ins(z,r.x1,r.y1)&&ins(z,r.x2,r.y2))mv.r.add(r.id);for(const a of D.atoms)if(ins(z,a.x,a.y))mv.a.add(a.id)}}
+// put a clean-room area around the selected boxes
+function flowZoneWrap(force){const S=[...sel].filter(k=>k[0]==='s').map(k=>D.shapes.find(x=>x.id===+k.slice(1))).filter(s=>s&&FLOWK[s.kind]);if(!S.length){if(force)toast(ZHX('Select the boxes that are in the clean room first','请先选中洁净区内的框'));return false}
+  snap();const P=FS*0.9,LB=FS*2.4;const all=D.shapes.filter(s=>FLOWK[s.kind]);const x1=Math.min(...all.map(s=>s.x))-P*1.5,x2=Math.max(...all.map(s=>s.x+s.w))+P*1.5,y1=Math.min(...S.map(s=>s.y))-P,y2=Math.max(...S.map(s=>s.y+s.h))+P+LB;
+  const z={id:uid++,kind:'pfzone',x:x1,y:y1,w:x2-x1,h:y2-y1,text:ZHX('Clean room','洁净区')};D.shapes.unshift(z);sel.clear();sel.add('s'+z.id);setTool('select','');draw();toast(ZHX('Clean-room area added; double-click its title to rename it','已加洁净区；双击标题可改名'));return true}
+// ---- tidy: one column of steps, materials on the left, parameters on the right, rows level, even spacing ----
+function flowCharts(scope){const N=D.shapes.filter(s=>FLOWK[s.kind]);if(!N.length)return [];const par=new Map(N.map(s=>[s.id,s.id]));const f=x=>{while(par.get(x)!==x){par.set(x,par.get(par.get(x)));x=par.get(x)}return x};
+  for(const p of D.shapes)if(p.kind==='pipe'&&p.fl&&p.a&&p.b&&par.has(p.a.s)&&par.has(p.b.s))par.set(f(p.a.s),f(p.b.s));
+  const G=new Map();for(const s of N){const r=f(s.id);if(!G.has(r))G.set(r,[]);G.get(r).push(s)}let groups=[...G.values()];
+  // a group without a step (a parameter box, a lone material) joins the nearest group that has steps
+  const main=g=>g.some(s=>s.kind==='pfop'||s.kind==='pfdec');const big=groups.filter(main),small=groups.filter(g=>!main(g));
+  for(const g of small)for(const s of g){let best=null,bd=1e18;for(const h of big)for(const o of h){const d=Math.hypot(o.x+o.w/2-s.x-s.w/2,(o.y+o.h/2-s.y-s.h/2)*2);if(d<bd){bd=d;best=h}}if(best)best.push(s)}
+  groups=big;if(scope)groups=groups.filter(g=>g.some(s=>scope.has(s.id)));return groups}
+function flowTidyGroup(N){const cx=s=>s.x+s.w/2,cy=s=>s.y+s.h/2,med=a=>{const b=[...a].sort((p,q)=>p-q);return b[Math.floor((b.length-1)/2)]};
+  const M0=N.filter(s=>s.kind==='pfop'||s.kind==='pfdec');if(!M0.length)return 0;
+  const pipes=D.shapes.filter(p=>p.kind==='pipe'&&p.fl&&p.a&&p.b),byId=new Map(D.shapes.map(s=>[s.id,s]));
+  for(const s of N)flowFit(s);
+  let X0=med(M0.map(cx));const W0=Math.max(FS*8,...M0.map(s=>s.w));const side=new Set(M0.filter(s=>Math.abs(cx(s)-X0)>W0*0.75));
+  let M=M0.filter(s=>!side.has(s));if(!M.length){M=M0;side.clear()}X0=med(M.map(cx));M.sort((p,q)=>cy(p)-cy(q)||cx(p)-cx(q));
+  const Z=D.shapes.filter(z=>z.kind==='pfzone'&&N.some(n=>zoneHas(z,n)));const zm=new Map(Z.map(z=>[z,N.filter(n=>zoneHas(z,n))]));
+  const rows=M.map(m=>({m,ins:[],notes:[],side:[]})),rowOf=new Map(M.map((m,i)=>[m.id,i]));
+  const nearest=s=>{let bi=0,bd=1e18;rows.forEach((r,i)=>{const d=Math.abs(cy(r.m)-cy(s));if(d<bd){bd=d;bi=i}});return bi};
+  for(const s of N){if(rowOf.has(s.id))continue;let ri=null;
+    for(const p of pipes){const into=p.b.s===s.id,from=p.a.s===s.id;if(!into&&!from)continue;const o=byId.get(into?p.a.s:p.b.s);if(!o||!rowOf.has(o.id))continue;
+      if(side.has(s)?into:s.kind==='pfin'?from:false){ri=rowOf.get(o.id);break}}
+    if(ri==null)ri=nearest(s);(s.kind==='pfin'?rows[ri].ins:s.kind==='pfnote'?rows[ri].notes:rows[ri].side).push(s)}
+  for(const r of rows){r.ins.sort((p,q)=>cy(p)-cy(q));r.notes.sort((p,q)=>cy(p)-cy(q))}
+  const ops=M.filter(s=>s.kind==='pfop'),ins=N.filter(s=>s.kind==='pfin'),nts=N.filter(s=>s.kind==='pfnote'),sds=[...side];
+  const eq=(arr)=>{const w=Math.max(0,...arr.map(s=>s.w));for(const s of arr)s.w=w;return w};
+  const Wop=eq(ops),Win=eq(ins),Wn=eq(nts),Ws=eq(sds);const Wm=Math.max(Wop,...M.map(s=>s.w));
+  const HG=FS*4.5,GAP=FS*2,SG=FS*0.8,ZP=FS*0.9,LB=FS*2.4;
+  const rightSide=sds.some(s=>cx(s)>X0),leftSide=sds.some(s=>cx(s)<X0);
+  const Xin=X0-Wm/2-HG-Win/2,XsR=X0+Wm/2+HG+Ws/2,XsL=(ins.length?Xin-Win/2:X0-Wm/2)-HG-Ws/2,Xn=X0+Wm/2+HG+(rightSide?Ws+HG:0)+Wn/2;
+  const zr=[...zm].map(([z,mem])=>{const idx=mem.map(n=>rows.findIndex(r=>r.m===n||r.ins.includes(n)||r.notes.includes(n)||r.side.includes(n))).filter(i=>i>=0);return idx.length?{z,mem,i1:Math.min(...idx),i2:Math.max(...idx)}:null}).filter(Boolean);
+  const stack=a=>a.reduce((h,s)=>h+s.h,0)+Math.max(0,a.length-1)*SG;
+  let y=Math.min(...[rows[0].m,...rows[0].ins,...rows[0].side].map(s=>s.y));
+  const back=new Set(pipes.filter(p=>rowOf.has(p.a.s)&&rowOf.has(p.b.s)&&rowOf.get(p.b.s)<rowOf.get(p.a.s)).map(p=>p.a.s));
+  rows.forEach((r,i)=>{if(i>0){y+=GAP;if(back.has(rows[i-1].m.id))y+=FS*1.3;if(zr.some(q=>q.i2===i-1))y+=LB+ZP*0.6}
+    const H=Math.max(r.m.h,stack(r.ins),stack(r.side)),c=y+H/2;r.top=y;r.H=H;r.m.x=X0-r.m.w/2;r.m.y=c-r.m.h/2;
+    let yy=c-stack(r.ins)/2;for(const s of r.ins){s.x=Xin-s.w/2;s.y=yy;yy+=s.h+SG}
+    yy=c-stack(r.side)/2;for(const s of r.side){s.x=(cx(s)>X0?XsR:XsL)-s.w/2;s.y=yy;yy+=s.h+SG}
+    y+=H});
+  let last=-1e18;for(const r of rows)for(const n of r.notes){n.x=Xn-n.w/2;let top=n.h<=r.H?r.top+r.H/2-n.h/2:r.top;top=Math.max(top,last+SG);n.y=top;last=top+n.h}
+  const X1=Math.min(...N.map(s=>s.x))-ZP*1.5,X2=Math.max(...N.map(s=>s.x+s.w))+ZP*1.5;
+  for(const {z,mem,i1} of zr){const top=Math.min(rows[i1].top,...mem.map(s=>s.y))-ZP,bot=Math.max(...mem.map(s=>s.y+s.h))+ZP+LB;z.x=X1;z.y=top;z.w=X2-X1;z.h=bot-top}
+  for(const p of pipes)if(N.some(s=>s.id===p.a.s)){delete p._rk}
+  return M.length}
+function flowTidy(scope){let n=0;for(const g of flowCharts(scope))n+=flowTidyGroup(g);return n}
+function flowTidyCmd(){closeMenus();const S=[...sel].filter(k=>k[0]==='s').map(k=>+k.slice(1));const sc=S.length?new Set(S):null;snap();const n=flowTidy(sc)||(sc?flowTidy(null):0);draw();
+  toast(n?ZHX('Flow chart tidied: rows level, columns aligned','流程图已整理：每行对齐，各列对齐'):ZHX('Add some step boxes first','请先放几个操作步骤框'))}
+// built-in example with made-up content
+function flowExample(){closeMenus();const zh=LANG==='zh',T=(e,c)=>zh?c:e;const b0=bbox();snap();const made=[];
+  const add=(kind,text,x,y)=>{const s={id:uid++,kind,x,y,w:10,h:10,text};flowFit(s);s.x=x-s.w/2;s.y=y-s.h/2;D.shapes.push(s);made.push(s);return s};
+  const con=(a,b,label)=>{const p={id:uid++,kind:'pipe',fl:1,lw:1,head:'full',auto:1,a:{s:a.id,p:'b'},b:{s:b.id,p:'t'},x:0,y:0,w:1,h:1,pts:[[0,0],[1,1]]};if(label)p.label=label;D.shapes.push(p);made.push(p);return p};
+  const Y=i=>i*FS*4.5,XI=-FS*14,XN=FS*14;
+  const s1=add('pfop',T('Dissolve','溶解'),0,Y(0)),s2=add('pfop',T('Cool','降温'),0,Y(1)),s3=add('pfop',T('Add dropwise','滴加'),0,Y(2)),s4=add('pfop',T('Hold and react','保温反应'),0,Y(3)),
+    d5=add('pfdec',T('IPC: A ≤ 1.0%','IPC：A ≤ 1.0%'),0,Y(4)),s6=add('pfop',T('Add more reagent B','补加试剂 B'),0,Y(5)),s7=add('pfop',T('Transfer to clean room','转移至洁净区'),0,Y(6)),
+    s8=add('pfop',T('Crystallise','结晶'),0,Y(7)),s9=add('pfop',T('Filter and wash','过滤、洗涤'),0,Y(8)),s10=add('pfop',T('Vacuum dry','真空干燥'),0,Y(9));
+  const i1=add('pfin',T('Intermediate A\nethanol','中间体 A\n乙醇'),XI,Y(0)),i3=add('pfin',T('Reagent B solution','试剂 B 溶液'),XI,Y(2)),i6=add('pfin',T('Reagent B solution (top-up)','试剂 B 溶液（补加）'),XI,Y(5)),
+    i8=add('pfin',T('Anti-solvent C','反溶剂 C'),XI,Y(7)),i9=add('pfin',T('Wash solvent','洗涤溶剂'),XI,Y(8));
+  add('pfnote','20~30 ℃',XN,Y(0));add('pfnote','0~10 ℃',XN,Y(1));add('pfnote',T('Keep at 0~10 ℃','控温 0~10 ℃'),XN,Y(2));add('pfnote',T('0~10 ℃, 2 h','0~10 ℃，2 h'),XN,Y(3));
+  add('pfnote',T('Keep at 0~5 ℃','控温 0~5 ℃'),XN,Y(7));add('pfnote',T('Loss on drying ≤ 0.5%\nResidual solvents\nmeet the limits','干燥失重 ≤ 0.5%\n残留溶剂符合标准'),XN,Y(9));
+  con(s1,s2);con(s2,s3);con(s3,s4);con(s4,d5);con(d5,s6,T('Fail','不合格'));con(s6,s4);con(d5,s7,T('Pass','合格'));con(s7,s8);con(s8,s9);con(s9,s10);
+  for(const [i,s] of [[i1,s1],[i3,s3],[i6,s6],[i8,s8],[i9,s9]])con(i,s);
+  const z={id:uid++,kind:'pfzone',x:-FS*30,y:Y(6.6),w:FS*60,h:Y(3.4),text:T('Clean room (grade D)','洁净区（D 级）')};D.shapes.unshift(z);made.push(z);
+  flowTidyGroup(made.filter(s=>FLOWK[s.kind]));
+  // move next to what is already on the page
+  const bx={x1:Math.min(...made.filter(s=>s.kind!=='pipe').map(s=>s.x)),y1:Math.min(...made.filter(s=>s.kind!=='pipe').map(s=>s.y))};let tx,ty;
+  if(b0){tx=b0.x2+BL*2-bx.x1;ty=b0.y1-bx.y1}else{const r=svg.getBoundingClientRect();const c=toW({clientX:r.left+r.width/2,clientY:r.top+40});tx=c.x-(bx.x1+FS*28);ty=c.y-bx.y1}
+  for(const s of made)if(s.kind!=='pipe'){s.x+=tx;s.y+=ty}
+  sel.clear();for(const s of made)sel.add('s'+s.id);setTool('select','');draw();if(typeof fit==='function')fit();
+  toast(ZHX('Example flow chart added: double-click a box to change its text, drag between boxes with the connector tool, press Clean up to tidy','已加示例流程图：双击框改文字，用连接线工具在框之间拖动连线，点“整理”自动对齐'))}
+// tool-rail buttons and actions
+function FLOWRAIL(){return [['h',ZHX('Flow chart','流程图')],
+  ['flow','pfop','<rect x="3" y="7" width="18" height="10" rx="3"/>',ZHX('Process step box (click, then type)','操作步骤框（单击放置，直接输入文字）')],
+  ['flow','pfdec','<path d="M2 12 L12 6 L22 12 L12 18 Z"/>',ZHX('IPC decision diamond','IPC 判断（菱形）')],
+  ['fconn','','<rect x="2" y="2" width="11" height="6" rx="1.5"/><rect x="11" y="16" width="11" height="6" rx="1.5"/><path d="M7.5 8 V12 H16.5 V15"/><path d="M14.5 13.5 L16.5 16 L18.5 13.5"/>',ZHX('Connector: drag from one box to another; it follows when boxes move','连接线：从一个框拖到另一个框，移动框时会跟着走')],
+  ['flow','pfin','<rect x="1.5" y="8" width="11" height="8" rx="2"/><path d="M12.5 12 H21.5 M18.5 9.5 L21.5 12 L18.5 14.5"/>',ZHX('Material box (left column, arrow into the step)','物料框（左列，箭头指向步骤）')],
+  ['flow','pfnote','<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M7 10 H17 M7 14 H14"/>',ZHX('Parameter / limit box (right column, no arrow)','参数 / 标准框（右列，不连线）')],
+  ['flow','pfzone','<rect x="2" y="3" width="20" height="18"/><path d="M2 9 L8 3 M2 15 L14 3 M2 21 L20 3 M8 21 L22 7 M14 21 L22 13" stroke-width="0.9"/>',ZHX('Clean-room area (select boxes first to wrap them)','洁净区阴影框（先选中框可直接框住）')],
+  ['flowtidy','','<path d="M12 1.5 V22.5" stroke-dasharray="2 2"/><rect x="6" y="3" width="12" height="4.5" rx="1.2"/><rect x="6" y="9.75" width="12" height="4.5" rx="1.2"/><rect x="6" y="16.5" width="12" height="4.5" rx="1.2"/>',ZHX('Tidy the flow chart (rows level, columns aligned)','整理流程图（行对齐、列对齐、间距均匀）')],
+  ['flowex','','<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7 H16 M8 11 H16 M8 15 H13"/>',ZHX('Insert an example flow chart','插入示例流程图')]]}
+function flowAction(t,s){if(t==='flowtidy'){flowTidyCmd();return true}if(t==='flowex'){flowExample();return true}if(t==='flow'&&s==='pfzone'&&flowZoneWrap(false))return true;return false}
+function flowCtx(s,secs,act,mod){if(!s)return;
+  if(s.kind==='pipe'&&s.fl){secs.push([ZHX('Connector label','连接线标注'),[[ZHX('Pass','合格')],[ZHX('Fail','不合格')],[ZHX('Yes','是')],[ZHX('No','否')]].map(([v])=>act(v,mod(()=>s.label=v))).concat([act(ZHX('Edit…','编辑…'),()=>openEditor({kind:'shape',id:s.id})),act(ZHX('No label','无标注'),mod(()=>delete s.label))])]);
+    const sides=[['',ZHX('Auto','自动')],['t',ZHX('Top','上')],['b',ZHX('Bottom','下')],['l',ZHX('Left','左')],['r',ZHX('Right','右')]];
+    secs.push([ZHX('Leaves the box at','起点位置'),sides.map(([v,l])=>act(l,mod(()=>{if(v){s.a.p=v;s.a.k=1}else delete s.a.k;delete s._rk})))]);
+    secs.push([ZHX('Enters the box at','终点位置'),sides.map(([v,l])=>act(l,mod(()=>{if(v){s.b.p=v;s.b.k=1}else delete s.b.k;delete s._rk})))])}
+  if(FLOWK[s.kind]){const to=k=>mod(()=>{s.kind=k;flowFit(s)});secs.push([ZHX('Flow chart box','流程框'),[act(ZHX('Edit text…','编辑文字…'),()=>openEditor({kind:'shape',id:s.id})),act(ZHX('Process step','操作步骤'),to('pfop')),act(ZHX('Material','物料'),to('pfin')),act(ZHX('Parameter / limit','参数 / 标准'),to('pfnote')),act(ZHX('IPC decision','IPC 判断'),to('pfdec')),act(ZHX('Fit to text','按文字调整大小'),mod(()=>flowFit(s)))]]);
+    secs.push([ZHX('Text size','字号'),[['0.8','80%'],['1','100%'],['1.2','120%'],['1.5','150%']].map(([v,l])=>act(l,mod(()=>{if(v==='1')delete s.fs;else s.fs=+v;flowFit(s)})))]);
+    secs.push([ZHX('Flow chart','流程图'),[act(ZHX('Tidy flow chart','整理流程图'),flowTidyCmd),act(ZHX('Clean-room area around selection','给所选加洁净区'),()=>flowZoneWrap(true))]])}
+  if(s.kind==='pfzone'){secs.push([ZHX('Clean-room area','洁净区'),[act(ZHX('Edit title…','编辑标题…'),()=>openEditor({kind:'shape',id:s.id}))].concat([ZHX('Clean room','洁净区'),ZHX('Grade A','A 级区'),ZHX('Grade B','B 级区'),ZHX('Grade C','C 级区'),ZHX('Grade D','D 级区')].map(v=>act(v,mod(()=>s.text=v))))]);
+    secs.push([ZHX('Hatching','阴影线'),[['0.7',ZHX('Dense','密')],['1',ZHX('Normal','中')],['1.6',ZHX('Sparse','疏')],['0',ZHX('None','无')]].map(([v,l])=>act(l,mod(()=>{if(v==='1')delete s.hs;else s.hs=+v})))])}}
+HINTS.flow='Click to place a box and type its text (Shift+Enter: new line). Drag to set its size. Double-click a box to edit it.';
+HINTS_ZH.flow='单击放置框并直接输入文字（Shift+Enter 换行），拖动可定大小；双击框可修改文字。';
+HINTS.fconn='Drag from one box to another to connect them. Connectors follow the boxes; double-click a connector to label it (Yes / No, Pass / Fail).';
+HINTS_ZH.fconn='从一个框拖到另一个框即可连线；移动框时线会跟着走。双击连线可加标注（是 / 否、合格 / 不合格）。';
+try{buildRail();draw()}catch(e){console.error(e)}
 
 setTool('bond','1');loadRDKit();
 window.ZM={iupacName,chemGraph,toCDXML,cdxToCDXML,RD:()=>RD,addFrag,addShapeTpl,TPLS,cdxmlImport,layout:(s)=>{const M=parseSMILES(s);kekulize(M);return {P:layoutMol(M),bd:M.bd}},get D(){return D},addSMILES:(s,at)=>{addSMILES(s,at);draw()},toSMILES:()=>toSMILES(null),toMOL:()=>toMOL(null),exportSVG,importText,draw,fit,_t:{get V(){return V},sel,svg,components,gA,structTableDialog,arrowCurvDlg,pngBlob,pngGetText,buildExport,cdxmlToCDX,saveAsCmd,saveAsWeb,exportCmd,saveCmd,sdfFor,smiFor,allSubset,openPath}};

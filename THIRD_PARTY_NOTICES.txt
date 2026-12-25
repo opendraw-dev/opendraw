@@ -138,7 +138,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-6. nmrshiftdb2 data (nmrdb.js)
+6. nmrshiftdb2 data (nmrdb.js, nmrml.js)
    https://nmrshiftdb.nmr.uni-koeln.de  —  nmrshiftdb2 Database License
    https://nmrshiftdb.nmr.uni-koeln.de/nmrshiftdbhtml/nmrshiftdb2datalicense.txt
 -------------------------------------------------------------------------------
@@ -148,6 +148,9 @@ spectra in nmrshiftdb2. It is a derived database and is made available under
 the nmrshiftdb2 Database License (see the link above), not under the MIT
 License. How it is built and its file format are documented in nmr/README.md;
 the build tools (nmr/build.js, nmr/nmrcore.js) are MIT.
+nmrml.js is a 1H shift model (gradient-boosted trees) trained on the same
+nmrshiftdb2 data and is under the same nmrshiftdb2 Database License; the
+training scripts in nmr/model/ are MIT.
 OpenDraw credits nmrshiftdb2 next to every NMR prediction it shows.
 
 Trademarks: CDX and CDXML are mentioned only as file formats for
