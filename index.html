@@ -65,6 +65,27 @@ textarea.in{height:58px;resize:vertical;font-family:Consolas,monospace;font-size
 #ciwin svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
 .cipk{margin-top:4px}.cipk td{font-variant-numeric:tabular-nums;color:var(--mute)}
 .cibtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sbar{position:absolute;z-index:5;background:light-dark(#f1f2f5cc,#1b1f27cc);user-select:none;touch-action:none}
+#hsb{left:0;right:12px;bottom:0;height:12px;border-top:1px solid var(--line)}#vsb{top:0;right:0;bottom:12px;width:12px;border-left:1px solid var(--line)}
+.sbar .th{position:absolute;background:light-dark(#b9bec8,#4a5160);border-radius:6px;cursor:default}#hsb .th{top:2px;bottom:2px}#vsb .th{left:2px;right:2px}
+.sbar .th:hover,.sbar.drag .th{background:light-dark(#8d94a1,#6b7385)}.sbar.full .th{opacity:.45}
+#stage #infowin{right:18px;bottom:18px}
+.bgsw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bgc{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:4px 7px;min-height:30px;font-size:13px;text-align:left}.bgc i{flex:none;width:18px;height:18px;border-radius:4px;border:1px solid #0003}.bgc.on{border-color:#0b4f8a;box-shadow:0 0 0 1px #0b4f8a inset}
+.cbr{display:flex;align-items:center;gap:8px;margin:6px 0}.cbr .cbgo{text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;padding:0 12px;min-height:30px;border-radius:7px;border:1px solid;background:#0b4f8a;color:#fff;border-color:#0b4f8a}.cbr code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-size:12.5px}.cbr .cbcp{white-space:nowrap}
+#tbar select#tFont{width:82px}#tbar select#hLW{width:62px}
+#spwin{display:none;flex-direction:column;position:absolute;left:70px;top:30px;z-index:7;width:680px;height:640px;min-width:440px;min-height:360px;max-width:calc(100% - 8px);max-height:calc(100% - 8px);resize:both;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px #0003;font:12.5px/1.45 system-ui,sans-serif}
+.sphead{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);cursor:move;user-select:none}.sphead span{color:var(--mute);flex:1}.sphead button{border:none;background:none;font-size:15px;cursor:pointer;padding:0 4px;color:inherit}
+.sptabs{display:flex;gap:4px;padding:6px 10px 0}.sptabs button{border:1px solid var(--line);background:none;color:inherit;border-radius:6px 6px 0 0;padding:3px 12px;cursor:pointer;font:inherit}.sptabs button.on{background:#0b4f8a;color:#fff;border-color:#0b4f8a}
+.spctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 10px}.spctl label{white-space:nowrap}.spctl select{font:inherit}.spctl .tg{border:1px solid var(--line);background:none;color:inherit;border-radius:6px;padding:2px 8px;cursor:pointer;font:inherit}.spctl .tg.on{background:#e0f2f1;border-color:#00796b;color:#00594f}
+.spz{margin-left:auto;display:flex;gap:2px}.spz button{border:1px solid var(--line);background:none;color:inherit;border-radius:5px;width:26px;height:24px;cursor:pointer}
+.spplot{flex:1 1 55%;min-height:170px;margin:0 10px;border:1px solid var(--line);border-radius:6px;cursor:grab;touch-action:none;user-select:none;overflow:hidden;background:#fff}.spplot svg{display:block}
+.sprd{padding:2px 12px;color:var(--mute);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sptab{flex:1 1 45%;overflow:auto;padding:0 10px;min-height:90px}#spwin>*:not(.spplot):not(.sptab){flex:none}.spt{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.spt th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);padding:2px 6px;position:sticky;top:0;background:var(--bg)}.spt td{padding:1px 6px;border-bottom:1px solid #8881}
+.spt tr.on td{background:#ffd54a55}.spt tr.dim td{opacity:.45}.spt tr.cur td{font-weight:600}.spt td.e{color:var(--mute)}.ex{color:#b45309;font-size:11px}.nn{color:var(--mute);font-size:11px}
+.cf{border-radius:4px;padding:0 5px;font-size:11px}.cf.hi{background:#dcfce7;color:#166534}.cf.md{background:#fef9c3;color:#854d0e}.cf.lo{background:#ffedd5;color:#9a3412}.cf.vl{background:#fee2e2;color:#991b1b}
+.spcols{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}.spsub{font-weight:600;margin:4px 0 2px}
+.sptxt{margin:8px 0;padding:6px 8px;border:1px dashed var(--line);border-radius:6px;user-select:text;word-break:break-word}.spwarn{color:#9a3412;margin-top:4px}
+.spbtn{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px}.spnote{padding:0 10px 8px;color:var(--mute);font-size:11.5px;max-height:4.6em;overflow:auto}.spnote a{color:inherit}.spmsg{padding:20px 12px;color:var(--mute)}
 .ciopts{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;padding:6px 10px 10px;border-top:1px solid var(--line)}#ciwin.noopt .ciopts{display:none}.cisub{grid-column:1/-1;font-weight:600;margin-bottom:2px}.cilang{grid-column:1/-1;margin-top:6px}.cilang select{font:inherit}
 aside details.sec{margin:0;font-size:inherit}
 aside details.sec>summary,details.tcat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;user-select:none}
@@ -116,7 +137,8 @@ kbd{font:12px Consolas,monospace;border:1px solid var(--line);border-radius:4px;
 #rulerH .rc,#rulerV .rc{stroke:#c1121f}
 #olebar{background:#fff4d6;color:#5b4300;font-size:13px;padding:4px 12px;border-bottom:1px solid #e8d49a}
 #ctx{position:fixed;z-index:60;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px #0003;padding:6px 8px;max-width:360px;font-size:13px}
-#ctx .ct{color:var(--mute);font-size:11px;margin:6px 2px 3px}#ctx .cr{display:flex;flex-wrap:wrap;gap:4px}
+#ctx .ct{color:var(--mute);font-size:11px;margin:6px 2px 3px}
+#ctx{max-height:calc(100vh - 12px);overflow-y:auto;max-width:440px}#ctx .ct.fold{cursor:pointer;user-select:none}#ctx .cr[hidden]{display:none}#ctx .ct.fold::before{content:'▸ '}#ctx .ct.fold.open::before{content:'▾ '}#ctx .ct.fold:hover{color:var(--ink,#000)}#ctx .cr{display:flex;flex-wrap:wrap;gap:4px}
 #ctx button{border:1px solid var(--line);background:var(--rail);border-radius:6px;padding:3px 8px;font:inherit;color:inherit;cursor:pointer}#ctx button:hover{background:var(--hov)}
 #infowin{display:none;position:absolute;right:10px;bottom:10px;z-index:4;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:12px/1.5 system-ui,sans-serif;color:var(--mute);pointer-events:none;min-width:150px}
 @media print{#printArea .pp{break-after:page}#printArea .pp:last-child{break-after:auto}}
@@ -199,7 +221,7 @@ body.railbig #rail .rg{grid-template-columns:repeat(2,44px)!important}body.railb
     <div id="iso"></div>
     <div class="row"><button id="bPasteAn" data-i="pastean">Paste analysis into drawing</button><button id="bCopyName" data-i="copyname">Copy name</button></div>
     <div id="name"></div>
-    <div class="row"><button id="bName" data-i="getname">Look up in PubChem (online)</button></div>
+    <div class="row"><button id="bName" data-i="getname">Look up in PubChem (online)</button><button id="bCB" data-i="cbsearch">Search on ChemicalBook</button></div>
     <h2 data-i="check">Structure check</h2>
     <div id="chk" style="font-size:13px"></div>
     <h2>SMILES</h2>
@@ -274,7 +296,7 @@ NHMe:['NC','CH4N','MeHN'],NHEt:['NCC','C2H6N','EtHN'],COCl:['C(Cl)=O','CClO','Cl
 const ALIAS={'i-Pr':'iPr','n-Pr':'Pr','n-Bu':'nBu','t-Bu':'tBu','s-Bu':'sBu','i-Bu':'iBu','t-Butyl':'tBu','n-Am':'Am','TBDMS':'TBS','OTBDMS':'OTBS','Tos':'Ts','Pv':'Piv','Bzl':'Bn','Benzyl':'Bn','Phenyl':'Ph','Benzoyl':'Bz','c-Hx':'Cy','cHx':'Cy','c-C6H11':'Cy','cyclohexyl':'Cy','cyclopropyl':'cPr','c-C3H5':'cPr','cyclobutyl':'cBu','cyclopentyl':'cPent','t-Boc':'Boc','t-BOC':'Boc','p-Tolyl':'Tol','PMBM':'PMB','MPM':'PMB','Allyl':'Allyl','COOMe':'CO2Me','COOEt':'CO2Et','C6H5':'Ph','CH2Ph':'Bn','OCH3':'OMe','CH3O':'OMe','OC2H5':'OEt','CO2CH3':'CO2Me','NO₂':'NO2'};
 
 /* ========= i18n ========= */
-const ZH={file:'文件',new:'新建',open:'打开文件 (.od, .cdx, .cdxml, .mol, .smi)',save:'保存 (.od、CDX、CDXML、MOL、图片等)',png:'导出 PNG',svg:'导出 SVG',mol:'导出 MOL 文件',cdxml:'导出 CDXML 文件',edit:'编辑',selall:'全选 (Ctrl+A)',dup:'复制一份',del:'删除所选 (Del)',clean:'整理结构 (Shift+Ctrl+K)',bigger:'放大所选',smaller:'缩小所选',alh:'水平居中对齐',alv:'垂直居中对齐',num:'显示原子编号',color:'颜色',fit:'适应',copy:'复制图片',analysis:'分析',getname:'获取化学名称',copysmi:'复制 SMILES',addsmi:'由 SMILES 绘制',copymol:'复制 MOL',byname:'由名称或 CAS 号绘制',draw:'绘制',tplmol:'结构模板',tplcmc:'CMC 工艺设备',keys:'快捷键',
+const ZH={file:'文件',new:'新建',open:'打开文件 (.od, .cdx, .cdxml, .mol, .smi)',save:'保存 (.od、CDX、CDXML、MOL、图片等)',png:'导出 PNG',svg:'导出 SVG',mol:'导出 MOL 文件',cdxml:'导出 CDXML 文件',edit:'编辑',selall:'全选 (Ctrl+A)',dup:'复制一份',del:'删除所选 (Del)',clean:'整理结构 (Shift+Ctrl+K)',bigger:'放大所选',smaller:'缩小所选',alh:'水平居中对齐',alv:'垂直居中对齐',num:'显示原子编号',color:'颜色',fit:'适应',copy:'复制图片',analysis:'分析',getname:'获取化学名称',cbsearch:'在 ChemicalBook 搜索',copysmi:'复制 SMILES',addsmi:'由 SMILES 绘制',copymol:'复制 MOL',byname:'由名称或 CAS 号绘制',draw:'绘制',tplmol:'结构模板',tplcmc:'CMC 工艺设备',keys:'快捷键',
  sel:'选择',erase:'橡皮擦',bonds:'键',rings:'环',atoms:'原子',symbols:'符号',arrows:'箭头',other:'其他',text:'文字',chain:'链',whole:'整个绘图',selection:'所选内容',mw:'分子量',exact:'精确质量',ea:'元素分析',atomsN:'原子数',charge:'电荷'};
 let LANG='zh';
 const T=(k,en)=>LANG==='zh'&&ZH[k]?ZH[k]:en;
@@ -539,21 +561,21 @@ function bracketPath(s){const x=s.x,y=s.y,w=s.w,h=s.h,X=x+w,Y=y+h,m=y+h/2,l=Math
   if(s.kind==='rbracket')return `M${F(x+l)} ${F(y)} Q${F(x-l*0.9)} ${F(m)} ${F(x+l)} ${F(Y)} M${F(X-l)} ${F(y)} Q${F(X+l*0.9)} ${F(m)} ${F(X-l)} ${F(Y)}`;
   if(s.kind==='cbracket'){const c=(a,d)=>`M${F(a+d*l)} ${F(y)} Q${F(a)} ${F(y)} ${F(a)} ${F(y+l)} V${F(m-l*0.6)} Q${F(a)} ${F(m)} ${F(a-d*l*0.7)} ${F(m)} Q${F(a)} ${F(m)} ${F(a)} ${F(m+l*0.6)} V${F(Y-l)} Q${F(a)} ${F(Y)} ${F(a+d*l)} ${F(Y)}`;return c(x+l*0.7,1)+' '+c(X-l*0.7,-1)}
   return `M${F(x+l)} ${F(y)} H${F(x)} V${F(Y)} H${F(x+l)} M${F(X-l)} ${F(y)} H${F(X)} V${F(Y)} H${F(X-l)}`}
-function shapeSVG(s,ink){const c=s.c||ink;if(s.kind==='img')return imgSVG(s);if(s.kind==='table')return tableSVG(s,c);if(BOXK[s.kind])return boxSVG(s,c);if(s.kind==='grid')return gridSVG(s,c);if(s.kind==='curve')return curveSVG(s,c);const e=EQ[s.kind];if(!e)return'';if(s.kind==='tlc')return tlcSVG(s,c);const sx=s.w/e[0],sy=s.h/e[1];
-  const tr=`transform="translate(${f2(s.x)} ${f2(s.y)}) scale(${f2(sx*1e3)/1e3} ${f2(sy*1e3)/1e3})"`;
-  if(e[4]){const fo=`<path d="${e[4]}" ${tr} fill="${c}" fill-opacity="0.8" stroke="none"/>`;const so=`<path d="${e[2]}" ${tr} fill="none" stroke="${c}" stroke-width="${f2(LW*1.4)}" vector-effect="non-scaling-stroke"/>`;return fo+so}
+function shapeSVG(s,ink){const c=s.c||ink;if(s.kind==='img')return imgSVG(s);if(s.kind==='table')return tableSVG(s,c);if(BOXK[s.kind])return boxSVG(s,c);if(s.kind==='grid')return gridSVG(s,c);if(s.kind==='curve')return curveSVG(s,c);if(s.kind==='pipe')return pipeSVG(s,c);const e=EQ[s.kind];if(!e)return'';if(s.kind==='tlc')return tlcSVG(s,c);const sx=s.w/e[0],sy=s.h/e[1];
+  const tr=`transform="translate(${f2(s.x)} ${f2(s.y)}) scale(${f2(sx*1e3)/1e3} ${f2(sy*1e3)/1e3})"`;const RO=typeof rotOf==='function'?rotOf(s):0,RG=x=>RO?`<g transform="rotate(${RO} ${f2(s.x+s.w/2)} ${f2(s.y+s.h/2)})">${x}</g>`:x;
+  if(e[4]){const fo=`<path d="${e[4]}" ${tr} fill="${c}" fill-opacity="0.8" stroke="none"/>`;const so=`<path d="${e[2]}" ${tr} fill="none" stroke="${c}" stroke-width="${f2(LW*1.4)}" vector-effect="non-scaling-stroke"/>`;return RG(fo+so)}
   if(/bracket$/.test(s.kind)){let o=`<path d="${bracketPath(s)}" fill="none" stroke="${c}" stroke-width="${f2(LW*1.2)}" vector-effect="non-scaling-stroke" stroke-linecap="square"/>`;if(s.label)o+=`<text x="${f2(s.x+s.w+2)}" y="${f2(s.y+s.h+FS*0.2)}" font-family='${FONT}' font-size="${f2(FS*0.8)}" font-style="italic" fill="${c}">${esc(s.label)}</text>`;return o}
-  const [fa,fd]=shapeFill(s,c);let o=fd+`<path d="${e[2]}" transform="translate(${f2(s.x)} ${f2(s.y)}) scale(${f2(sx*1e3)/1e3} ${f2(sy*1e3)/1e3})" ${fa} stroke="${c}" stroke-width="${f2(/^newman/.test(s.kind)?LW:LW*1.6)}" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>`;
-  if(s.label){const lines=String(s.label).split('\n');const sz=FS*0.85;const inside=e[3];const y0=inside?s.y+s.h/2-(lines.length*sz*1.2)/2+sz*0.85:s.y+s.h+sz*1.05;
-    lines.forEach((l,i)=>{o+=`<text x="${f2(s.x+s.w/2)}" y="${f2(y0+i*sz*1.2)}" font-family='${FONT}' font-size="${f2(sz)}" text-anchor="middle" fill="${c}">${esc(l)}</text>`})}
+  const [fa,fd]=shapeFill(s,c);let o=fd+RG(`<path d="${e[2]}" transform="translate(${f2(s.x)} ${f2(s.y)}) scale(${f2(sx*1e3)/1e3} ${f2(sy*1e3)/1e3})" ${fa} stroke="${c}" stroke-width="${f2(/^newman/.test(s.kind)?LW:LW*1.6)}" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>`);
+  if(s.label){const lines=String(s.label).split('\n');const sz=FS*0.85;const inside=e[3];const LP=!inside&&typeof eqLabelPos==='function'?eqLabelPos(s,lines,sz):null;const bx=RO?rotBB(s):s;const y0=inside?s.y+s.h/2-(lines.length*sz*1.2)/2+sz*0.85:LP?LP.y0:bx.y+bx.h+sz*1.05;
+    lines.forEach((l,i)=>{o+=`<text x="${f2(LP?LP.x:bx.x+bx.w/2)}" y="${f2(y0+i*sz*1.2)}" font-family='${FONT}' font-size="${f2(sz)}" text-anchor="${LP?LP.a:'middle'}" fill="${c}">${esc(l)}</text>`})}
   return o}
-function shapeBox(s){if(s.kind==='table')return {x1:s.x,y1:s.y,x2:s.x+s.w,y2:s.y+s.h};let y2=s.y+s.h;if(s.label&&!EQ[s.kind]?.[3])y2+=String(s.label).split('\n').length*FS*0.85*1.2+4;return {x1:s.x,y1:s.y,x2:s.x+s.w,y2}}
+function shapeBox(s){if(s.kind==='table')return {x1:s.x,y1:s.y,x2:s.x+s.w,y2:s.y+s.h};const q=typeof rotOf==='function'&&rotOf(s)?rotBB(s):s;let y2=q.y+q.h;if(s.label&&!EQ[s.kind]?.[3])y2+=String(s.label).split('\n').length*FS*0.85*1.2+4;return {x1:q.x,y1:q.y,x2:q.x+q.w,y2}}
 let showNums=false,showStereo=true,showArom=false;
 function renderStr(ink,subset){
   buildNB();const LB=new Map(),RC=new Map();let o='';
   const inA=a=>!subset||subset.a.has(a.id);
   for(const a of D.atoms){const L=labelInfo(a);if(L)LB.set(a.id,L)}
-  for(const s of D.shapes)if(!subset||subset.s.has(s.id))o+=shapeSVG(s,ink);
+  for(const s of D.shapes)if(!subset||subset.s.has(s.id)){try{o+=shapeSVG(s,ink)}catch(e){console.error('shape',s.kind,e)}}
   const skipInner=new Set();
   if(showArom){for(const r of docRings()){if(r.length<5||r.length>7)continue;const bs=r.map((a,i)=>bondBetween(a,r[(i+1)%r.length]));if(bs.some(b=>!b))continue;const nd=bs.filter(b=>b.o===2).length;let alt=true;for(let i=0;i<bs.length;i++)if(bs[i].o===2&&bs[(i+1)%bs.length].o===2)alt=false;
     if(!(alt&&nd===Math.floor(r.length/2)&&r.length===6)&&!(alt&&r.length===5&&nd===2&&r.some(a=>a.el!=='C'))&&!(alt&&r.length===7&&nd===3))continue;if(subset&&!r.every(a=>subset.a.has(a.id)))continue;
@@ -586,7 +608,7 @@ function largestGap(angs){const s=angs.map(x=>(x+4*Math.PI)%(2*Math.PI)).sort((x
 
 /* ========= view ========= */
 let V={x:0,y:0,k:1.4};
-function applyView(){WG.setAttribute('transform',`translate(${f2(V.x)} ${f2(V.y)}) scale(${V.k})`);try{updZoom()}catch(e){}if(typeof RULERS!=='undefined'&&RULERS)drawRulers();if(typeof XH!=='undefined'&&XH&&Math.abs(XHK-V.k)>1e-6)placeXH()}
+function applyView(){WG.setAttribute('transform',`translate(${f2(V.x)} ${f2(V.y)}) scale(${V.k})`);try{updZoom()}catch(e){}try{if(window.updScroll)updScroll()}catch(e){}if(typeof RULERS!=='undefined'&&RULERS)drawRulers();if(typeof XH!=='undefined'&&XH&&Math.abs(XHK-V.k)>1e-6)placeXH()}
 const toW=e=>{const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left-V.x)/V.k,y:(e.clientY-r.top-V.y)/V.k}};
 const toS=p=>({x:p.x*V.k+V.x,y:p.y*V.k+V.y});
 function bbox(subset){buildNB();let b={x1:1e9,y1:1e9,x2:-1e9,y2:-1e9};const ext=(x1,y1,x2,y2)=>{b.x1=Math.min(b.x1,x1);b.y1=Math.min(b.y1,y1);b.x2=Math.max(b.x2,x2);b.y2=Math.max(b.y2,y2)};
@@ -607,7 +629,7 @@ function hit(p){const tol=Math.max(BL*0.28,7/V.k);let best=null,bd=tol;
   for(const b of D.bonds){const A=gA(b.a),B=gA(b.b);const d=segDist(p,A,B);if(d<bd){bd=d;best={t:'b',id:b.id}}}if(best)return best;
   for(const r of D.arrows){let d;if(arrowCurved(r)){d=1e9;const pts=curvePts(r);for(let i=1;i<pts.length;i++)d=Math.min(d,segDist(p,pts[i-1],pts[i]))}else d=segDist(p,{x:r.x1,y:r.y1},{x:r.x2,y:r.y2});if(d<bd+3){bd=d;best={t:'r',id:r.id}}}if(best)return best;
   for(const t of D.texts){const B=textLayout(t).box;if(p.x>=B.x1-3&&p.x<=B.x2+3&&p.y>=B.y1-3&&p.y<=B.y2+3)return {t:'t',id:t.id}}
-  for(let i=D.shapes.length-1;i>=0;i--){const s=D.shapes[i],B=shapeBox(s);if(p.x>=B.x1&&p.x<=B.x2&&p.y>=B.y1&&p.y<=B.y2){
+  for(let i=D.shapes.length-1;i>=0;i--){const s=D.shapes[i],B=shapeBox(s);if(s.kind==='pipe'){if(pipeDist(s,p)<=Math.max(BL*0.22,7/V.k))return {t:'s',id:s.id};continue}if(p.x>=B.x1&&p.x<=B.x2&&p.y>=B.y1&&p.y<=B.y2){
       if(isFrame(s)){const e=Math.max(BL*0.22,7/V.k);if(Math.min(p.x-B.x1,B.x2-p.x,p.y-B.y1,B.y2-p.y)>e)continue}return {t:'s',id:s.id}}}
   return null}
 function isFrame(s){return !!(s&&(BOXK[s.kind]||s.kind==='ellipse'||/bracket$/.test(s.kind)))}
@@ -1000,7 +1022,7 @@ function checkStructure(s,rd){const w=[];buildNB();for(const a of D.atoms){if(s&
 let analysisText='';
 function props(){try{updTbar()}catch(e){}const sub=selSubset();const s=sub&&[...sub.a].length?sub:null;$('#scope').textContent=s?T('selection','Selection'):T('whole','Whole drawing');
   const {c,unk,chg}=composition(s);const H=hill(c);
-  if(!H.length){$('#formula').textContent='—';$('#kv').innerHTML='';$('#smi').value='';$('#chk').innerHTML='';$('#iso').innerHTML='';lastSMI='';analysisText='';$('#oname').textContent='';if(window.CIWIN&&typeof ciRender==='function')try{ciRender()}catch(e){}return}
+  if(!H.length){$('#formula').textContent='—';$('#kv').innerHTML='';$('#smi').value='';$('#chk').innerHTML='';$('#iso').innerHTML='';lastSMI='';analysisText='';$('#oname').textContent='';if(window.CIWIN&&typeof ciRender==='function')try{ciRender()}catch(e){}if(window.SPWIN&&typeof spRender==='function')try{spRender()}catch(e){}return}
   const fstr=H.map(([e,n])=>e+(n>1?n:'')).join('')+(chg?chgStr(chg):'');
   $('#formula').innerHTML=H.map(([e,n])=>esc(e)+(n>1?`<sub>${n}</sub>`:'')).join('')+(chg?`<sup>${chgStr(chg)}</sup>`:'');
   let mw=0,ex=0,missing=false;for(const [e,n] of H){if(MW[e]==null)missing=true;mw+=(MW[e]||0)*n;ex+=(EX[e]??MW[e]??0)*n}ex-=chg*0.000548579909;
@@ -1014,6 +1036,7 @@ function props(){try{updTbar()}catch(e){}const sub=selSubset();const s=sub&&[...
   analysisText=`${LANG==='zh'?'分子式':'Chemical Formula'}: ${fstr}\n${LANG==='zh'?'精确质量':'Exact Mass'}: ${ex.toFixed(4)}\n${LANG==='zh'?'分子量':'Molecular Weight'}: ${mw.toFixed(2)}\nm/z: ${iso?iso.slice(0,4).map(p=>`${p.m.toFixed(4)} (${p.r.toFixed(1)}%)`).join(', '):''}\n${LANG==='zh'?'元素分析':'Elemental Analysis'}: ${H.map(([e,n])=>`${e}, ${(100*(MW[e]||0)*n/mw).toFixed(2)}`).join('; ')}`;
   const w=checkStructure(s,rd);$('#chk').innerHTML=w.length?w.map(x=>`<div class="warn">⚠ ${esc(x)}</div>`).join(''):`<div style="color:var(--mute)">${LANG==='zh'?'未发现结构问题':'No structure problems found'}</div>`;
   if(window.CIWIN&&typeof ciRender==='function')try{ciRender()}catch(e){console.error(e)}
+  if(window.SPWIN&&typeof spRender==='function')try{spRender()}catch(e){console.error(e)}
   const smi=rd?rd.smiles:toSMILES(s);if(document.activeElement!==$('#smi'))$('#smi').value=smi;if(smi!==lastSMI){lastSMI=smi;$('#name').textContent='';updateOfflineName(s)}}
 /* ========= OpenDraw offline IUPAC namer =========
    Rule-based substitutive nomenclature (IUPAC 2013 style, OpenDraw-like spellings).
@@ -1440,7 +1463,7 @@ function updateOfflineName(s){const el=$('#oname');if(typeof iupacName!=='functi
 let saveT=0;
 const probe=document.createElement('i');probe.style.cssText='color:var(--draw);display:none';document.body.appendChild(probe);
 const inkColor=()=>getComputedStyle(probe).color||'#000';
-function draw(){reindex();drawPage();const ink=inkColor();const r=renderStr(ink);DG.innerHTML=r.svg;drawHL();props();clearTimeout(saveT);saveT=setTimeout(recSave,300);$('#sample').textContent=''}
+function draw(){reindex();try{routePipes()}catch(e){}drawPage();const ink=inkColor();const r=renderStr(ink);DG.innerHTML=r.svg;drawHL();if(window.SPWIN)try{nmrOverlay()}catch(e){}try{if(window.updScroll)updScroll()}catch(e){}props();clearTimeout(saveT);saveT=setTimeout(recSave,300);$('#sample').textContent=''}
 let SELHOT=false;
 const ROTCUR=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="#fff" stroke-width="4"/><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="#000" stroke-width="1.6"/><path d="M14 4.5 L19.5 5 L18.5 10.5 Z" fill="#000" stroke="#fff" stroke-width="0.8"/></svg>')}") 12 12, crosshair`;
 // the press point is inside the dashed box around a selection of two or more objects (same test as the press that starts a move)
@@ -1448,7 +1471,7 @@ function inSelBox(p){if(!sel.size||!selHandles())return false;const b=bbox(subse
 function drawHL(){let o='';const pru='#0b4f8a';const sw=BL*0.32;if(!sel.size)SELHOT=false;
   const mark=(k,col,op)=>{const t=k[0],id=+k.slice(1);if(t==='a'){const a=gA(id);if(a)o+=`<circle cx="${a.x}" cy="${a.y}" r="${BL*0.24}" fill="${col}" opacity="${op}"/>`}else if(t==='b'){const b=gB(id);if(b){const A=gA(b.a),B=gA(b.b);o+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"/>`}}
     else if(t==='r'){const r=D.arrows.find(x=>x.id===id);if(r){if(r.k==='curve'||r.k==='fish')o+=`<polyline points="${curvePts(r).map(P2).join(' ')}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${op}" stroke-linecap="round"/>`;else o+=`<line x1="${r.x1}" y1="${r.y1}" x2="${r.x2}" y2="${r.y2}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"/>`}}
-    else if(t==='t'||t==='s'){const ob=(t==='t'?D.texts:D.shapes).find(x=>x.id===id);if(ob){const B=t==='t'?textLayout(ob).box:shapeBox(ob);o+=`<rect x="${B.x1-3}" y="${B.y1-3}" width="${B.x2-B.x1+6}" height="${B.y2-B.y1+6}" fill="${col}" opacity="${Math.min(0.4,op*1.4)}" rx="3"/>`}}};
+    else if(t==='t'||t==='s'){const ob=(t==='t'?D.texts:D.shapes).find(x=>x.id===id);if(ob&&ob.kind==='pipe'){o+=`<polyline points="${pipePts(ob).map(P2).join(' ')}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${op}" stroke-linejoin="round" stroke-linecap="round"/>`}else if(ob){const B=t==='t'?textLayout(ob).box:shapeBox(ob);o+=`<rect x="${B.x1-3}" y="${B.y1-3}" width="${B.x2-B.x1+6}" height="${B.y2-B.y1+6}" fill="${col}" opacity="${Math.min(0.4,op*1.4)}" rx="3"/>`}}};
   for(const k of sel)mark(k,pru,SELHOT?0.26:0.12);if(hover&&!(SELHOT&&sel.has(key(hover))))mark(key(hover),pru,0.35);
   // valence warnings
   buildNB();for(const a of D.atoms)if(WARN&&overVal(a))o+=`<circle cx="${a.x}" cy="${a.y}" r="${BL*0.33}" fill="none" stroke="#c1121f" stroke-width="1.2" stroke-dasharray="2 2"/>`;NB=null;
@@ -1505,9 +1528,10 @@ function selHandles(){if(sel.size===1){const k=[...sel][0];if(k[0]==='a'||k[0]==
 function handleAt(p){const H=selHandles();if(!H)return null;const t=7/V.k;if(Math.hypot(p.x-H.r.x,p.y-H.r.y)<t)return {k:'rot',H};for(const c of H.c)if(Math.abs(p.x-c.x)<t&&Math.abs(p.y-c.y)<t)return {k:c.k,H};return null}
 function tlcSpotAt(p){for(const s of D.shapes){if(s.kind!=='tlc')continue;for(const sp of tlcSpots(s))if(Math.abs(p.x-sp.x)<8&&Math.abs(p.y-sp.y)<6)return {s,sp}}return null}
 function pointInPoly(p,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a.y>p.y)!==(b.y>p.y))&&(p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x))c=!c}return c}
-function snapshotAll(s){const sc=[];for(const id of s.a){const a=gA(id);if(a)sc.push([a,a.sc||1])}for(const b of D.bonds)if(s.a.has(b.a)&&s.a.has(b.b))sc.push([b,b.sc||1]);for(const r of D.arrows)if(s.r.has(r.id))sc.push([r,r.sc||1]);return {sc,at:[...s.a].map(id=>{const a=gA(id);return [a,a.x,a.y]}),r:D.arrows.filter(r=>s.r.has(r.id)).map(r=>[r,r.x1,r.y1,r.x2,r.y2]),t:D.texts.filter(t=>s.t.has(t.id)).map(t=>[t,t.x,t.y,t.fs||1]),sh:D.shapes.filter(x=>s.s.has(x.id)).map(x=>[x,x.x,x.y,x.w,x.h])}}
+function snapshotAll(s){const sc=[];for(const id of s.a){const a=gA(id);if(a)sc.push([a,a.sc||1])}for(const b of D.bonds)if(s.a.has(b.a)&&s.a.has(b.b))sc.push([b,b.sc||1]);for(const r of D.arrows)if(s.r.has(r.id))sc.push([r,r.sc||1]);return {sc,at:[...s.a].map(id=>{const a=gA(id);return [a,a.x,a.y]}),r:D.arrows.filter(r=>s.r.has(r.id)).map(r=>[r,r.x1,r.y1,r.x2,r.y2]),t:D.texts.filter(t=>s.t.has(t.id)).map(t=>[t,t.x,t.y,t.fs||1]),sh:D.shapes.filter(x=>s.s.has(x.id)).map(x=>[x,x.x,x.y,x.w,x.h,+x.rot||0])}}
 function applyAffine(S,f,scale){if(scale&&S.sc)for(const [o,k] of S.sc){const v=k*scale;if(Math.abs(v-1)<1e-3)delete o.sc;else o.sc=v}for(const [a,x,y] of S.at){const q=f({x,y});a.x=q.x;a.y=q.y}for(const [r,x1,y1,x2,y2] of S.r){const p=f({x:x1,y:y1}),q=f({x:x2,y:y2});r.x1=p.x;r.y1=p.y;r.x2=q.x;r.y2=q.y}
-  for(const [t,x,y,fs] of S.t){const q=f({x,y});t.x=q.x;t.y=q.y;if(scale)t.fs=fs*scale}for(const [s,x,y,w,h] of S.sh){const c=f({x:x+w/2,y:y+h/2});const W=scale?w*scale:w,H=scale?h*scale:h;s.x=c.x-W/2;s.y=c.y-H/2;s.w=W;s.h=H}}
+  for(const [t,x,y,fs] of S.t){const q=f({x,y});t.x=q.x;t.y=q.y;if(scale)t.fs=fs*scale}for(const [s,x,y,w,h,r0] of S.sh){const c0={x:x+w/2,y:y+h/2},c=f(c0);const W=scale?w*scale:w,H=scale?h*scale:h;s.x=c.x-W/2;s.y=c.y-H/2;s.w=W;s.h=H;
+    if(!scale&&typeof canRotate==='function'&&canRotate(s)){const u=f({x:c0.x+100,y:c0.y}),v=f({x:c0.x,y:c0.y+100});const ux=u.x-c.x,uy=u.y-c.y,vx=v.x-c.x,vy=v.y-c.y;if(ux*vy-uy*vx>0){const ang=Math.atan2(uy,ux)*180/Math.PI;if(Math.abs(ang)>0.01){let r=((r0+ang)%360+360)%360;r=Math.round(r*10)/10;if(r<0.05||r>359.95)delete s.rot;else s.rot=r}}}}}
 svg.addEventListener('pointerdown',e=>{if(ED.open)commitEditor();closeMenus();try{const ns=getSelection();if(ns&&ns.rangeCount&&!ns.isCollapsed)ns.removeAllRanges()}catch(_){}svg.setPointerCapture(e.pointerId);const p=toW(e),h=hit(p);
   if(e.button===0&&!['select','erase','lasso'].includes(tool)&&!h&&!(sel.size&&handleAt(p))&&!inPage(p)){outsideWarn();down=null;return}
   if(e.button===1||e.button===2){down={pan:1,rb:e.button===2,sx:e.clientX,sy:e.clientY,vx:V.x,vy:V.y};svg.classList.add('pan');return}
@@ -1536,6 +1560,7 @@ svg.addEventListener('pointermove',e=>{let p=toW(e);if(down&&!down.pan&&!down.ha
     svg.style.cursor=(tool==='select'||hd)?(hd?(hd.k==='rot'?ROTCUR:'nwse-resize'):inBox?'grab':h?'move':'default'):svg.style.cursor;return}
   if(down.mv&&tool==='select'&&!down.handle&&svg.style.cursor!=='grabbing')svg.style.cursor='grabbing';
   const dp={x:p.x-down.p.x,y:p.y-down.p.y};
+  if(tool==='pipe'&&!down.handle){pipeGhost(down.p,p);return}
   if(tool==='select'||down.handle){if(down.done)return;
     if(down.handle){if(!down.snapped){snap();down.snapped=true}const {k,H}=down.handle;const b=H.b;
       if(k==='rot'){const c=rotC(b);let ang=Math.atan2(p.y-c.y,p.x-c.x)-Math.atan2(down.p.y-c.y,down.p.x-c.x);if(!e.shiftKey)ang=snapAng(ang,Math.PI/36);const C=Math.cos(ang),S=Math.sin(ang);applyAffine(down.S,q=>({x:c.x+(q.x-c.x)*C-(q.y-c.y)*S,y:c.y+(q.x-c.x)*S+(q.y-c.y)*C}));info(`${Math.round(ang*180/Math.PI)}°`)}
@@ -1544,7 +1569,7 @@ svg.addEventListener('pointermove',e=>{let p=toW(e);if(down&&!down.pan&&!down.ha
     if(down.spot){const {s,sp}=down.spot;if(!down.snapped){snap();down.snapped=true}const rf=Math.max(0,Math.min(1,(sp.yo-p.y)/(sp.yo-sp.yf)));s.lanes[sp.i][sp.j]=Math.round(rf*100)/100;info('Rf '+rf.toFixed(2));draw();return}
     if(down.pivot&&down.mv){if(!down.snapped){snap();down.snapped=true}const P0=down.pivot,a=gA(P0.id);if(a){let ang=Math.atan2(p.y-P0.c.y,p.x-P0.c.x);if(e.shiftKey)ang=Math.round(ang/(Math.PI/12))*(Math.PI/12);
         a.x=P0.c.x+P0.L*Math.cos(ang);a.y=P0.c.y+P0.L*Math.sin(ang);info(`${ZHX('angle','角度')} ${(-ang*180/Math.PI).toFixed(0)}° · ${ZHX('length kept','键长不变')} ${(P0.L/PT).toFixed(1)} pt`);draw()}}
-    else if(down.mv){if(!down.snapped){snap();down.snapped=true;if(down.ctrl){duplicateInPlace();down.mv=subsetOf(sel);down.orig=captureOrig(down.mv)}}let dq=dp;if(down.ctrl&&e.shiftKey)dq=Math.abs(dp.x)>=Math.abs(dp.y)?{x:dp.x,y:0}:{x:0,y:dp.y};if(down.bb0===undefined)down.bb0=bbox(down.mv);dq=clampMove(down.bb0,dq);moveTo(down.mv,down.orig,dq);info(`Δ ${(dp.x/PT).toFixed(1)}, ${(dp.y/PT).toFixed(1)} pt`);draw()}
+    else if(down.mv){if(!down.snapped){snap();down.snapped=true;if(down.ctrl){duplicateInPlace();down.mv=subsetOf(sel);down.orig=captureOrig(down.mv)}}let dq=dp;if(down.ctrl&&e.shiftKey)dq=Math.abs(dp.x)>=Math.abs(dp.y)?{x:dp.x,y:0}:{x:0,y:dp.y};if(down.bb0===undefined)down.bb0=bbox(down.mv);if(!e.altKey&&typeof alignSnap==='function'){const AS=alignSnap(down,dq);dq=AS.dq;GH.innerHTML=AS.g}else GH.innerHTML='';dq=clampMove(down.bb0,dq);moveTo(down.mv,down.orig,dq);info(`Δ ${(dp.x/PT).toFixed(1)}, ${(dp.y/PT).toFixed(1)} pt`);draw()}
     else if(down.lasso){down.lasso.push(p);GH.innerHTML=`<polygon points="${down.lasso.map(P2).join(' ')}" fill="#0b4f8a14" stroke="#0b4f8a" stroke-width="${1/V.k}" stroke-dasharray="${4/V.k} ${3/V.k}"/>`}
     else{const a=toS(down.p),b={x:e.clientX-svg.getBoundingClientRect().left,y:e.clientY-svg.getBoundingClientRect().top};BAND.innerHTML=`<rect x="${Math.min(a.x,b.x)}" y="${Math.min(a.y,b.y)}" width="${Math.abs(b.x-a.x)}" height="${Math.abs(b.y-a.y)}" fill="#0b4f8a14" stroke="#0b4f8a" stroke-dasharray="4 3"/>`}return}
   if(tool==='erase'){const h=hit(p);if(h){eraseHit(h);draw()}return}
@@ -1574,7 +1599,8 @@ svg.addEventListener('pointerup',e=>{svg.classList.remove('pan');if(svg.style.cu
   if(tool==='arrow'){if(h&&h.t==='r'&&!d.moved){const r=D.arrows.find(x=>x.id===h.id);if(r.k==='curve'||r.k==='fish'){if(sel.has('r'+r.id)){snap();r.bend=-arrowBend(r);if(r.skew)r.skew=-r.skew}else{sel.clear();sel.add('r'+r.id)}draw();return}}snap();const q=d.moved?arrowEnd(d.p,p):{x:d.p.x+BL*(sub==='curve'||sub==='fish'?1.5:3),y:d.p.y};const na={id:uid++,x1:d.p.x,y1:d.p.y,x2:q.x,y2:q.y,k:sub};D.arrows.push(na);if(sub==='curve'||sub==='fish'){sel.clear();sel.add('r'+na.id)}draw();return}
   if(tool==='text'){if(h&&h.t==='a')openEditor({kind:'atom',id:h.id});else if(h&&h.t==='t')openEditor({kind:'text',id:h.id});else if(h&&h.t==='s')openEditor({kind:'shape',id:h.id});else openEditor({kind:'text',x:d.p.x,y:d.p.y-FS*0.8});return}
   if(tool==='tlc'){snap();let w=90,hh=130,x=d.p.x-45,y=d.p.y-65;if(d.moved){x=Math.min(d.p.x,p.x);y=Math.min(d.p.y,p.y);w=Math.max(30,Math.abs(p.x-d.p.x));hh=Math.max(40,Math.abs(p.y-d.p.y))}const nl=Math.max(1,Math.round(w/30));D.shapes.push({id:uid++,kind:'tlc',x,y,w,h:hh,lanes:[...Array(nl)].map((_,i)=>[0.2+0.15*i]),rf:true,label:''});draw();setTool('select','');return}
-  if(tool==='shape'||tool==='equip'){snap();const e=EQ[sub];let w=e[0]*0.9,hh=e[1]*0.9,x=d.p.x-w/2,y=d.p.y-hh/2;if(d.moved){x=Math.min(d.p.x,p.x);y=Math.min(d.p.y,p.y);w=Math.max(10,Math.abs(p.x-d.p.x));hh=Math.max(10,Math.abs(p.y-d.p.y))}const lab=tool==='equip'?EQNAME(sub):/bracket$/.test(sub)?'n':'';if(EQ[sub][3]&&lab&&!d.moved){const nw=Math.max(w,tw(lab,FS*0.85)+24);x-=(nw-w)/2;w=nw}D.shapes.push({id:uid++,kind:sub,x,y,w,h:hh,label:lab});draw();return}
+  if(tool==='pipe'){pipeFinish(d.p,p);return}
+  if(tool==='shape'||tool==='equip'){snap();const e=EQ[sub];let w=e[0]*0.9,hh=e[1]*0.9,x=d.p.x-w/2,y=d.p.y-hh/2;if(d.moved){x=Math.min(d.p.x,p.x);y=Math.min(d.p.y,p.y);w=Math.max(10,Math.abs(p.x-d.p.x));hh=Math.max(10,Math.abs(p.y-d.p.y))}const lab=tool==='equip'?EQNAME(sub):/bracket$/.test(sub)?'n':'';if(EQ[sub][3]&&lab&&!d.moved){const nw=Math.max(w,tw(lab,FS*0.85)+24);x-=(nw-w)/2;w=nw}{const ns={id:uid++,kind:sub,x,y,w,h:hh,label:lab};D.shapes.push(ns);if(tool==='equip'&&!d.moved&&typeof eqPlaceSnap==='function')eqPlaceSnap(ns)}draw();return}
 });
 svg.addEventListener('dblclick',e=>{const p=toW(e);const ts=tlcSpotAt(p);const h=hit(p);if(h&&h.t==='s'&&D.shapes.find(x=>x.id===h.id).kind==='tlc'){editTLC(D.shapes.find(x=>x.id===h.id));return}if(!h)return;
   if(tool==='select'&&(h.t==='a'||h.t==='b')){sel.clear();for(const x of fragmentOf(h))sel.add(x);drawHL();props();return}
@@ -1583,14 +1609,14 @@ svg.addEventListener('pointerleave',()=>{if(!down){hover=null;GH.innerHTML='';dr
 svg.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey){const r=svg.getBoundingClientRect();zoom(Math.exp(-e.deltaY*0.0025),e.clientX-r.left,e.clientY-r.top)}else{V.x-=e.shiftKey?e.deltaY:e.deltaX;V.y-=e.shiftKey?0:e.deltaY;applyView();drawHL()}},{passive:false});
 function info(t){const el=$('#info');if(el)el.textContent=t}
 function duplicateInPlace(){const s=subsetOf(sel);const m=new Map();const ns=new Set();for(const id of s.a){const a=gA(id);const c={...a,id:uid++};D.atoms.push(c);m.set(id,c.id);ns.add('a'+c.id)}for(const b of [...D.bonds])if(m.has(b.a)&&m.has(b.b)){const c={...b,id:uid++,a:m.get(b.a),b:m.get(b.b)};D.bonds.push(c);ns.add('b'+c.id)}
-  for(const r of [...D.arrows])if(s.r.has(r.id)){const c={...r,id:uid++};D.arrows.push(c);ns.add('r'+c.id)}for(const t of [...D.texts])if(s.t.has(t.id)){const c={...t,id:uid++};D.texts.push(c);ns.add('t'+c.id)}for(const x of [...D.shapes])if(s.s.has(x.id)){const c={...x,id:uid++,lanes:x.lanes?JSON.parse(JSON.stringify(x.lanes)):undefined};D.shapes.push(c);ns.add('s'+c.id)}sel.clear();ns.forEach(k=>sel.add(k));reindex()}
+  for(const r of [...D.arrows])if(s.r.has(r.id)){const c={...r,id:uid++};D.arrows.push(c);ns.add('r'+c.id)}for(const t of [...D.texts])if(s.t.has(t.id)){const c={...t,id:uid++};D.texts.push(c);ns.add('t'+c.id)}{const SM=new Map(),NS=[];for(const x of [...D.shapes])if(s.s.has(x.id)){const c={...x,id:uid++,lanes:x.lanes?JSON.parse(JSON.stringify(x.lanes)):undefined};D.shapes.push(c);ns.add('s'+c.id);SM.set(x.id,c.id);NS.push(c)}pipeRemap(NS,SM)}sel.clear();ns.forEach(k=>sel.add(k));reindex()}
 function deloc(at){for(let i=0;i<at.length;i++){const b=bondBetween(at[i],at[(i+1)%at.length]);if(b){b.o=4;b.s=0}}}
 function editTLC(s){modal(`<p style="margin-top:0"><b>TLC plate</b><br><span style="color:var(--mute)">One lane per line, Rf values separated by commas. You can also drag spots up and down.</span></p><textarea class="in" id="tlcv" style="height:120px">${esc((s.lanes||[]).map(l=>l.join(', ')).join('\n'))}</textarea><p><label><input type="checkbox" id="tlcrf" ${s.rf!==false?'checked':''}> Show Rf values</label></p><input class="in" id="tlcl" placeholder="Caption, e.g. 30% EtOAc/hexane" value="${esc(s.label||'')}"><div class="row"><button class="btn" id="tlcok">OK</button><button class="btn" id="mClose">Cancel</button></div>`);
   $('#tlcok').onclick=()=>{snap();s.lanes=$('#tlcv').value.split('\n').map(l=>l.split(/[ ,;]+/).map(Number).filter(v=>!isNaN(v)&&l.trim()).map(v=>Math.max(0,Math.min(1,v>1?v/100:v))));if(!s.lanes.length)s.lanes=[[]];s.rf=$('#tlcrf').checked;s.label=$('#tlcl').value;$('#modal').classList.remove('show');draw()}}
 function bondStart(){const d=down;return d.h&&d.h.t==='a'?gA(d.h.id):d.p}
 function bondEnd(s,p){const near=atomNear(p,BL*0.35,s.id?s:null);if(near&&near!==s)return near;let th=Math.atan2(p.y-s.y,p.x-s.x);if(fixedAng)th=snapAng(th);const L=fixedLen?BL:Math.max(BL*0.3,Math.hypot(p.x-s.x,p.y-s.y));return {x:s.x+L*Math.cos(th),y:s.y+L*Math.sin(th)}}
 function arrowEnd(a,p){const L=Math.hypot(p.x-a.x,p.y-a.y);const th=snapAng(Math.atan2(p.y-a.y,p.x-a.x));return {x:a.x+L*Math.cos(th),y:a.y+L*Math.sin(th)}}
-function ghostHover(p,h){if(tool==='ring'&&!/^chair/.test(sub)){const n=parseInt(sub);const v=ringVerts(n,h,p);GH.innerHTML=`<polygon points="${v.map(P2).join(' ')}" fill="#0b4f8a10" stroke="#0b4f8a" stroke-width="${LW}" opacity=".7"/>`}else if(tool!=='bond')GH.innerHTML=''}
+function ghostHover(p,h){if(tool==='pipe'){pipeHover(p);return}if(tool==='ring'&&!/^chair/.test(sub)){const n=parseInt(sub);const v=ringVerts(n,h,p);GH.innerHTML=`<polygon points="${v.map(P2).join(' ')}" fill="#0b4f8a10" stroke="#0b4f8a" stroke-width="${LW}" opacity=".7"/>`}else if(tool!=='bond')GH.innerHTML=''}
 function bondClick(b){const t=sub;const [o,s]=BT[t]||[1,0];
   if(t==='1'){if(b.s){b.s=0;b.o=1}else b.o=b.o%3+1}
   else if(t==='2'){if(b.o===2){const seq=[0,1,-1,2];b.side=seq[(seq.indexOf(b.side||0)+1)%4]}else{b.o=2;b.s=0}}
@@ -1688,7 +1714,7 @@ function joinAtoms(){const as=[...sel].filter(k=>k[0]==='a').map(k=>gA(+k.slice(
 function internalCopy(){if(!sel.size){CLIP=null;return}const s=subsetOf(sel);CLIP=JSON.stringify({atoms:D.atoms.filter(a=>s.a.has(a.id)),bonds:D.bonds.filter(b=>s.a.has(b.a)&&s.a.has(b.b)),arrows:D.arrows.filter(r=>s.r.has(r.id)),texts:D.texts.filter(t=>s.t.has(t.id)),shapes:D.shapes.filter(x=>s.s.has(x.id))})}
 function internalPaste(){if(!CLIP)return;const c=JSON.parse(CLIP);snap();const m=new Map();const off=BL;sel.clear();
   for(const a of c.atoms){const n={...a,id:uid++,x:a.x+off,y:a.y+off};D.atoms.push(n);m.set(a.id,n.id);sel.add('a'+n.id)}for(const b of c.bonds){const n={...b,id:uid++,a:m.get(b.a),b:m.get(b.b)};D.bonds.push(n);sel.add('b'+n.id)}
-  for(const r of c.arrows){const n={...r,id:uid++,x1:r.x1+off,y1:r.y1+off,x2:r.x2+off,y2:r.y2+off};D.arrows.push(n);sel.add('r'+n.id)}for(const t of c.texts){const n={...t,id:uid++,x:t.x+off,y:t.y+off};D.texts.push(n);sel.add('t'+n.id)}for(const x of c.shapes){const n={...x,id:uid++,x:x.x+off,y:x.y+off};D.shapes.push(n);sel.add('s'+n.id)}
+  for(const r of c.arrows){const n={...r,id:uid++,x1:r.x1+off,y1:r.y1+off,x2:r.x2+off,y2:r.y2+off};D.arrows.push(n);sel.add('r'+n.id)}for(const t of c.texts){const n={...t,id:uid++,x:t.x+off,y:t.y+off};D.texts.push(n);sel.add('t'+n.id)}{const SM=new Map(),NS=[];for(const x of c.shapes){const n={...x,id:uid++,x:x.x+off,y:x.y+off};D.shapes.push(n);sel.add('s'+n.id);SM.set(x.id,n.id);NS.push(n)}pipeRemap(NS,SM)}
   CLIP=JSON.stringify({atoms:c.atoms.map(a=>({...a,x:a.x+off,y:a.y+off})),bonds:c.bonds,arrows:c.arrows.map(r=>({...r,x1:r.x1+off,y1:r.y1+off,x2:r.x2+off,y2:r.y2+off})),texts:c.texts.map(t=>({...t,x:t.x+off,y:t.y+off})),shapes:c.shapes.map(x=>({...x,x:x.x+off,y:x.y+off}))});draw()}
 async function pasteFromClipboard(){try{const t=await navigator.clipboard.readText();if(t)importText(t)}catch(e){toast('Press Ctrl+V on the canvas to paste')}}
 function copySMILES(){const s=selSubset();const r=rdInfo(s);const v=r?r.smiles:toSMILES(s);if(v)copyText(v,'SMILES copied');else toast('Nothing to copy yet')}
@@ -2008,8 +2034,8 @@ function importText(t){t=t.trim();try{if(/V2000/.test(t)){importMP(parseMOL(t));
     const lines=t.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!lines.every(l=>parseSMILES(l)))throw new Error('notsmiles');let n=0;for(const l of lines){addSMILES(l);n++}draw();if(n)toast(n>1?`Added ${n} structures`:'Structure added from SMILES')}catch(err){if(t.length<2000&&!/V2000|CDXML/.test(t)){const r=svg.getBoundingClientRect();snap();D.texts.push({id:uid++,x:(r.width/2-V.x)/V.k,y:(r.height/2-V.y)/V.k,t,plain:true});draw();toast('Pasted as text')}else toast('Could not read that as SMILES, MOL or CDXML')}}
 
 /* ========= export & clipboard ========= */
-function exportSVG(scale=1,useSel=true){const s=useSel?selSubset():null;const b=bbox(s);if(!b)return null;const m=BL*0.25;const w=b.x2-b.x1+2*m,h=b.y2-b.y1+2*m;const body=renderStr('#000000',s).svg;
-  return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(w*scale)}" height="${Math.ceil(h*scale)}" viewBox="${f2(b.x1-m)} ${f2(b.y1-m)} ${f2(w)} ${f2(h)}"><rect x="${f2(b.x1-m)}" y="${f2(b.y1-m)}" width="${f2(w)}" height="${f2(h)}" fill="#ffffff"/>${body}</svg>`,w:Math.ceil(w*scale),h:Math.ceil(h*scale)}}
+function exportSVG(scale=1,useSel=true){const s=useSel?selSubset():null;const b=bbox(s);if(!b)return null;const m=BL*0.25;const w=b.x2-b.x1+2*m,h=b.y2-b.y1+2*m;const BO=typeof bgOut==='function'?bgOut():null;const body=renderStr(BO?bgOutInk():'#000000',s).svg;
+  return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(w*scale)}" height="${Math.ceil(h*scale)}" viewBox="${f2(b.x1-m)} ${f2(b.y1-m)} ${f2(w)} ${f2(h)}"><rect x="${f2(b.x1-m)}" y="${f2(b.y1-m)}" width="${f2(w)}" height="${f2(h)}" fill="${BO||'#ffffff'}"/>${body}</svg>`,w:Math.ceil(w*scale),h:Math.ceil(h*scale)}}
 const px100=()=>ST.bl*1.3333/BL; // bond length in px at 96 dpi
 function pngBlob(ex){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=ex.w;c.height=ex.h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,ex.w,ex.h);c.toBlob(b=>{if(!b){rej(new Error('png'));return}let pl='';try{pl=copyPayload()}catch(e){}if(!pl){res(b);return}b.arrayBuffer().then(a=>res(new Blob([pngAddText(a,'ZMDraw',pl)],{type:'image/png'})),()=>res(b))},'image/png')};img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ex.svg)})}
 function copyImage(){if(window.zmNative&&window.zmNative.copyOle&&!copyImage.fb){copyAsObject().then(ok=>{if(!ok){copyImage.fb=true;try{copyImage()}finally{copyImage.fb=false}}});return}const sc=px100()*(+$('#csize').value||1.5);const ex=exportSVG(sc);if(!ex){toast('Nothing to copy yet');return}const p=pngBlob(ex);
@@ -2111,7 +2137,7 @@ function placePage(pg){const k=MMW(),{w,h}=pageDims(pg);const b=bbox();let cx,to
 function ensurePage(){if(D.page&&isFinite(D.page.x)&&isFinite(D.page.y))return D.page;D.page=Object.assign({size:'A4',orient:'p',margin:12.7,show:true},D.page||{});placePage(D.page);return D.page}
 function pageRect(){const pg=ensurePage(),k=MMW(),{w,h}=pageDims(pg);const nx=Math.max(1,pg.nx|0||1),ny=Math.max(1,pg.ny|0||1);return {x:pg.x,y:pg.y,w:w*k*nx,h:h*k*ny,pw:w*k,ph:h*k,nx,ny,m:(+pg.margin||0)*k,mmw:w,mmh:h}}
 function pageLabel(){const pg=D.page||{};const {w,h}=pageDims(pg);const n=(pg.nx||1)*(pg.ny||1);return (pg.size==='custom'?ZHX('Custom','自定义'):sizeName(pg.size))+` ${+w.toFixed(1)} × ${+h.toFixed(1)} mm`+(n>1?ZHX(`, ${n} pages`,`，共 ${n} 页`):'')}
-function drawPage(){const g=$('#pg');if(!g)return;if(!D.page||!isFinite(D.page.x))ensurePage();const pg=D.page;$('#stage').classList.toggle('paged',!!(pg&&pg.show));if(!pg||!pg.show){g.innerHTML='';return}
+function drawPage(){try{if(window.bgApply)bgApply()}catch(e){}const g=$('#pg');if(!g)return;if(!D.page||!isFinite(D.page.x))ensurePage();const pg=D.page;$('#stage').classList.toggle('paged',!!(pg&&pg.show));if(!pg||!pg.show){g.innerHTML='';return}
   const R=pageRect(),k=MMW();
   g.innerHTML=`<rect class="pgs" x="${f2(R.x+1.2*k)}" y="${f2(R.y+1.2*k)}" width="${f2(R.w)}" height="${f2(R.h)}"/><rect class="pgr" x="${f2(R.x)}" y="${f2(R.y)}" width="${f2(R.w)}" height="${f2(R.h)}" vector-effect="non-scaling-stroke"/>`+
     (R.nx>1||R.ny>1?(()=>{let d='';for(let i=1;i<R.nx;i++)d+=`M${f2(R.x+i*R.pw)} ${f2(R.y)}V${f2(R.y+R.h)}`;for(let j=1;j<R.ny;j++)d+=`M${f2(R.x)} ${f2(R.y+j*R.ph)}H${f2(R.x+R.w)}`;return `<path class="pgm" d="${d}" stroke-dasharray="10 4" vector-effect="non-scaling-stroke"/>`})():'')+
@@ -2142,7 +2168,7 @@ function pageSetup(){closeMenus();const pg=ensurePage();const o1=k=>`<option val
     $('#modal').classList.remove('show');draw();if(pg.show)showPage();toast(ZHX('Page: ','页面：')+pageLabel())};
   $('#pOK').onclick=()=>apply(false);$('#pCenter').onclick=()=>apply(true)}
 /* --- printing: true-size page, shrink to fit when needed --- */
-function printSVG(){const ink='#000000';const R=pageRect();const pg=D.page;const b=bbox();if(!b)return null;const r=renderStr(ink,null);
+function printSVG(){const BO=typeof bgOut==='function'?bgOut():null;const ink=BO?bgOutInk():'#000000';const R=pageRect();const pg=D.page;const b=bbox();if(!b)return null;const r=renderStr(ink,null);if(BO)r.svg=`<rect x="${f2(R.x-R.w)}" y="${f2(R.y-R.h)}" width="${f2(R.w*3)}" height="${f2(R.h*3)}" fill="${BO}"/>`+r.svg;
   if(R.nx>1||R.ny>1){const out=[];let n=0;for(let j=0;j<R.ny;j++)for(let i=0;i<R.nx;i++){n++;const P={x:R.x+i*R.pw,y:R.y+j*R.ph,w:R.pw,h:R.ph,m:R.m};
       out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${R.mmw}mm" height="${R.mmh}mm" viewBox="${f2(P.x)} ${f2(P.y)} ${f2(P.w)} ${f2(P.h)}" style="display:block">${hfSVG(P,ink,n)}${r.svg}</svg>`)}
     return {svg:out[0],svgs:out,mmw:R.mmw,mmh:R.mmh,note:'',landscape:R.mmw>R.mmh}}
@@ -2345,6 +2371,7 @@ function openCtx(e){ctxClose();const p=toW(e);let h=hit(p);const a=h&&h.t==='a'?
   if(h&&!sel.has(key(h))){sel.clear();sel.add(key(h));drawHL();props()}
   const Z=ZHX;const secs=[];const act=(label,fn)=>({label,fn});
   const mod=fn=>()=>{snap();fn();draw()};
+  if((a||b)&&typeof cbSearch==='function'){const comp=fn=>()=>{const f=fragmentOf(h);sel.clear();for(const k of f)sel.add(k);draw();fn()};secs.push([Z('Compound','化合物'),[act(Z('Search on ChemicalBook','在 ChemicalBook 搜索'),comp(cbSearch)),act(Z('Predict NMR / MS','预测 NMR / MS'),comp(()=>spToggle(true,'h'))),act(Z('Add compound info','加化合物信息'),comp(addCompInfo)),act(Z('Compound info…','化合物信息…'),comp(()=>ciToggle(true)))]])}
   if(a){secs.push([Z('Atom','原子'),['C','N','O','S','P','F','Cl','Br','I','H'].map(el=>act(el,mod(()=>{delete a.lbl;a.el=el;a.chg=a.chg||0}))).concat([act(Z('Other…','其他…'),()=>openEditor({kind:'atom',id:a.id}))])]);
     secs.push([Z('Charge & electrons','电荷与电子'),[act('+',mod(()=>a.chg=(a.chg||0)+1)),act('−',mod(()=>a.chg=(a.chg||0)-1)),act(Z('Neutral','中性'),mod(()=>a.chg=0)),act(Z('Radical','自由基'),mod(()=>a.rad=!a.rad)),act(Z('Lone pair','孤对电子'),mod(()=>a.lp=!a.lp))]]);
     secs.push([Z('Query','查询'),[act(Z('Atom properties…','原子属性…'),()=>atomPropsDialog([a]))].concat(['A','Q','X','M','R'].map(g=>act(g,mod(()=>{a.lbl=g;a.el='C'}))))]);
@@ -2359,20 +2386,24 @@ function openCtx(e){ctxClose();const p=toW(e);let h=hit(p);const a=h&&h.t==='a'?
     secs.push([Z('Shape','形状'),[act(Z('Straight','直线'),mod(()=>{r.bend=0;delete r.skew})),act(Z('Arc ↑','弧形 ↑'),mod(()=>{r.bend=0.3;delete r.skew})),act(Z('Arc ↓','弧形 ↓'),mod(()=>{r.bend=-0.3;delete r.skew})),act(Z('Flip curve','翻转弯向'),mod(()=>{r.bend=-arrowBend(r);if(r.skew)r.skew=-r.skew})),act(Z('Symmetric','对称'),mod(()=>delete r.skew)),act(Z('Curvature…','曲度…'),()=>arrowCurvDlg(r)),act(Z('Reverse','反向'),mod(()=>{[r.x1,r.x2]=[r.x2,r.x1];[r.y1,r.y2]=[r.y2,r.y1]}))]])}
   if(t){secs.push([Z('Text','文字'),[act(Z('Bold','粗体'),mod(()=>t.b=!t.b)),act(Z('Italic','斜体'),mod(()=>t.i=!t.i)),act(Z('Underline','下划线'),mod(()=>t.u=!t.u)),act(Z('Formula','公式'),mod(()=>t.plain=!t.plain)),act(Z('Edit…','编辑…'),()=>openEditor({kind:'text',id:t.id,x:t.x,y:t.y}))]]);
     secs.push([Z('Size & alignment','字号与对齐'),[['0.8','80%'],['1','100%'],['1.25','125%'],['1.5','150%'],['2','200%']].map(([v,l])=>act(l,mod(()=>{if(v==='1')delete t.fs;else t.fs=+v}))).concat([act(Z('Left','左'),mod(()=>delete t.al)),act(Z('Centre','中'),mod(()=>t.al='c')),act(Z('Right','右'),mod(()=>t.al='r'))])])}
-  if(s){secs.push([Z('Fill','填充'),[['none',Z('None','无')],['filled',Z('Filled','填充')],['faded',Z('Faded','淡色')],['shaded',Z('Shaded','渐变')]].map(([v,l])=>act(l,mod(()=>{if(v==='none')delete s.fill;else s.fill=v})))]);
+  if(s&&s.kind==='pipe')secs.push([Z('Pipe','管线'),[act(s.head==='none'?Z('Show arrow','显示箭头'):Z('Hide arrow','去掉箭头'),mod(()=>s.head=s.head==='none'?'full':'none')),act(s.ls==='dash'?Z('Solid','实线'):Z('Dashed','虚线'),mod(()=>s.ls=s.ls==='dash'?'':'dash')),act(s.valve?Z('Remove valve','去掉阀门'):Z('Add valve','加阀门'),mod(()=>s.valve=!s.valve)),act(Z('Reverse flow','反转流向'),mod(()=>{[s.a,s.b]=[s.b,s.a];s.pts=[...s.pts].reverse()})),act(Z('Label…','标注…'),()=>{const v=prompt(Z('Pipe label (e.g. material name)','管线标注（例如物料名称）'),s.label||'');if(v!=null){snap();if(v)s.label=v;else delete s.label;draw()}})]]);
+  if(s&&typeof canRotate==='function'&&canRotate(s))secs.push([Z('Rotate','旋转'),[act(Z('Rotate 90° left','左转 90°'),()=>rotateSel(-90)),act(Z('Rotate 90° right','右转 90°'),()=>rotateSel(90)),act(Z('Rotate 180°','旋转 180°'),()=>rotateSel(180)),act(rotOf(s)%180?Z('Upright','立式'):Z('Horizontal','卧式'),()=>rotateSel(0,rotOf(s)%180?0:90)),act(Z('Reset','复位'),()=>rotateSel(0,0))]]);
+  if(s&&s.kind!=='pipe'){secs.push([Z('Fill','填充'),[['none',Z('None','无')],['filled',Z('Filled','填充')],['faded',Z('Faded','淡色')],['shaded',Z('Shaded','渐变')]].map(([v,l])=>act(l,mod(()=>{if(v==='none')delete s.fill;else s.fill=v})))]);
     if(s.kind==='table')secs.push([Z('Table','表格'),[act(Z('Edit table…','编辑表格…'),()=>tableEditor(s))]]);
     if(s.kind==='curve')secs.push([Z('Curve','曲线'),[act(Z('Closed','闭合'),mod(()=>s.closed=!s.closed)),act(Z('Arrowhead','加箭头'),mod(()=>s.head=s.head?null:'full')),act(Z('Half arrowhead','半箭头'),mod(()=>s.head='half')),act(Z('Dashed','虚线'),mod(()=>s.ls=s.ls==='dash'?'':'dash'))]]);
     secs.push([Z('Order','层次'),[act(Z('Bring to front','置于顶层'),()=>order(true)),act(Z('Send to back','置于底层'),()=>order(false))]])}
-  if(sel.size>1||(!h&&sel.size)){secs.push([Z('Selection','所选对象'),[act(Z('Group','组合'),()=>group(true)),act(Z('Ungroup','取消组合'),()=>group(false)),act(Z('Clean up','整理'),cleanStructure),act(Z('Add compound info','加化合物信息'),addCompInfo),act(Z('Flip H','水平翻转'),()=>xform((p,c)=>({x:2*c.x-p.x,y:p.y}))),act(Z('Flip V','垂直翻转'),()=>xform((p,c)=>({x:p.x,y:2*c.y-p.y}))),act(Z('Copy SMILES','复制 SMILES'),copySMILES),act(Z('Delete','删除'),delSel)]])}
+  if(sel.size>1||(!h&&sel.size)){secs.push([Z('Selection','所选对象'),[act(Z('Group','组合'),()=>group(true)),act(Z('Ungroup','取消组合'),()=>group(false)),act(Z('Clean up','整理'),cleanStructure),act(Z('Add compound info','加化合物信息'),addCompInfo),act(Z('Predict NMR / MS','预测 NMR / MS'),()=>spToggle(true,'h')),act(Z('Search on ChemicalBook','在 ChemicalBook 搜索'),cbSearch),act(Z('Flip H','水平翻转'),()=>xform((p,c)=>({x:2*c.x-p.x,y:p.y}))),act(Z('Flip V','垂直翻转'),()=>xform((p,c)=>({x:p.x,y:2*c.y-p.y}))),act(Z('Copy SMILES','复制 SMILES'),copySMILES),act(Z('Delete','删除'),delSel)]])}
   if(sel.size>1)secs.push([Z('Align','对齐'),[act(Z('Top','顶端'),()=>alignEdge('t')),act(Z('Middle','水平居中'),()=>align('h')),act(Z('Bottom','底端'),()=>alignEdge('b')),act(Z('Left','左对齐'),()=>alignEdge('l')),act(Z('Centre','垂直居中'),()=>align('v')),act(Z('Right','右对齐'),()=>alignEdge('r')),act(Z('Distribute ↔','水平等距'),()=>distribute('h')),act(Z('Distribute ↕','垂直等距'),()=>distribute('v'))]]);
   if(sel.size&&components().filter(c=>[...c.a].some(id=>sel.has('a'+id))).length)secs.push([Z('Table','表格'),[act(Z('Make table from compounds…','用所选化合物生成表格…'),structTableDialog)]]);
   if(sel.size)secs.push([Z('Apply object settings from','应用对象设置自'),Object.keys(STYLES).map(k=>act(styleLabel(k),()=>applyObjStyle(k))).concat([act(styleLabel('doc'),()=>applyObjStyle('doc'))])]);
   if(sel.size)secs.push([Z('Add frame','加框'),FRAMES.map(([k,en,zh])=>act(Z(en,zh),()=>frameSel(k)))]);
   if(h)secs.push(['',[act(Z('Delete','删除'),()=>{snap();eraseHit(h);sel.clear();draw()}),act(Z('Select structure','选中整个结构'),()=>{sel.clear();for(const x of fragmentOf(h))sel.add(x);drawHL();props()})]]);
   if(!h&&!sel.size)secs.push(['',[act(Z('Select all','全选'),()=>{for(const o of targetSubsetKeys())sel.add(o);drawHL();props()}),act(Z('Paste SMILES / MOL','粘贴 SMILES / MOL'),()=>pasteFromClipboard()),act(XH?Z('Hide crosshair','隐藏十字线'):Z('Show crosshair','显示十字线'),toggleXH),act(Z('Page setup…','页面设置…'),pageSetup),act(Z('Clean up all','全部整理'),cleanStructure)]]);
-  const m=document.createElement('div');m.id='ctx';m.innerHTML=secs.map(([ti,acts],i)=>`${ti?`<div class="ct">${esc(ti)}</div>`:''}<div class="cr">${acts.map((x,j)=>`<button data-s="${i}" data-a="${j}">${esc(x.label)}</button>`).join('')}</div>`).join('');
+  const MORE=new Set([Z('Apply object settings from','应用对象设置自'),Z('Add frame','加框'),Z('Align','对齐'),Z('Table','表格'),Z('Query','查询'),Z('Display','显示')]);const fold=secs.length>3;
+  const m=document.createElement('div');m.id='ctx';m.innerHTML=secs.map(([ti,acts],i)=>`${ti?`<div class="ct${fold&&MORE.has(ti)?' fold':''}" data-i="${i}">${esc(ti)}</div>`:''}<div class="cr"${fold&&MORE.has(ti)?' hidden':''}>${acts.map((x,j)=>`<button data-s="${i}" data-a="${j}">${esc(x.label)}</button>`).join('')}</div>`).join('');
   document.body.appendChild(m);const W=m.offsetWidth,Hh=m.offsetHeight;m.style.left=Math.max(4,Math.min(e.clientX,innerWidth-W-6))+'px';m.style.top=Math.max(4,Math.min(e.clientY,innerHeight-Hh-6))+'px';
-  m.addEventListener('click',ev=>{const bt=ev.target.closest('button');if(!bt)return;const f=secs[+bt.dataset.s][1][+bt.dataset.a].fn;ctxClose();try{f()}catch(err){toast(String(err.message||err))}})}
+  const place=()=>{const W=m.offsetWidth,Hh=m.offsetHeight;m.style.left=Math.max(4,Math.min(e.clientX,innerWidth-W-6))+'px';m.style.top=Math.max(4,Math.min(e.clientY,innerHeight-Hh-6))+'px'};place();
+  m.addEventListener('click',ev=>{const ft=ev.target.closest('.ct.fold');if(ft){const r=ft.nextElementSibling;r.hidden=!r.hidden;ft.classList.toggle('open',!r.hidden);place();return}const bt=ev.target.closest('button');if(!bt)return;const f=secs[+bt.dataset.s][1][+bt.dataset.a].fn;ctxClose();try{f()}catch(err){toast(String(err.message||err))}})}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#ctx'))ctxClose()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ctxClose()});
 
@@ -2556,7 +2587,7 @@ function clearNumbers(){if(!D.texts.some(t=>t.autonum)){toast(ZHX('No compound n
 function n2sDialog(){const Z=ZHX;modal(`<p style="margin-top:0"><b>${Z('Name or CAS to structure','名称 / CAS 号转结构')}</b></p><input id="n2sIn" class="in" placeholder="${Z('e.g. ibuprofen, 50-78-2','例如 ibuprofen、50-78-2')}"><p style="color:var(--mute);font-size:13px">${Z('Looks the name up in PubChem (needs internet).','通过 PubChem 查询（需要联网）。')}</p><div class="row"><button class="btn" id="n2sOK">${Z('Draw','绘制')}</button><button class="btn" id="mClose">${Z('Cancel','取消')}</button></div>`);
   const i=$('#n2sIn');i.focus();const go=()=>{const v=i.value.trim();if(!v)return;$('#modal').classList.remove('show');$('#nm').value=v;$('#bNameAdd').click()};$('#n2sOK').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
 function helpKeys(){modal(`<p style="margin-top:0"><b>${ZHX('OpenDraw hotkeys and shortcuts','OpenDraw 热键与快捷键')}</b></p>${keySheet()}<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`);$('#mbody').style.maxWidth='760px';return;modal(`<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
-function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.6.11</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
+function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.6.22</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
 let UI={rail:true,tbar:true};try{Object.assign(UI,JSON.parse(localStorage.getItem('zmdraw.ui')||'{}'))}catch(e){}
 function applyUI(){document.body.classList.toggle('norail',!UI.rail);document.body.classList.toggle('notbar',!UI.tbar);const a=$('#vRail'),b=$('#vTbar');if(a)a.textContent=UI.rail?ZHX('Hide main toolbar','隐藏主工具栏'):ZHX('Show main toolbar','显示主工具栏');if(b)b.textContent=UI.tbar?ZHX('Hide style toolbar','隐藏样式工具栏'):ZHX('Show style toolbar','显示样式工具栏')}
 function toggleUI(k){closeMenus();UI[k]=!UI[k];try{localStorage.setItem('zmdraw.ui',JSON.stringify(UI))}catch(e){}applyUI()}
@@ -2575,11 +2606,11 @@ const LOGOSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><re
   const MENUS=[
    ['mFile','File','文件',[it('bNew','New document','新建文档','Ctrl+N'),it('fNewWin','New window','新建窗口'),it('bOpen','Open…','打开…','Ctrl+O'),H,it('bSave','Save','保存','Ctrl+S'),it('fSaveAs','Save as (choose format)…','另存为（选择格式）…','Shift+Ctrl+S'),H,
      sub('Export','导出',[it('bPNG','PNG picture','PNG 图片'),it('bJPG','JPEG picture','JPEG 图片'),it('bBMP','BMP picture','BMP 位图'),it('bTIF','TIFF picture','TIFF 图片'),it('bSVG','SVG vector picture','SVG 矢量图'),it('bPDF','PDF','PDF'),H,it('bCDX','CDX file','CDX 文件'),it('bCDXML','CDXML file','CDXML 文件'),it('bMOL','MOL file','MOL 文件'),it('bSDF','SD file (SDF)','SD 文件（SDF）'),it('bSMI','SMILES file','SMILES 文件'),H,it('bExpOpt','Picture export settings…','图片导出设置…')]),H,
-     it('bPage','Page setup…','页面设置…','Shift+Ctrl+P'),it('bPrint','Print…','打印…','Ctrl+P'),H,it('bStyle','Document style (ACS 1996)…','文档样式（ACS 1996）…')]],
+     it('bPage','Page setup…','页面设置…','Shift+Ctrl+P'),it('fBg','Background colour…','背景色…'),it('bPrint','Print…','打印…','Ctrl+P'),H,it('bStyle','Document style (ACS 1996)…','文档样式（ACS 1996）…')]],
    ['mEdit','Edit','编辑',[it('eUndo','Undo','撤销','Ctrl+Z'),it('eRedo','Redo','重做','Shift+Ctrl+Z'),H,it('eCut','Cut','剪切','Ctrl+X'),it('eCopy','Copy (picture + structure)','复制（图片和结构）','Ctrl+C'),it('ePaste','Paste','粘贴','Ctrl+V'),it('bDel','Clear','清除','Del'),it('bAll','Select all','全选','Ctrl+A'),it('eInv','Invert selection','反选','Shift+Ctrl+I'),it('eRep','Repeat last command','重复上一命令','Ctrl+Y'),H,
      sub('Copy as','复制为',[it('cSmi','SMILES','SMILES','Alt+Ctrl+C'),it('cMol','MOL','MOL','Alt+Ctrl+O'),it('cCdx','CDXML','CDXML','Ctrl+D'),it('cInchi','InChI','InChI'),it('cKey','InChIKey','InChIKey')]),
      sub('Paste special','选择性粘贴',[it('pSmi','SMILES / MOL text','SMILES / MOL 文本','Alt+Ctrl+P')]),H,it('bDup','Duplicate','复制一份')]],
-   ['mView','View','视图',[it('vXH','Show crosshair','显示十字线','Ctrl+H'),it('vRul','Show rulers','显示标尺','F11'),H,it('vRail','Hide main toolbar','隐藏主工具栏'),it('vTbar','Hide style toolbar','隐藏样式工具栏'),it('vSide','Show analysis panel','显示分析栏','F9'),it('vInfo','Show info window','显示信息窗口'),it('vCInfo','Compound info…','化合物信息…'),it('vPT','Periodic table…','元素周期表…'),H,
+   ['mView','View','视图',[it('vXH','Show crosshair','显示十字线','Ctrl+H'),it('vRul','Show rulers','显示标尺','F11'),H,it('vRail','Hide main toolbar','隐藏主工具栏'),it('vTbar','Hide style toolbar','隐藏样式工具栏'),it('vSide','Show analysis panel','显示分析栏','F9'),it('vInfo','Show info window','显示信息窗口'),it('vCInfo','Compound info…','化合物信息…'),it('vSpec','Spectrum prediction (NMR / MS)…','谱图预测（NMR / MS）…'),it('vPT','Periodic table…','元素周期表…'),H,
      it('vWarn','Chemical warnings','化学警告'),it('vCBE','Colour by element','按元素着色'),it('vPage','Hide page outline','隐藏页面轮廓'),H,it('vActual','Actual size','实际大小','F5'),it('vShowPage','Show document','显示文档（整页）','F6'),it('vFit','Fit drawing to window','适应绘图内容'),it('vMag','Magnify','放大','F7'),it('vRed','Reduce','缩小','F8')]],
    ['mObj','Object','对象',[it('oFixL','Fixed lengths','固定键长','Ctrl+L'),it('oFixA','Fixed angles','固定键角','Ctrl+E'),it('sStereo','Show stereochemistry','显示立体化学'),H,sub('Apply object settings from','应用对象设置自',Object.keys(STYLES).map(k=>({id:'oSt_'+k,l:styleLabel(k)})).concat(['-',{id:'oSt_doc',l:styleLabel('doc')}])),H,it('oCenter','Center on page','页面居中'),
      sub('Align','对齐',[it('oAL','Left edges','左对齐','Alt+Shift+Ctrl+L'),it('bAlV','Centres (vertical)','垂直居中','Alt+Shift+Ctrl+C'),it('oAR','Right edges','右对齐','Alt+Shift+Ctrl+R'),it('oAT','Top edges','顶端对齐','Alt+Shift+Ctrl+T'),it('bAlH','Middles (horizontal)','水平居中','Alt+Shift+Ctrl+M'),it('oAB','Bottom edges','底端对齐','Alt+Shift+Ctrl+B')]),
@@ -2588,9 +2619,9 @@ const LOGOSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><re
      it('oGroup','Group','组合','Ctrl+G'),it('oUngroup','Ungroup','取消组合','Shift+Ctrl+G'),it('oJoin','Join','合并原子','Ctrl+J'),H,it('oFront','Bring to front','置于顶层','F2'),it('oBack','Send to back','置于底层','F3'),H,
      it('oFlipH','Flip horizontal','水平翻转','Shift+Ctrl+H'),it('oFlipV','Flip vertical','垂直翻转','Shift+Ctrl+V'),it('oRot','Rotate…','旋转…','Ctrl+R'),it('oScale','Scale…','缩放…','Ctrl+K'),it('bBig','Make bigger','放大所选'),it('bSmall','Make smaller','缩小所选'),H,
      it('oTable','Insert table…','插入表格…'),it('oSTable','Table from selected compounds…','用所选化合物生成表格…'),it('oFrame','Add frame…','加框…')]],
-   ['mStruct','Structure','结构',[it('sAtomQ','Atom properties…','原子属性…','/'),it('sBondQ','Bond properties…','键属性…'),H,it('sCheck','Check structure','检查结构'),it('bClean','Clean up structure','整理结构','Shift+Ctrl+K'),it('sCleanRx','Clean up reaction','整理反应','Shift+Ctrl+X'),H,it('sCInfo','Add compound info under structures','在结构下方加化合物信息'),H,
+   ['mStruct','Structure','结构',[it('sAtomQ','Atom properties…','原子属性…','/'),it('sBondQ','Bond properties…','键属性…'),H,it('sCheck','Check structure','检查结构'),it('bClean','Clean up structure','整理结构','Shift+Ctrl+K'),it('sCleanRx','Clean up reaction','整理反应','Shift+Ctrl+X'),H,it('sCInfo','Add compound info under structures','在结构下方加化合物信息'),it('sNMR','Predict NMR…','预测 NMR…'),it('sCB','Search on ChemicalBook','在 ChemicalBook 搜索'),H,
      it('sExpand','Expand label','展开标签'),it('sArom','Toggle aromatic display','切换芳香显示','Alt+K'),it('bNum','Show atom numbers','显示原子编号'),H,it('sStoich','Analyze stoichiometry','反应计量分析'),it('sAutoNum','Autonumber compounds','化合物自动编号'),it('sClrNum','Clear compound numbers','清除化合物编号'),H,
-     it('sN2S','Convert name to structure…','名称转结构…','Shift+Ctrl+N'),it('sName','Convert structure to name','结构转名称','Alt+Ctrl+N')]],
+     it('sOCR','Recognize structure from picture…','图片识别结构…'),it('sN2S','Convert name to structure…','名称转结构…','Shift+Ctrl+N'),it('sName','Convert structure to name','结构转名称','Alt+Ctrl+N')]],
    ['mText','Text','文字',[sub('Font','字体',FONTS.map(([v,en,zh],i)=>it('xFont'+i,en,zh))),
      sub('Style','样式',[it('xPlain','Plain','常规'),it('xB','Bold','粗体'),it('xI','Italic','斜体'),it('xU','Underline','下划线'),it('xF','Formula','化学式'),it('xSub','Subscript','下标','F9*'),it('xSup','Superscript','上标','F10*')]),
      sub('Size','字号',FSIZES.map(p=>it('xSize'+p,p+' pt',p+' 磅'))),H,
@@ -2600,7 +2631,7 @@ const LOGOSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><re
      it('cvStraight','Straight','直线'),it('cvArcU','Arc ↑','弧形 ↑'),it('cvArcD','Arc ↓','弧形 ↓'),it('cvFlipC','Flip curve','翻转弯向'),it('cvSym','Symmetric curve','对称弯曲'),it('cvCurv','Curvature…','曲度…'),it('cvRev','Reverse direction','反向'),H,
      it('cvClosed','Closed','闭合'),it('cvFilled','Filled','填充'),it('cvShaded','Shaded','渐变'),it('cvFaded','Faded','淡色'),it('cvNoFill','No fill','无填充')]],
    ['mColor','Colors','颜色',[{html:`<div class="swl">${PALETTE.map(([c,en,zh])=>`<button class="mi sw" data-col="${c}"><span><i style="background:${c}"></i>${esc(Z(en,zh))}</span></button>`).join('')}</div>`},
-     {html:`<label class="mi" style="cursor:pointer"><span>${esc(Z('Other colour…','其他颜色…'))}</span><input type="color" id="bColor" value="#000000" style="width:26px;height:18px;border:0;padding:0;background:none"></label>`},it('colCBE','Colour by element','按元素着色')]],
+     {html:`<label class="mi" style="cursor:pointer"><span>${esc(Z('Other colour…','其他颜色…'))}</span><input type="color" id="bColor" value="#000000" style="width:26px;height:18px;border:0;padding:0;background:none"></label>`},it('colCBE','Colour by element','按元素着色'),'-',it('cBg','Page background colour…','页面背景色…')]],
    ['mHelp','Help','帮助',[it('hKeys','Keyboard shortcuts','快捷键'),it('hOle','Office embedding check…','Office 嵌入诊断…'),it('hAbout','About OpenDraw','关于 OpenDraw')]]];
   const mi=o=>o==='-'?'<hr>':o.html?o.html:o.sub?`<div class="msub"><button class="mi" type="button"><span>${esc(o.sub)}</span><kbd>›</kbd></button><div>${o.items.map(mi).join('')}</div></div>`:`<button class="mi" id="${o.id}" type="button"><span>${esc(o.l)}</span>${o.k?`<kbd>${esc(o.k.replace('*',''))}</kbd>`:''}</button>`;
   const hb=$('header');hb.id='mbar';
@@ -2619,14 +2650,14 @@ const LOGOSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><re
    B('bRotL',Z('Rotate left 15°','向左旋转 15°'),'⟲')+B('bRotR',Z('Rotate right 15°','向右旋转 15°'),'⟳')+B('bFlipH',Z('Flip horizontal','水平翻转'),'⇋')+B('bFlipV',Z('Flip vertical','垂直翻转'),'⇵')+S+
    B('bFrame',Z('Add a frame around the selection','给所选对象加框'),Z('Frame','加框'),'txt')+B('bTidy',Z('Clean up structures and reaction (Shift+Ctrl+K)','整理结构和反应式 (Shift+Ctrl+K)'),Z('Clean up','整理'),'txt')+S+
    B('bZo',Z('Reduce (F8)','缩小 (F8)'),'−')+`<select id="zsel" title="${Z('Zoom','缩放')}" aria-label="${Z('Zoom','缩放')}"><option data-cur value="100">100%</option>${[25,50,75,100,150,200,300,400].map(p=>`<option value="${p}">${p}%</option>`).join('')}<option value="page">${Z('Whole page','整页')}</option><option value="fit">${Z('Fit drawing','适应内容')}</option></select>`+B('bZi',Z('Magnify (F7)','放大 (F7)'),'+')+B('bFit',Z('Fit drawing to window','适应绘图内容'),I('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'))+
-   '<span class="grow"></span>'+B('tS2N',Z('Structure to name (Alt+Ctrl+N)','结构转名称 (Alt+Ctrl+N)'),Z('Name it','命名'),'txt')+B('tN2S',Z('Name to structure (Shift+Ctrl+N)','名称转结构 (Shift+Ctrl+N)'),Z('From name','按名称画'),'txt')+
+   '<span class="grow"></span>'+B('tS2N',Z('Structure to name (Alt+Ctrl+N)','结构转名称 (Alt+Ctrl+N)'),Z('Name it','命名'),'txt')+B('tN2S',Z('Name to structure (Shift+Ctrl+N)','名称转结构 (Shift+Ctrl+N)'),Z('From name','按名称画'),'txt')+B('tOCR',Z('Recognize a structure from a screenshot or picture','从截图 / 图片识别结构'),Z('From image','识图'),'txt')+B('tCB',Z('Search the selected compound on ChemicalBook','在 ChemicalBook 搜索所选化合物'),Z('Search CB','CB 搜索'),'txt')+
    B('tXH',Z('Crosshair (Ctrl+H)','十字线 (Ctrl+H)'),I('<path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="3"/>'))+B('bSide',Z('Analysis panel (F9)','分析栏 (F9)'),I('<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M15 4v16M17 8h2M17 11h2"/>'));
   hb.after(tb);
   const st=document.createElement('footer');st.id='status';const hint=$('#hint');st.appendChild(hint);const zi=document.createElement('span');zi.id='stPage';st.appendChild(zi);document.querySelector('main').after(st);
   const C=(id,f)=>{const el=$('#'+id);if(el)el.addEventListener('click',e=>{e.stopPropagation();closeMenus();f(e)})};const CK=(id,tg)=>C(id,()=>$(tg).click());
   CK('tNew','#bNew');CK('tOpen','#bOpen');CK('tSave','#bSave');CK('tPrint','#bPrint');
   const cut=()=>{if(!sel.size)return;internalCopy();copyImage();delSel()},cpy=()=>{copyImage();internalCopy()},pst=()=>{if(CLIP)internalPaste();else pasteFromClipboard()};
-  C('tCut',cut);C('tCopy',cpy);C('tPaste',pst);C('eCut',cut);C('eCopy',cpy);C('ePaste',pst);C('eUndo',undo);C('eRedo',redo);C('eInv',invertSel);C('eRep',repeatLast);C('fSaveAs',()=>saveCmd(true));C('sCInfo',addCompInfo);C('vCInfo',()=>ciToggle());C('fNewWin',()=>{closeMenus();openWindow({})});
+  C('tCut',cut);C('tOCR',()=>window.ocrDialog&&ocrDialog());C('sOCR',()=>window.ocrDialog&&ocrDialog());C('tCopy',cpy);C('tPaste',pst);C('eCut',cut);C('eCopy',cpy);C('ePaste',pst);C('eUndo',undo);C('eRedo',redo);C('eInv',invertSel);C('eRep',repeatLast);C('fSaveAs',()=>saveCmd(true));C('sCInfo',addCompInfo);C('vCInfo',()=>ciToggle());C('fBg',bgDialog);C('cBg',bgDialog);C('vSpec',()=>spToggle());C('sNMR',()=>spToggle(true,'h'));C('sCB',cbSearch);C('fNewWin',()=>{closeMenus();openWindow({})});
   C('vRail',()=>toggleUI('rail'));C('vTbar',()=>toggleUI('tbar'));C('vPT',periodicTable);C('vMag',()=>zoom(1.25));C('vRed',()=>zoom(0.8));
   C('oCenter',centerOnPage);for(const k of Object.keys(STYLES))C('oSt_'+k,()=>applyObjStyle(k));C('oSt_doc',()=>applyObjStyle('doc'));for(const [k] of FRAMES)C('oFr_'+k,()=>frameSel(k));CK('oFlipH','#bFlipH');CK('oFlipV','#bFlipV');C('sClrNum',clearNumbers);
   FONTS.forEach(([v],i)=>C('xFont'+i,()=>setFont(v)));FSIZES.forEach(p=>C('xSize'+p,()=>setFSize(p)));
@@ -2855,7 +2886,7 @@ function tiffFrom(c,dpi){const w=c.width,h=c.height,px=c.getContext('2d').getIma
   let o=dataAt;for(let p=0;p<px.length;p+=4){const a=px[p+3]/255;b[o++]=Math.round(px[p]*a+255*(1-a));b[o++]=Math.round(px[p+1]*a+255*(1-a));b[o++]=Math.round(px[p+2]*a+255*(1-a))}return b}
 async function imageFor(ext,useSel,opt){opt=opt||expPrefs();const dpi=opt.dpi||300;let scale=px100()*dpi/96;let ex=exportSVG(scale,useSel);if(!ex)return null;
   if(ext!=='svg'){const big=Math.max(ex.w,ex.h)/12000,area=ex.w*ex.h/1.2e8,f=Math.max(big,Math.sqrt(area));if(f>1){scale/=f;ex=exportSVG(scale,useSel)}}
-  const clear=opt.transparent&&(ext==='png'||ext==='svg');if(clear)ex={...ex,svg:ex.svg.replace(/<rect [^>]*fill="#ffffff"\/>/,'')};
+  const clear=opt.transparent&&(ext==='png'||ext==='svg');if(clear)ex={...ex,svg:ex.svg.replace(/<rect [^>]*fill="#[0-9a-fA-F]{6}"\/>/,'')};
   if(ext==='svg')return ex.svg;
   const c=await svgCanvas(ex,clear?null:'#ffffff');
   if(ext==='png'){let u=new Uint8Array(await (await canvasBlob(c,'image/png')).arrayBuffer());u=pngSetDPI(u,dpi);try{const pl=copyPayload();if(pl)u=pngAddText(u.buffer,'ZMDraw',pl)}catch(e){}return u}
@@ -2993,12 +3024,12 @@ var CIWIN=false;
 function ciToggle(force){closeMenus();CIWIN=force==null?!CIWIN:!!force;let w=$('#ciwin');
   if(!w){w=document.createElement('div');w.id='ciwin';$('#stage').appendChild(w);
     w.addEventListener('pointerdown',e=>{const h=e.target.closest('.cihead');if(!h||e.target.closest('button'))return;e.preventDefault();const r=w.getBoundingClientRect(),st=$('#stage').getBoundingClientRect();const ox=e.clientX-r.left,oy=e.clientY-r.top;
-      const mv=ev=>{w.style.left=Math.max(0,Math.min(st.width-60,ev.clientX-st.left-ox))+'px';w.style.top=Math.max(0,Math.min(st.height-30,ev.clientY-st.top-oy))+'px';w.style.right='auto'};
+      const mv=ev=>{w.style.left=Math.max(0,Math.min(st.width-r.width,ev.clientX-st.left-ox))+'px';w.style.top=Math.max(0,Math.min(st.height-r.height,ev.clientY-st.top-oy))+'px';w.style.right='auto'};
       const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);try{localStorage.setItem('zmdraw.ciwinpos',JSON.stringify([w.style.left,w.style.top]))}catch(e){}};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
     w.addEventListener('change',e=>{const p=ciPrefs();const t=e.target;if(t.dataset.f){p.f=CIF.map(f=>f[0]).filter(k=>k===t.dataset.f?t.checked:p.f.includes(k))}else if(t.id==='ciDp')p.dp=+t.value;else if(t.id==='ciLang')p.lang=t.value;else if(t.id==='ciIon')p.ion=t.value;ciSave(p);ciRender()});
-    w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ciX')ciToggle(false);else if(b.id==='ciAdd')addCompInfo();else if(b.id==='ciCopy')ciCopy();else if(b.id==='ciMS')ciPasteMS();else if(b.id==='ciOpt'){w.classList.toggle('noopt')}});
+    w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ciX')ciToggle(false);else if(b.id==='ciAdd')addCompInfo();else if(b.id==='ciCopy')ciCopy();else if(b.id==='ciMS')ciPasteMS();else if(b.id==='ciBig')spToggle(true,'ms');else if(b.id==='ciCB')cbSearch();else if(b.id==='ciOpt'){w.classList.toggle('noopt')}});
     try{const pos=JSON.parse(localStorage.getItem('zmdraw.ciwinpos')||'null');if(pos){w.style.left=pos[0];w.style.top=pos[1];w.style.right='auto'}}catch(e){}}
-  w.style.display=CIWIN?'block':'none';if(CIWIN)ciRender();const m=$('#vCInfo');if(m)m.textContent=CIWIN?ZHX('Hide compound info','隐藏化合物信息'):ZHX('Compound info…','化合物信息…')}
+  w.style.display=CIWIN?'block':'none';if(CIWIN){ciRender();if(typeof keepInStage==='function')keepInStage(w)}const m=$('#vCInfo');if(m)m.textContent=CIWIN?ZHX('Hide compound info','隐藏化合物信息'):ZHX('Compound info…','化合物信息…')}
 function ciScope(){const ss=selSubset();return ss&&[...ss.a].length?ss:null}
 function msSVG(pk,dp,ionLab,W=300,Hh=150){if(!pk.length)return '';const m1=Math.min(...pk.map(x=>x.m)),m2=Math.max(...pk.map(x=>x.m));const lo=Math.floor(m1-1),hi=Math.ceil(m2+1.5);const L=34,R=W-8,T=22,B=Hh-24;
   const X=m=>L+(m-lo)/(hi-lo)*(R-L),Y=r=>B-(r/100)*(B-T);let o=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" font-family="Arial,Helvetica,sans-serif" font-size="9.5"><rect width="${W}" height="${Hh}" fill="#fff"/>`;
@@ -3019,7 +3050,7 @@ function ciRender(){if(!CIWIN)return;const w=$('#ciwin');if(!w)return;const p=ci
   w.innerHTML=head+`<div class="cibody">${I.name?`<div class="ciname">${esc(I.name)}</div>`:''}<table>${rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>
     <div class="cims"><span>MS ${ionSel}</span><span>${Z('Decimals','小数位')} ${dpSel}</span></div>${msSVG(pk,dp,I.ions[ion].lab)}
     <table class="cipk">${pk.map(x=>`<tr><td>${x.m.toFixed(dp)}</td><td>${x.r.toFixed(1)}%</td></tr>`).join('')}</table>
-    <div class="cibtn"><button class="btn" id="ciAdd">${Z('Add under structure','加到结构下方')}</button><button class="btn" id="ciCopy">${Z('Copy text','复制文字')}</button><button class="btn" id="ciMS">${Z('Paste MS plot','MS 图贴到画布')}</button></div></div>`+opts}
+    <div class="cibtn"><button class="btn" id="ciAdd">${Z('Add under structure','加到结构下方')}</button><button class="btn" id="ciCopy">${Z('Copy text','复制文字')}</button><button class="btn" id="ciMS">${Z('Paste MS plot','MS 图贴到画布')}</button><button class="btn" id="ciBig">${Z('Large MS view, more ions','MS 大图 / 更多离子')}</button><button class="btn" id="ciCB">${Z('Search on ChemicalBook','在 ChemicalBook 搜索')}</button></div></div>`+opts}
 function ciCopy(){const I=compInfo(ciScope());if(!I)return;const p=ciPrefs();const t=ciLines(I,p.f.length?p:{...p,f:['formula','mw','exact','mh']}).map(l=>l.replace(/_\{([^}]*)\}/g,'$1').replace(/\^\{([^}]*)\}/g,'$1')).join('\n');copyText(t,ZHX('Copied','已复制'))}
 function ciPasteMS(){const s=ciScope();const I=compInfo(s);if(!I)return;const p=ciPrefs();const ion=ciIon(I,p);const svgS=msSVG(ciIso(I,ion),p.dp,I.ions[ion].lab,300,150);if(!svgS)return;
   const url='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svgS)));const b=bbox(s||undefined);const W=BL*7,Hh=BL*3.5;snap();
@@ -3034,9 +3065,693 @@ function sectionize(){const aside=document.querySelector('aside');if(!aside||asi
     d.addEventListener('toggle',()=>{st[key]=d.open;try{localStorage.setItem('zmdraw.secs',JSON.stringify(st))}catch(e){}})}}
 sectionize();
 
+/* ========= w23: process equipment ports, pipes, condenser, formulation equipment ========= */
+// extra nozzles so every port has a visible stub on the drawing
+EQ.reactor[2]+=' M50 120 V125';
+EQ.crystallizer[2]+=' M28 25 V17 M72 25 V17 M50 112 V125';
+EQ.tank[2]+=' M70 50 H80';
+EQ.centrifuge[2]+=' M50 18 V6 M90 82 H100 M10 82 H0';
+EQ.filter[2]+=' M85 40 H100';
+EQ.dryer[2]+=' M0 60 H10 M90 60 H100';
+EQ.conedryer[2]+=' M50 100 V110';
+EQ.column[2]+=' M25 5 V0 M0 65 H10 M25 125 V130 M40 25 H50';
+Object.assign(EQ,{
+ condenser:[60,130,'M10 22 Q10 15 17 15 H43 Q50 15 50 22 V108 Q50 115 43 115 H17 Q10 115 10 108 Z M10 27 H50 M10 103 H50 M22 27 V103 M30 27 V103 M38 27 V103 M30 15 V0 M30 115 V130 M50 92 H60 M0 38 H10'],
+ spraydryer:[100,125,'M20 20 H70 V75 L50 105 H40 L20 75 Z M45 20 V10 M38 10 H52 M45 10 V0 M20 30 H0 M70 60 H78 M78 50 H96 V75 L90 95 H84 L78 75 Z M87 50 V40 M45 105 V125 M87 95 V125 M38 10 L33 17 M52 10 L57 17'],
+ hme:[140,70,'M0 25 H20 V55 H0 Z M20 32 H120 V48 H20 M28 40 L34 34 L40 46 L46 34 L52 46 L58 34 L64 46 L70 34 L76 46 L82 34 L88 46 L94 34 L100 46 L106 34 L112 40 M45 28 V32 M70 28 V32 M95 28 V32 M120 34 L132 38 V42 L120 46 M132 40 H140 M28 32 L22 12 H46 L40 32'],
+ tabletpress:[100,110,'M8 105 H92 M18 105 V70 M82 105 V70 M14 55 H86 V70 H14 Z M24 55 V42 M38 55 V42 M52 55 V42 M66 55 V42 M76 55 V42 M14 38 H86 M24 70 V82 M38 70 V82 M52 70 V82 M66 70 V82 M76 70 V82 M8 4 H32 L24 22 H16 Z M20 22 V38 M86 62 L98 72'],
+ blender:[100,110,'M50 5 V15 M25 15 H75 V55 L58 80 H42 L25 55 Z M50 80 V92 M10 45 H25 M75 45 H90 M10 30 V102 M90 30 V102 M4 102 H96'],
+ capsule:[110,100,'M10 40 H100 V95 H10 Z M20 40 V28 H90 V40 M30 4 H50 L44 20 H36 Z M40 20 V28 M70 4 H86 L82 16 H74 Z M78 16 V28 M35 64 A20 8 0 1 0 75 64 A20 8 0 1 0 35 64 M100 70 L110 78'],
+ hsg:[110,110,'M15 30 H85 V80 Q85 95 70 95 H30 Q15 95 15 80 Z M15 30 L22 22 H78 L85 30 M35 22 V10 M65 22 V10 M50 95 V106 M30 86 L50 80 L70 86 M85 62 H100 M88 56 L94 68 M94 56 L88 68 M15 84 H0'],
+ fbg:[90,140,'M15 10 H75 V45 L62 70 V100 L50 120 H40 L28 100 V70 L15 45 Z M25 14 V40 M35 14 V40 M45 14 V40 M55 14 V40 M65 14 V40 M28 100 H62 M45 120 V140 M45 10 V0 M62 85 H90 M28 85 H0 M15 30 H0'],
+ coater:[110,90,'M20 20 H90 Q102 45 90 70 H20 Q8 45 20 20 Z M32 28 V62 M46 28 V62 M60 28 V62 M74 28 V62 M55 0 V36 M50 36 H60 M0 45 H12 M98 45 H110 M30 20 V8 M55 70 V80'],
+ mill:[80,100,'M10 10 H70 L52 55 H28 Z M40 10 V0 M40 55 V68 M20 68 H60 V90 H20 Z M40 90 V100 M60 79 H72']});
+Object.assign(EQN,{condenser:['Condenser','冷凝器'],spraydryer:['Spray dryer','喷雾干燥机'],hme:['Hot-melt extruder','热熔挤出机'],tabletpress:['Tablet press','压片机'],blender:['Bin blender','总混机'],capsule:['Capsule filler','胶囊填充机'],hsg:['High-shear granulator','湿法制粒机'],fbg:['Fluid-bed granulator','流化床制粒机'],coater:['Coating pan','包衣机'],mill:['Cone mill','整粒机']});
+// ports: [name, en, zh, x, y, direction (u d l r), valve]
+var EQPORT={
+ reactor:[['charge','Charging port','投料口',28,17,'u'],['vapour','Distillation outlet','蒸馏口',72,17,'u'],['bottom','Bottom valve','底阀',50,125,'d',1],['jin','Jacket in','夹套进口',0,70,'l'],['jout','Jacket out','夹套出口',100,55,'r']],
+ crystallizer:[['charge','Charging port','投料口',28,17,'u'],['vent','Vent','排气口',72,17,'u'],['bottom','Bottom valve','底阀',50,125,'d',1]],
+ tank:[['in','Inlet','进料口',40,0,'u'],['ret','Return','回流口',80,50,'r'],['out','Outlet','出料口',40,110,'d',1]],
+ centrifuge:[['feed','Feed','进料口',50,6,'u'],['liquor','Mother liquor','母液出口',100,82,'r'],['cake','Cake discharge','卸料口',0,82,'l']],
+ filter:[['in','Feed','进料口',50,0,'u'],['cake','Cake out','滤饼出口',100,40,'r'],['out','Filtrate','滤液出口',50,115,'d']],
+ dryer:[['vent','Vacuum / vent','抽真空口',50,3,'u'],['in','Load','进料',0,60,'l'],['out','Unload','出料',100,60,'r']],
+ conedryer:[['vac','Vacuum','抽真空口',50,0,'u'],['jin','Jacket in','夹套进口',0,50,'l'],['jout','Jacket out','夹套出口',100,50,'r'],['out','Discharge','出料口',50,110,'d',1]],
+ column:[['top','Overhead vapour','塔顶气相',25,0,'u'],['reflux','Reflux','回流口',50,25,'r'],['feed','Feed','进料口',0,65,'l'],['bottom','Bottoms','塔釜出料',25,130,'d']],
+ exchanger:[['in','Inlet','进口',0,50,'l'],['out','Outlet','出口',100,50,'r']],
+ pump:[['in','Suction','进口',0,45,'l'],['out','Discharge','出口',95,15,'r']],
+ flask:[['neck','Neck','瓶口',50,4,'u']],beaker:[['top','Top','杯口',42,6,'u']],
+ sepfunnel:[['top','Top','加料口',35,4,'u'],['bottom','Stopcock','放液口',35,128,'d']],
+ drum:[['top','Filling port','进料口',40,6,'u']],
+ condenser:[['vin','Vapour in','蒸汽进口',30,0,'u'],['cwout','Cooling water out','冷却水出口',0,38,'l'],['cwin','Cooling water in','冷却水进口',60,92,'r'],['out','Condensate out','冷凝液出口',30,130,'d']],
+ spraydryer:[['feed','Feed (atomiser)','进料（雾化器）',45,0,'u'],['air','Hot air in','热风进口',0,30,'l'],['exhaust','Exhaust','排风口',87,40,'u'],['product','Product','产品出口',45,125,'d'],['fines','Cyclone fines','旋风分离出料',87,125,'d']],
+ hme:[['feed','Feed hopper','加料斗',34,12,'u'],['out','Extrudate','挤出口',140,40,'r']],
+ tabletpress:[['feed','Feed hopper','加料斗',20,4,'u'],['out','Tablets out','出片口',98,72,'r']],
+ blender:[['in','Charging port','加料口',50,5,'u'],['out','Discharge valve','出料阀',50,92,'d',1]],
+ capsule:[['powder','Powder hopper','药粉加料',40,4,'u'],['shells','Empty capsules','空心胶囊',78,4,'u'],['out','Capsules out','成品出口',110,78,'r']],
+ hsg:[['charge','Charging port','投料口',35,10,'u'],['binder','Binder addition','粘合剂加入',65,10,'u'],['out','Discharge','出料口',0,84,'l']],
+ fbg:[['exhaust','Exhaust','排风口',45,0,'u'],['charge','Charging port','投料口',0,30,'l'],['spray','Spray liquid','喷液口',90,85,'r'],['out','Discharge','出料口',0,85,'l'],['air','Air in','进风口',45,140,'d']],
+ coater:[['in','Charging','进料口',30,8,'u'],['spray','Spray gun','喷枪',55,0,'u'],['out','Discharge','出料口',55,80,'d'],['air','Air in','进风口',0,45,'l'],['exhaust','Exhaust','排风口',110,45,'r']],
+ mill:[['in','Feed','进料口',40,0,'u'],['out','Discharge','出料口',40,100,'d']]};
+var PDIR={u:{x:0,y:-1},d:{x:0,y:1},l:{x:-1,y:0},r:{x:1,y:0}};
+function portsOf(s){const P=EQPORT&&EQPORT[s.kind],e=EQ[s.kind];if(!P||!e)return [];const fx=s.w<0?-1:1,fy=s.h<0?-1:1;
+  const RO=typeof rotOf==='function'?rotOf(s):0,a=RO*Math.PI/180,C=Math.cos(a),S=Math.sin(a);
+  return P.map(([n,en,zh,u,v,d,valve])=>{const q=rotPt(s,{x:s.x+u/e[0]*s.w,y:s.y+v/e[1]*s.h});let dx=PDIR[d].x*fx,dy=PDIR[d].y*fy;if(RO){const rx=dx*C-dy*S,ry=dx*S+dy*C;if(Math.abs(rx)>=Math.abs(ry)){dx=Math.sign(rx);dy=0}else{dx=0;dy=Math.sign(ry)}}return {n,label:ZHX(en,zh),x:q.x,y:q.y,d:{x:dx,y:dy},valve:!!valve,s}})}
+function portAt(p,tol){tol=tol||Math.max(BL*0.55,11/V.k);let best=null,bd=tol;for(const s of D.shapes)for(const q of portsOf(s)){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=q}}return best}
+function eqBox(s0){const s=typeof rotOf==='function'&&rotOf(s0)?rotBB(s0):s0;return {x1:Math.min(s.x,s.x+s.w),y1:Math.min(s.y,s.y+s.h),x2:Math.max(s.x,s.x+s.w),y2:Math.max(s.y,s.y+s.h)}}
+function pipeRoute(A,da,B,db,sa,sb){const L=BL*0.6;const out=(P,d,s)=>{if(!s)return L;const b=eqBox(s);return L+Math.max(0,d.y<-0.5?P.y-b.y1:d.y>0.5?b.y2-P.y:d.x<-0.5?P.x-b.x1:b.x2-P.x)};
+  const la=da?out(A,da,sa):0,lb=db?out(B,db,sb):0;const a1=da?{x:A.x+da.x*la,y:A.y+da.y*la}:A,b1=db?{x:B.x+db.x*lb,y:B.y+db.y*lb}:B;
+  const obs=D.shapes.filter(s=>EQPORT&&EQPORT[s.kind]).map(s=>({x1:Math.min(s.x,s.x+s.w)+0.5,y1:Math.min(s.y,s.y+s.h)+0.5,x2:Math.max(s.x,s.x+s.w)-0.5,y2:Math.max(s.y,s.y+s.h)-0.5}));
+  const mx=(a1.x+b1.x)/2,my=(a1.y+b1.y)/2,X=[a1.x,b1.x],Y=[a1.y,b1.y];const C=[[],[{x:b1.x,y:a1.y}],[{x:a1.x,y:b1.y}],[{x:mx,y:a1.y},{x:mx,y:b1.y}],[{x:a1.x,y:my},{x:b1.x,y:my}]];
+  const g=BL*0.6;for(const v of [Math.min(...Y)-g,Math.max(...Y)+g])C.push([{x:a1.x,y:v},{x:b1.x,y:v}]);for(const v of [Math.min(...X)-g,Math.max(...X)+g])C.push([{x:v,y:a1.y},{x:v,y:b1.y}]);
+  for(const o of obs){for(const v of [o.y1-g,o.y2+g])C.push([{x:a1.x,y:v},{x:b1.x,y:v}]);for(const v of [o.x1-g,o.x2+g])C.push([{x:v,y:a1.y},{x:v,y:b1.y}])}
+  {const R=BL*4,near=obs.filter(o=>o.x2>Math.min(...X)-R&&o.x1<Math.max(...X)+R&&o.y2>Math.min(...Y)-R&&o.y1<Math.max(...Y)+R);const YS=[Math.min(...Y)-g,Math.max(...Y)+g,...near.flatMap(o=>[o.y1-g,o.y2+g])],XS=[Math.min(...X)-g,Math.max(...X)+g,mx,...near.flatMap(o=>[o.x1-g,o.x2+g])];
+   for(const h of YS)for(const v of XS){C.push([{x:a1.x,y:h},{x:v,y:h},{x:v,y:b1.y}]);C.push([{x:v,y:a1.y},{x:v,y:h},{x:b1.x,y:h}])}}
+  const cross=(p,q,o)=>{const x1=Math.min(p.x,q.x),x2=Math.max(p.x,q.x),y1=Math.min(p.y,q.y),y2=Math.max(p.y,q.y);return x1<o.x2&&x2>o.x1&&y1<o.y2&&y2>o.y1};
+  let best=null,bs=1e18;for(const mid of C){const Q=[a1,...mid,b1];let sc=0,ok=true;
+    for(let k=1;k<Q.length;k++){const p=Q[k-1],q=Q[k];if(Math.abs(p.x-q.x)>0.01&&Math.abs(p.y-q.y)>0.01){ok=false;break}const l=Math.hypot(q.x-p.x,q.y-p.y);sc+=l;if(l>0.3)sc+=BL*0.8;for(const o of obs)if(cross(p,q,o))sc+=1e5;
+      if(l>0.3)for(const [u,w] of PSEGS){const hz=Math.abs(p.y-q.y)<0.01,hz2=Math.abs(u.y-w.y)<0.01;if(hz!==hz2)continue;if(hz?Math.abs(p.y-u.y)<2&&Math.min(Math.max(p.x,q.x),Math.max(u.x,w.x))-Math.max(Math.min(p.x,q.x),Math.min(u.x,w.x))>1:Math.abs(p.x-u.x)<2&&Math.min(Math.max(p.y,q.y),Math.max(u.y,w.y))-Math.max(Math.min(p.y,q.y),Math.min(u.y,w.y))>1)sc+=BL*6}}
+    if(!ok)continue;
+    const first=()=>{for(let k=1;k<Q.length;k++){const l=Math.hypot(Q[k].x-Q[k-1].x,Q[k].y-Q[k-1].y);if(l>0.3)return {x:(Q[k].x-Q[k-1].x)/l,y:(Q[k].y-Q[k-1].y)/l}}return null};
+    const last=()=>{for(let k=Q.length-2;k>=0;k--){const n=Q.length-1;const l=Math.hypot(Q[k].x-Q[k+1].x,Q[k].y-Q[k+1].y);if(l>0.3)return {x:(Q[k].x-Q[k+1].x)/l,y:(Q[k].y-Q[k+1].y)/l}}return null};
+    const f=first();if(da&&f&&f.x*da.x+f.y*da.y<-0.5)sc+=1e4;
+    const e=last();if(db&&e&&e.x*db.x+e.y*db.y<-0.5)sc+=1e4;
+    if(sc<bs){bs=sc;best=Q}}
+  const raw=[A,...best,B];const o=[];for(const q of raw){const l=o.at(-1);if(l&&Math.hypot(q.x-l.x,q.y-l.y)<0.3)continue;o.push(q)}
+  for(let i=o.length-2;i>0;i--){const a=o[i-1],b=o[i],c=o[i+1];if(Math.abs((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x))<0.01)o.splice(i,1)}
+  // a free (diagonal) end: keep it orthogonal by bending once more
+  for(let i=1;i<o.length;i++){const a=o[i-1],b=o[i];if(Math.abs(a.x-b.x)>0.01&&Math.abs(a.y-b.y)>0.01){o.splice(i,0,{x:b.x,y:a.y});i++}}
+  return o}
+var PSEGS=[];function pipeSegs(skip){const o=[];for(const p of D.shapes){if(p.kind!=='pipe'||p===skip)continue;const P=pipePts(p);for(let i=1;i<P.length;i++)o.push([P[i-1],P[i]])}return o}
+function pipeBox(Q){let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;for(const q of Q){x1=Math.min(x1,q.x);y1=Math.min(y1,q.y);x2=Math.max(x2,q.x);y2=Math.max(y2,q.y)}const w=Math.max(x2-x1,0.01),h=Math.max(y2-y1,0.01);return {x:x1,y:y1,w,h,pts:Q.map(q=>[(q.x-x1)/w,(q.y-y1)/h])}}
+function pipePts(s){return (s.pts||[]).map(([u,v])=>({x:s.x+u*s.w,y:s.y+v*s.h}))}
+function pipeEnd(s,e,fallback){const r=s[e];if(!r)return {p:fallback,d:null};const sh=D.shapes.find(x=>x.id===r.s);const q=sh&&portsOf(sh).find(x=>x.n===r.p);if(!q){s[e]=null;return {p:fallback,d:null}}return {p:{x:q.x,y:q.y},d:q.d,s:sh}}
+function routePipes(){const drag=!!(down&&(down.mv||down.handle));for(const s of D.shapes){if(s.kind!=='pipe')continue;const P=pipePts(s);if(P.length<2)continue;const A=pipeEnd(s,'a',P[0]),B=pipeEnd(s,'b',P.at(-1));
+  if(!s.a&&!s.b&&!s.auto)continue; // a free pipe keeps the route it has
+  const rk=[A.p.x,A.p.y,B.p.x,B.p.y].map(v=>v.toFixed(2)).join()+(A.d?A.d.x+','+A.d.y:'')+(B.d?B.d.x+','+B.d.y:'');if(drag&&s._rk===rk)continue;
+  PSEGS=pipeSegs(s);Object.assign(s,pipeBox(pipeRoute(A.p,A.d,B.p,B.d,A.s,B.s)));PSEGS=[];Object.defineProperty(s,'_rk',{value:rk,enumerable:false,writable:true,configurable:true})}}
+function pipeSVG(s,c){const P=pipePts(s);if(P.length<2)return '';const w=LW*(s.lw||1.4);let o=`<polyline points="${P.map(P2).join(' ')}" fill="none" stroke="${c}" stroke-width="${f2(w)}" stroke-linejoin="miter" stroke-linecap="butt"${s.ls==='dash'?' stroke-dasharray="5 3"':''}/>`;
+  if(s.head!=='none'){const q=P.at(-1),p=P.at(-2);const L=Math.hypot(q.x-p.x,q.y-p.y)||1;o+=`<polygon points="${headPts(q,{x:(q.x-p.x)/L,y:(q.y-p.y)/L},true,1)}" fill="${c}"/>`}
+  if(s.valve){const a=P[0],b=P[1];const L=Math.hypot(b.x-a.x,b.y-a.y)||1,t={x:(b.x-a.x)/L,y:(b.y-a.y)/L},n={x:-t.y,y:t.x};const r=BL*0.17,cx=a.x+t.x*Math.min(L*0.5,BL*0.45),cy=a.y+t.y*Math.min(L*0.5,BL*0.45);
+    const pt=(k,m)=>({x:cx+t.x*k*r+n.x*m*r,y:cy+t.y*k*r+n.y*m*r});o+=`<polygon points="${[pt(-1,-1),pt(-1,1),pt(1,-1),pt(1,1)].map(P2).join(' ')}" fill="#fff" stroke="${c}" stroke-width="${f2(LW)}" stroke-linejoin="miter"/>`}
+  if(s.label){const i=Math.floor((P.length-1)/2),a=P[i],b=P[i+1];o+=`<text x="${f2((a.x+b.x)/2+3)}" y="${f2((a.y+b.y)/2-3)}" font-family='${FONT}' font-size="${f2(FS*0.7)}" fill="${c}">${esc(s.label)}</text>`}return o}
+// equipment label: below the drawing unless a pipe runs there, then beside it
+function eqLabelPos(s,lines,sz){const pipes=D.shapes.filter(p=>p.kind==='pipe');if(!pipes.length||!EQPORT||!EQPORT[s.kind])return null;
+  const w=Math.max(...lines.map(l=>tw(l,sz))),h=lines.length*sz*1.2,b=eqBox(s),cx=(b.x1+b.x2)/2;
+  const C=[{x:cx,a:'middle',y0:b.y2+sz*1.05,box:{x1:cx-w/2,x2:cx+w/2,y1:b.y2,y2:b.y2+h+sz*0.3}},
+    {x:b.x2+sz*0.4,a:'start',y0:b.y2-h+sz*0.95,box:{x1:b.x2+sz*0.3,x2:b.x2+sz*0.5+w,y1:b.y2-h,y2:b.y2}},
+    {x:b.x1-sz*0.4,a:'end',y0:b.y2-h+sz*0.95,box:{x1:b.x1-sz*0.5-w,x2:b.x1-sz*0.3,y1:b.y2-h,y2:b.y2}},
+    {x:b.x2+sz*0.4,a:'start',y0:b.y1+sz*0.95,box:{x1:b.x2+sz*0.3,x2:b.x2+sz*0.5+w,y1:b.y1,y2:b.y1+h}},
+    {x:cx,a:'middle',y0:b.y1-h+sz*0.7,box:{x1:cx-w/2,x2:cx+w/2,y1:b.y1-h-sz*0.3,y2:b.y1}},
+    ...[1,2,3].map(k=>{const y=b.y2+BL*0.6*k+sz*0.3;return {x:cx,a:'middle',y0:y+sz*0.95,box:{x1:cx-w/2,x2:cx+w/2,y1:y,y2:y+h+sz*0.2}}}),
+    {x:b.x2+sz*0.4,a:'start',y0:(b.y1+b.y2)/2-h/2+sz*0.95,box:{x1:b.x2+sz*0.3,x2:b.x2+sz*0.5+w,y1:(b.y1+b.y2)/2-h/2,y2:(b.y1+b.y2)/2+h/2}},
+    {x:b.x1-sz*0.4,a:'end',y0:(b.y1+b.y2)/2-h/2+sz*0.95,box:{x1:b.x1-sz*0.5-w,x2:b.x1-sz*0.3,y1:(b.y1+b.y2)/2-h/2,y2:(b.y1+b.y2)/2+h/2}}];
+  const hitBox=o=>pipes.some(p=>{const P=pipePts(p);for(let i=1;i<P.length;i++){const a=P[i-1],q=P[i];if(Math.min(a.x,q.x)<o.x2&&Math.max(a.x,q.x)>o.x1&&Math.min(a.y,q.y)<o.y2&&Math.max(a.y,q.y)>o.y1)return true}return false});
+  const others=D.shapes.filter(o=>o!==s&&EQ[o.kind]&&o.kind!=='pipe').map(eqBox);const hitEq=q=>others.some(o=>q.x1<o.x2&&q.x2>o.x1&&q.y1<o.y2&&q.y2>o.y1);
+  return C.find(c=>!hitBox(c.box)&&!hitEq(c.box))||C.find(c=>!hitBox(c.box))||C[0]}
+function eqBottomUsed(s){const P=EQPORT&&EQPORT[s.kind];if(!P)return false;return D.shapes.some(p=>p.kind==='pipe'&&[p.a,p.b].some(r=>r&&r.s===s.id&&(P.find(q=>q[0]===r.p)||[])[5]==='d'))}
+function pipeDist(s,p){const P=pipePts(s);let d=1e9;for(let i=1;i<P.length;i++)d=Math.min(d,segDist(p,P[i-1],P[i]));return d}
+function portMarks(hot){let o='';const r=Math.max(2.2,3.2/V.k);for(const s of D.shapes)for(const q of portsOf(s)){const on=hot&&hot.s===s&&hot.n===q.n;o+=`<circle cx="${f2(q.x)}" cy="${f2(q.y)}" r="${f2(on?r*1.6:r)}" fill="${on?'#0b4f8a':'#fff'}" stroke="#0b4f8a" stroke-width="${f2(1.2/V.k)}"/>`}
+  if(hot)o+=`<text x="${f2(hot.x+8/V.k)}" y="${f2(hot.y-6/V.k)}" font-family='${FONT}' font-size="${f2(12/V.k)}" fill="#0b4f8a" stroke="#fff" stroke-width="${f2(3/V.k)}" paint-order="stroke">${esc((EQNAME(hot.s.kind)?EQNAME(hot.s.kind)+' · ':'')+hot.label)}</text>`;return o}
+function pipeHover(p){GH.innerHTML=portMarks(portAt(p))}
+function pipeGhost(p0,p){const a=portAt(p0),b=portAt(p);const A=a?{x:a.x,y:a.y}:p0,B=b?{x:b.x,y:b.y}:p;PSEGS=pipeSegs();const Q=pipeRoute(A,a&&a.d,B,b&&b.d,a&&a.s,b&&b.s);PSEGS=[];
+  GH.innerHTML=portMarks(b)+`<polyline points="${Q.map(P2).join(' ')}" fill="none" stroke="#0b4f8a" stroke-width="${f2(LW*1.4)}" stroke-dasharray="5 3"/>`}
+function pipeFinish(p0,p){const a=portAt(p0),b=portAt(p);if(Math.hypot(p.x-p0.x,p.y-p0.y)<BL*0.3&&!(a&&b)){GH.innerHTML=portMarks(null);toast(ZHX('Drag from one port to another to draw a pipe','从一个接口拖到另一个接口即可画管线'));return}
+  if(a&&b&&a.s===b.s&&a.n===b.n)return;snap();const A=a?{x:a.x,y:a.y}:p0,B=b?{x:b.x,y:b.y}:p;
+  PSEGS=pipeSegs();const s={id:uid++,kind:'pipe',...pipeBox(pipeRoute(A,a&&a.d,B,b&&b.d,a&&a.s,b&&b.s)),a:a?{s:a.s.id,p:a.n}:null,b:b?{s:b.s.id,p:b.n}:null,head:'full',valve:!!(a&&a.valve),auto:1};
+  D.shapes.push(s);draw();GH.innerHTML=portMarks(null);
+  toast(a&&b?ZHX('Pipe connected; it follows the equipment when moved','管线已连接，移动设备时会跟着走'):ZHX('Pipe drawn; ends that are not on a port stay where you put them','管线已画好；没连到接口的一端停在原处'))}
+function pipeRemap(NS,SM){for(const n of NS){if(n.kind!=='pipe')continue;n.pts=(n.pts||[]).map(q=>[...q]);for(const e of ['a','b'])if(n[e])n[e]=SM.has(n[e].s)?{...n[e],s:SM.get(n[e].s)}:null}}
+HINTS.pipe='Drag from a port (small circle on the equipment) to another port. Pipes follow the equipment when it is moved.';
+HINTS_ZH.pipe='从设备上的接口（小圆点）拖到另一个接口画管线；移动设备时管线会跟着走。';
+// equipment panel: pipe tool + grouped equipment
+(()=>{const old=$('#tplEq');if(!old)return;const el=old.cloneNode(false);old.replaceWith(el);
+  const G=[[ZHX('Pipe','管线'),['pipe']],[ZHX('API / chemical process','原料药 / 化工工艺'),['reactor','crystallizer','tank','condenser','column','exchanger','pump','centrifuge','filter','conedryer','drum']],
+    [ZHX('Formulation','制剂'),['dryer','spraydryer','hme','hsg','fbg','mill','blender','tabletpress','capsule','coater']],[ZHX('Lab glassware','实验室玻璃仪器'),['flask','beaker','sepfunnel']],[ZHX('Other','其他'),['step','bracket']]];
+  const btn=k=>k==='pipe'?`<button data-pipe="1" title="${esc(HINTS_ZH.pipe)}"><svg viewBox="-6 -6 112 72"><path d="M0 50 H40 V10 H90 M80 2 L94 10 L80 18" fill="none"/><circle cx="0" cy="50" r="5" fill="none"/></svg>${esc(ZHX('Pipe','管线'))}</button>`
+    :`<button data-q="${k}" title="${esc(ZHX('Click, then click or drag on the canvas','先单击，再在画布上单击或拖动'))}"><svg viewBox="-6 -6 ${EQ[k][0]+12} ${EQ[k][1]+12}"><path d="${EQ[k][2]}"/></svg>${esc(EQNAME(k)||ZHX('Brackets','括号'))}</button>`;
+  el.innerHTML=G.map(([t,ks])=>`<div class="eqh">${esc(t)}</div>`+ks.filter(k=>k==='pipe'||EQ[k]).map(btn).join('')).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pipe){setTool('pipe');GH.innerHTML=portMarks(null);toast(HINTS_ZH.pipe&&ZHX(HINTS.pipe,HINTS_ZH.pipe));return}
+    setTool('equip',b.dataset.q);toast(ZHX('Click or drag on the canvas to place it','在画布上单击或拖动放置'))})})();
+function eqAdd(k,x,y){const e=EQ[k];const s={id:uid++,kind:k,x,y,w:e[0]*0.9,h:e[1]*0.9,label:EQNAME(k)};D.shapes.push(s);return s}
+{const st=document.createElement('style');st.textContent=`#tplEq .eqh{grid-column:1/-1;font-size:11.5px;color:var(--mute);margin:6px 2px 0}#tplEq .eqh:first-child{margin-top:0}`;document.head.appendChild(st)}
+
+/* ========= w24: rotatable equipment, snap-to-align guides, more formulation equipment, collapsible equipment groups ========= */
+Object.assign(EQ,{
+ rollercompactor:[110,110,'M35 4 H75 L62 24 H48 Z M55 24 V38 M54 50 A12 12 0 1 0 30 50 A12 12 0 1 0 54 50 Z M80 50 A12 12 0 1 0 56 50 A12 12 0 1 0 80 50 Z M42 50 L45 47 M68 50 L65 47 M40 66 L48 76 H62 L70 66 M38 76 H72 V94 H38 Z M60 85 A5 5 0 1 0 50 85 A5 5 0 1 0 60 85 Z M55 94 V110'],
+ bottler:[130,80,'M0 66 H130 M0 72 H130 M18 66 V46 Q18 42 22 42 V36 H30 V42 Q34 42 34 46 V66 M58 66 V46 Q58 42 62 42 V36 H70 V42 Q74 42 74 46 V66 M98 66 V46 Q98 42 102 42 V36 H110 V42 Q114 42 114 46 V66 M58 4 H74 V18 H58 Z M66 18 V30 M62 30 H70'],
+ blister:[140,80,'M0 62 H140 M5 50 H135 M15 30 H40 V50 H15 Z M55 8 H80 L72 26 H63 Z M67 26 V44 M50 50 V54 H56 V50 M62 50 V54 H68 V50 M74 50 V54 H80 V50 M108 40 A10 10 0 1 0 88 40 A10 10 0 1 0 108 40 Z M106 14 A8 8 0 1 0 90 14 A8 8 0 1 0 106 14 Z M98 22 V30 M120 30 V50 M128 30 V50 M135 50 H140'],
+ cartoner:[120,80,'M10 30 H110 V70 H10 Z M20 40 H36 V58 H20 Z M46 40 H62 V58 H46 Z M72 40 H88 V58 H72 Z M0 50 H10 M110 50 H120 M60 30 V18 M50 18 H70']});
+Object.assign(EQN,{rollercompactor:['Roller compactor (dry granulator)','干法制粒机'],bottler:['Bottle filling line','装瓶机'],blister:['Blister packer','泡罩包装机'],cartoner:['Cartoner','装盒机']});
+Object.assign(EQPORT,{
+ rollercompactor:[['feed','Feed hopper','加料斗',55,4,'u'],['out','Granules out','颗粒出口',55,110,'d']],
+ bottler:[['feed','Tablet / capsule feed','药片/胶囊进料',66,4,'u'],['bottles','Empty bottles in','空瓶进',0,69,'l'],['out','Filled bottles out','成品出',130,69,'r']],
+ blister:[['feed','Product feed','药品进料',67,8,'u'],['out','Blister cards out','泡罩板出口',140,50,'r']],
+ cartoner:[['in','Blisters / bottles in','泡罩板/瓶进',0,50,'l'],['out','Cartons out','成品出',120,50,'r']]});
+// ----- rotation -----
+function canRotate(s){const e=s&&EQ[s.kind];return !!(e&&!e[3]&&!/bracket$/.test(s.kind)&&s.kind!=='tlc'&&!BOXK[s.kind])}
+function rotOf(s){return canRotate(s)?((+s.rot||0)%360+360)%360:0}
+function rotBB(s){const r=rotOf(s);if(!r)return {x:s.x,y:s.y,w:s.w,h:s.h};const a=r*Math.PI/180,C=Math.abs(Math.cos(a)),S=Math.abs(Math.sin(a));const w=Math.abs(s.w),h=Math.abs(s.h),W=w*C+h*S,H=w*S+h*C,cx=s.x+s.w/2,cy=s.y+s.h/2;return {x:cx-W/2,y:cy-H/2,w:W,h:H}}
+function rotPt(s,p){const r=rotOf(s);if(!r)return p;const a=r*Math.PI/180,C=Math.cos(a),S=Math.sin(a),cx=s.x+s.w/2,cy=s.y+s.h/2;return {x:cx+(p.x-cx)*C-(p.y-cy)*S,y:cy+(p.x-cx)*S+(p.y-cy)*C}}
+function rotateSel(deg,abs){const ss=D.shapes.filter(s=>sel.has('s'+s.id)&&canRotate(s));if(!ss.length){toast(ZHX('Select equipment to rotate','请先选中要旋转的设备'));return}snap();for(const s of ss){s.rot=abs!=null?abs:((rotOf(s)+deg)%360+360)%360;if(!s.rot)delete s.rot}draw()}
+// ----- snap-to-align while dragging -----
+function alignTargets(mv){const T=[];for(const c of components()){if([...c.a].some(id=>mv.a.has(id)))continue;const b=bbox({a:c.a,r:new Set(),t:new Set(),s:new Set()});if(b)T.push(b)}
+  for(const s of D.shapes){if(mv.s.has(s.id)||s.kind==='pipe'||s.kind==='curve'||isFrame(s)||s.kind==='table'||s.kind==='grid')continue;const r=rotBB(s);T.push({x1:r.x,y1:r.y,x2:r.x+r.w,y2:r.y+r.h})}return T}
+function moveCore(mv){let b=null;const add=q=>{if(!q)return;if(!b)b={...q};else{b.x1=Math.min(b.x1,q.x1);b.y1=Math.min(b.y1,q.y1);b.x2=Math.max(b.x2,q.x2);b.y2=Math.max(b.y2,q.y2)}};
+  if(mv.a.size)add(bbox({a:mv.a,r:new Set(),t:new Set(),s:new Set()}));for(const s of D.shapes)if(mv.s.has(s.id)&&s.kind!=='pipe'){const r=rotBB(s);add({x1:r.x,y1:r.y,x2:r.x+r.w,y2:r.y+r.h})}return b}
+function alignSnap(dn,dq){if(!dn.snapT){dn.snapT=alignTargets(dn.mv);dn.core0=moveCore(dn.mv)}const b0=dn.core0;if(!b0||!dn.snapT.length)return {dq,g:''};
+  const tol=6/V.k,b={x1:b0.x1+dq.x,x2:b0.x2+dq.x,y1:b0.y1+dq.y,y2:b0.y2+dq.y};const fy=q=>[q.y1,(q.y1+q.y2)/2,q.y2],fx=q=>[q.x1,(q.x1+q.x2)/2,q.x2];
+  let by=null,bx=null;for(const t of dn.snapT){const my=fy(b),ty=fy(t),mx=fx(b),tx=fx(t);for(let i=0;i<3;i++){const d=ty[i]-my[i];if(Math.abs(d)<tol&&(!by||Math.abs(d)<Math.abs(by.d)-1e-6))by={d,v:ty[i],t};const e=tx[i]-mx[i];if(Math.abs(e)<tol&&(!bx||Math.abs(e)<Math.abs(bx.d)-1e-6))bx={d:e,v:tx[i],t}}}
+  const out={x:dq.x+(bx?bx.d:0),y:dq.y+(by?by.d:0)};const nb={x1:b0.x1+out.x,x2:b0.x2+out.x,y1:b0.y1+out.y,y2:b0.y2+out.y};let g='';const ln=(x1,y1,x2,y2)=>`<line x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}" stroke="#e0457b" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="4 3"/>`;
+  if(by){const ts=dn.snapT.filter(t=>fy(t).some(v=>Math.abs(v-by.v)<0.01));const x1=Math.min(nb.x1,...ts.map(t=>t.x1))-BL*0.5,x2=Math.max(nb.x2,...ts.map(t=>t.x2))+BL*0.5;g+=ln(x1,by.v,x2,by.v)}
+  if(bx){const ts=dn.snapT.filter(t=>fx(t).some(v=>Math.abs(v-bx.v)<0.01));const y1=Math.min(nb.y1,...ts.map(t=>t.y1))-BL*0.5,y2=Math.max(nb.y2,...ts.map(t=>t.y2))+BL*0.5;g+=ln(bx.v,y1,bx.v,y2)}
+  return {dq:out,g}}
+// a freshly placed piece of equipment lines up with the tops (or middles) of its neighbours
+function eqPlaceSnap(s){const tol=14/V.k,r=rotBB(s);let best=null;for(const o of D.shapes){if(o===s||!EQ[o.kind]||isFrame(o)||o.kind==='pipe')continue;const q=rotBB(o);for(const [a,b] of [[r.y,q.y],[r.y+r.h/2,q.y+q.h/2],[r.y+r.h,q.y+q.h]]){const d=b-a;if(Math.abs(d)<tol&&(!best||Math.abs(d)<Math.abs(best)))best=d}}if(best)s.y+=best}
+// ----- collapsible equipment groups -----
+(()=>{const el=$('#tplEq');if(!el)return;let st={};try{st=JSON.parse(localStorage.getItem('zmdraw.eqg')||'{}')}catch(e){}
+  const G=[['pipe',ZHX('Pipe','管线'),['pipe']],['api',ZHX('API / chemical process','原料药 / 化工工艺'),['reactor','crystallizer','tank','condenser','column','exchanger','pump','centrifuge','filter','conedryer','drum']],
+    ['form',ZHX('Formulation','制剂'),['dryer','spraydryer','hme','hsg','fbg','rollercompactor','mill','blender','tabletpress','capsule','coater']],['pack',ZHX('Packaging','包装'),['bottler','blister','cartoner']],
+    ['lab',ZHX('Lab glassware','实验室玻璃仪器'),['flask','beaker','sepfunnel']],['other',ZHX('Other','其他'),['step','bracket']]];
+  const btn=k=>k==='pipe'?`<button data-pipe="1" title="${esc(ZHX(HINTS.pipe,HINTS_ZH.pipe))}"><svg viewBox="-6 -6 112 72"><path d="M0 50 H40 V10 H90 M80 2 L94 10 L80 18" fill="none"/><circle cx="0" cy="50" r="5" fill="none"/></svg>${esc(ZHX('Pipe','管线'))}</button>`
+    :`<button data-q="${k}" title="${esc(ZHX('Click, then click or drag on the canvas','先单击，再在画布上单击或拖动'))}"><svg viewBox="-6 -6 ${EQ[k][0]+12} ${EQ[k][1]+12}"><path d="${EQ[k][2]}"/></svg>${esc(EQNAME(k)||ZHX('Brackets','括号'))}</button>`;
+  el.classList.remove('tpl');el.classList.add('eqgs');
+  el.innerHTML=G.map(([id,t,ks])=>id==='pipe'?`<div class="tpl eqpipe">${btn('pipe')}</div>`:`<details class="eqg" data-g="${id}"${st[id]===false?'':' open'}><summary>${esc(t)}</summary><div class="tpl">${ks.filter(k=>EQ[k]).map(btn).join('')}</div></details>`).join('');
+  el.addEventListener('toggle',e=>{const d=e.target.closest&&e.target.closest('details.eqg');if(!d)return;st[d.dataset.g]=d.open;try{localStorage.setItem('zmdraw.eqg',JSON.stringify(st))}catch(_){}},true);
+  const s2=document.createElement('style');s2.textContent=`#tplEq.eqgs{display:block}#tplEq .eqg{margin-top:6px}#tplEq .eqg>summary{cursor:pointer;font-size:12px;color:var(--mute);padding:2px 0;list-style:none;user-select:none}#tplEq .eqg>summary::-webkit-details-marker{display:none}#tplEq .eqg>summary::before{content:'▸';display:inline-block;width:14px;transition:transform .15s}#tplEq .eqg[open]>summary::before{transform:rotate(90deg)}#tplEq .eqg>summary:hover{color:inherit}#tplEq .eqpipe{grid-template-columns:repeat(3,minmax(0,1fr))}`;document.head.appendChild(s2)})();
+
+try{if(D.shapes.length)draw()}catch(e){console.error(e)}
+/* ========= NMR core (environment codes and table lookup; the same code builds nmrdb.js) ========= */
+/* OpenDraw NMR core: atom environment codes (HOSE-like spheres), shift lookup, spectrum helpers.
+   The same code builds the shift tables (Node) and predicts in the app, so the codes always match. MIT licence. */
+(function(root){
+const VAL={C:4,N:3,O:2,S:2,P:3,F:1,Cl:1,Br:1,I:1,B:3,Si:4,Se:2,H:1};
+function prep(M){ // M: {atoms:[{el,chg}], bonds:[{a,b,o}]} -> graph with heavy atoms only
+  const n=M.atoms.length,isH=M.atoms.map(a=>a.el==='H'),idx=[],back=[];let k=0;for(let i=0;i<n;i++){if(!isH[i]){idx[i]=k++;back.push(i)}else idx[i]=-1}
+  const N=back.length,at=back.map(i=>({el:M.atoms[i].el,chg:M.atoms[i].chg||0,h:0,nb:[],ar:false,ring:false})),hOwner=new Array(n).fill(-1);
+  const bonds=[];for(const b of M.bonds){const A=b.a,B=b.b;if(isH[A]&&isH[B])continue;if(isH[A]||isH[B]){const hv=isH[A]?B:A,hh=isH[A]?A:B;at[idx[hv]].h++;hOwner[hh]=idx[hv];continue}
+    const o=b.o===4?1.5:(b.o||1),x=idx[A],y=idx[B];const bi=bonds.length;bonds.push({a:x,b:y,o,ar:b.o===4});at[x].nb.push([y,bi]);at[y].nb.push([x,bi])}
+  // implicit hydrogens
+  for(const a of at){let s=0;for(const [,bi] of a.nb)s+=bonds[bi].o;let v=VAL[a.el];if(v==null)continue;
+    if(a.el==='N'&&a.chg>0)v=4;else if(a.el==='O'&&a.chg<0)v=1;else if(a.el==='O'&&a.chg>0)v=3;else if(a.el==='N'&&a.chg<0)v=2;else if(a.el==='C'&&a.chg!==0)v=3;
+    else if((a.el==='S'||a.el==='Se')&&s>2)v=s>4?6:4;else if(a.el==='P'&&s>3)v=5;
+    a.h+=Math.max(0,Math.round(v-s))}
+  // rings up to 7 members
+  const rings=[];const seen=new Set();
+  for(let s0=0;s0<N;s0++){const st=[[s0,[s0]]];while(st.length){const [u,p]=st.pop();if(p.length>7)continue;for(const [v] of at[u].nb){if(v===s0&&p.length>=3){const key=[...p].sort((x,y)=>x-y).join(',');if(!seen.has(key)){seen.add(key);rings.push(p.slice())}continue}if(v<s0||p.includes(v))continue;st.push([v,p.concat(v)])}}
+    if(rings.length>400)break}
+  for(const r of rings)for(const i of r)at[i].ring=true;
+  const bondBetween=(x,y)=>{for(const [v,bi] of at[x].nb)if(v===y)return bonds[bi];return null};
+  const arRing=new Array(rings.length).fill(false);
+  for(let it=0;it<6;it++){let ch=false;rings.forEach((r,ri)=>{if(arRing[ri])return;const L=r.length;if(L!==5&&L!==6)return;const rs=new Set(r);
+      const ok=i=>{const a=at[i];for(const [v,bi] of a.nb){const b=bonds[bi];if(b.ar)return true;if(b.o===2&&(rs.has(v)||at[v].ar))return true}return a.ar};
+      const good=r.filter(ok);
+      if(L===6&&good.length===6&&r.every(i=>['C','N','P'].includes(at[i].el)))ch=arRing[ri]=true;
+      else if(L===5&&good.length===4){const x=r.find(i=>!ok(i));const a=at[x];if(['O','S','Se'].includes(a.el)||(a.el==='N'&&a.nb.length+a.h===3)||(a.el==='C'&&a.chg<0)){ch=arRing[ri]=true}}
+      else if(L===5&&good.length===5&&r.every(i=>['C','N'].includes(at[i].el)))ch=arRing[ri]=true;
+      if(arRing[ri])for(const i of r)at[i].ar=true});if(!ch)break}
+  for(let ri=0;ri<rings.length;ri++)if(arRing[ri]){const r=rings[ri];for(let j=0;j<r.length;j++){const b=bondBetween(r[j],r[(j+1)%r.length]);if(b)b.arom=true}}
+  for(const b of bonds)if(b.ar)b.arom=true;
+  return {at,bonds,idx,back,hOwner,rings,arRing}}
+const bsym=b=>b.arom?'*':b.o>=3?'#':b.o===2?'=':'-';
+var PATHK=true,NOH=2;
+function tok(a,L){return (a.ar?a.el.toLowerCase():a.el)+(a.chg>0?'+':a.chg<0?'-':'')+(a.h&&!(L>=NOH)?'H'+a.h:'')}
+function centerTok(G,i){const a=G.at[i];let d=0,t=0;for(const [,bi] of a.nb){const b=G.bonds[bi];if(!b.arom&&b.o===2)d++;if(b.o===3)t++}return tok(a)+'D'+a.nb.length+(d?'d'+d:'')+(t?'t'+t:'')+(a.ring?'r':'')}
+// sphere codes: each node keyed by its path; a sphere = sorted keys of the nodes first reached at that depth (ring closures add '&')
+function codes(G,i,maxL){maxL=maxL||4;const key=new Map([[i,'']]),depth=new Map([[i,0]]);let front=[i];const out=[];
+  for(let L=1;L<=maxL;L++){const cand=new Map(),clos=[];
+    for(const u of front)for(const [v,bi] of G.at[u].nb){const k=key.get(u)+'/'+bsym(G.bonds[bi])+tok(G.at[v],L);
+      if(depth.has(v)){if(depth.get(v)>=L-1&&v!==i&&depth.get(v)!==depth.get(u)-1)clos.push(key.get(u)+'&');continue}
+      if(!cand.has(v)||k<cand.get(v))cand.set(v,k)}
+    const nf=[];for(const [v,k] of cand){key.set(v,k);depth.set(v,L);nf.push(v)}
+    out.push([...cand.values(),...clos].sort().join('|'));front=nf;if(!nf.length){for(let j=L+1;j<=maxL;j++)out.push('');break}}
+  const c=centerTok(G,i);const res=[c];let acc=c;for(let L=0;L<maxL;L++){acc+='#'+out[L];res.push(acc)}return res}
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
+// tables: {keys:Uint32Array sorted, val:Int16Array (ppm*scale), cnt:Uint8Array, scale}
+function lookup(T,h){const K=T.keys;let lo=0,hi=K.length-1;while(lo<=hi){const m=(lo+hi)>>1,v=K[m];if(v===h)return m;if(v<h)lo=m+1;else hi=m-1}return -1}
+function predictAtom(T,cs){for(let L=cs.length-1;L>=0;L--){const j=lookup(T,fnv(L+':'+cs[L]));if(j>=0)return {ppm:T.val[j]/T.scale,n:T.cnt[j],level:L}}return null}
+function decode(b64){const bin=typeof atob==='function'?atob(b64):Buffer.from(b64,'base64').toString('binary');const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
+function loadTable(o){const u=decode(o.data);const n=o.n;const buf=u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength);const keys=new Uint32Array(buf,0,n),val=new Int16Array(buf,n*4,n),cnt=new Uint8Array(buf,n*6,n);return {keys,val,cnt,scale:o.scale}}
+// compact form: deflate-raw of [varint key deltas][Int16 values][Uint8 counts]
+function parseVZ(u,o){const n=o.n,keys=new Uint32Array(n);let p=0,prev=0;for(let i=0;i<n;i++){let d=0,m=1,b;do{b=u[p++];d+=(b&127)*m;m*=128}while(b&128);prev+=d;keys[i]=prev}
+  const rest=u.slice(p);const val=new Int16Array(rest.buffer,0,n),cnt=new Uint8Array(rest.buffer,n*2,n);return {keys,val,cnt,scale:o.scale}}
+async function loadTableAsync(o){if(o.enc!=='vz')return loadTable(o);const z=decode(o.data);let u;
+  if(typeof DecompressionStream!=='undefined'){const ds=new DecompressionStream('deflate-raw');const r=new Blob([z]).stream().pipeThrough(ds);u=new Uint8Array(await new Response(r).arrayBuffer())}
+  else u=new Uint8Array(require('zlib').inflateRawSync(Buffer.from(z)));return parseVZ(u,o)}
+const api={prep,loadTableAsync,codes,fnv,lookup,predictAtom,loadTable,centerTok,tok};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ODNMR=api})(typeof window!=='undefined'?window:globalThis);
+
+
+/* ========= w25: NMR prediction (1H / 13C) and the spectrum window (NMR + MS) ========= */
+// Shift tables live in nmrdb.js (derived from nmrshiftdb2, nmrshiftdb2 Database License), loaded the first time they are needed.
+var NMRT=null,NMRLOAD=null;
+// typical absolute error by environment depth (holdout of 10% of the nmrshiftdb2 molecules, 36,760 13C and 12,782 1H shifts)
+var NMRERR={c:[25.8,9.6,4.4,2.4,1.4,0.9],h:[1.34,0.84,0.52,0.31,0.21,0.13]};
+var NMRSTAT={c:{mae:2.5,med:0.9,p90:6.4},h:{mae:0.27,med:0.09,p90:0.66}};
+function nmrLoad(){if(NMRT)return Promise.resolve(NMRT);if(NMRLOAD)return NMRLOAD;
+  NMRLOAD=new Promise((res,rej)=>{const go=async()=>{try{const d=window.ODNMRDB;NMRT={c:await ODNMR.loadTableAsync(d.c),h:await ODNMR.loadTableAsync(d.h),date:d.date};window.ODNMRDB=null;res(NMRT)}catch(e){NMRLOAD=null;rej(e)}};
+    if(window.ODNMRDB)return go();const s=document.createElement('script');s.src='nmrdb.js';s.onload=go;s.onerror=()=>{NMRLOAD=null;rej(new Error('nmrdb.js not found'))};document.head.appendChild(s)});return NMRLOAD}
+var SUBN=n=>String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+function nmrType(a){return a.el+(a.h?'H'+(a.h>1?SUBN(a.h):''):'')}
+// predict both nuclei for a subset; groups = symmetry-equivalent atoms (same environment code)
+function nmrCalc(scope){const g=chemGraph(scope);if(!g.at.length)return null;const bo=new Map(D.bonds.map(b=>[b.id,b.o]));
+  const M={atoms:g.at.map(a=>({el:a.el==='*'?'X':a.el,chg:a.chg||0})),bonds:g.bd.filter(b=>b.o>=1&&b.o<=3).map(b=>({a:b.a,b:b.b,o:b.doc!=null&&bo.get(b.doc)===4?4:b.o}))};
+  const G=ODNMR.prep(M);const cs=G.at.map((a,i)=>ODNMR.codes(G,i,5));const doc=G.back.map(k=>{const x=g.at[k];return x.doc!=null?x.doc:(x.ab!=null?x.ab:null)});
+  const EXCH=new Set(['O','N','S']);const C=[],H=[];const gc=new Map(),gh=new Map();
+  G.at.forEach((a,i)=>{const key=cs[i][cs[i].length-1];
+    if(a.el==='C'){let gr=gc.get(key);if(!gr){const p=ODNMR.predictAtom(NMRT.c,cs[i]);gr={id:'c'+C.length,atoms:[],ppm:p?p.ppm:null,n:p?p.n:0,lv:p?p.level:-1,err:p?NMRERR.c[p.level]:null,type:nmrType(a),nh:a.h};gc.set(key,gr);C.push(gr)}gr.atoms.push(i)}
+    if(a.h>0){let gr=gh.get(key);if(!gr){const p=ODNMR.predictAtom(NMRT.h,cs[i]);gr={id:'h'+H.length,atoms:[],ppm:p?p.ppm:null,n:p?p.n:0,lv:p?p.level:-1,err:p?NMRERR.h[p.level]:null,type:nmrType(a),nh:0,ex:EXCH.has(a.el)};gh.set(key,gr);H.push(gr)}gr.atoms.push(i);gr.nh+=a.h}});
+  // first-order multiplets: vicinal H on neighbouring heavy atoms (exchangeable H do not couple), equal J merged
+  const hOf=new Map();for(const gr of H)for(const i of gr.atoms)hOf.set(i,gr);
+  for(const gr of H){gr.comp=[];if(gr.ex||gr.ppm==null){gr.mult=gr.ex?'br s':'s';continue}const i=gr.atoms[0],cnt=new Map();
+    for(const [v,bi] of G.at[i].nb){const gv=hOf.get(v);if(!gv||gv===gr||gv.ex)continue;const b=G.bonds[bi];const J=G.at[i].ar&&G.at[v].ar?7.8:(b.o===2&&!b.arom?10.5:7.0);
+      const e=cnt.get(gv)||{n:0,J};e.n+=G.at[v].h;cnt.set(gv,e)}
+    const byJ=new Map();for(const e of cnt.values())byJ.set(e.J,(byJ.get(e.J)||0)+e.n);
+    gr.comp=[...byJ].map(([J,n])=>({J,n})).sort((a,b)=>b.J-a.J);const N=['s','d','t','q','quint','sext','sept'];
+    if(!gr.comp.length)gr.mult='s';else if(gr.comp.length===1)gr.mult=gr.comp[0].n<=6?N[gr.comp[0].n]:'m';
+    else gr.mult=gr.comp.length===2&&gr.comp.every(c=>c.n<=3)?gr.comp.map(c=>N[c.n]).join(''):'m'}
+  const ok=x=>x.ppm!=null;C.sort((a,b)=>(b.ppm??-99)-(a.ppm??-99));H.sort((a,b)=>(b.ppm??-99)-(a.ppm??-99));
+  return {G,doc,C,H,missC:C.filter(x=>!ok(x)).length,missH:H.filter(x=>!ok(x)).length}}
+function nmrLinesH(gr,mhz){let L=[[0,1]];for(const c of gr.comp){const o=[];const bin=[1];for(let k=0;k<c.n;k++){for(let j=bin.length-1;j>0;j--)bin[j]+=bin[j-1];bin.push(1)}const s=2**c.n;
+    for(const [x,h] of L)bin.forEach((b,k)=>o.push([x+(k-c.n/2)*c.J/mhz,h*b/s]));L=o}
+  return L.map(([x,h])=>({x:gr.ppm+x,h:gr.nh*h*(gr.ex?0.25:1),w:gr.ex?0.03:0.7/mhz}))}
+function nmrLinesC(gr){return [{x:gr.ppm,h:gr.atoms.length*(gr.nh?1:0.45),w:0.012}]}
+var NMRSOLV=['CDCl3','DMSO-d6','CD3OD','D2O','acetone-d6','C6D6','CD3CN'];
+const nmrSolvTxt=s=>s.replace(/(\d)/g,'$1').replace('CDCl3','CDCl₃').replace('CD3OD','CD₃OD').replace('D2O','D₂O').replace('C6D6','C₆D₆').replace('CD3CN','CD₃CN').replace('DMSO-d6','DMSO-d₆').replace('acetone-d6','acetone-d₆');
+const nmrDrop=(gr,solv)=>gr.ex&&(solv==='D2O'||solv==='CD3OD');
+function nmrText(R,nuc,mhz,solv){const S=nmrSolvTxt(solv);
+  if(nuc==='h'){const parts=R.H.filter(g=>g.ppm!=null&&!nmrDrop(g,solv)).map(g=>{const L=nmrLinesH(g,mhz);const lo=Math.min(...L.map(l=>l.x)),hi=Math.max(...L.map(l=>l.x));
+      if(g.mult==='m'&&hi-lo>0.02)return `${hi.toFixed(2)} – ${lo.toFixed(2)} (m, ${g.nh}H)`;
+      if(g.mult==='s'||g.mult==='br s'||g.mult==='m')return `${g.ppm.toFixed(2)} (${g.mult}, ${g.nh}H)`;
+      return `${g.ppm.toFixed(2)} (${g.mult}, J = ${g.comp.map(c=>c.J.toFixed(1)).join(', ')} Hz, ${g.nh}H)`});
+    return `¹H NMR (${mhz} MHz, ${S}, predicted) δ ${parts.join(', ')}.`}
+  const m=new Map();for(const g of R.C)if(g.ppm!=null){const k=g.ppm.toFixed(1);m.set(k,(m.get(k)||0)+g.atoms.length)}
+  return `¹³C NMR (${Math.round(mhz/3.9765)} MHz, ${S}, predicted) δ ${[...m].map(([k,n])=>k+(n>1?` (${n}C)`:'')).join(', ')}.`}
+/* ---- MS: adducts, charge states, fine isotope structure, resolution ---- */
+function msIonList(I){const c=Object.fromEntries(I.H),L=[];
+  const add=(k,lab,mode,mult,delta,z)=>{const c2={};for(const [e,n] of Object.entries(c))c2[e]=n*mult;for(const [e,n] of Object.entries(delta))c2[e]=(c2[e]||0)+n;if(Object.values(c2).some(n=>n<0))return;
+    const H=hill(c2);let m=0;for(const [e,n] of H)m+=(EX[e]??(ISO[e]?ISO[e][0][0]:0))*n;const shift=mode==='+'?-z*ELEC:z*ELEC;L.push({k,lab,mode,H,z,shift,mz:(m+shift)/z,mult})};
+  if(I.chg){add('M',I.ions.M.lab,I.chg>0?'+':'-',1,{},Math.abs(I.chg));return L}
+  add('mh','[M+H]⁺','+',1,{H:1},1);add('mna','[M+Na]⁺','+',1,{Na:1},1);add('mk','[M+K]⁺','+',1,{K:1},1);add('mnh4','[M+NH₄]⁺','+',1,{N:1,H:4},1);
+  if(c.O&&c.H>=1)add('mhw','[M+H−H₂O]⁺','+',1,{H:-1,O:-1},1);
+  add('m2h','[M+2H]²⁺','+',1,{H:2},2);add('mhna','[M+H+Na]²⁺','+',1,{H:1,Na:1},2);add('m3h','[M+3H]³⁺','+',1,{H:3},3);
+  add('d2h','[2M+H]⁺','+',2,{H:1},1);add('d2na','[2M+Na]⁺','+',2,{Na:1},1);add('mrad','M⁺• (EI)','+',1,{},1);
+  add('mmh','[M−H]⁻','-',1,{H:-1},1);add('mcl','[M+Cl]⁻','-',1,{Cl:1},1);add('mfa','[M+HCOO]⁻','-',1,{C:1,H:1,O:2},1);add('mac','[M+CH₃COO]⁻','-',1,{C:2,H:3,O:2},1);
+  add('m2mh','[M−2H]²⁻','-',1,{H:-2},2);add('d2mh','[2M−H]⁻','-',2,{H:-1},1);return L}
+function isoFine(H){const prune=a=>{a.sort((x,y)=>x[0]-y[0]);const o=[];for(const p of a){const l=o[o.length-1];if(l&&p[0]-l[0]<2e-5){const t=l[1]+p[1];l[0]=(l[0]*l[1]+p[0]*p[1])/t;l[1]=t}else o.push([p[0],p[1]])}
+    let mx=0;for(const x of o)mx=Math.max(mx,x[1]);return o.filter(x=>x[1]>mx*2e-5)};
+  const mul=(A,B)=>{const o=[];for(const a of A)for(const b of B)o.push([a[0]+b[0],a[1]*b[1]]);return prune(o)};let d=[[0,1]];
+  for(const [e,n] of H){const iso=ISO[e];if(!iso)return null;let ed=[[0,1]],base=iso.map(x=>[x[0],x[1]]),k=n;while(k){if(k&1)ed=mul(ed,base);k>>=1;if(k)base=mul(base,base)}d=mul(d,ed)}return d}
+var MSRES=[['unit','Unit (low res)','单位分辨率（低分辨）'],['5000','R = 5,000','R = 5,000'],['20000','R = 20,000','R = 20,000'],['60000','R = 60,000','R = 60,000'],['240000','R = 240,000 (fine structure)','R = 240,000（精细结构）']];
+const msFWHM=(m,res)=>res==='unit'?0.35:m/(+res);
+function msPeaks(ion,res){const f=isoFine(ion.H);let fine=f?f.map(([m,p])=>({m:(m+ion.shift)/ion.z,p})):[{m:ion.mz,p:1}];let mx=0;for(const x of fine)mx=Math.max(mx,x.p);fine=fine.filter(x=>x.p>mx*1e-4);
+  const cen=[];for(const x of fine){const l=cen[cen.length-1];const w=msFWHM(x.m,res)*0.7;if(l&&x.m-l.m1<w){const t=l.p+x.p;l.m=(l.m*l.p+x.m*x.p)/t;l.p=t;l.m1=x.m}else cen.push({m:x.m,p:x.p,m1:x.m})}
+  let cm=0;for(const c of cen)cm=Math.max(cm,c.p);const C=cen.map(c=>({m:c.m,r:100*c.p/cm})).filter(c=>c.r>=0.05);return {fine,cen:C,pmax:cm}}
+function msProfile(P,res,x0,x1,N){const sp=x1-x0,o=[];const act=P.fine.filter(x=>x.m>x0-2&&x.m<x1+2);const smin=sp/N*0.6;
+  for(let k=0;k<=N;k++){const x=x0+sp*k/N;let y=0;for(const f of act){const s=Math.max(msFWHM(f.m,res)/2.3548,smin);const d=(x-f.m)/s;if(d>-6&&d<6)y+=f.p*Math.exp(-0.5*d*d)}o.push([x,y])}
+  // scale so the tallest centroid region reads 100 %
+  let my=0;for(const p of o)my=Math.max(my,p[1]);let full=0;for(const c of P.cen)if(c.r>=99.99){for(const f of act){const s=Math.max(msFWHM(f.m,res)/2.3548,smin);const d=(c.m-f.m)/s;if(d>-6&&d<6)full+=f.p*Math.exp(-0.5*d*d)}break}
+  const sc=100/(full||my||1);return o.map(([x,y])=>[x,y*sc])}
+/* ---- plot ---- */
+function spNice(span,n){const r=span/n,p=Math.pow(10,Math.floor(Math.log10(r))),f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function spSVG(P){const W=P.W,Hh=P.H,L=P.yaxis?46:14,R=W-14,T=16,B=Hh-(P.under?38:26);const x0=P.x0,x1=P.x1,sp=x1-x0||1;
+  const X=x=>P.rev?R-(x-x0)/sp*(R-L):L+(x-x0)/sp*(R-L);const ym=P.ymax||1;const Y=y=>B-Math.min(1.1,y/ym)*(B-T-16);
+  let o=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" font-family="Arial,Helvetica,sans-serif" font-size="10.5"><rect width="${W}" height="${Hh}" fill="#fff"/>`;
+  const cid='spc'+(P.cid||'0');o+=`<defs><clipPath id="${cid}"><rect x="${L}" y="0" width="${R-L}" height="${B+0.6}"/></clipPath></defs>`;
+  if(P.hl)for(const [a,b] of P.hl){const xa=X(a),xb=X(b);o+=`<rect x="${(Math.min(xa,xb)-3).toFixed(1)}" y="${T}" width="${(Math.abs(xb-xa)+6).toFixed(1)}" height="${B-T}" fill="#ffd54a" opacity="0.4" clip-path="url(#${cid})"/>`}
+  o+=`<path d="M${L} ${B}H${R}" stroke="#333" stroke-width="0.9"/>`;
+  const st=spNice(sp,Math.max(3,Math.round((R-L)/75)));const dp=Math.max(0,-Math.floor(Math.log10(st)+1e-9));
+  for(let v=Math.ceil(x0/st-1e-9)*st;v<=x1+st*1e-6;v+=st){const x=X(v);o+=`<path d="M${x.toFixed(1)} ${B}v4" stroke="#333" stroke-width="0.8"/><text x="${x.toFixed(1)}" y="${B+15}" text-anchor="middle" fill="#444">${(Math.abs(v)<st/1e6?0:v).toFixed(dp)}</text>`}
+  if(P.yaxis){o+=`<path d="M${L} ${T}V${B}" stroke="#333" stroke-width="0.9"/>`;const ys=spNice(ym,4);for(let v=0;v<=ym*1.0001;v+=ys){const y=Y(v);o+=`<path d="M${L-4} ${y.toFixed(1)}H${L}" stroke="#333" stroke-width="0.8"/><text x="${L-6}" y="${(y+3.5).toFixed(1)}" text-anchor="end" fill="#444">${+v.toFixed(3)}</text>`}
+    o+=`<text x="12" y="${(T+B)/2}" text-anchor="middle" fill="#555" transform="rotate(-90 12 ${(T+B)/2})">${esc(P.ylab||'')}</text>`}
+  o+=`<text x="${R}" y="${Hh-4}" text-anchor="end" fill="#555">${esc(P.xlab)}</text>`;if(P.title)o+=`<text x="${L+4}" y="${T+2}" fill="#333" font-weight="bold">${esc(P.title)}</text>`;
+  o+=`<g clip-path="url(#${cid})">`;for(const s of P.series){if(s.curve&&s.curve.length)o+=`<path d="M${s.curve.map(([x,y])=>X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('L')}" fill="none" stroke="${s.col}" stroke-width="${s.sw||1.1}" stroke-linejoin="round"/>`;
+    if(s.sticks)for(const p of s.sticks){if(p.x<x0-sp*0.02||p.x>x1+sp*0.02)continue;const x=X(p.x).toFixed(1);o+=`<path d="M${x} ${B}V${Y(p.y).toFixed(1)}" stroke="${s.col}" stroke-width="${s.sw||1.6}"/>`}}o+='</g>';
+  const placed=[];if(P.title)placed.push({x:L+4+P.title.length*3.2,y:T+2,w:P.title.length*6.4});
+  for(const l of [...(P.labels||[])].filter(l=>l.x>=x0&&l.x<=x1).sort((a,b)=>b.y-a.y)){const w=l.t.length*5.7+4;const xp=X(l.x),x=Math.max(L+w/2,Math.min(R-w/2,xp));const y0=Y(l.y)-5;
+    for(let k=0;k<6;k++){const yy=Math.max(T+9,y0-k*12);if(!placed.some(p=>Math.abs(p.x-x)<(p.w+w)/2&&Math.abs(p.y-yy)<12)){placed.push({x,y:yy,w});
+        if(yy<y0-2)o+=`<path d="M${xp.toFixed(1)} ${(yy+2).toFixed(1)}V${(Y(l.y)-2).toFixed(1)}" stroke="#bbb" stroke-width="0.6"/>`;
+        o+=`<text x="${x.toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="middle" fill="${l.col||'#0b4f8a'}"${l.b?' font-weight="bold"':''}>${esc(l.t)}</text>`;break}}}
+  if(P.under){const pu=[];for(const u of P.under){if(u.x<x0||u.x>x1)continue;const x=X(u.x),w=u.t.length*6+4;if(pu.some(p=>Math.abs(p-x)<w))continue;pu.push(x);o+=`<text x="${x.toFixed(1)}" y="${B+29}" text-anchor="middle" fill="#2e7d32">${esc(u.t)}</text>`}}
+  return {svg:o+'</svg>',geo:{L,R,x0,x1,rev:!!P.rev,W}}}
+function nmrCurve(lines,x0,x1,N){const sp=x1-x0,wmin=sp/N*1.0,o=[];const act=lines.filter(l=>l.x>x0-sp*0.1-l.w*30&&l.x<x1+sp*0.1+l.w*30);
+  for(let k=0;k<=N;k++){const x=x0+sp*k/N;let y=0;for(const l of act){const w=Math.max(l.w,wmin),d=x-l.x;y+=l.h*w*w/(d*d+w*w)}o.push([x,y])}return o}
+/* ---- window ---- */
+var SPWIN=false,SP={tab:'h',key:'',view:{},hi:null,res:null,ms:null,geo:null,show:false,err:''};
+function spPrefs(){let p={};try{p=JSON.parse(localStorage.getItem('zmdraw.spec')||'{}')}catch(e){}return Object.assign({mhz:400,solv:'CDCl3',res:'20000',ion:'auto',prof:true,dp:4,tab:'h'},p)}
+function spSave(p){try{localStorage.setItem('zmdraw.spec',JSON.stringify(p))}catch(e){}}
+function spScope(){const cs=components();if(!cs.length)return null;const ss=selSubset();
+  let pick=ss&&ss.a.size?cs.filter(c=>[...c.a].some(id=>ss.a.has(id))):[];const auto=!pick.length;if(auto)pick=[cs.reduce((a,b)=>b.a.size>a.a.size?b:a)];
+  const a=new Set();for(const c of pick)for(const id of c.a)a.add(id);return {a,r:new Set(),t:new Set(),s:new Set(),n:pick.length,auto,many:cs.length>1}}
+function spKey(sc){if(!sc)return '';const g=chemGraph(sc);return g.at.map(a=>a.el+(a.chg||'')).join(',')+'|'+g.bd.map(b=>b.a+'-'+b.b+':'+b.o+(b.doc!=null&&gB(b.doc)&&gB(b.doc).o===4?'a':'')).join(',')}
+function spToggle(force,tab){closeMenus();SPWIN=force==null?!SPWIN:!!force;const p=spPrefs();if(tab){SP.tab=tab;p.tab=tab;spSave(p)}else if(!SP.tabSet)SP.tab=p.tab;SP.tabSet=true;let w=$('#spwin');
+  if(!w){w=document.createElement('div');w.id='spwin';$('#stage').appendChild(w);spWire(w);const st=$('#stage').getBoundingClientRect();w.style.height=Math.max(360,Math.min(700,st.height-40))+'px';
+    try{const pos=JSON.parse(localStorage.getItem('zmdraw.spwinpos')||'null');if(pos){w.style.left=pos[0];w.style.top=pos[1]}}catch(e){}}
+  w.style.display=SPWIN?'flex':'none';if(SPWIN){keepInStage(w);SP.key='';spRender(true)}else{SP.hi=SP.pinHi=null}nmrOverlay();
+  const m=$('#vSpec');if(m)m.textContent=SPWIN?ZHX('Hide spectrum prediction','隐藏谱图预测'):ZHX('Spectrum prediction (NMR / MS)…','谱图预测（NMR / MS）…')}
+function spWire(w){
+  w.addEventListener('pointerdown',e=>{const h=e.target.closest('.sphead');if(!h||e.target.closest('button'))return;e.preventDefault();const r=w.getBoundingClientRect(),st=$('#stage').getBoundingClientRect();const ox=e.clientX-r.left,oy=e.clientY-r.top;
+    const mv=ev=>{w.style.left=Math.max(0,Math.min(st.width-r.width,ev.clientX-st.left-ox))+'px';w.style.top=Math.max(0,Math.min(st.height-r.height,ev.clientY-st.top-oy))+'px'};
+    const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);try{localStorage.setItem('zmdraw.spwinpos',JSON.stringify([w.style.left,w.style.top]))}catch(e){}};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+  w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=spPrefs();
+    if(b.id==='spX')spToggle(false);else if(b.dataset.tab){SP.tab=b.dataset.tab;p.tab=SP.tab;spSave(p);SP.hi=SP.pinHi=null;spRender(true);nmrOverlay()}
+    else if(b.id==='spReset'){SP.view[SP.tab]=null;spDraw()}else if(b.id==='spZin'||b.id==='spZout'){const v=spView(),c=(v[0]+v[1])/2,h=(v[1]-v[0])/2*(b.id==='spZin'?0.6:1/0.6);spSetView(c-h,c+h)}
+    else if(b.id==='spCopy')spCopy();else if(b.id==='spPaste')spPasteImg();else if(b.id==='spLabel')nmrLabelCanvas();else if(b.id==='spShow'){SP.show=!SP.show;spRender(true);nmrOverlay()}
+    else if(b.id==='spCopyIons')msCopyIons();else if(b.id==='spRetry'){NMRLOAD=null;SP.err='';spRender(true)}});
+  w.addEventListener('change',e=>{const t=e.target,p=spPrefs();if(t.id==='spMHz')p.mhz=+t.value;else if(t.id==='spSolv')p.solv=t.value;else if(t.id==='spRes')p.res=t.value;else if(t.id==='spIon'){p.ion=t.value;SP.view.ms=null}else if(t.id==='spProf')p.prof=t.checked;else if(t.id==='spDp')p.dp=+t.value;else return;spSave(p);spRender(true)});
+  // table rows: hover highlights the atoms on the canvas and the peak; MS ion rows pick the ion
+  const rowsOn=()=>w.querySelectorAll('tr[data-g]').forEach(r=>r.classList.toggle('on',r.dataset.g===SP.hi));
+  w.addEventListener('pointerover',e=>{const tr=e.target.closest('tr[data-g]');if(tr){SP.rowHover=true;if(tr.dataset.g!==SP.hi){SP.hi=tr.dataset.g;spDraw();nmrOverlay();rowsOn()}}
+    else if(SP.rowHover){SP.rowHover=false;const h=SP.pinHi||null;if(h!==SP.hi){SP.hi=h;spDraw();nmrOverlay();rowsOn()}}});
+  w.addEventListener('dblclick',e=>{if(e.target.closest('.spplot')){SP.view[SP.tab]=null;spDraw()}});
+  w.addEventListener('wheel',e=>{const pl=e.target.closest('.spplot');if(!pl||!SP.geo)return;e.preventDefault();const v=spView(),x=spXAt(e,pl);const f=e.deltaY>0?1.25:0.8;spSetView(x-(x-v[0])*f,x+(v[1]-x)*f)},{passive:false});
+  w.addEventListener('pointerdown',e=>{const pl=e.target.closest('.spplot');if(!pl||!SP.geo||e.button!==0)return;e.preventDefault();const g=SP.geo,v0=spView(),cx=e.clientX;let moved=false;pl.setPointerCapture(e.pointerId);
+    const mv=ev=>{const dx=ev.clientX-cx;if(Math.abs(dx)>3)moved=true;if(!moved)return;const d=dx/(g.R-g.L)*(v0[1]-v0[0])*(g.rev?1:-1);spSetView(v0[0]+d,v0[1]+d)};
+    const up=ev=>{pl.removeEventListener('pointermove',mv);pl.removeEventListener('pointerup',up);if(!moved)spPick(ev,pl)};pl.addEventListener('pointermove',mv);pl.addEventListener('pointerup',up)});
+  w.addEventListener('pointermove',e=>{const pl=e.target.closest('.spplot');const rd=w.querySelector('.sprd');if(!rd)return;if(!pl||!SP.geo){rd.textContent=spHint();return}const x=spXAt(e,pl);rd.textContent=(SP.tab==='ms'?'m/z '+x.toFixed(4):'δ '+x.toFixed(SP.tab==='h'?3:2)+' ppm')+'   ·   '+spHint()});
+  if(window.ResizeObserver){let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{if(SPWIN)spDraw()},60)}).observe(w)}}
+const spHint=()=>ZHX('Wheel: zoom · drag: pan · double-click: reset · click a peak: show its atoms','滚轮缩放 · 拖动平移 · 双击复位 · 点峰显示对应原子');
+function spXAt(e,pl){const g=SP.geo,svgEl=pl.querySelector('svg');const r=svgEl.getBoundingClientRect();const px=(e.clientX-r.left)*(g.W/r.width);let f=(px-g.L)/(g.R-g.L);if(g.rev)f=1-f;return g.x0+f*(g.x1-g.x0)}
+function spFull(){if(SP.tab==='ms'){const M=SP.ms;if(!M||!M.cur.length)return [0,100];let a=1e9,b=-1e9;for(const s of M.cur)for(const c of s.P.cen)if(c.r>=0.3){a=Math.min(a,c.m);b=Math.max(b,c.m)}const pad=M.cur.length>1?Math.max(3,(b-a)*0.04):1.2;return [a-pad,b+pad]}
+  const R=SP.res;if(!R)return SP.tab==='h'?[-0.5,10]:[-5,220];const v=(SP.tab==='h'?R.H:R.C).filter(g=>g.ppm!=null).map(g=>g.ppm);
+  if(SP.tab==='h')return [Math.min(-0.5,...v.map(x=>x-0.5)),Math.max(10,...v.map(x=>x+0.6))];return [Math.min(-5,...v.map(x=>x-5)),Math.max(220,...v.map(x=>x+8))]}
+function spView(){return SP.view[SP.tab]||spFull()}
+function spSetView(a,b){const F=spFull(),minS=SP.tab==='ms'?0.004:SP.tab==='h'?0.03:0.3;let s=Math.max(minS,b-a);const fs=(F[1]-F[0])*1.5;if(s>fs)s=fs;let c=(a+b)/2;c=Math.max(F[0]-fs*0.2,Math.min(F[1]+fs*0.2,c));SP.view[SP.tab]=[c-s/2,c+s/2];spDraw()}
+function spPick(e,pl){const x=spXAt(e,pl),g=SP.geo,tol=8/(g.R-g.L)*(g.x1-g.x0);let best=null,bd=tol;
+  if(SP.tab==='ms'){/* pick: show the value in the read-out */const M=SP.ms;if(!M)return;for(const s of M.cur)for(const c of s.P.cen){const d=Math.abs(c.m-x);if(d<bd){bd=d;best=c}}if(best){const rd=$('#spwin .sprd');if(rd)rd.textContent=`m/z ${best.m.toFixed(5)}  ·  ${best.r.toFixed(2)}%`}return}
+  const R=SP.res;if(!R)return;const p=spPrefs();for(const gr of SP.tab==='h'?R.H:R.C){if(gr.ppm==null)continue;const L=SP.tab==='h'?nmrLinesH(gr,p.mhz):nmrLinesC(gr);for(const l of L){const d=Math.abs(l.x-x);if(d<bd){bd=d;best=gr}}}
+  SP.hi=SP.pinHi=best?best.id:null;spDraw();nmrOverlay();const w=$('#spwin');w.querySelectorAll('tr[data-g]').forEach(r=>r.classList.toggle('on',r.dataset.g===SP.hi));const tr=SP.hi&&w.querySelector(`tr[data-g="${SP.hi}"]`);if(tr)tr.scrollIntoView({block:'nearest'})}
+// build the plot description for the current tab and view
+function spPlotData(W,Hh,forImage){const p=spPrefs(),v=spView(),N=Math.round(Math.min(1600,W*1.5));
+  if(SP.tab==='ms'){const M=SP.ms;if(!M||!M.cur.length)return null;const series=[],labels=[];const COLS=['#0b4f8a','#c1121f','#2e7d32','#8e44ad','#d35400','#00838f','#6d4c41','#ad1457'];const narrow=v[1]-v[0]<8;
+    M.cur.forEach((s,i)=>{const col=M.cur.length>1?COLS[i%COLS.length]:'#0b4f8a';if(p.prof)series.push({col,curve:msProfile(s.P,p.res,v[0],v[1],N),sw:1.1});series.push({col,sticks:s.P.cen.map(c=>({x:c.m,y:c.r})),sw:p.prof?0.8:1.7});
+      if(M.cur.length>1){const top=s.P.cen.reduce((a,b)=>b.r>a.r?b:a);labels.push({x:top.m,y:100,t:s.ion.lab+' '+top.m.toFixed(p.dp),col,b:true});for(const c of s.P.cen)if(c!==top&&c.r>=10&&narrow)labels.push({x:c.m,y:c.r,t:c.m.toFixed(p.dp),col})}
+      else for(const c of s.P.cen)if(c.r>=(narrow?0.5:2))labels.push({x:c.m,y:c.r,t:c.m.toFixed(p.dp)+(narrow?` (${c.r<10?c.r.toFixed(1):c.r.toFixed(0)}%)`:''),col})});
+    let ym=0;for(const s of series){if(s.curve)for(const [x,y] of s.curve)if(x>=v[0]&&x<=v[1])ym=Math.max(ym,y);if(s.sticks)for(const q of s.sticks)if(q.x>=v[0]&&q.x<=v[1])ym=Math.max(ym,q.y)}
+    const title=M.cur.length>1?(M.cur[0].ion.mode==='+'?ZHX('Positive ions','正离子'):ZHX('Negative ions','负离子')):M.cur[0].ion.lab+'  '+(MSRES.find(r=>r[0]===p.res)||MSRES[0])[LANG==='zh'?2:1].replace(/（.*|\s\(.*/,'');
+    return {W,H:Hh,x0:v[0],x1:v[1],rev:false,yaxis:true,ymax:Math.max(ym*(M.cur.length>1?1.45:1.08),0.5),ylab:ZHX('Rel. intensity (%)','相对强度 (%)'),xlab:'m/z',series,labels,title,cid:forImage?'i':'w'}}
+  const R=SP.res;if(!R)return null;const isH=SP.tab==='h';const grs=(isH?R.H:R.C).filter(g=>g.ppm!=null&&!(isH&&nmrDrop(g,p.solv)));const all=[];const gl=grs.map(g=>{const L=isH?nmrLinesH(g,p.mhz):nmrLinesC(g);all.push(...L);return [g,L]});
+  const curve=nmrCurve(all,v[0],v[1],N);let ym=0;for(const [,y] of curve)ym=Math.max(ym,y);const labels=[],under=[],hl=[];const narrow=v[1]-v[0]<(isH?1.2:12);
+  for(const [g,L] of gl){const lo=Math.min(...L.map(l=>l.x)),hi=Math.max(...L.map(l=>l.x));let top=0;for(const [x,y] of curve)if(x>=lo-(v[1]-v[0])/N*2&&x<=hi+(v[1]-v[0])/N*2)top=Math.max(top,y);
+    const on=SP.hi===g.id;labels.push({x:g.ppm,y:top||ym*0.5,t:g.ppm.toFixed(isH?2:1)+(narrow&&isH&&g.mult!=='s'?' '+g.mult:''),col:on?'#c1121f':'#0b4f8a',b:on});if(isH)under.push({x:g.ppm,t:g.nh+'H'});if(on)hl.push([lo,hi])}
+  if(narrow&&isH)for(const [g,L] of gl)if(L.length>1&&SP.hi===g.id)for(const l of L)labels.push({x:l.x,y:0.02,t:''});
+  const p13=Math.round(p.mhz/3.9765);return {W,H:Hh,x0:v[0],x1:v[1],rev:true,ymax:Math.max(ym*1.12,1e-6),xlab:'δ (ppm)',series:[{col:'#1d3557',curve,sw:1}],labels,under:isH?under:null,hl,title:(isH?`¹H NMR (${p.mhz} MHz)`:`¹³C NMR (${p13} MHz)`)+ZHX(' — predicted',' — 预测'),cid:forImage?'i':'w'}}
+function spDraw(){const w=$('#spwin');if(!w||!SPWIN)return;const pl=w.querySelector('.spplot');if(!pl)return;const W=Math.max(300,Math.round(pl.clientWidth||600)),Hh=Math.max(200,Math.round(pl.clientHeight||260));
+  const P=spPlotData(W,Hh);if(!P){pl.innerHTML='';SP.geo=null;return}const r=spSVG(P);pl.innerHTML=r.svg;SP.geo=r.geo}
+function spRender(force){if(!SPWIN)return;const w=$('#spwin');if(!w)return;const sc=spScope();const key=spKey(sc)+'#'+SP.tab;if(!force&&key===SP.key)return;
+  if(SP.key.split('#')[0]!==key.split('#')[0]){SP.view={};SP.hi=SP.pinHi=null}SP.key=key;const p=spPrefs(),Z=ZHX,tab=SP.tab;
+  const head=`<div class="sphead"><b>${Z('Spectrum prediction','谱图预测')}</b><span>${sc?(sc.auto?(sc.many?Z('largest structure (select one to change)','最大的结构（选中其他结构可切换）'):Z('whole drawing','整个绘图')):Z('selected structure','所选结构')):''}</span><button id="spX" title="${Z('Close','关闭')}">×</button></div>
+    <div class="sptabs">${[['h','¹H NMR'],['c','¹³C NMR'],['ms','MS']].map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>`;
+  if(!sc){w.innerHTML=head+`<div class="spmsg">${Z('Draw or select a structure','请画或选中一个结构')}</div>`;SP.res=null;SP.ms=null;nmrOverlay();return}
+  const zoomB=`<span class="spz"><button id="spZin" title="${Z('Zoom in','放大')}">＋</button><button id="spZout" title="${Z('Zoom out','缩小')}">－</button><button id="spReset" title="${Z('Full range','全谱')}">⤢</button></span>`;
+  if(tab==='ms'){SP.res=null;const I=compInfo(sc);if(!I){w.innerHTML=head+`<div class="spmsg">${Z('No formula','无法得到分子式')}</div>`;return}
+    const ions=msIonList(I);let ion=p.ion;if(ion!=='allp'&&ion!=='alln'&&!ions.find(x=>x.k===ion))ion=I.chg?'M':'mh';
+    const picked=ion==='allp'?ions.filter(x=>x.mode==='+'&&x.k!=='mrad'):ion==='alln'?ions.filter(x=>x.mode==='-'):ions.filter(x=>x.k===ion);
+    SP.ms={I,ions,cur:picked.map(x=>({ion:x,P:msPeaks(x,p.res)}))};
+    const opt=(k,l)=>`<option value="${k}"${ion===k?' selected':''}>${esc(l)}</option>`;
+    const ionSel=`<select id="spIon">${ions.map(x=>opt(x.k,x.lab)).join('')}${I.chg?'':opt('allp',Z('All positive ions','全部正离子'))+opt('alln',Z('All negative ions','全部负离子'))}</select>`;
+    const resSel=`<select id="spRes">${MSRES.map(([k,en,zh])=>`<option value="${k}"${p.res===k?' selected':''}>${LANG==='zh'?zh:en}</option>`).join('')}</select>`;
+    const dpSel=`<select id="spDp">${[1,2,3,4,5,6].map(d=>`<option${d===p.dp?' selected':''}>${d}</option>`).join('')}</select>`;
+    const cur=SP.ms.cur;const one=cur.length===1?cur[0]:null;
+    const isoT=one?`<table class="spt"><tr><th>m/z</th><th>${Z('Rel. %','相对 %')}</th><th>Δ m/z</th></tr>${one.P.cen.filter(c=>c.r>=0.1).slice(0,14).map(c=>`<tr><td>${c.m.toFixed(p.dp)}</td><td>${c.r.toFixed(c.r<10?2:1)}</td><td>${(c.m-one.P.cen[0].m).toFixed(4)}</td></tr>`).join('')}</table>`:'';
+    const ionT=`<table class="spt"><tr><th>${Z('Ion','离子')}</th><th>z</th><th>${Z('Monoisotopic m/z','单同位素 m/z')}</th></tr>${ions.map(x=>`<tr class="${picked.includes(x)?'cur':''}"><td>${esc(x.lab)}</td><td>${x.z}</td><td>${x.mz.toFixed(p.dp)}</td></tr>`).join('')}</table>`;
+    w.innerHTML=head+`<div class="spctl"><label>${Z('Ion','离子')} ${ionSel}</label><label>${Z('Resolution','分辨率')} ${resSel}</label><label><input type="checkbox" id="spProf"${p.prof?' checked':''}> ${Z('Profile','轮廓峰')}</label><label>${Z('Decimals','小数位')} ${dpSel}</label>${zoomB}</div>
+      <div class="spplot"></div><div class="sprd">${spHint()}</div>
+      <div class="sptab"><div class="spcols"><div><div class="spsub">${one?Z('Isotope pattern','同位素峰'):Z('Shown ions','显示的离子')}</div>${one?isoT:cur.map(s=>`<div>${esc(s.ion.lab)} ${s.ion.mz.toFixed(p.dp)}</div>`).join('')}</div><div><div class="spsub">${Z('Adducts and charge states','加合离子和电荷态')} · ${ciFormula(I,false)}</div>${ionT}</div></div></div>
+      <div class="spbtn"><button class="btn" id="spCopyIons">${Z('Copy ion table','复制离子表')}</button><button class="btn" id="spPaste">${Z('Paste plot on canvas','谱图贴到画布')}</button></div>
+      <div class="spnote">${Z('Exact masses from the formula; isotope abundances IUPAC. Profile peaks are Gaussian with FWHM = m/R.','精确质量按分子式计算，同位素丰度取 IUPAC 值。轮廓峰按高斯峰形，半峰宽 = m/R。')}</div>`;
+    spDraw();nmrOverlay();return}
+  // NMR
+  if(!NMRT){w.innerHTML=head+`<div class="spmsg">${SP.err?Z('Could not load the shift database (nmrdb.js). ','无法加载位移数据库（nmrdb.js）。')+`<button class="btn" id="spRetry">${Z('Retry','重试')}</button>`:Z('Loading the shift database (about 3.8 MB)…','正在加载位移数据库（约 3.8 MB）…')}</div>`;
+    if(!SP.err)nmrLoad().then(()=>{SP.key='';spRender(true)}).catch(e=>{SP.err=String(e);SP.key='';spRender(true)});return}
+  let R=null;try{R=nmrCalc(sc)}catch(e){console.error(e)}SP.res=R;if(!R){w.innerHTML=head+`<div class="spmsg">${Z('Nothing to predict','没有可预测的原子')}</div>`;return}
+  const isH=tab==='h',grs=isH?R.H:R.C,st=NMRSTAT[tab];
+  const conf=g=>g.lv<0?['—','']:g.lv>=4?[Z('high','高'),'hi']:g.lv===3?[Z('medium','中'),'md']:g.lv===2?[Z('fair','较低'),'lo']:[Z('low','低'),'vl'];
+  const rows=grs.map(g=>{const [cl,cc]=conf(g);const dropped=isH&&nmrDrop(g,p.solv);
+    return `<tr data-g="${g.id}"${dropped?' class="dim"':''}><td class="n">${g.ppm==null?'—':g.ppm.toFixed(isH?2:1)}</td><td class="e">${g.err==null?'':'± '+(isH?g.err.toFixed(2):g.err.toFixed(1))}</td>`+
+      (isH?`<td>${g.nh}H</td><td>${g.mult}${g.comp.length&&g.mult!=='m'&&g.mult!=='s'?`, J ${g.comp.map(c=>c.J.toFixed(1)).join(', ')}`:''}</td><td>${g.type}${g.ex?' <span class="ex">'+Z('exchangeable','活泼氢')+'</span>':''}</td>`:`<td>${g.type}</td><td>${g.atoms.length>1?g.atoms.length+'C':''}</td>`)+
+      `<td><span class="cf ${cc}">${cl}</span>${g.n?` <span class="nn">n=${g.n}</span>`:''}</td></tr>`}).join('');
+  const hdr=isH?`<tr><th>δ (ppm)</th><th>${Z('typ. error','典型误差')}</th><th>${Z('Int.','积分')}</th><th>${Z('Multiplicity','峰形')}</th><th>${Z('Group','基团')}</th><th>${Z('Confidence','可信度')}</th></tr>`:`<tr><th>δ (ppm)</th><th>${Z('typ. error','典型误差')}</th><th>${Z('Carbon','碳类型')}</th><th>${Z('Count','个数')}</th><th>${Z('Confidence','可信度')}</th></tr>`;
+  const mhzSel=`<select id="spMHz">${[300,400,500,600,800].map(m=>`<option value="${m}"${m===p.mhz?' selected':''}>${isH?m:Math.round(m/3.9765)} MHz</option>`).join('')}</select>`;
+  const solvSel=`<select id="spSolv">${NMRSOLV.map(s=>`<option${s===p.solv?' selected':''}>${s}</option>`).join('')}</select>`;
+  const miss=isH?R.missH:R.missC;const txt=nmrText(R,tab,p.mhz,p.solv);
+  w.innerHTML=head+`<div class="spctl"><label>${Z('Field','频率')} ${mhzSel}</label><label>${Z('Solvent (text only)','溶剂（仅用于文字）')} ${solvSel}</label><button id="spShow" class="tg${SP.show?' on':''}">${Z('Show shifts on structure','在结构上显示位移')}</button>${zoomB}</div>
+    <div class="spplot"></div><div class="sprd">${spHint()}</div>
+    <div class="sptab"><table class="spt nmr">${hdr}${rows}</table>${miss?`<div class="spwarn">${Z(`${miss} environment(s) have no data and are left out.`,`${miss} 个原子环境数据库里没有，未列出谱峰。`)}</div>`:''}
+      <div class="sptxt">${esc(txt)}</div></div>
+    <div class="spbtn"><button class="btn" id="spCopy">${Z('Copy text','复制文字')}</button><button class="btn" id="spLabel">${Z('Write shifts on structure','位移标到结构上')}</button><button class="btn" id="spPaste">${Z('Paste spectrum on canvas','谱图贴到画布')}</button></div>
+    <div class="spnote"><b>${Z('Estimates only.','预测值，仅供参考。')}</b> ${Z(`Checked on 10% of nmrshiftdb2 molecules left out of the table: mean error ${st.mae} ppm, median ${st.med} ppm, 90% of shifts within ${st.p90} ppm. Solvent, concentration, temperature, conformers and diastereotopic protons are not modelled; multiplets are first-order with typical J.`,`在建表时留出的 10% nmrshiftdb2 分子上检验：平均误差 ${st.mae} ppm，中位误差 ${st.med} ppm，90% 的位移误差在 ${st.p90} ppm 以内。不考虑溶剂、浓度、温度、构象和非对映质子；峰形按一级谱和常见 J 值估计。`)}
+      <br>${Z('Shift data derived from','位移数据来自')} <a href="https://nmrshiftdb.nmr.uni-koeln.de" target="_blank" rel="noopener">nmrshiftdb2</a> ${Z('experimental spectra','实验谱')}，<a href="https://nmrshiftdb.nmr.uni-koeln.de/nmrshiftdbhtml/nmrshiftdb2datalicense.txt" target="_blank" rel="noopener">nmrshiftdb2 Database License</a>.</div>`;
+  spDraw();nmrOverlay()}
+function spCopy(){const R=SP.res;if(!R)return;const p=spPrefs();copyText(nmrText(R,SP.tab,p.mhz,p.solv),ZHX('Copied','已复制'))}
+function msCopyIons(){const M=SP.ms;if(!M)return;const p=spPrefs();const t=[ciFormula(M.I,true).replace(/_\{([^}]*)\}/g,'$1').replace(/\^\{([^}]*)\}/g,'$1'),...M.ions.map(x=>`${x.lab}\t${x.mz.toFixed(p.dp)}`)];
+  for(const s of M.cur)if(M.cur.length===1)t.push('',s.ion.lab+' '+ZHX('isotope pattern','同位素峰'),...s.P.cen.filter(c=>c.r>=0.1).slice(0,14).map(c=>`${c.m.toFixed(p.dp)}\t${c.r.toFixed(2)}%`));copyText(t.join('\n'),ZHX('Copied','已复制'))}
+function spPasteImg(){const sc=spScope();const P=spPlotData(640,300,true);if(!P)return;const svgS=spSVG(P).svg;const url='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svgS)));
+  const b=bbox(sc||undefined);const W=BL*10,Hh=W*300/640;snap();let yb=b?b.y2:0;if(b)for(const t of D.texts){const B=textLayout(t).box,cx=(B.x1+B.x2)/2;if(cx>=b.x1-BL&&cx<=b.x2+BL&&B.y1>=yb-BL*0.5&&B.y1<=yb+BL*3)yb=Math.max(yb,B.y2)}
+  const sh={id:uid++,kind:'img',src:url,x:b?(b.x1+b.x2)/2-W/2:0,y:yb+BL*0.5,w:W,h:Hh};D.shapes.push(sh);sel.clear();sel.add('s'+sh.id);draw()}
+// labels for each canvas atom: shift values of the current nucleus (abbreviations collect all their atoms)
+function nmrAtomLabels(){const R=SP.res;if(!R)return [];const isH=SP.tab==='h',p=spPrefs();const m=new Map();
+  for(const g of isH?R.H:R.C){if(g.ppm==null||(isH&&nmrDrop(g,p.solv)))continue;for(const i of g.atoms){const id=R.doc[i];if(id==null||!gA(id))continue;let e=m.get(id);if(!e){e={id,v:[],g:new Set()};m.set(id,e)}const s=g.ppm.toFixed(isH?2:1);if(!e.v.includes(s))e.v.push(s);e.g.add(g.id)}}
+  const out=[];buildNB();try{for(const e of m.values()){const a=gA(e.id);const an=freeAngle(a);const ca=Math.cos(an),sa=Math.sin(an);
+      // labelled atoms (OH, NH2, OMe…): step past the label text; long values step a little further sideways
+      const tw0=e.v.join(' / ').length*BL*0.1;const k=(a.lbl?0.75+0.18*Math.abs(ca)*Math.max(1,a.lbl.length-1):0.6)*BL+Math.abs(ca)*tw0;
+      out.push({id:e.id,x:a.x+ca*k,y:a.y+sa*k,t:e.v.join(' / '),g:e.g,ax:a.x,ay:a.y})}}finally{NB=null}return out}
+function nmrOverlay(){const wd=document.getElementById('world');if(!wd)return;let g=document.getElementById('nmrov');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='nmrov';wd.appendChild(g)}
+  if(!SPWIN||!SP.res||SP.tab==='ms'){g.innerHTML='';return}const isH=SP.tab==='h';const col=isH?'#00796b':'#b45309';const fs=BL*0.34;let o='';
+  for(const L of nmrAtomLabels()){const on=SP.hi&&L.g.has(SP.hi);if(on)o+=`<circle cx="${L.ax}" cy="${L.ay}" r="${BL*0.3}" fill="#ffd54a" opacity="0.75"/>`;
+    if(SP.show||on)o+=`<text x="${L.x}" y="${L.y+fs*0.35}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="${fs}" fill="${on?'#c1121f':col}"${on?' font-weight="bold"':''} stroke="#fff" stroke-width="${fs*0.25}" paint-order="stroke">${esc(L.t)}</text>`}
+  g.innerHTML=o}
+// permanent text labels (undoable); writing again replaces the earlier ones of the same nucleus
+function nmrLabelCanvas(){const Ls=nmrAtomLabels();if(!Ls.length)return;snap();const tag=SP.tab==='h'?'h':'c';const ids=new Set(Ls.map(l=>l.id));
+  D.texts=D.texts.filter(t=>!(t.nmr===tag&&t.nmrA!=null&&ids.has(t.nmrA)));
+  for(const L of Ls){const t={id:uid++,x:0,y:0,t:L.t,plain:true,al:'c',fs:0.55,nmr:tag,nmrA:L.id,c:tag==='h'?'#00796b':'#b45309'};const B=textLayout(t).box;t.x=L.x-(B.x1+B.x2)/2;t.y=L.y-(B.y1+B.y2)/2;D.texts.push(t)}
+  draw();toast(ZHX(`Wrote ${Ls.length} shift labels (Ctrl+Z to undo)`,`已在结构上标注 ${Ls.length} 个位移（Ctrl+Z 撤销）`))}
+// floating windows (#spwin, #ciwin) stay wholly inside the canvas area: the stage clips its children, so a window dragged
+// under the side panel was cut off. Clamp on drag, on open and whenever the canvas area changes size.
+function keepInStage(w){if(!w||w.style.display==='none')return;const st=$('#stage');if(!st)return;const S=st.getBoundingClientRect(),r=w.getBoundingClientRect();if(!S.width||!r.width)return;
+  if(r.width>S.width-8){w.style.width=Math.max(260,S.width-8)+'px'}if(r.height>S.height-8){w.style.height=Math.max(200,S.height-8)+'px'}
+  const r2=w.getBoundingClientRect();let L=r2.left-S.left,T=r2.top-S.top;const L2=Math.max(0,Math.min(S.width-r2.width,L)),T2=Math.max(0,Math.min(S.height-r2.height,T));
+  if(Math.abs(L2-L)>0.5||Math.abs(T2-T)>0.5||w.style.right!=='auto'){w.style.left=L2+'px';w.style.top=T2+'px';w.style.right='auto'}}
+function keepWins(){for(const id of ['#spwin','#ciwin'])keepInStage($(id))}
+(function(){const st=$('#stage');if(!st)return;if(window.ResizeObserver)new ResizeObserver(()=>keepWins()).observe(st);addEventListener('resize',keepWins);
+  // after any window drag ends, snap it back inside
+  addEventListener('pointerup',()=>setTimeout(keepWins,0));addEventListener('pointermove',e=>{if(e.buttons&1&&e.target&&e.target.closest&&e.target.closest('.sphead,.cihead'))keepWins()})})();
+
+/* ========= w28: search the selected compound on ChemicalBook ========= */
+// A small box with ordinary links (no pre-opened tab, which a sandboxed page may not be allowed to steer):
+// search by the offline IUPAC name at once; when PubChem answers, links by CAS number and by PubChem's name are added.
+var CBURL='https://www.chemicalbook.com/Search_EN.aspx?keyword=',CBCACHE=new Map(),CBTOK=0;
+function cbScope(){const cs=components();if(!cs.length)return null;const ss=selSubset();let pick=ss&&ss.a.size?cs.filter(c=>[...c.a].some(id=>ss.a.has(id))):(cs.length===1?cs:[]);if(!pick.length)return null;
+  pick.sort((a,b)=>b.a.size-a.a.size);return {s:pick[0],more:pick.length-1}}
+// PubChem: {cas,name} | {none:true} (not in PubChem) | null (could not reach it)
+var cbPubChem=async function(smi){if(!smi||smi.includes('*'))return null;if(CBCACHE.has(smi))return CBCACHE.get(smi);const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);let res=null;
+  const get=async(u,o)=>{for(let k=0;k<3;k++){const r=await fetch(u,{...o,signal:ctl.signal});if(r.ok)return r.json();if(r.status===404)return null;if(r.status!==503||k===2)throw new Error('HTTP '+r.status);await new Promise(z=>setTimeout(z,900*(k+1)))}};
+  try{const j=await get(`${PC}/compound/smiles/cids/JSON`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'smiles='+encodeURIComponent(smi)});
+    const cid=j&&j.IdentifierList&&j.IdentifierList.CID&&j.IdentifierList.CID[0];
+    if(cid){const s=await get(`${PC}/compound/cid/${cid}/synonyms/JSON`,{});const syn=(s&&s.InformationList.Information[0].Synonym)||[];res={cas:syn.find(x=>/^\d{2,7}-\d\d-\d$/.test(x))||'',name:syn[0]||'',cid}}else res={none:true}}
+  catch(e){res=null}clearTimeout(t);if(res)CBCACHE.set(smi,res);return res};
+function cbSearch(){closeMenus();const P=cbScope();const Z=ZHX;if(!P){toast(Z('Select a compound first','请先选中一个化合物'));return}const tok=++CBTOK;
+  let smi='',nm='';try{const r=rdInfo(P.s);smi=r?r.smiles:toSMILES(P.s)}catch(e){}try{const ri=rdInfo(P.s);const r=iupacName(chemGraph(P.s),ri&&ri.stereo);if(r&&r.name)nm=r.name}catch(e){}
+  const rows=[];const link=(lab,kw)=>{const u=CBURL+encodeURIComponent(kw);return `<div class="cbr"><a class="btn cbgo" href="${esc(u)}" target="_blank" rel="noopener">${esc(lab)}</a><code>${esc(kw)}</code><button class="btn cbcp" data-u="${esc(u)}" title="${esc(Z('Copy the link, then paste it into the browser address bar','复制链接，可粘贴到浏览器地址栏打开'))}">${Z('Copy link','复制链接')}</button></div>`};
+  const paint=st=>{const R=$('#cbRows');if(!R||tok!==CBTOK)return;R.innerHTML=rows.map(r=>link(r[0],r[1])).join('')||`<div style="color:var(--mute)">${Z('No name for this structure yet','这个结构暂时没有名称')}</div>`;
+    $('#cbSt').innerHTML=st;R.querySelectorAll('.cbcp').forEach(b=>b.onclick=()=>copyText(b.dataset.u,Z('Link copied','已复制链接')))};
+  if(nm)rows.push([Z('Search by IUPAC name','按 IUPAC 名称搜索'),nm]);
+  modal(`<p style="margin-top:0"><b>${Z('Search on ChemicalBook','在 ChemicalBook 搜索')}</b>${P.more?` <span style="color:var(--mute);font-size:12.5px">${Z('(largest selected compound)','（所选中最大的化合物）')}</span>`:''}</p>
+    <div id="cbRows"></div><p id="cbSt" style="color:var(--mute);font-size:13px;margin:10px 0 0"></p>
+    <p style="color:var(--mute);font-size:12px;margin:6px 0 0">${Z('Links open ChemicalBook in a new browser tab. CAS search is the most reliable.','链接会在浏览器新标签页打开 ChemicalBook。按 CAS 号搜索最准确。')}</p>
+    <div class="row" style="margin-top:10px"><button class="btn" id="mClose">${Z('Close','关闭')}</button></div>`);
+  paint(Z('Looking up the CAS number in PubChem…','正在从 PubChem 查找 CAS 号…'));
+  cbPubChem(smi).then(r=>{if(tok!==CBTOK)return;if(r&&!r.none){if(r.cas)rows.unshift([Z('Search by CAS number','按 CAS 号搜索'),r.cas]);if(r.name&&r.name.toLowerCase()!==nm.toLowerCase())rows.splice(r.cas?1:0,0,[Z('Search by common name','按常用名搜索'),r.name]);
+      paint(r.cas?Z(`CAS number found (PubChem CID ${r.cid}).`,`已找到 CAS 号（PubChem CID ${r.cid}）。`):Z('PubChem lists no CAS number for this compound.','PubChem 没有这个化合物的 CAS 号。'))}
+    else paint(r&&r.none?Z('Not in PubChem: probably a new compound, so ChemicalBook may have nothing.','PubChem 里没有：可能是新化合物，ChemicalBook 上可能也查不到。'):Z('Could not reach PubChem, so no CAS number. The name search still works.','连不上 PubChem，拿不到 CAS 号；按名称搜索仍可用。'))})}
+
+$('#bCB').addEventListener('click',()=>cbSearch());{const tb=$('#tCB');if(tb)tb.addEventListener('click',()=>cbSearch())}
+/* ========= w27: page / canvas background colour ========= */
+// D.page.bg = '#rrggbb' (saved with the drawing); D.page.bgOut = also use it for copies, exports and printing (default off: white).
+var BGLAST=null;
+function bgCol(){const pg=D.page||{};return pg.bg&&/^#[0-9a-f]{6}$/i.test(pg.bg)&&pg.bg.toLowerCase()!=='#ffffff'?pg.bg:null}
+function bgLum(c){const v=[1,3,5].map(i=>{const x=parseInt(c.substr(i,2),16)/255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4)});return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2]}
+function bgApply(){const bg=bgCol();if(bg===BGLAST)return;BGLAST=bg;const st=document.body.style;
+  if(bg){st.setProperty('--paper',bg);st.setProperty('--draw',bgLum(bg)>0.18?'#000000':'#ffffff')}else{st.removeProperty('--paper');st.removeProperty('--draw')}}
+// colour used behind exported pictures / copies / prints, and the ink that stays readable on it
+function bgOut(){const pg=D.page||{};const bg=bgCol();return pg.bgOut&&bg?bg:null}
+function bgOutInk(){const b=bgOut();return b&&bgLum(b)<=0.18?'#ffffff':'#000000'}
+var BGSW=[['#ffffff','White','白色'],['#f5f5f4','Warm grey','暖灰'],['#eef0f3','Cool grey','冷灰'],['#fffbea','Ivory','象牙白'],['#fdf6e3','Paper','米黄'],['#eaf2fb','Light blue','浅蓝'],['#edf7ed','Light green','浅绿'],['#fdf0f2','Light pink','浅粉'],['#f3efff','Lavender','淡紫'],['#e8f6f6','Mint','薄荷'],['#1f2937','Slate','深灰蓝'],['#000000','Black','黑色']];
+function bgDialog(){closeMenus();const pg=ensurePage();const Z=ZHX;const start={bg:pg.bg||null,bgOut:!!pg.bgOut};let snapped=false;const cur=()=>bgCol()||'#ffffff';
+  const set=c=>{if(!snapped){snap();snapped=true}pg.bg=c&&c.toLowerCase()!=='#ffffff'?c.toLowerCase():undefined;if(!pg.bg)delete pg.bg;draw();mark()};
+  modal(`<p style="margin-top:0"><b>${Z('Background colour','背景色')}</b></p>
+    <div class="bgsw">${BGSW.map(([c,en,zh])=>`<button class="bgc" data-c="${c}" title="${esc(Z(en,zh))}"><i style="background:${c}"></i><span>${esc(Z(en,zh))}</span></button>`).join('')}</div>
+    <p style="display:flex;align-items:center;gap:8px;margin:12px 0 6px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer">${Z('Other colour','其他颜色')} <input type="color" id="bgPick" value="${cur()}" style="width:34px;height:24px;border:0;padding:0;background:none"></label><code id="bgHex" style="color:var(--mute)">${cur()}</code></p>
+    <p style="margin:6px 0"><label><input type="checkbox" id="bgOutCk"${pg.bgOut?' checked':''}> ${Z('Also use it when copying, exporting pictures and printing','复制、导出图片和打印时也使用这个背景色')}</label></p>
+    <p style="color:var(--mute);font-size:12.5px;margin:4px 0 0">${Z('Saved with the drawing. Otherwise copies, pictures and prints stay white (or transparent). On dark colours the drawing shows in white.','背景色随绘图保存。不勾选时，复制、导出图片和打印仍是白底（或透明）。选深色背景时，结构会显示为白色。')}</p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="bgOK">${Z('OK','确定')}</button><button class="btn" id="bgReset">${Z('Back to white','恢复白色')}</button><button class="btn" id="bgCancel">${Z('Cancel','取消')}</button></div>`);
+  const md=$('#modal');const mark=()=>{const c=cur();md.querySelectorAll('.bgc').forEach(b=>b.classList.toggle('on',b.dataset.c===c));const h=$('#bgHex');if(h)h.textContent=c;const p=$('#bgPick');if(p&&p.value!==c)p.value=c};mark();
+  md.querySelectorAll('.bgc').forEach(b=>b.onclick=()=>set(b.dataset.c));$('#bgPick').oninput=e=>set(e.target.value);
+  $('#bgOutCk').onchange=e=>{if(!snapped){snap();snapped=true}pg.bgOut=e.target.checked;if(!pg.bgOut)delete pg.bgOut;draw()};
+  $('#bgReset').onclick=()=>set(null);$('#bgOK').onclick=()=>{closeModal();toast(bgCol()?Z('Background colour set','已设置背景色'):Z('Background is white','背景为白色'))};
+  $('#bgCancel').onclick=()=>{if(start.bg)pg.bg=start.bg;else delete pg.bg;if(start.bgOut)pg.bgOut=true;else delete pg.bgOut;closeModal();draw()}}
+
+/* ========= w26: scroll bars along the bottom and right of the canvas ========= */
+// The scrollable range is the page (when shown) plus everything drawn, with room to scroll half a screen past it;
+// the thumbs show where the current view sits in that range. Dragging a thumb pans; clicking the track jumps a screen.
+var SBRAF=0,SBDRAG=null;
+function updScroll(){if(SBRAF)return;SBRAF=requestAnimationFrame(()=>{SBRAF=0;try{updScrollNow()}catch(e){}})}
+function sbRange(){const r=svg.getBoundingClientRect();const W=r.width,H=r.height,k=V.k;const vx0=-V.x/k,vy0=-V.y/k,vx1=(W-V.x)/k,vy1=(H-V.y)/k;
+  let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;const add=(a,b,c,d)=>{if(!isFinite(a)||!isFinite(c))return;x1=Math.min(x1,a);y1=Math.min(y1,b);x2=Math.max(x2,c);y2=Math.max(y2,d)};
+  try{const pg=D.page;if(pg&&pg.show){const R=pageRect();add(R.x,R.y,R.x+R.w,R.y+R.h)}}catch(e){}
+  try{const b=bbox();if(b&&b.x2>b.x1-1e8)add(b.x1,b.y1,b.x2,b.y2)}catch(e){}
+  if(!isFinite(x1)){x1=vx0;x2=vx1;y1=vy0;y2=vy1}const pw=(vx1-vx0)/2,ph=(vy1-vy0)/2;
+  return {W,H,v:[vx0,vy0,vx1,vy1],t:[Math.min(x1-pw,vx0),Math.min(y1-ph,vy0),Math.max(x2+pw,vx1),Math.max(y2+ph,vy1)]}}
+function updScrollNow(){const hs=document.getElementById('hsb'),vs=document.getElementById('vsb');if(!hs||!vs)return;const R=SBDRAG?SBDRAG.R0live():sbRange();
+  for(const [el,ax] of [[hs,0],[vs,1]]){const tr=ax?el.clientHeight:el.clientWidth;if(!tr)continue;const t0=R.t[ax],t1=R.t[ax+2],v0=R.v[ax],v1=R.v[ax+2];
+    let sz=Math.max(24,(v1-v0)/(t1-t0)*tr),pos=(v0-t0)/(t1-t0)*tr;pos=Math.max(0,Math.min(tr-sz,pos));const th=el.firstChild;
+    if(ax){th.style.top=pos+'px';th.style.height=sz+'px'}else{th.style.left=pos+'px';th.style.width=sz+'px'}el.classList.toggle('full',sz>=tr-1)}}
+(function(){const st=$('#stage');if(!st||document.getElementById('hsb'))return;
+  for(const [id,ax] of [['hsb',0],['vsb',1]]){const el=document.createElement('div');el.id=id;el.className='sbar';el.innerHTML='<div class="th"></div>';st.appendChild(el);
+    el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const R=sbRange();const tr=ax?el.clientHeight:el.clientWidth,span=R.t[ax+2]-R.t[ax];const th=el.firstChild;
+      if(e.target===th){// drag the thumb: keep the range fixed while dragging so the thumb follows the pointer
+        const c0=ax?e.clientY:e.clientX,V0=ax?V.y:V.x;el.setPointerCapture(e.pointerId);el.classList.add('drag');
+        SBDRAG={R0live:()=>{const L=sbRange();L.t=R.t.slice();return L}};
+        const mv=ev=>{const d=((ax?ev.clientY:ev.clientX)-c0)/tr*span*V.k;if(ax)V.y=V0-d;else V.x=V0-d;applyView();drawHL()};
+        const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.classList.remove('drag');SBDRAG=null;updScroll()};
+        el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)}
+      else{// click on the track: move one screen towards the click
+        const r=th.getBoundingClientRect(),c=ax?e.clientY:e.clientX,before=c<(ax?r.top:r.left);const scr=(ax?R.H:R.W)*0.9;if(ax)V.y+=before?scr:-scr;else V.x+=before?scr:-scr;applyView();drawHL()}});
+    el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();const d=e.deltaY||e.deltaX;if(ax)V.y-=d;else V.x-=d;applyView();drawHL()},{passive:false})}
+  if(window.ResizeObserver)new ResizeObserver(()=>updScroll()).observe(st);updScroll()})();
+
 setTool('bond','1');loadRDKit();
 window.ZM={iupacName,chemGraph,toCDXML,cdxToCDXML,RD:()=>RD,addFrag,addShapeTpl,TPLS,cdxmlImport,layout:(s)=>{const M=parseSMILES(s);kekulize(M);return {P:layoutMol(M),bd:M.bd}},get D(){return D},addSMILES:(s,at)=>{addSMILES(s,at);draw()},toSMILES:()=>toSMILES(null),toMOL:()=>toMOL(null),exportSVG,importText,draw,fit,_t:{get V(){return V},sel,svg,components,gA,structTableDialog,arrowCurvDlg,pngBlob,pngGetText,buildExport,cdxmlToCDX,saveAsCmd,saveAsWeb,exportCmd,saveCmd,sdfFor,smiFor,allSubset,openPath}};
 }
 </script>
+<!-- ===== Structure recognition from pictures (OCSR). Model: MolScribe (MIT), run with ONNX Runtime Web (MIT). Files in ocr/ beside this page, loaded on first use. ===== -->
+<style>
+/* room for the 识图 button in the top toolbar at 1400 px */
+#tbar #tFont{width:67px!important}#tbar #zsel{width:63px}#tbar #tSize{width:48px}#tbar #hLW{width:58px!important}
+#ocrBox{position:relative;min-height:220px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;background:var(--rail);overflow:hidden;touch-action:none;margin:8px 0}
+#ocrBox.over{border-color:var(--pru)}
+#ocrBox p{margin:0;padding:14px;text-align:center;color:var(--mute);font-size:13.5px}
+#ocrCv{max-width:100%;max-height:52vh;display:none;cursor:crosshair;background:#fff}
+#ocrSel{position:absolute;border:2px solid #f28c28;background:rgba(242,140,40,.12);display:none;pointer-events:none}
+#ocrBar{height:5px;background:var(--rail);border-radius:3px;overflow:hidden}#ocrBar i{display:block;height:100%;width:0;background:var(--pru);transition:width .2s}
+#ocrMsg{font-size:13px;min-height:20px;margin:6px 0}
+</style>
+<script>
+{
+const Z = (en, zh) => { const l = document.getElementById('lang'); return (l ? l.value : 'zh') === 'zh' ? zh : en; };
+const BASE = 'ocr/';
+const PARTS = ['enc_q8.part0', 'enc_q8.part1', 'enc_q8.part2', 'enc_q8.part3'];
+const SIZE = 98526709 + 6651614 + 565212;
+let loading = null, ready = false, img = null, selR = null, busy = false;
+const $o = id => document.getElementById(id);
+const isOpen = () => !!$o('ocrBox') && document.getElementById('modal').classList.contains('show');
+const msg = (t, bad) => { const m = $o('ocrMsg'); if (m) { m.textContent = t; m.style.color = bad ? '#c62828' : ''; } };
+const bar = f => { const b = $o('ocrBar'); if (b) b.firstChild.style.width = Math.round(f * 100) + '%'; };
+const addScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
+
+// model cache (IndexedDB when the browser allows it)
+const idb = () => new Promise(res => { try { const q = indexedDB.open('opendraw-ocsr', 1); q.onupgradeneeded = () => q.result.createObjectStore('m'); q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch (e) { res(null); } });
+const idbGet = (db, k) => new Promise(res => { try { const q = db.transaction('m').objectStore('m').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch (e) { res(null); } });
+const idbPut = (db, k, v) => new Promise(res => { try { const t = db.transaction('m', 'readwrite'); t.objectStore('m').put(v, k); t.oncomplete = () => res(true); t.onerror = () => res(false); } catch (e) { res(false); } });
+let got = 0;
+async function bytes(name) {
+  const r = await fetch(BASE + name); if (!r.ok) throw new Error(name + ' ' + r.status);
+  const rd = r.body.getReader(), ch = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; got += value.length; bar(got / SIZE); msg(Z('Downloading the recognition model (first time only)… ', '正在下载识别模型（仅首次）… ') + Math.round(got / 1048576) + ' / ' + Math.round(SIZE / 1048576) + ' MB'); }
+  const o = new Uint8Array(n); let p = 0; for (const c of ch) { o.set(c, p); p += c.length; } return o;
+}
+async function model(name) {
+  const key = 'v1:' + name, db = await idb();
+  if (db) { const c = await idbGet(db, key); if (c) { got += c.byteLength; bar(got / SIZE); return new Uint8Array(c); } }
+  let b;
+  if (name === 'enc_q8.onnx') { const ps = []; for (const p of PARTS) ps.push(await bytes(p)); b = new Uint8Array(ps.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of ps) { b.set(p, o); o += p.length; } }
+  else b = await bytes(name);
+  if (db) await idbPut(db, key, b.buffer);
+  return b;
+}
+function load() {
+  if (!loading) loading = (async () => {
+    msg(Z('Loading the recognition model…', '正在加载识别模型…'));
+    if (!window.ort) await addScript(BASE + 'ort.wasm.min.js');
+    if (!window.OCSR) await addScript(BASE + 'ocsr.js');
+    got = 0;
+    await OCSR.load({ base: BASE, enc: 'enc_q8.onnx', dec: 'dec_q8.onnx', edge: 'edge_f32.onnx', fetchModel: model, threads: self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1 });
+    ready = true;
+  })().catch(e => { loading = null; throw e; });
+  return loading;
+}
+
+function setImg(src) {
+  const im = new Image();
+  im.onload = () => {
+    img = im; selR = null; $o('ocrSel').style.display = 'none';
+    const cv = $o('ocrCv'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0);
+    cv.style.display = 'block'; $o('ocrHint').style.display = 'none'; $o('ocrGo').disabled = false;
+    msg(ready ? Z('Drag a box around one structure if the picture holds more, then click Recognize.', '图里有多个结构时，可拖框只选一个，然后点“识别并插入”。') : $o('ocrMsg').textContent);
+  };
+  im.src = src;
+}
+const fromFile = f => { if (f && f.type.startsWith('image/')) { const r = new FileReader(); r.onload = () => setImg(r.result); r.readAsDataURL(f); } };
+
+// paste goes to the dialog while it is open (runs before OpenDraw's own paste handler)
+window.addEventListener('paste', e => {
+  if (!isOpen()) return;
+  const cd = e.clipboardData; if (!cd) return;
+  for (const it of cd.items) if (it.type.startsWith('image/')) { e.preventDefault(); e.stopImmediatePropagation(); fromFile(it.getAsFile()); return; }
+  e.preventDefault(); e.stopImmediatePropagation(); msg(Z('The clipboard holds no picture. Take a screenshot first (Win+Shift+S).', '剪贴板里没有图片。请先截图（Win+Shift+S）。'), true);
+}, true);
+
+async function recognize() {
+  if (!img || busy) return;
+  busy = true; $o('ocrGo').disabled = true;
+  try {
+    if (!ready) await load();
+    let src = $o('ocrCv');
+    if (selR) { const c = document.createElement('canvas'); c.width = Math.round(selR.w); c.height = Math.round(selR.h); c.getContext('2d').drawImage(src, selR.x, selR.y, selR.w, selR.h, 0, 0, c.width, c.height); src = c; }
+    msg(Z('Recognizing…', '识别中…')); await new Promise(r => setTimeout(r, 30));
+    const r = await OCSR.recognize(src);
+    if (!r.atoms.length) { msg(Z('No structure found. Draw a tighter box, or zoom in before the screenshot.', '没有找到结构。框得更紧一些，或放大后再截图。'), true); return; }
+    document.getElementById('modal').classList.remove('show');
+    importText(r.molfile);
+    toast(Z('Structure recognized (' + r.atoms.length + ' atoms, ' + (r.ms.total / 1000).toFixed(1) + ' s). Please check it.', '已识别结构（' + r.atoms.length + ' 个原子，' + (r.ms.total / 1000).toFixed(1) + ' 秒），请核对。'));
+  } catch (e) { console.error(e); msg(Z('Recognition failed: ', '识别失败：') + e.message, true); }
+  finally { busy = false; const g = $o('ocrGo'); if (g) g.disabled = !img; }
+}
+
+window.ocrDialog = function () {
+  if (typeof closeMenus === 'function') closeMenus();
+  img = null; selR = null;
+  modal(`<p style="margin-top:0"><b>${Z('Recognize structure from picture', '图片识别结构')}</b></p>
+<div id="ocrBox" tabindex="0"><p id="ocrHint">${Z('Press <b>Ctrl+V</b> to paste a screenshot (Windows: Win+Shift+S),<br>or drop a picture here.', '按 <b>Ctrl+V</b> 粘贴截图（Windows：Win+Shift+S 截图），<br>或把图片拖到这里。')}</p><canvas id="ocrCv"></canvas><div id="ocrSel"></div></div>
+<div id="ocrBar"><i></i></div><div id="ocrMsg"></div>
+<p style="color:var(--mute);font-size:12.5px;margin:4px 0 10px">${Z('Runs offline on this computer; the picture is not uploaded. Best for one clear black-and-white structure. Check the result.', '在本机离线运行，图片不会上传。最适合单个、清晰、黑白的结构图。识别后请核对。')}</p>
+<div class="row"><label class="btn" style="position:relative">${Z('Choose picture…', '选择图片…')}<input type="file" id="ocrFile" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label><button class="btn" id="ocrGo" disabled>${Z('Recognize and insert', '识别并插入')}</button><button class="btn" id="mClose">${Z('Cancel', '取消')}</button></div>`);
+  $o('mbody').style.maxWidth = '720px';
+  const box = $o('ocrBox'), cv = $o('ocrCv');
+  box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('over'); });
+  box.addEventListener('dragleave', () => box.classList.remove('over'));
+  box.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); box.classList.remove('over'); fromFile(e.dataTransfer.files[0]); });
+  $o('ocrFile').addEventListener('change', e => fromFile(e.target.files[0]));
+  $o('ocrGo').addEventListener('click', recognize);
+  let st = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: Math.max(0, Math.min(r.width, e.clientX - r.left)), y: Math.max(0, Math.min(r.height, e.clientY - r.top)), r }; };
+  cv.addEventListener('pointerdown', e => { st = pos(e); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!st) return; const p = pos(e), r = p.r, d = box.getBoundingClientRect(), b = $o('ocrSel');
+    const x = Math.min(st.x, p.x), y = Math.min(st.y, p.y), w = Math.abs(p.x - st.x), h = Math.abs(p.y - st.y);
+    Object.assign(b.style, { display: 'block', left: (r.left - d.left + x) + 'px', top: (r.top - d.top + y) + 'px', width: w + 'px', height: h + 'px' });
+    const k = cv.width / r.width; selR = { x: x * k, y: y * k, w: w * k, h: h * k };
+  });
+  cv.addEventListener('pointerup', () => { st = null; if (selR && (selR.w < 8 || selR.h < 8)) { selR = null; $o('ocrSel').style.display = 'none'; } });
+  box.focus();
+  // a picture selected in the drawing is used directly
+  try { const S = ZM._t.sel, s = ZM.D.shapes.find(s => s.kind === 'img' && S.has('s' + s.id)); if (s) setImg(s.src); } catch (e) {}
+  if (ready) msg(img ? '' : Z('Model ready.', '模型已就绪。'));
+  else load().then(() => { bar(1); msg(img ? Z('Model ready. Click Recognize.', '模型已就绪，请点“识别并插入”。') : Z('Model ready. Paste or drop a picture.', '模型已就绪。请粘贴或拖入图片。')); })
+    .catch(e => msg(Z('Could not load the recognition model: ', '识别模型加载失败：') + e.message, true));
+};
+}
+</script>
+
 </body>
 </html>
