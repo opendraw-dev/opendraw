@@ -1,5 +1,17 @@
 # Changelog / 更新记录
 
+## 4.7.2 (2026-12-25)
+
+**中文**
+
+- 打开 .cdx：能打开其他化学绘图软件较新版本保存的 .cdx 文件（UTF-8 文字和样式、聚合物括号配对、单原子标签按原样保留）。
+- Mac 安装包签名修复：之前的 Mac 版可能提示“已损坏，无法打开”，4.7.2 已修好。
+
+**English**
+
+- Opening .cdx: files saved by newer versions of other chemistry drawing programs now open (UTF-8 label text with style runs, polymer bracket pairing, single-atom labels kept as typed).
+- Mac packages are now signed correctly; earlier Mac builds could be reported as "damaged".
+
 ## 4.7.1 (2026-12-25)
 
 **中文**
