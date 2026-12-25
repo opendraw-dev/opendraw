@@ -5,14 +5,14 @@
 **中文**
 
 - 箭头：拖动箭头的一端，另一端保持不动；按住 Shift 角度按 15° 对齐。
-- 流程图工具：方框、连接线等，用于画一般流程图。
+- 工艺流程图工具：操作步骤框、IPC 判断（菱形）、物料框、参数 / 标准框、随框移动的连接线（自动标“合格 / 不合格”）、洁净区阴影框、一键整理，以及示例流程图。
 - NMR：1H 预测改用新模型（基于 nmrshiftdb2 数据训练）；谱图窗口注明结果是预测值。
 - IUPAC 命名：采用 IUPAC 2013 风格；支持含磷化合物、季铵盐、磺酸酯；带同位素标记的结构不再给出错误名称（改为不命名）。
 
 **English**
 
 - Arrows: dragging one end keeps the other end in place; hold Shift to snap the angle in 15° steps.
-- Flow-chart tools (boxes, connectors, etc.) for general flow charts.
+- Process flow-chart tools: step boxes, IPC decision diamonds, material and parameter boxes, connectors that follow the boxes (auto-labelled pass / fail), hatched clean-room frames, one-click tidy, and a built-in example.
 - NMR: new 1H prediction model trained on nmrshiftdb2 data; the spectrum window states that the spectra are predictions.
 - IUPAC names: IUPAC 2013 style; phosphorus compounds, quaternary ammonium salts and sulfonate esters; structures with isotope labels get no name rather than a wrong one.
 
