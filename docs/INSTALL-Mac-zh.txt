@@ -12,6 +12,7 @@ OpenDraw 化学绘图（Mac 版 v4.7.1）
        xattr -cr "/Applications/OpenDraw.app"
    方法 B：先双击打开一次（会提示无法打开），然后到
        系统设置 > 隐私与安全性，往下找到 “OpenDraw” 那一行，点“仍要打开”。
+   如果提示“已损坏，无法打开，应移到废纸篓”，不要删除，用方法 A 即可。
 3. 之后正常双击打开即可。
 
 快捷键：Windows 上的 Ctrl 在 Mac 上对应 Command（⌘），例如 ⌘C 复制、⌘V 粘贴、⌘S 保存。
