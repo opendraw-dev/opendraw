@@ -872,12 +872,12 @@ const CDX_PROP={0x0100:['fonttable','ft'],0x0200:['p','pt2'],0x0204:['BoundingBo
   0x0A21:['AngularSize','ang'],0x0A2F:['ArrowheadType','en'],0x0A33:['ArrowShaftSpacing','u16'],0x0A35:['ArrowheadHead','en'],0x0A36:['ArrowheadTail','en'],0x0A3B:['NoGo','en8'],0x0A01:['LineType','u16'],0x0A04:['OvalType','u16'],0x0A03:['RectangleType','u16'],0x0B00:['SupersededBy','u32']};
 const CDX_CS={932:'shift_jis',936:'gbk',949:'euc-kr',950:'big5',1250:'windows-1250',1251:'windows-1251',1252:'windows-1252',1253:'windows-1253',1254:'windows-1254',1255:'windows-1255',1256:'windows-1256',1257:'windows-1257',1258:'windows-1258',10000:'macintosh',65001:'utf-8'};
 function cdxDecode(bytes,cs){try{return new TextDecoder(CDX_CS[cs]||'windows-1252').decode(bytes)}catch(e){return new TextDecoder('windows-1252').decode(bytes)}}
-const xmlEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const xmlEsc=s=>String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function cdxToCDXML(buf){const u=new Uint8Array(buf),dv=new DataView(buf instanceof ArrayBuffer?buf:u.buffer,u.byteOffset);if(new TextDecoder('ascii').decode(u.slice(0,8))!=='VjCD0100')throw new Error('Not a .cdx file');
   let i=22;const fonts={};let legacy=false;if(!(u[i]===0&&u[i+1]===0x80)){legacy=true;i+=1}else i+=2;i+=4;if(legacy)i+=23;
   const f=v=>+(v/65536).toFixed(2);const out=[];
-  function str(b,utf8){if(utf8)return {runs:[],text:new TextDecoder('utf-8').decode(b)};let n=b[0]|b[1]<<8,o=2;if(n*10+2>b.length||(n&&fonts&&Object.keys(fonts).length&&!fonts[b[4]|b[5]<<8])){n=0;o=0}const runs=[];for(let k=0;k<n;k++){runs.push({start:b[o]|b[o+1]<<8,font:b[o+2]|b[o+3]<<8,face:b[o+4]|b[o+5]<<8,size:(b[o+6]|b[o+7]<<8)/20,color:b[o+8]|b[o+9]<<8});o+=10}
-    const cs=runs.length&&fonts[runs[0].font]?fonts[runs[0].font].cs:1252;const tb=b.slice(o);runs.forEach((r,k)=>{const e=k+1<runs.length?runs[k+1].start:tb.length;r.t=cdxDecode(tb.slice(r.start,e),fonts[r.font]?fonts[r.font].cs:cs)});return {runs,text:cdxDecode(tb,cs)}}
+  function str(b,utf8){let n=b[0]|b[1]<<8,o=2;if(n*10+2>b.length||(n&&fonts&&Object.keys(fonts).length&&!fonts[b[4]|b[5]<<8])){n=0;o=0}const dec=(x,c)=>utf8?new TextDecoder('utf-8').decode(x):cdxDecode(x,c);const runs=[];for(let k=0;k<n;k++){runs.push({start:b[o]|b[o+1]<<8,font:b[o+2]|b[o+3]<<8,face:b[o+4]|b[o+5]<<8,size:(b[o+6]|b[o+7]<<8)/20,color:b[o+8]|b[o+9]<<8});o+=10}
+    const cs=runs.length&&fonts[runs[0].font]?fonts[runs[0].font].cs:1252;const tb=b.slice(o);runs.forEach((r,k)=>{const e=k+1<runs.length?runs[k+1].start:tb.length;r.t=dec(tb.slice(r.start,e),fonts[r.font]?fonts[r.font].cs:cs)});return {runs,text:dec(tb,cs)}}
   function props(){const at={};let text=null;while(i<u.length){const tag=dv.getUint16(i,true);if(tag===0||tag&0x8000)return {at,text};i+=2;let len=dv.getUint16(i,true);i+=2;if(len===0xFFFF){len=dv.getUint32(i,true);i+=4}
       const b=u.subarray(i,i+len),p=CDX_PROP[tag],o=i;i+=len;if(!p)continue;const [nm,ty]=p;const r16=()=>dv.getInt16(o,true);
       try{switch(ty){case 'pt2':at[nm]=`${f(dv.getInt32(o+4,true))} ${f(dv.getInt32(o,true))}`;break;
@@ -889,7 +889,7 @@ function cdxToCDXML(buf){const u=new Uint8Array(buf),dv=new DataView(buf instanc
         case 'ang':at[nm]=r16()/10;break;
         case 'arr':{const v=dv.getUint16(o,true),N={1:'HalfHead',2:'FullHead',4:'Resonance',8:'Equilibrium',16:'Hollow',32:'RetroSynthetic',64:'NoGo',128:'Dipole'};at[nm]=Object.keys(N).filter(k=>v&k).map(k=>N[k]).join(' ')||'NoHead';break}
         case 'ord':{const v=dv.getUint16(o,true),N=['1','2','3','4','5','6','0.5','1.5','2.5','3.5','4.5','5.5','dative','ionic','hydrogen','threecenter'];at[nm]=v===0xFFFF?'any':N.filter((_,k)=>v&(1<<k)).join(' ')||'1';break}
-        case 'str':text=str(b);break;case 'str8':text={...str(b,true),utf8:true};break;
+        case 'str':text=str(b);break;case 'str8':text=str(b,true);break;
         case 'ft':{let q=o+4;const nf=dv.getUint16(o+2,true);for(let k=0;k<nf;k++){const id=dv.getUint16(q,true),cs=dv.getUint16(q+2,true),nl=dv.getUint16(q+4,true);fonts[id]={cs,name:new TextDecoder('windows-1252').decode(u.subarray(q+6,q+6+nl))};q+=6+nl}break}}}catch(e){}}
     return {at,text}}
   function obj(depth){const tag=dv.getUint16(i,true);i+=2;const id=dv.getUint32(i,true);i+=4;const name=CDX_OBJ[tag]||'unknown';const {at,text}=props();
@@ -960,14 +960,14 @@ function cdxmlImport(t){const x=new DOMParser().parseFromString(t,'text/xml');co
     if(nn==='n'){if(inside(e,['n']))continue;if(!e.getAttribute('p'))continue;const p=P(e.getAttribute('p'));const nt=e.getAttribute('NodeType')||'Element';const lt=[...e.children].find(c=>c.nodeName==='t');
       const a={x:p[0],y:p[1],el:ELEM[(+(e.getAttribute('Element')||6))-1]||'C',chg:+(e.getAttribute('Charge')||0)};if(e.getAttribute('Radical')==='Doublet')a.rad=1;
       if(nt!=='Element'&&nt!=='Unspecified'&&nt!=='ExternalConnectionPoint'){a.lbl=lt?lt.textContent.trim():'R'}
-      else if(lt){const tx=lt.textContent.trim();if(tx&&!new RegExp('^'+a.el+'(H\\d*)?$|^(H\\d*)?'+a.el+'$').test(tx.replace(/[+\-−]\d*$|\d*[+\-−]$/,'')))a.lbl=tx}
+      else if(lt){const tx=lt.textContent.trim();if(tx&&e.getAttribute('NumHydrogens')==='0'&&!/H/.test(tx))a.tx0=tx;if(tx&&!new RegExp('^'+a.el+'(H\\d*)?$|^(H\\d*)?'+a.el+'$').test(tx.replace(/[+\-−]\d*$|\d*[+\-−]$/,'')))a.lbl=tx}
       nmap.set(e.getAttribute('id'),N.length);N.push(a)}
     else if(nn==='b'){if(inside(e,['n']))continue;const o=(e.getAttribute('Order')||'1').split(' ')[0],d=e.getAttribute('Display')||'';let A=e.getAttribute('B'),E=e.getAttribute('E');
       let s=0;if(/^Wedge(Begin|End)$/.test(d))s=1;else if(/^WedgedHash/.test(d))s=2;else if(/^Wavy/.test(d))s=3;else if(d==='Bold')s=4;else if(d==='Hash')s=10;else if(d==='Dash')s=6;else if(/^HollowWedge/.test(d))s=7;
       if(/End$/.test(d))[A,E]=[E,A];let ord=o==='2'?2:o==='3'?3:o==='1.5'?4:1;if(o==='dative')s=5;if(o==='hydrogen')s=8;if(o==='0.5')s=6;B.push({a:A,b:E,o:ord,s})}
     else if(nn==='t'){if(inside(e,['n']))continue;const ss=[...e.children].filter(c=>c.nodeName==='s');let txt='',bold=ss.length>0,ital=ss.length>0,sz=0,markup=false;
       const parts=ss.length?ss:[e];for(const s of parts){const face=+(s.getAttribute('face')||0);let v=s.textContent.replace(/\r\n?/g,'\n');sz=sz||+(s.getAttribute('size')||0);if(!(face&1))bold=false;if(!(face&2))ital=false;
-        if((face&96)===96){v=v.replace(/(\d+)/g,'_{$1}').replace(/([+\-−])$/,'^{$1}');markup=true}else if(face&32){v=`_{${v}}`;markup=true}else if(face&64){v=`^{${v}}`;markup=true}txt+=v}
+        if((face&96)===96){v=v.replace(/([A-Za-z)\]])(\d+)/g,'$1_{$2}').replace(/([+\-−])$/,'^{$1}');markup=true}else if(face&32){v=`_{${v}}`;markup=true}else if(face&64){v=`^{${v}}`;markup=true}txt+=v}
       if(!txt.trim())continue;const p=e.getAttribute('p')?P(e.getAttribute('p')):null,bb=e.getAttribute('BoundingBox')?P(e.getAttribute('BoundingBox')):null;if(!p&&!bb)continue;
       T.push({x:bb?bb[0]:p[0],y:p?p[1]:bb[3],base:!!p,t:txt,sz:sz||10,b:bold,i:ital,al:{Center:'c',Right:'r'}[e.getAttribute('Justification')||e.getAttribute('CaptionJustification')]})}
     else if(nn==='arrow'){const h=P(e.getAttribute('Head3D')),tl=P(e.getAttribute('Tail3D'));if(h.length<2||tl.length<2)continue;const H=e.getAttribute('ArrowheadHead')||'',Tl=e.getAttribute('ArrowheadTail')||'';
@@ -984,11 +984,15 @@ function cdxmlImport(t){const x=new DOMParser().parseFromString(t,'text/xml');co
         S.push({kind:Math.abs(w-hh)<0.5?'circle':'ellipse',x:x1,y:y1,w,h:hh})}
       else if(gt==='Bracket'){const bt=e.getAttribute('BracketType')||'SquarePair';if(!/Pair/.test(bt)){SB.push({bt,p:bb});continue}S.push({kind:/Round/.test(bt)?'rbracket':/Curly/.test(bt)?'cbracket':'sbracket',x:Math.min(bb[0],bb[2]),y:Math.min(bb[1],bb[3]),w:Math.abs(bb[2]-bb[0]),h:Math.abs(bb[3]-bb[1]),label:''})}
       else if(gt==='Symbol'){const g={LonePair:'··',Electron:'•',RadicalCation:'•+',RadicalAnion:'•−',CirclePlus:'⊕',CircleMinus:'⊖',Dagger:'†',DoubleDagger:'‡',Plus:'+',Minus:'−'}[e.getAttribute('SymbolType')];if(g)T.push({x:(bb[0]+bb[2])/2,y:(bb[1]+bb[3])/2,mid:true,t:g,sz:10,plain:true})}}}
+  {const deg=new Map();for(const b of B){deg.set(b.a,1);deg.set(b.b,1)}for(const [id,k] of nmap){const a=N[k];if(a.tx0&&!a.lbl&&!deg.has(id))a.lbl=a.tx0}}
   const kindOf=bt=>/Round/.test(bt)?'rbracket':/Curly/.test(bt)?'cbracket':'sbracket';const used=new Set();
-  SB.forEach((a,i)=>{if(used.has(i))return;const [ax1,ay1,ax2,ay2]=a.p;if(Math.abs(ax1-ax2)>Math.abs(ay1-ay2))return;const lipR=(ay2-ay1)<0;let best=-1,bd=1e9;
-    SB.forEach((b,j)=>{if(j===i||used.has(j))return;const [bx1,by1,bx2,by2]=b.p;if(Math.abs(bx1-bx2)>Math.abs(by1-by2))return;const d=Math.abs(Math.min(ay1,ay2)-Math.min(by1,by2))+Math.abs(Math.max(ay1,ay2)-Math.max(by1,by2));if(lipR?bx1>ax1:bx1<ax1)if(d<bd){bd=d;best=j}});
-    const ys=[ay1,ay2];let xs=[ax1];if(best>=0){used.add(best);xs.push(SB[best].p[0]);ys.push(SB[best].p[1],SB[best].p[3])}else xs.push(ax1+(lipR?1:-1)*24);used.add(i);
-    S.push({kind:kindOf(a.bt),x:Math.min(...xs),y:Math.min(...ys),w:Math.abs(xs[1]-xs[0]),h:Math.max(...ys)-Math.min(...ys),label:''})});
+  const vert=q=>Math.abs(q.p[0]-q.p[2])<=Math.abs(q.p[1]-q.p[3]),isL=q=>(q.p[3]-q.p[1])<0,cand=[];
+  SB.forEach((a,i)=>{if(!vert(a)||!isL(a))return;const ah=Math.abs(a.p[3]-a.p[1]);SB.forEach((b,j)=>{if(j===i||!vert(b)||isL(b)||b.p[0]<=a.p[0])return;const bh=Math.abs(b.p[3]-b.p[1]);
+    const d=Math.abs(Math.min(a.p[1],a.p[3])-Math.min(b.p[1],b.p[3]))+Math.abs(Math.max(a.p[1],a.p[3])-Math.max(b.p[1],b.p[3]));if(d<=0.35*Math.max(ah,bh))cand.push([b.p[0]-a.p[0]+d,i,j])})});
+  cand.sort((x,y)=>x[0]-y[0]);const pairs=[];for(const [,i,j] of cand){if(used.has(i)||used.has(j))continue;used.add(i);used.add(j);pairs.push([i,j])}
+  SB.forEach((a,i)=>{if(!used.has(i)&&vert(a)){used.add(i);pairs.push([i,-1])}});
+  for(const [i,j] of pairs){const a=SB[i],[ax1,ay1,,ay2]=a.p;const ys=[ay1,ay2];const xs=[ax1];if(j>=0){xs.push(SB[j].p[0]);ys.push(SB[j].p[1],SB[j].p[3])}else xs.push(ax1+(isL(a)?1:-1)*24);
+    S.push({kind:kindOf(a.bt),x:Math.min(...xs),y:Math.min(...ys),w:Math.abs(xs[1]-xs[0]),h:Math.max(...ys)-Math.min(...ys),label:''})}
   if(B.some(b=>b.o===4)){const at=N.map(a=>({el:a.lbl?'C':a.el,chg:a.chg,ar:false})),bd=B.map(b=>({a:nmap.get(b.a),b:nmap.get(b.b),o:b.o===4?'ar':b.o})).filter(b=>b.a!=null&&b.b!=null);
     at.forEach((a,i)=>{a.ar=bd.some(b=>b.o==='ar'&&(b.a===i||b.b===i))});try{kekulize({at,bd});let k=0;for(const b of B){if(nmap.get(b.a)==null||nmap.get(b.b)==null)continue;const o=bd[k++].o;if(b.o===4&&(o===1||o===2))b.o=o}}catch(e){}}
   if(!N.length&&!T.length&&!R.length&&!S.length)return null;
@@ -2680,7 +2684,7 @@ function clearNumbers(){if(!D.texts.some(t=>t.autonum)){toast(ZHX('No compound n
 function n2sDialog(){const Z=ZHX;modal(`<p style="margin-top:0"><b>${Z('Name or CAS to structure','名称 / CAS 号转结构')}</b></p><input id="n2sIn" class="in" placeholder="${Z('e.g. ibuprofen, 50-78-2','例如 ibuprofen、50-78-2')}"><p style="color:var(--mute);font-size:13px">${Z('Looks the name up in PubChem (needs internet).','通过 PubChem 查询（需要联网）。')}</p><div class="row"><button class="btn" id="n2sOK">${Z('Draw','绘制')}</button><button class="btn" id="mClose">${Z('Cancel','取消')}</button></div>`);
   const i=$('#n2sIn');i.focus();const go=()=>{const v=i.value.trim();if(!v)return;$('#modal').classList.remove('show');$('#nm').value=v;$('#bNameAdd').click()};$('#n2sOK').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
 function helpKeys(){modal(`<p style="margin-top:0"><b>${ZHX('OpenDraw hotkeys and shortcuts','OpenDraw 热键与快捷键')}</b></p>${keySheet()}<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`);$('#mbody').style.maxWidth='760px';return;modal(`<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
-function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.7.1</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
+function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.7.2</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
 let UI={rail:true,tbar:true};try{Object.assign(UI,JSON.parse(localStorage.getItem('zmdraw.ui')||'{}'))}catch(e){}
 function applyUI(){document.body.classList.toggle('norail',!UI.rail);document.body.classList.toggle('notbar',!UI.tbar);const a=$('#vRail'),b=$('#vTbar');if(a)a.textContent=UI.rail?ZHX('Hide main toolbar','隐藏主工具栏'):ZHX('Show main toolbar','显示主工具栏');if(b)b.textContent=UI.tbar?ZHX('Hide style toolbar','隐藏样式工具栏'):ZHX('Show style toolbar','显示样式工具栏')}
 function toggleUI(k){closeMenus();UI[k]=!UI[k];try{localStorage.setItem('zmdraw.ui',JSON.stringify(UI))}catch(e){}applyUI()}
