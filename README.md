@@ -30,7 +30,7 @@ OpenDraw 是一个免费、开源、可离线使用的化学结构绘图软件�
 
 ### 使用
 
-**浏览器：** 下载本仓库，双击 `index.html` 即可（`RDKit_minimal.js`、`rdkit-wasm.js`、`nmrdb.js` 和 `ocr/` 文件夹必须和它放在同一个文件夹）。
+**浏览器：** 下载本仓库，双击 `index.html` 即可（`RDKit_minimal.js`、`rdkit-wasm.js`、`nmrdb.js`、`nmrml.js` 和 `ocr/` 文件夹必须和它放在同一个文件夹）。
 
 **桌面版（开发运行）：**
 
@@ -48,8 +48,8 @@ npm start
 | `index.html` | 整个绘图程序（单文件，HTML + JS + CSS） |
 | `main.js`, `preload.js`, `snip.html` | Electron 桌面外壳（剪贴板、保存、打印、Office 嵌入、截屏识图） |
 | `RDKit_minimal.js`, `rdkit-wasm.js` | RDKit WebAssembly 版（BSD 许可，第三方） |
-| `nmrdb.js` | NMR 位移数据表，来自 nmrshiftdb2（nmrshiftdb2 数据库许可，不是 MIT） |
-| `nmr/` | 生成 `nmrdb.js` 的工具和格式说明 |
+| `nmrdb.js`, `nmrml.js` | NMR 位移数据表和 1H 预测模型，来自 nmrshiftdb2（nmrshiftdb2 数据库许可，不是 MIT） |
+| `nmr/` | 生成 `nmrdb.js` / `nmrml.js` 的工具和格式说明 |
 | `ocr/` | 识图模型（MolScribe，MIT）和 ONNX Runtime Web（MIT），编码器分成 4 个文件 |
 | `ole/` | Windows Office 嵌入辅助程序（C#，.NET Framework 4.8） |
 | `opendraw.png`, `assets/icons/` | 程序图标（SVG、PNG、ICO、ICNS） |
@@ -89,7 +89,7 @@ OpenDraw is a free, open-source, offline chemical structure drawing app for ever
 
 ### Getting started
 
-**Browser:** download the repository and open `index.html` (`RDKit_minimal.js`, `rdkit-wasm.js`, `nmrdb.js` and the `ocr/` folder must sit in the same folder).
+**Browser:** download the repository and open `index.html` (`RDKit_minimal.js`, `rdkit-wasm.js`, `nmrdb.js`, `nmrml.js` and the `ocr/` folder must sit in the same folder).
 
 **Desktop (development):**
 
@@ -109,8 +109,8 @@ If the Windows app closes right after launch, start it with `OpenDraw.exe --safe
 | `index.html` | The whole drawing app (single file: HTML + JS + CSS) |
 | `main.js`, `preload.js`, `snip.html` | Electron desktop shell (clipboard, save, print, Office embedding, screen snip for recognition) |
 | `RDKit_minimal.js`, `rdkit-wasm.js` | RDKit WebAssembly build (BSD, third party) |
-| `nmrdb.js` | NMR shift tables derived from nmrshiftdb2 (nmrshiftdb2 Database License, not MIT) |
-| `nmr/` | Tools that build `nmrdb.js`, and its format |
+| `nmrdb.js`, `nmrml.js` | NMR shift tables and 1H model derived from nmrshiftdb2 (nmrshiftdb2 Database License, not MIT) |
+| `nmr/` | Tools that build `nmrdb.js` / `nmrml.js`, and the table format |
 | `ocr/` | Structure recognition model (MolScribe, MIT) and ONNX Runtime Web (MIT); the encoder is split into 4 parts |
 | `ole/` | Windows Office embedding helper (C#, .NET Framework 4.8) |
 | `opendraw.png`, `assets/icons/` | App icons (SVG, PNG, ICO, ICNS) |

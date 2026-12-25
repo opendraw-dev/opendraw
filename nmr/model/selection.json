@@ -1,0 +1,1320 @@
+{
+"rule": "FDA-approved small molecules (Synthyra/FDA-Approved-Drugs, ChEMBL based) with assigned experimental 1H and 13C spectra in nmrshiftdb2 and >=10 heavy atoms. Test set = the well-known drugs from our list, then filled to 100 in md5(InChIKey block) order with drugs that have an aromatic ring or nitrogen; dev = the remaining ones, used for tuning only.",
+"all": [
+{
+"fb": "XOFYZVNMUHMLCC",
+"name": "Prednisone",
+"set": "test",
+"smiles": "C[C@]12C=CC(=O)C=C1CC[C@@H]1[C@@H]2C(=O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO",
+"nmrshiftdb2": [
+"20126"
+]
+},
+{
+"fb": "RZVAJINKPMORJF",
+"name": "Paracetamol",
+"set": "test",
+"smiles": "CC(=O)NC1=CC=C(O)C=C1",
+"nmrshiftdb2": [
+"89614"
+]
+},
+{
+"fb": "AUNGANRZJHBGPY",
+"name": "Riboflavin",
+"set": "test",
+"smiles": "CC1=CC2=C(C=C1C)N(C[C@H](O)[C@H](O)[C@H](O)CO)C1=NC(=O)NC(=O)C1=N2",
+"nmrshiftdb2": [
+"10008589",
+"30095494"
+]
+},
+{
+"fb": "SNICXCGAKADSCV",
+"name": "Nicotine",
+"set": "test",
+"smiles": "CN1CCC[C@H]1C1=CC=CN=C1",
+"nmrshiftdb2": [
+"10008712"
+]
+},
+{
+"fb": "FDDDEECHVMSUSB",
+"name": "Sulfanilamide",
+"set": "test",
+"smiles": "NC1=CC=C(S(N)(=O)=O)C=C1",
+"nmrshiftdb2": [
+"10008876"
+]
+},
+{
+"fb": "RKUNBYITZUJHSG",
+"name": "Atropine",
+"set": "test",
+"smiles": "CN1[C@@H]2CC[C@H]1C[C@@H](OC(=O)C(CO)C1=CC=CC=C1)C2",
+"nmrshiftdb2": [
+"10008977",
+"10016309"
+]
+},
+{
+"fb": "MUMGGOZAMZWBJJ",
+"name": "Testosterone",
+"set": "test",
+"smiles": "C[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@@]43C)[C@@H]1CC[C@@H]2O",
+"nmrshiftdb2": [
+"10016300"
+]
+},
+{
+"fb": "RJKFOVLPORLFTN",
+"name": "Progesterone",
+"set": "test",
+"smiles": "CC(=O)[C@H]1CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C",
+"nmrshiftdb2": [
+"10016301"
+]
+},
+{
+"fb": "LOUPRKONTZGTKE",
+"name": "Quinidine",
+"set": "test",
+"smiles": "C=C[C@H]1CN2CC[C@H]1C[C@H]2[C@H](O)C1=C2C=C(OC)C=CC2=NC=C1",
+"nmrshiftdb2": [
+"10016314",
+"40248436",
+"60004827"
+]
+},
+{
+"fb": "RYYVLZVUVIJVGH",
+"name": "Caffeine",
+"set": "test",
+"smiles": "CN1C(=O)C2=C(N=CN2C)N(C)C1=O",
+"nmrshiftdb2": [
+"10016316"
+]
+},
+{
+"fb": "OVBPIULPVIDEAO",
+"name": "Folic Acid",
+"set": "test",
+"smiles": "NC1=NC(=O)C2=C(N=CC(CNC3=CC=C(C(=O)N[C@@H](CCC(=O)O)C(=O)O)C=C3)=N2)N1",
+"nmrshiftdb2": [
+"10016349",
+"20096834",
+"30095884"
+]
+},
+{
+"fb": "IAKHMKGGTNLKSZ",
+"name": "Colchicine",
+"set": "test",
+"smiles": "COC1=C(OC)C(OC)=C2C(=C1)CC[C@H](NC(C)=O)C1=CC(=O)C(OC)=CC=C12",
+"nmrshiftdb2": [
+"10017694",
+"60000009"
+]
+},
+{
+"fb": "LXNHXLLTXMVWPM",
+"name": "Pyridoxine",
+"set": "test",
+"smiles": "CC1=C(O)C(CO)=C(CO)C=N1",
+"nmrshiftdb2": [
+"10018151"
+]
+},
+{
+"fb": "KVWDHTXUZHCGIO",
+"name": "Olanzapine",
+"set": "test",
+"smiles": "CC1=CC2=C(NC3=CC=CC=C3N=C2N2CCN(C)CC2)S1",
+"nmrshiftdb2": [
+"10021706"
+]
+},
+{
+"fb": "BSYNRYMUTXBXSQ",
+"name": "Aspirin",
+"set": "test",
+"smiles": "CC(=O)OC1=CC=CC=C1C(=O)O",
+"nmrshiftdb2": [
+"20038075"
+]
+},
+{
+"fb": "WTDRDQBEARUVNC",
+"name": "Levodopa",
+"set": "test",
+"smiles": "N[C@@H](CC1=CC(O)=C(O)C=C1)C(=O)O",
+"nmrshiftdb2": [
+"20039638"
+]
+},
+{
+"fb": "XUIIKFGFIJCVMT",
+"name": "Levothyroxine",
+"set": "test",
+"smiles": "N[C@@H](CC1=CC(I)=C(OC2=CC(I)=C(O)C(I)=C2)C(I)=C1)C(=O)O",
+"nmrshiftdb2": [
+"20041151"
+]
+},
+{
+"fb": "QZUDBNBUXVUHMW",
+"name": "Clozapine",
+"set": "test",
+"smiles": "CN1CCN(C2=NC3=C(C=CC(Cl)=C3)NC3=CC=CC=C23)CC1",
+"nmrshiftdb2": [
+"20061832"
+]
+},
+{
+"fb": "ASUTZQLVASHGKV",
+"name": "Galantamine",
+"set": "test",
+"smiles": "COC1=C2O[C@H]3C[C@@H](O)C=C[C@]34CCN(C)CC(=C24)C=C1",
+"nmrshiftdb2": [
+"20062583"
+]
+},
+{
+"fb": "KNAHARQHSZJURB",
+"name": "Propylthiouracil",
+"set": "test",
+"smiles": "CCCC1=CC(=O)NC(=S)N1",
+"nmrshiftdb2": [
+"20096866"
+]
+},
+{
+"fb": "QRXWMOHMRWLFEY",
+"name": "Isoniazid",
+"set": "test",
+"smiles": "NNC(=O)C1=CC=NC=C1",
+"nmrshiftdb2": [
+"20097187"
+]
+},
+{
+"fb": "MJVAVZPDRWSRRC",
+"name": "Menadione",
+"set": "test",
+"smiles": "CC1=CC(=O)C2=CC=CC=C2C1=O",
+"nmrshiftdb2": [
+"20097597"
+]
+},
+{
+"fb": "VYFYYTLLBUKUHU",
+"name": "Dopamine",
+"set": "test",
+"smiles": "NCCC1=CC(O)=C(O)C=C1",
+"nmrshiftdb2": [
+"20098289",
+"60020808"
+]
+},
+{
+"fb": "UCTWMZQNUQWSLP",
+"name": "Epinephrine",
+"set": "test",
+"smiles": "CNCC(O)C1=CC(O)=C(O)C=C1",
+"nmrshiftdb2": [
+"20123563",
+"20200051",
+"20200307"
+]
+},
+{
+"fb": "RYMZZMVNJRMUDD",
+"name": "Simvastatin",
+"set": "test",
+"smiles": "CCC(C)(C)C(=O)O[C@H]1C[C@@H](C)C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@H]21",
+"nmrshiftdb2": [
+"20142234",
+"20168321"
+]
+},
+{
+"fb": "HSRJKNPTNIJEKV",
+"name": "Guaifenesin",
+"set": "test",
+"smiles": "COC1=CC=CC=C1OCC(O)CO",
+"nmrshiftdb2": [
+"20143234"
+]
+},
+{
+"fb": "HEFNNWSXXWATRW",
+"name": "Ibuprofen",
+"set": "test",
+"smiles": "CC(C)CC1=CC=C([C@H](C)C(=O)O)C=C1",
+"nmrshiftdb2": [
+"20200142"
+]
+},
+{
+"fb": "ALWKGYPQUAPLQC",
+"name": "Neostigmine",
+"set": "test",
+"smiles": "CN(C)C(=O)OC1=CC([N+](C)(C)C)=CC=C1",
+"nmrshiftdb2": [
+"20200212"
+]
+},
+{
+"fb": "NIJJYAXOARWZEE",
+"name": "Valproic Acid",
+"set": "test",
+"smiles": "CCCC(CCC)C(=O)O",
+"nmrshiftdb2": [
+"20200678"
+]
+},
+{
+"fb": "RPTUSVTUFVMDQK",
+"name": "Hydralazine",
+"set": "test",
+"smiles": "NNC1=NN=CC2=CC=CC=C12",
+"nmrshiftdb2": [
+"20202075"
+]
+},
+{
+"fb": "HXHWSAZORRCQMX",
+"name": "Albendazole",
+"set": "test",
+"smiles": "CCCSC1=CC2=C(C=C1)NC(NC(=O)OC)=N2",
+"nmrshiftdb2": [
+"20207369"
+]
+},
+{
+"fb": "XUFQPHANEAPEMJ",
+"name": "Famotidine",
+"set": "test",
+"smiles": "NC(N)=NC1=NC(CSCC/C(N)=N/S(N)(=O)=O)=CS1",
+"nmrshiftdb2": [
+"20207393",
+"20211263"
+]
+},
+{
+"fb": "DKYWVDODHFEZIM",
+"name": "Ketoprofen",
+"set": "test",
+"smiles": "CC(C(=O)O)C1=CC=CC(C(=O)C2=CC=CC=C2)=C1",
+"nmrshiftdb2": [
+"20207463"
+]
+},
+{
+"fb": "LNEPOXFFQSENCJ",
+"name": "Haloperidol",
+"set": "test",
+"smiles": "O=C(CCCN1CCC(O)(C2=CC=C(Cl)C=C2)CC1)C1=CC=C(F)C=C1",
+"nmrshiftdb2": [
+"20207509"
+]
+},
+{
+"fb": "SYTBZMRGLBWNTM",
+"name": "Flurbiprofen",
+"set": "test",
+"smiles": "CC(C(=O)O)C1=CC(F)=C(C2=CC=CC=C2)C=C1",
+"nmrshiftdb2": [
+"20207883"
+]
+},
+{
+"fb": "JLKIGFTWXXRPMT",
+"name": "Sulfamethoxazole",
+"set": "test",
+"smiles": "CC1=CC(NS(=O)(=O)C2=CC=C(N)C=C2)=NO1",
+"nmrshiftdb2": [
+"20208059"
+]
+},
+{
+"fb": "IZEKFCXSFNUWAM",
+"name": "Dipyridamole",
+"set": "test",
+"smiles": "OCCN(CCO)C1=NC2=C(N3CCCCC3)N=C(N(CCO)CCO)N=C2C(N2CCCCC2)=N1",
+"nmrshiftdb2": [
+"20208396"
+]
+},
+{
+"fb": "CMSMOCZEIVJLDB",
+"name": "Cyclophosphamide",
+"set": "test",
+"smiles": "O=P1(N(CCCl)CCCl)NCCCO1",
+"nmrshiftdb2": [
+"20208437"
+]
+},
+{
+"fb": "CGIGDMFJXJATDK",
+"name": "Indomethacin",
+"set": "test",
+"smiles": "COC1=CC2=C(C=C1)N(C(=O)C1=CC=C(Cl)C=C1)C(C)=C2CC(=O)O",
+"nmrshiftdb2": [
+"20208999"
+]
+},
+{
+"fb": "METKIMKYRPQLGS",
+"name": "Atenolol",
+"set": "test",
+"smiles": "CC(C)NCC(O)COC1=CC=C(CC(N)=O)C=C1",
+"nmrshiftdb2": [
+"20209081"
+]
+},
+{
+"fb": "BZKPWHYZMXOIDC",
+"name": "Acetazolamide",
+"set": "test",
+"smiles": "CC(=O)NC1=NN=C(S(N)(=O)=O)S1",
+"nmrshiftdb2": [
+"20209331"
+]
+},
+{
+"fb": "CMWTZPSULFXXJA",
+"name": "Naproxen",
+"set": "test",
+"smiles": "COC1=CC2=CC=C([C@H](C)C(=O)O)C=C2C=C1",
+"nmrshiftdb2": [
+"20209411"
+]
+},
+{
+"fb": "PWWVAXIEGOYWEE",
+"name": "Promethazine",
+"set": "test",
+"smiles": "CC(CN1C2=CC=CC=C2SC2=CC=CC=C21)N(C)C",
+"nmrshiftdb2": [
+"20209869",
+"20211288"
+]
+},
+{
+"fb": "ZFXYFBGIUFBOJW",
+"name": "Theophylline",
+"set": "test",
+"smiles": "CN1C(=O)C2=C(N=CN2)N(C)C1=O",
+"nmrshiftdb2": [
+"30095493"
+]
+},
+{
+"fb": "JZRWCGZRTZMZEH",
+"name": "Thiamine",
+"set": "test",
+"smiles": "CC1=NC(N)=C(C[N+]2=CSC(CCO)=C2C)C=N1",
+"nmrshiftdb2": [
+"60018864"
+]
+},
+{
+"fb": "SFLSHLFXELFNJZ",
+"name": "Norepinephrine",
+"set": "test",
+"smiles": "NC[C@H](O)C1=CC(O)=C(O)C=C1",
+"nmrshiftdb2": [
+"60021047"
+]
+},
+{
+"fb": "VOXZDWNPVJITMN",
+"name": "Estradiol",
+"set": "test",
+"smiles": "C[C@]12CC[C@@H]3C4=C(C=C(O)C=C4)CC[C@H]3[C@@H]1CC[C@@H]2O",
+"nmrshiftdb2": [
+"70000705"
+]
+},
+{
+"fb": "BYBLEWFAAKGYCD",
+"name": "Miconazole",
+"set": "test",
+"smiles": "ClC1=CC(Cl)=C(COC(CN2C=CN=C2)C2=C(Cl)C=C(Cl)C=C2)C=C1",
+"nmrshiftdb2": [
+"70021955"
+]
+},
+{
+"fb": "YUUAYBAIHCDHHD",
+"name": "Methyl Aminolevulinate",
+"set": "test",
+"smiles": "COC(=O)CCC(=O)CN",
+"nmrshiftdb2": [
+"20209092"
+]
+},
+{
+"fb": "POJWUDADGALRAB",
+"name": "Allantoin",
+"set": "test",
+"smiles": "NC(=O)NC1NC(=O)NC1=O",
+"nmrshiftdb2": [
+"10016341"
+]
+},
+{
+"fb": "NMUSYJAQQFHJEW",
+"name": "Azacitidine",
+"set": "test",
+"smiles": "NC1=NC(=O)N([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)C=N1",
+"nmrshiftdb2": [
+"20209750"
+]
+},
+{
+"fb": "QIVBCDIJIAJPQS",
+"name": "Tryptophan",
+"set": "test",
+"smiles": "N[C@@H](CC1=CNC2=CC=CC=C12)C(=O)O",
+"nmrshiftdb2": [
+"10016970",
+"30095883"
+]
+},
+{
+"fb": "MIQPIUSUKVNLNT",
+"name": "Tolcapone",
+"set": "test",
+"smiles": "CC1=CC=C(C(=O)C2=CC(O)=C(O)C([N+](=O)[O-])=C2)C=C1",
+"nmrshiftdb2": [
+"10021705"
+]
+},
+{
+"fb": "YLJREFDVOIBQDA",
+"name": "Tacrine",
+"set": "test",
+"smiles": "NC1=C2CCCCC2=NC2=CC=CC=C12",
+"nmrshiftdb2": [
+"20209083"
+]
+},
+{
+"fb": "GFFGJBXGBJISGV",
+"name": "Adenine",
+"set": "test",
+"smiles": "NC1=C2NC=NC2=NC=N1",
+"nmrshiftdb2": [
+"10016329"
+]
+},
+{
+"fb": "VJJPUSNTGOMMGY",
+"name": "Etoposide",
+"set": "test",
+"smiles": "COC1=C(O)C(OC)=CC([C@@H]2C3=C(C=C4OCOC4=C3)[C@@H](O[C@@H]3O[C@@H]4CO[C@@H](C)O[C@H]4[C@H](O)[C@H]3O)[C@H]3COC(=O)[C@H]23)=C1",
+"nmrshiftdb2": [
+"20208416"
+]
+},
+{
+"fb": "LUZRJRNZXALNLM",
+"name": "Dihydroergotamine",
+"set": "test",
+"smiles": "CN1C[C@H](C(=O)N[C@]2(C)O[C@@]3(O)[C@@H]4CCCN4C(=O)[C@H](CC4=CC=CC=C4)N3C2=O)C[C@@H]2C3=C4C(=CNC4=CC=C3)C[C@H]21",
+"nmrshiftdb2": [
+"20208401"
+]
+},
+{
+"fb": "NGVDGCNFYWLIFO",
+"name": "Pyridoxal Phosphate",
+"set": "test",
+"smiles": "CC1=C(O)C(C=O)=C(COP(=O)(O)O)C=N1",
+"nmrshiftdb2": [
+"60021021"
+]
+},
+{
+"fb": "DXGLGDHPHMLXJC",
+"name": "Oxybenzone",
+"set": "test",
+"smiles": "COC1=CC(O)=C(C(=O)C2=CC=CC=C2)C=C1",
+"nmrshiftdb2": [
+"20112359"
+]
+},
+{
+"fb": "VILCJCGEZXAXTO",
+"name": "Trientine",
+"set": "test",
+"smiles": "NCCNCCNCCN",
+"nmrshiftdb2": [
+"80041960"
+]
+},
+{
+"fb": "QCDFBFJGMNKBDO",
+"name": "Clioquinol",
+"set": "test",
+"smiles": "OC1=C(I)C=C(Cl)C2=CC=CN=C12",
+"nmrshiftdb2": [
+"30096614"
+]
+},
+{
+"fb": "AUZONCFQVSMFAP",
+"name": "Disulfiram",
+"set": "test",
+"smiles": "CCN(CC)C(=S)SSC(=S)N(CC)CC",
+"nmrshiftdb2": [
+"30096629"
+]
+},
+{
+"fb": "GHOKWGTUZJEAQD",
+"name": "Pantothenic Acid",
+"set": "test",
+"smiles": "CC(C)(CO)[C@@H](O)C(=O)NCCC(=O)O",
+"nmrshiftdb2": [
+"20097171",
+"20249095"
+]
+},
+{
+"fb": "AEOCXXJPGCBFJA",
+"name": "Ethionamide",
+"set": "test",
+"smiles": "CCC1=NC=CC(C(N)=S)=C1",
+"nmrshiftdb2": [
+"20208897"
+]
+},
+{
+"fb": "AMKVXSZCKVJAGH",
+"name": "Naratriptan",
+"set": "test",
+"smiles": "CNS(=O)(=O)CCC1=CC2=C(C=C1)NC=C2C1CCN(C)CC1",
+"nmrshiftdb2": [
+"10021715"
+]
+},
+{
+"fb": "ASWVTGNCAZCNNR",
+"name": "Sulfamethazine",
+"set": "test",
+"smiles": "CC1=CC(C)=NC(NS(=O)(=O)C2=CC=C(N)C=C2)=N1",
+"nmrshiftdb2": [
+"20208328"
+]
+},
+{
+"fb": "YKPUWZUDDOIDPM",
+"name": "Capsaicin",
+"set": "test",
+"smiles": "COC1=C(O)C=CC(CNC(=O)CCCC/C=C/C(C)C)=C1",
+"nmrshiftdb2": [
+"20248832"
+]
+},
+{
+"fb": "HCZKYJDFEPMADG",
+"name": "Masoprocol",
+"set": "test",
+"smiles": "C[C@H](CC1=CC(O)=C(O)C=C1)[C@@H](C)CC1=CC(O)=C(O)C=C1",
+"nmrshiftdb2": [
+"20208720"
+]
+},
+{
+"fb": "QPCDCPDFJACHGM",
+"name": "Pentetic Acid",
+"set": "test",
+"smiles": "O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CCN(CC(=O)O)CC(=O)O",
+"nmrshiftdb2": [
+"20208134"
+]
+},
+{
+"fb": "ISAOCJYIOMOJEB",
+"name": "Benzoin",
+"set": "test",
+"smiles": "O=C(C1=CC=CC=C1)C(O)C1=CC=CC=C1",
+"nmrshiftdb2": [
+"10022001"
+]
+},
+{
+"fb": "MSWZFWKMSRAUBD",
+"name": "Glucosamine",
+"set": "test",
+"smiles": "N[C@H]1C(O)O[C@H](CO)[C@@H](O)[C@@H]1O",
+"nmrshiftdb2": [
+"20212431",
+"20213218"
+]
+},
+{
+"fb": "WYDUSKDSKCASEF",
+"name": "Procyclidine",
+"set": "test",
+"smiles": "OC(CCN1CCCC1)(C1=CC=CC=C1)C1CCCCC1",
+"nmrshiftdb2": [
+"80041955"
+]
+},
+{
+"fb": "CFZXDJWFRVEWSR",
+"name": "Indigotindisulfonate",
+"set": "test",
+"smiles": "O=C1/C(=C2\\NC3=C(C=C(S(=O)(=O)O)C=C3)C2=O)NC2=C1C=C(S(=O)(=O)O)C=C2",
+"nmrshiftdb2": [
+"20208634"
+]
+},
+{
+"fb": "ODKSFYDXXFIFQN",
+"name": "Arginine",
+"set": "test",
+"smiles": "N=C(N)NCCC[C@H](N)C(=O)O",
+"nmrshiftdb2": [
+"10009013",
+"20096827",
+"20096896",
+"30095880"
+]
+},
+{
+"fb": "FVTCRASFADXXNN",
+"name": "Riboflavin 5'-Phosphate",
+"set": "test",
+"smiles": "CC1=CC2=C(C=C1C)N(C[C@H](O)[C@H](O)[C@H](O)COP(=O)(O)O)C1=NC(=O)NC(=O)C1=N2",
+"nmrshiftdb2": [
+"80041875"
+]
+},
+{
+"fb": "VIROVYVQCGLCII",
+"name": "Amobarbital",
+"set": "test",
+"smiles": "CCC1(CCC(C)C)C(=O)NC(=O)NC1=O",
+"nmrshiftdb2": [
+"20200623"
+]
+},
+{
+"fb": "FNKQXYHWGSIFBK",
+"name": "Sapropterin",
+"set": "test",
+"smiles": "C[C@H](O)[C@H](O)[C@H]1CNC2=C(N1)C(=O)NC(N)=N2",
+"nmrshiftdb2": [
+"80041972"
+]
+},
+{
+"fb": "KSCFJBIXMNOVSH",
+"name": "Dyphylline",
+"set": "test",
+"smiles": "CN1C(=O)C2=C(N=CN2CC(O)CO)N(C)C1=O",
+"nmrshiftdb2": [
+"20209339"
+]
+},
+{
+"fb": "PFTAWBLQPZVEMU",
+"name": "Cianidanol",
+"set": "test",
+"smiles": "OC1=CC(O)=C2C[C@H](O)[C@@H](C3=CC(O)=C(O)C=C3)OC2=C1",
+"nmrshiftdb2": [
+"20144325",
+"60021291"
+]
+},
+{
+"fb": "ZQBAKBUEJOMQEX",
+"name": "Phenyl Salicylate",
+"set": "test",
+"smiles": "O=C(OC1=CC=CC=C1)C1=CC=CC=C1O",
+"nmrshiftdb2": [
+"10022730"
+]
+},
+{
+"fb": "HSMNQINEKMPTIC",
+"name": "Aminohippuric Acid",
+"set": "test",
+"smiles": "NC1=CC=C(C(=O)NCC(=O)O)C=C1",
+"nmrshiftdb2": [
+"20033073"
+]
+},
+{
+"fb": "LCQLHJZYVOQKHU",
+"name": "Carglumic Acid",
+"set": "test",
+"smiles": "NC(=O)N[C@@H](CCC(=O)O)C(=O)O",
+"nmrshiftdb2": [
+"70103370"
+]
+},
+{
+"fb": "MTCUAOILFDZKCO",
+"name": "Decamethonium",
+"set": "test",
+"smiles": "C[N+](C)(C)CCCCCCCCCC[N+](C)(C)C",
+"nmrshiftdb2": [
+"20112710"
+]
+},
+{
+"fb": "NFBAXHOPROOJAW",
+"name": "Phenindione",
+"set": "test",
+"smiles": "O=C1C2=CC=CC=C2C(=O)C1C1=CC=CC=C1",
+"nmrshiftdb2": [
+"10023100"
+]
+},
+{
+"fb": "TYMRLRRVMHJFTF",
+"name": "Mafenide",
+"set": "test",
+"smiles": "NCC1=CC=C(S(N)(=O)=O)C=C1",
+"nmrshiftdb2": [
+"20112341"
+]
+},
+{
+"fb": "GSEJCLTVZPLZKY",
+"name": "Trolamine",
+"set": "test",
+"smiles": "OCCN(CCO)CCO",
+"nmrshiftdb2": [
+"10024503"
+]
+},
+{
+"fb": "OBKXEAXTFZPCHS",
+"name": "Phenylbutanoic Acid",
+"set": "test",
+"smiles": "O=C(O)CCCC1=CC=CC=C1",
+"nmrshiftdb2": [
+"20200289"
+]
+},
+{
+"fb": "UDMBCSSLTHHNCD",
+"name": "Adenosine Phosphate",
+"set": "test",
+"smiles": "NC1=C2N=CN([C@@H]3O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]3O)C2=NC=N1",
+"nmrshiftdb2": [
+"10016348"
+]
+},
+{
+"fb": "OMPJBNCRMGITSC",
+"name": "Benzoyl Peroxide",
+"set": "test",
+"smiles": "O=C(OOC(=O)C1=CC=CC=C1)C1=CC=CC=C1",
+"nmrshiftdb2": [
+"30095486"
+]
+},
+{
+"fb": "GNOGSFBXBWBTIG",
+"name": "Acetrizoic Acid",
+"set": "test",
+"smiles": "CC(=O)NC1=C(I)C(C(=O)O)=C(I)C=C1I",
+"nmrshiftdb2": [
+"20200749"
+]
+},
+{
+"fb": "WREGKURFCTUGRC",
+"name": "Zalcitabine",
+"set": "test",
+"smiles": "NC1=NC(=O)N([C@H]2CC[C@@H](CO)O2)C=C1",
+"nmrshiftdb2": [
+"80041940"
+]
+},
+{
+"fb": "WHUUTDBJXJRKMK",
+"name": "Glutamic Acid",
+"set": "test",
+"smiles": "N[C@@H](CCC(=O)O)C(=O)O",
+"nmrshiftdb2": [
+"10016967",
+"60006046"
+]
+},
+{
+"fb": "UHDGCWIWMRVCDJ",
+"name": "Cytarabine",
+"set": "test",
+"smiles": "NC1=NC(=O)N([C@@H]2O[C@H](CO)[C@@H](O)[C@@H]2O)C=C1",
+"nmrshiftdb2": [
+"10016346"
+]
+},
+{
+"fb": "LGLFFNDHMLKUMI",
+"name": "Hexamethyl Pararosaniline",
+"set": "test",
+"smiles": "CN(C)C1=CC=C(C(=C2C=CC(=[N+](C)C)C=C2)C2=CC=C(N(C)C)C=C2)C=C1",
+"nmrshiftdb2": [
+"20053295",
+"30095504"
+]
+},
+{
+"fb": "OUYCCCASQSFEME",
+"name": "Tyrosine",
+"set": "test",
+"smiles": "N[C@@H](CC1=CC=C(O)C=C1)C(=O)O",
+"nmrshiftdb2": [
+"10016962"
+]
+},
+{
+"fb": "RRAFCDWBNXTKKO",
+"name": "Eugenol",
+"set": "test",
+"smiles": "C=CCC1=CC(OC)=C(O)C=C1",
+"nmrshiftdb2": [
+"10009242"
+]
+},
+{
+"fb": "AXOIZCJOOAYSMI",
+"name": "Suxamethonium",
+"set": "test",
+"smiles": "C[N+](C)(C)CCOC(=O)CCC(=O)OCC[N+](C)(C)C",
+"nmrshiftdb2": [
+"20209097"
+]
+},
+{
+"fb": "RGLYKWWBQGJZGM",
+"name": "Diethylstilbestrol",
+"set": "test",
+"smiles": "CC/C(=C(/CC)C1=CC=C(O)C=C1)C1=CC=C(O)C=C1",
+"nmrshiftdb2": [
+"20200150"
+]
+},
+{
+"fb": "DNXHEGUUPJUMQT",
+"name": "Estrone",
+"set": "test",
+"smiles": "C[C@]12CC[C@@H]3C4=C(C=C(O)C=C4)CC[C@H]3[C@@H]1CCC2=O",
+"nmrshiftdb2": [
+"80041916"
+]
+},
+{
+"fb": "UXZFQZANDVDGMM",
+"name": "Diiodohydroxyquinoline",
+"set": "test",
+"smiles": "OC1=C(I)C=C(I)C2=CC=CN=C12",
+"nmrshiftdb2": [
+"20208145"
+]
+},
+{
+"fb": "IBGBGRVKPALMCQ",
+"name": "Protocatechualdehyde",
+"set": "dev",
+"smiles": "O=CC1=CC(O)=C(O)C=C1",
+"nmrshiftdb2": [
+"20112325"
+]
+},
+{
+"fb": "BAWFJGJZGIEFAR",
+"name": "Nadide",
+"set": "dev",
+"smiles": "NC(=O)C1=C[N+]([C@@H]2O[C@H](COP(=O)([O-])OP(=O)(O)OC[C@H]3O[C@@H](N4C=NC5=C(N)N=CN=C54)[C@H](O)[C@@H]3O)[C@@H](O)[C@H]2O)=CC=C1",
+"nmrshiftdb2": [
+"60023435"
+]
+},
+{
+"fb": "SPIUTQOUKAMGCX",
+"name": "Flavoxate",
+"set": "dev",
+"smiles": "CC1=C(C2=CC=CC=C2)OC2=C(C(=O)OCCN3CCCCC3)C=CC=C2C1=O",
+"nmrshiftdb2": [
+"20208561",
+"20211278"
+]
+},
+{
+"fb": "LEROTMJVBFSIMP",
+"name": "Mebutamate",
+"set": "dev",
+"smiles": "CCC(C)C(C)(COC(N)=O)COC(N)=O",
+"nmrshiftdb2": [
+"20208588"
+]
+},
+{
+"fb": "CURUTKGFNZGFSE",
+"name": "Dicyclomine",
+"set": "dev",
+"smiles": "CCN(CC)CCOC(=O)C1(C2CCCCC2)CCCCC1",
+"nmrshiftdb2": [
+"20208884"
+]
+},
+{
+"fb": "VKYKSIONXSXAKP",
+"name": "Methenamine",
+"set": "dev",
+"smiles": "C1N2CN3CN1CN(C2)C3",
+"nmrshiftdb2": [
+"10016149"
+]
+},
+{
+"fb": "SBUJHOSQTJFQJX",
+"name": "Kanamycin",
+"set": "dev",
+"smiles": "NC[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O[C@H]3O[C@H](CO)[C@@H](O)[C@H](N)[C@H]3O)[C@H](N)C[C@@H]2N)[C@H](O)[C@@H](O)[C@@H]1O",
+"nmrshiftdb2": [
+"60072328"
+]
+},
+{
+"fb": "QCDWFXQBSFUVSP",
+"name": "Phenoxyethanol",
+"set": "dev",
+"smiles": "OCCOC1=CC=CC=C1",
+"nmrshiftdb2": [
+"10006089"
+]
+},
+{
+"fb": "OVRNDRQMDRJTHS",
+"name": "N-Acetylglucosamine",
+"set": "dev",
+"smiles": "CC(=O)N[C@@H]1[C@@H](O)[C@H](O)[C@@H](CO)O[C@H]1O",
+"nmrshiftdb2": [
+"80041842"
+]
+},
+{
+"fb": "PHIQHXFUZVPYII",
+"name": "Levocarnitine",
+"set": "dev",
+"smiles": "C[N+](C)(C)C[C@H](O)CC(=O)[O-]",
+"nmrshiftdb2": [
+"60023496",
+"60030225"
+]
+},
+{
+"fb": "OIRDTQYFTABQOQ",
+"name": "Vidarabine",
+"set": "dev",
+"smiles": "NC1=C2N=CN([C@@H]3O[C@H](CO)[C@@H](O)[C@@H]3O)C2=NC=N1",
+"nmrshiftdb2": [
+"10016342"
+]
+},
+{
+"fb": "WDVSHHCDHLJJJR",
+"name": "Proflavine",
+"set": "dev",
+"smiles": "NC1=CC2=NC3=CC(N)=CC=C3C=C2C=C1",
+"nmrshiftdb2": [
+"20200750",
+"20202466"
+]
+},
+{
+"fb": "KCXVZYZYPLLWCC",
+"name": "Edetic Acid",
+"set": "dev",
+"smiles": "O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CC(=O)O",
+"nmrshiftdb2": [
+"10016980",
+"20096498"
+]
+},
+{
+"fb": "RHGKLRLOHDJJDR",
+"name": "Citrulline",
+"set": "dev",
+"smiles": "NC(=O)NCCC[C@H](N)C(=O)O",
+"nmrshiftdb2": [
+"10009014"
+]
+},
+{
+"fb": "HNDVDQJCIGZPNO",
+"name": "Histidine",
+"set": "dev",
+"smiles": "N[C@@H](CC1=CN=CN1)C(=O)O",
+"nmrshiftdb2": [
+"10016969",
+"20025081"
+]
+},
+{
+"fb": "OIRFJRBSRORBCM",
+"name": "Iopanoic Acid",
+"set": "dev",
+"smiles": "CCC(CC1=C(I)C=C(I)C(N)=C1I)C(=O)O",
+"nmrshiftdb2": [
+"20200938"
+]
+},
+{
+"fb": "XQFRJNBWHJMXHO",
+"name": "Idoxuridine",
+"set": "dev",
+"smiles": "O=C1NC(=O)N([C@H]2C[C@H](O)[C@@H](CO)O2)C=C1I",
+"nmrshiftdb2": [
+"20200093",
+"20202497"
+]
+},
+{
+"fb": "JBKPUQTUERUYQE",
+"name": "Pralidoxime",
+"set": "dev",
+"smiles": "C[N+]1=CC=CC=C1C=NO",
+"nmrshiftdb2": [
+"20209502"
+]
+},
+{
+"fb": "TZXKOCQBRNJULO",
+"name": "Deferiprone",
+"set": "dev",
+"smiles": "CC1=C(O)C(=O)C=CN1C",
+"nmrshiftdb2": [
+"20208688"
+]
+},
+{
+"fb": "WLJVXDMOQOGPHL",
+"name": "Phenylacetic Acid",
+"set": "dev",
+"smiles": "O=C(O)CC1=CC=CC=C1",
+"nmrshiftdb2": [
+"10005843"
+]
+},
+{
+"fb": "QELUYTUMUWHWMC",
+"name": "Edaravone",
+"set": "dev",
+"smiles": "CC1=NN(C2=CC=CC=C2)C(=O)C1",
+"nmrshiftdb2": [
+"20097610"
+]
+},
+{
+"fb": "DPWPWRLQFGFJFI",
+"name": "Pargyline",
+"set": "dev",
+"smiles": "C#CCN(C)CC1=CC=CC=C1",
+"nmrshiftdb2": [
+"20208165",
+"20208813"
+]
+},
+{
+"fb": "JFIOVJDNOJYLKP",
+"name": "Bithionol",
+"set": "dev",
+"smiles": "OC1=C(Cl)C=C(Cl)C=C1SC1=CC(Cl)=CC(Cl)=C1O",
+"nmrshiftdb2": [
+"20200589"
+]
+},
+{
+"fb": "SNPLKNRPJHDVJA",
+"name": "Dexpanthenol",
+"set": "dev",
+"smiles": "CC(C)(CO)[C@@H](O)C(=O)NCCCO",
+"nmrshiftdb2": [
+"40129051"
+]
+},
+{
+"fb": "OGAKLTJNUQRZJU",
+"name": "Diphenidol",
+"set": "dev",
+"smiles": "OC(CCCN1CCCCC1)(C1=CC=CC=C1)C1=CC=CC=C1",
+"nmrshiftdb2": [
+"20208306",
+"20211238"
+]
+},
+{
+"fb": "CYQFCXCEBYINGO",
+"name": "Dronabinol",
+"set": "dev",
+"smiles": "CCCCCC1=CC(O)=C2C(=C1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21",
+"nmrshiftdb2": [
+"10017748",
+"40265338"
+]
+},
+{
+"fb": "GPTONYMQFTZPKC",
+"name": "Sulfameter",
+"set": "dev",
+"smiles": "COC1=CN=C(NS(=O)(=O)C2=CC=C(N)C=C2)N=C1",
+"nmrshiftdb2": [
+"20209890"
+]
+},
+{
+"fb": "ZDXPYRJPNDTMRX",
+"name": "Glutamine",
+"set": "dev",
+"smiles": "NC(=O)CC[C@H](N)C(=O)O",
+"nmrshiftdb2": [
+"10016968"
+]
+},
+{
+"fb": "IQFYYKKMVGJFEH",
+"name": "Telbivudine",
+"set": "dev",
+"smiles": "CC1=CN([C@@H]2C[C@@H](O)[C@H](CO)O2)C(=O)NC1=O",
+"nmrshiftdb2": [
+"10016347"
+]
+},
+{
+"fb": "OIPILFWXSMYKGL",
+"name": "Acetylcholine",
+"set": "dev",
+"smiles": "CC(=O)OCC[N+](C)(C)C",
+"nmrshiftdb2": [
+"10017763"
+]
+},
+{
+"fb": "UGQMRVRMYYASKQ",
+"name": "Inosine",
+"set": "dev",
+"smiles": "O=C1NC=NC2=C1N=CN2[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O",
+"nmrshiftdb2": [
+"10016343",
+"30095882"
+]
+},
+{
+"fb": "COLNVLDHVKWLRT",
+"name": "Phenylalanine",
+"set": "dev",
+"smiles": "N[C@@H](CC1=CC=CC=C1)C(=O)O",
+"nmrshiftdb2": [
+"10016961"
+]
+},
+{
+"fb": "UBCHPRBFMUDMNC",
+"name": "Rimantadine",
+"set": "dev",
+"smiles": "CC(N)C12CC3CC(CC(C3)C1)C2",
+"nmrshiftdb2": [
+"20209330"
+]
+},
+{
+"fb": "DHHVAGZRUROJKS",
+"name": "Phentermine",
+"set": "dev",
+"smiles": "CC(C)(N)CC1=CC=CC=C1",
+"nmrshiftdb2": [
+"20143233"
+]
+},
+{
+"fb": "BJRNKVDFDLYUGJ",
+"name": "Arbutin",
+"set": "dev",
+"smiles": "OC[C@H]1O[C@@H](OC2=CC=C(O)C=C2)[C@H](O)[C@@H](O)[C@@H]1O",
+"nmrshiftdb2": [
+"10021818",
+"40248272"
+]
+},
+{
+"fb": "OXNIZHLAWKMVMX",
+"name": "Trinitrophenol",
+"set": "dev",
+"smiles": "O=[N+]([O-])C1=CC([N+](=O)[O-])=C(O)C([N+](=O)[O-])=C1",
+"nmrshiftdb2": [
+"10015990",
+"20209112"
+]
+},
+{
+"fb": "LVYLCBNXHHHPSB",
+"name": "Glycol Salicylate",
+"set": "dev",
+"smiles": "O=C(OCCO)C1=CC=CC=C1O",
+"nmrshiftdb2": [
+"20200174"
+]
+},
+{
+"fb": "YPZRWBKMTBYPTK",
+"name": "Oxiglutatione",
+"set": "dev",
+"smiles": "N[C@@H](CCC(=O)N[C@@H](CSSC[C@H](NC(=O)CC[C@H](N)C(=O)O)C(=O)NCC(=O)O)C(=O)NCC(=O)O)C(=O)O",
+"nmrshiftdb2": [
+"80041855"
+]
+},
+{
+"fb": "NRNCYVBFPDDJNE",
+"name": "Pemoline",
+"set": "dev",
+"smiles": "NC1=NC(=O)C(C2=CC=CC=C2)O1",
+"nmrshiftdb2": [
+"20201423"
+]
+},
+{
+"fb": "KDXKERNSBIXSRK",
+"name": "Lysine",
+"set": "dev",
+"smiles": "NCCCC[C@H](N)C(=O)O",
+"nmrshiftdb2": [
+"10016964",
+"10025690",
+"30095501",
+"30095881"
+]
+},
+{
+"fb": "VKHAHZOOUSRJNA",
+"name": "Mifepristone",
+"set": "dev",
+"smiles": "CC#C[C@]1(O)CC[C@H]2[C@@H]3CCC4=CC(=O)CCC4=C3[C@@H](C3=CC=C(N(C)C)C=C3)C[C@@]21C",
+"nmrshiftdb2": [
+"20208414"
+]
+},
+{
+"fb": "KVSKGMLNBAPGKH",
+"name": "Tribromsalan",
+"set": "dev",
+"smiles": "O=C(NC1=CC=C(Br)C=C1)C1=CC(Br)=CC(Br)=C1O",
+"nmrshiftdb2": [
+"20201329"
+]
+}
+]
+}
