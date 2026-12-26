@@ -1,7 +1,7 @@
 {
   "name": "opendraw",
   "productName": "OpenDraw",
-  "version": "4.7.2",
+  "version": "4.7.3",
   "description": "Free, offline chemical structure drawing app (Electron + RDKit)",
   "license": "MIT",
   "main": "main.js",

@@ -153,6 +153,24 @@ nmrshiftdb2 data and is under the same nmrshiftdb2 Database License; the
 training scripts in nmr/model/ are MIT.
 OpenDraw credits nmrshiftdb2 next to every NMR prediction it shows.
 
+-------------------------------------------------------------------------------
+7. OpenDraw command line / HTTP API / MCP server (cli/) — third-party parts
+-------------------------------------------------------------------------------
+
+cli/fonts/LiberationSans-Regular.ttf, LiberationSans-Bold.ttf
+   Liberation Fonts 2.1.5, https://github.com/liberationfonts
+   SIL Open Font License 1.1 — full text in cli/fonts/OFL.txt.
+   Used to draw atom labels in PNG pictures made by the command line.
+   cli/lib/metrics.json holds character widths measured from these fonts.
+
+Installed by npm into cli/node_modules (not stored in this repository; the
+OpenDraw-CLI release zip contains them with their own licence files):
+   jsdom (MIT) and its dependencies, https://github.com/jsdom/jsdom
+   @modelcontextprotocol/sdk (MIT), https://github.com/modelcontextprotocol/typescript-sdk
+   zod (MIT), https://github.com/colinhacks/zod
+   @resvg/resvg-js (MPL-2.0), https://github.com/thx/resvg-js — unmodified
+     binaries; source code is available at that address.
+
 Trademarks: CDX and CDXML are mentioned only as file formats for
 interoperability. All trademarks belong to their respective owners.
 OpenDraw is not affiliated with or endorsed by any commercial chemistry

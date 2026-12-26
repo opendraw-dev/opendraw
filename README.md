@@ -41,6 +41,11 @@ npm start
 
 已打包的 Windows / macOS 版本在 [Releases](../../releases) 页面下载，版本变化见 [CHANGELOG.md](CHANGELOG.md)。如果 Windows 版一打开就闪退，可用 `OpenDraw.exe --safe-mode` 启动（关闭 GPU 和沙盒）；上次启动失败时程序也会自动进入安全模式。安装说明见 [Windows](docs/INSTALL-Windows-zh.txt) / [Mac](docs/INSTALL-Mac-zh.txt)。
 
+### 接入其他系统（网页版、命令行、HTTP 接口、MCP）
+
+- **网页版 + 嵌入**：Releases 里的 `OpenDraw-Web-v<版本>.zip` 是纯静态文件，放到任何网页服务器上即可团队共用；用 `<iframe>` 和 `embed/opendraw-embed.js` 可以把编辑器嵌进 ELN、LIMS、CMC 数据管理等网页系统，放入 / 读出结构（SMILES、MOL、CDXML、CDX、PNG）和名称、分子量。见 [embed/README.md](embed/README.md)。
+- **命令行 / HTTP 接口 / MCP**：`OpenDraw-CLI-v<版本>.zip`（需要 Node.js 20.19+），不开窗口批量生成名称、分子式、分子量、InChIKey、结构图，做格式转换和 NMR 预测；`opendraw serve` 提供 HTTP 接口给系统后台调用，`opendraw mcp` 给 AI 助手调用。见 [cli/README.md](cli/README.md)。
+
 ### 目录结构
 
 | 文件 | 说明 |
@@ -52,6 +57,8 @@ npm start
 | `nmr/` | 生成 `nmrdb.js` / `nmrml.js` 的工具和格式说明 |
 | `ocr/` | 识图模型（MolScribe，MIT）和 ONNX Runtime Web（MIT），编码器分成 4 个文件 |
 | `ole/` | Windows Office 嵌入辅助程序（C#，.NET Framework 4.8） |
+| `cli/` | 命令行、HTTP 接口、MCP 服务器（Node.js），`cli/scripts/pack.sh` 生成网页版和命令行发布包 |
+| `embed/` | 把编辑器嵌入其他网页的帮助脚本、示例和说明 |
 | `opendraw.png`, `assets/icons/` | 程序图标（SVG、PNG、ICO、ICNS） |
 | `docs/` | 说明文档 |
 
@@ -102,6 +109,11 @@ Packaged Windows / macOS builds are on the [Releases](../../releases) page; see 
 
 If the Windows app closes right after launch, start it with `OpenDraw.exe --safe-mode` (turns off the GPU and sandbox). It also switches to safe mode by itself after a failed start.
 
+### Connecting other systems (web, command line, HTTP API, MCP)
+
+- **Web + embedding:** `OpenDraw-Web-v<version>.zip` on the Releases page is static files for any web server. Embed the editor in an ELN, LIMS or data system with an `<iframe>` and `embed/opendraw-embed.js` to put and get structures (SMILES, MOL, CDXML, CDX, PNG), names and weights. See [embed/README.md](embed/README.md).
+- **Command line / HTTP API / MCP:** `OpenDraw-CLI-v<version>.zip` (Node.js 20.19+) names structures, computes formulas, weights and InChIKeys, draws pictures, converts formats and predicts NMR in batch without a window; `opendraw serve` is an HTTP API for back ends, `opendraw mcp` an MCP server for AI assistants. See [cli/README.md](cli/README.md).
+
 ### Layout
 
 | File | Purpose |
@@ -113,6 +125,8 @@ If the Windows app closes right after launch, start it with `OpenDraw.exe --safe
 | `nmr/` | Tools that build `nmrdb.js` / `nmrml.js`, and the table format |
 | `ocr/` | Structure recognition model (MolScribe, MIT) and ONNX Runtime Web (MIT); the encoder is split into 4 parts |
 | `ole/` | Windows Office embedding helper (C#, .NET Framework 4.8) |
+| `cli/` | Command line, HTTP API and MCP server (Node.js); `cli/scripts/pack.sh` builds the web and CLI release zips |
+| `embed/` | Helper script, example and guide for embedding the editor in other web pages |
 | `opendraw.png`, `assets/icons/` | App icons (SVG, PNG, ICO, ICNS) |
 | `docs/` | Documentation |
 

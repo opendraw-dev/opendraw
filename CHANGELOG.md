@@ -1,5 +1,19 @@
 # Changelog / 更新记录
 
+## 4.7.3 (2026-12-26)
+
+**中文**
+
+- 网页版发布包（`OpenDraw-Web`）：静态文件，放到网页服务器即可共用；可以用 iframe 嵌入其他网页系统（`embed/opendraw-embed.js`，放入 / 读出结构、名称、分子量，修改时通知页面）。网址加 `?embed=1` 进入嵌入模式。
+- 命令行 / HTTP 接口 / MCP 服务器（`OpenDraw-CLI`，`cli/`）：不开窗口批量生成名称、分子式、分子量、InChIKey、结构图（PNG / SVG），格式转换（MOL、SDF、SMILES、CDXML、CDX），NMR 预测；结果与编辑器一致。
+- 修复：另存为 .smi 时 SMILES 为空、另存为 .sdf 时缺少 SMILES 和分子式字段。
+
+**English**
+
+- Web package (`OpenDraw-Web`): static files for any web server; embed the editor in other web systems with an iframe (`embed/opendraw-embed.js`: set/get structures, names and weights, change events). `?embed=1` turns on embed mode.
+- Command line / HTTP API / MCP server (`OpenDraw-CLI`, `cli/`): names, formulas, weights, InChIKeys, pictures (PNG/SVG), format conversion (MOL, SDF, SMILES, CDXML, CDX) and NMR prediction in batch without a window, matching the editor.
+- Fixed: Save As .smi wrote empty SMILES, and Save As .sdf left out the SMILES and formula fields.
+
 ## 4.7.2 (2026-12-25)
 
 **中文**

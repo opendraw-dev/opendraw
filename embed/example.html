@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>OpenDraw 嵌入示例 / Embedding example</title>
+<style>
+  body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#1d2433;background:#f4f6f9}
+  header{padding:10px 16px;background:#1f3a5f;color:#fff;font-weight:600}
+  main{display:grid;grid-template-columns:1fr 340px;gap:12px;padding:12px;height:calc(100vh - 68px);box-sizing:border-box}
+  #ed{background:#fff;border:1px solid #d5dbe5;border-radius:6px;overflow:hidden;min-height:400px}
+  aside{background:#fff;border:1px solid #d5dbe5;border-radius:6px;padding:12px;overflow:auto}
+  label{display:block;font-size:12px;color:#5b6577;margin-top:10px}
+  input,textarea{width:100%;box-sizing:border-box;font:13px ui-monospace,Consolas,monospace;padding:6px;border:1px solid #c9d1de;border-radius:4px}
+  textarea{height:110px}
+  button{margin:6px 6px 0 0;padding:5px 10px;border:1px solid #1f3a5f;background:#fff;color:#1f3a5f;border-radius:4px;cursor:pointer}
+  button:hover{background:#1f3a5f;color:#fff}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0}dt{color:#5b6577}dd{margin:0;word-break:break-all}
+  #pic img{max-width:100%;border:1px solid #eee;margin-top:6px}
+</style>
+</head>
+<body>
+<header>OpenDraw 嵌入示例：编辑器放在你自己的网页里 / OpenDraw embedded in your own page</header>
+<main>
+  <div id="ed"></div>
+  <aside>
+    <label>SMILES / MOL / CDXML</label>
+    <input id="in" value="CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O">
+    <button id="load">放入编辑器 Load</button><button id="clear">清空 Clear</button>
+    <label>当前结构 Current structure（画图时自动更新 / updates as you draw）</label>
+    <dl id="info"><dt>—</dt><dd></dd></dl>
+    <button data-f="smiles">SMILES</button><button data-f="mol">MOL</button><button data-f="cdxml">CDXML</button><button data-f="svg">SVG</button><button id="png">PNG</button>
+    <textarea id="out" readonly></textarea>
+    <div id="pic"></div>
+  </aside>
+</main>
+<script src="opendraw-embed.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+OpenDraw.embed('#ed', { src: '../index.html', smiles: $('#in').value, lang: 'zh' }).then((ed) => {
+  async function show() {
+    const i = await ed.getInfo();
+    $('#info').innerHTML = i ? [['名称 Name', i.name || '（无离线名称）'], ['分子式 Formula', i.formula], ['分子量 MW', i.molecularWeight], ['精确质量 Exact mass', i.exactMass], ['SMILES', i.smiles], ['InChIKey', i.inchikey]]
+      .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('') : '<dt>—</dt><dd></dd>';
+  }
+  ed.on('change', show); show();
+  $('#load').onclick = () => ed.setStructure($('#in').value).then(show, (e) => alert(e.message));
+  $('#clear').onclick = () => ed.clear().then(show);
+  document.querySelectorAll('button[data-f]').forEach((b) => b.onclick = async () => { $('#out').value = await ed.getStructure(b.dataset.f); });
+  $('#png').onclick = async () => { const url = await ed.getStructure('png'); $('#pic').innerHTML = url ? `<img src="${url}" alt="structure">` : ''; };
+  window.ed = ed;
+});
+</script>
+</body>
+</html>
