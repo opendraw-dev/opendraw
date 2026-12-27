@@ -1,4 +1,4 @@
-OpenDraw 化学绘图（Windows 版 v4.7.2）
+OpenDraw 化学绘图（Windows 版 v4.7.3）
 =====================================
 安装
 1. 把整个 OpenDraw 文件夹解压到固定位置（例如 文档\OpenDraw），以后不要再挪动。挪动过的话，挪完后再运行一次 OpenDraw 即可。

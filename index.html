@@ -247,6 +247,8 @@ body.railbig #rail .rg{grid-template-columns:repeat(2,44px)!important}body.railb
 <input type="file" id="file" accept=".od,.zmd,.json,.mol,.sdf,.cdx,.cdxml,.smi,.txt,.png,.jpg,.jpeg,.gif,.bmp,.webp,.svg" hidden>
 <script>
 {
+/* embedded in another page (index.html?embed=1): no crash-recovery records, no sample drawing */
+window.__odEmbed=/[?&]embed=(1|true)\b/.test(location.search);
 /* ========= constants: ACS Document 1996 ========= */
 const BL=30;                          // world units per bond; the style decides what that is in points
 const STYLES={
@@ -2684,7 +2686,7 @@ function clearNumbers(){if(!D.texts.some(t=>t.autonum)){toast(ZHX('No compound n
 function n2sDialog(){const Z=ZHX;modal(`<p style="margin-top:0"><b>${Z('Name or CAS to structure','名称 / CAS 号转结构')}</b></p><input id="n2sIn" class="in" placeholder="${Z('e.g. ibuprofen, 50-78-2','例如 ibuprofen、50-78-2')}"><p style="color:var(--mute);font-size:13px">${Z('Looks the name up in PubChem (needs internet).','通过 PubChem 查询（需要联网）。')}</p><div class="row"><button class="btn" id="n2sOK">${Z('Draw','绘制')}</button><button class="btn" id="mClose">${Z('Cancel','取消')}</button></div>`);
   const i=$('#n2sIn');i.focus();const go=()=>{const v=i.value.trim();if(!v)return;$('#modal').classList.remove('show');$('#nm').value=v;$('#bNameAdd').click()};$('#n2sOK').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
 function helpKeys(){modal(`<p style="margin-top:0"><b>${ZHX('OpenDraw hotkeys and shortcuts','OpenDraw 热键与快捷键')}</b></p>${keySheet()}<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`);$('#mbody').style.maxWidth='760px';return;modal(`<div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
-function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.7.2</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
+function helpAbout(){modal(`<p style="margin-top:0;display:flex;align-items:center;gap:12px"><span class="lga">${LOGOSVG}</span><span><b style="font-size:20px">OpenDraw</b> 4.7.3</span></p><p style="font-size:13.5px">${ZHX('Chemical structure drawing for chemists. ACS Document 1996 style by default; offline names, SMILES, CDX/CDXML, Office copy.','面向化学工作者的结构绘图软件。默认 ACS Document 1996 样式；离线命名、SMILES、CDX/CDXML、复制到 Office。')}</p><div class="row"><button class="btn" id="mClose">${ZHX('Close','关闭')}</button></div>`)}
 let UI={rail:true,tbar:true};try{Object.assign(UI,JSON.parse(localStorage.getItem('zmdraw.ui')||'{}'))}catch(e){}
 function applyUI(){document.body.classList.toggle('norail',!UI.rail);document.body.classList.toggle('notbar',!UI.tbar);const a=$('#vRail'),b=$('#vTbar');if(a)a.textContent=UI.rail?ZHX('Hide main toolbar','隐藏主工具栏'):ZHX('Show main toolbar','显示主工具栏');if(b)b.textContent=UI.tbar?ZHX('Hide style toolbar','隐藏样式工具栏'):ZHX('Show style toolbar','显示样式工具栏')}
 function toggleUI(k){closeMenus();UI[k]=!UI[k];try{localStorage.setItem('zmdraw.ui',JSON.stringify(UI))}catch(e){}applyUI()}
@@ -2901,8 +2903,8 @@ function docEmpty(d){d=d||D;return !((d.atoms&&d.atoms.length)||(d.texts&&d.text
 function setTitle(){if(window.__zmOle)return;const n=DOCNAME||ZHX('Untitled','未命名');document.title=`${DIRTY?'* ':''}${n} – OpenDraw`}
 function markDirty(){if(window.__zmOle)return;if(!DIRTY){DIRTY=true;setTitle()}}
 function markClean(name,p){if(name!==undefined)DOCNAME=name;if(p!==undefined)DOCPATH=p||'';DIRTY=false;setTitle();recSave()}
-function recSave(){if(window.__zmOle||RECOVERING)return;try{localStorage.setItem(RECK+WINID,JSON.stringify({t:Date.now(),name:DOCNAME,path:DOCPATH,dirty:DIRTY,doc:D}));recBeat()}catch(e){}}
-function recBeat(){if(window.__zmOle)return;try{localStorage.setItem(BEATK+WINID,String(Date.now()))}catch(e){}}
+function recSave(){if(window.__zmOle||window.__odEmbed||RECOVERING)return;try{localStorage.setItem(RECK+WINID,JSON.stringify({t:Date.now(),name:DOCNAME,path:DOCPATH,dirty:DIRTY,doc:D}));recBeat()}catch(e){}}
+function recBeat(){if(window.__zmOle||window.__odEmbed)return;try{localStorage.setItem(BEATK+WINID,String(Date.now()))}catch(e){}}
 function recDrop(id){try{localStorage.removeItem(RECK+id);localStorage.removeItem(BEATK+id);localStorage.removeItem(CLOSEDK+id)}catch(e){}}
 function recGet(id){try{return JSON.parse(localStorage.getItem(RECK+id)||'null')}catch(e){return null}}
 // drawings of windows that ended without closing normally (crash, power cut, killed): their heartbeat stopped, no "closed" mark
@@ -2961,12 +2963,12 @@ const allSubset=()=>subsetOf(targetSubsetKeys());
 function molBlockFor(sub,title){const atoms=D.atoms.filter(a=>sub.a.has(a.id));const expand=atoms.some(a=>a.lbl&&ABBR[a.lbl]);const hasQ=atoms.some(a=>a.q)||D.bonds.some(b=>b.q&&sub.a.has(b.a));
   let mb=expand&&!hasQ?molFromGraph(chemGraph(sub)):toMOL(sub);const L=mb.split('\n');L[0]=String(title||'').replace(/[\r\n]/g,' ').slice(0,80);L[1]='  OpenDraw  2D';return L.join('\n')}
 function compSubsets(sub){return components().filter(c=>[...c.a].some(id=>sub.a.has(id))).map(c=>({a:new Set([...c.a].filter(id=>sub.a.has(id))),r:new Set(),t:new Set(),s:new Set()}))}
-function compInfo(cs){const r={};try{const {c,chg}=composition(cs);const H=hill(c);r.formula=H.map(([e,n])=>e+(n>1?n:'')).join('')+(chg?chgStr(chg):'');let mw=0;for(const [e,n] of H)mw+=(MW[e]||0)*n;r.mw=mw.toFixed(2)}catch(e){}
+function expInfo(cs){const r={};try{const {c,chg}=composition(cs);const H=hill(c);r.formula=H.map(([e,n])=>e+(n>1?n:'')).join('')+(chg?chgStr(chg):'');let mw=0;for(const [e,n] of H)mw+=(MW[e]||0)*n;r.mw=mw.toFixed(2)}catch(e){}
   try{const ri=rdInfo(cs);r.smiles=ri?ri.smiles:toSMILES(cs)}catch(e){try{r.smiles=toSMILES(cs)}catch(e2){}}
   try{if(typeof iupacName==='function'){const ri=rdInfo(cs);const n=iupacName(chemGraph(cs),ri&&ri.stereo);if(n&&n.name)r.name=n.name}}catch(e){}return r}
-function sdfFor(sub){const cs=compSubsets(sub);if(!cs.length)return null;let o='';cs.forEach((c,i)=>{const inf=compInfo(c);o+=molBlockFor(c,inf.name||`Compound ${i+1}`).replace(/\n*$/,'\n');
+function sdfFor(sub){const cs=compSubsets(sub);if(!cs.length)return null;let o='';cs.forEach((c,i)=>{const inf=expInfo(c);o+=molBlockFor(c,inf.name||`Compound ${i+1}`).replace(/\n*$/,'\n');
     for(const [k,v] of [['Name',inf.name],['SMILES',inf.smiles],['Formula',inf.formula],['MW',inf.mw]])if(v)o+=`> <${k}>\n${v}\n\n`;o+='$$$$\n'});return o}
-function smiFor(sub){const cs=compSubsets(sub);if(!cs.length)return null;return cs.map((c,i)=>{const inf=compInfo(c);return (inf.smiles||'')+(cs.length>1||inf.name?'\t'+(inf.name||`Compound ${i+1}`):'')}).join('\n')+'\n'}
+function smiFor(sub){const cs=compSubsets(sub);if(!cs.length)return null;return cs.map((c,i)=>{const inf=expInfo(c);return (inf.smiles||'')+(cs.length>1||inf.name?'\t'+(inf.name||`Compound ${i+1}`):'')}).join('\n')+'\n'}
 /* pictures */
 function svgCanvas(ex,bg){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=ex.w;c.height=ex.h;const g=c.getContext('2d');if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,c.height)}g.drawImage(img,0,0,ex.w,ex.h);res(c)};img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ex.svg)})}
 const canvasBlob=(c,type,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error(type)),type,q));
@@ -2993,7 +2995,7 @@ async function imageFor(ext,useSel,opt){opt=opt||expPrefs();const dpi=opt.dpi||3
 async function buildExport(ext,useSel,opt){const sub=useSel&&sel.size?selSubset():allSubset();
   switch(ext){case 'od':case 'zmd':return JSON.stringify({app:'OpenDraw',v:1,...D});
     case 'cdxml':return toCDXML(sub);case 'cdx':return cdxmlToCDX(toCDXML(sub));
-    case 'mol':return [...sub.a].length?molBlockFor(sub,(compInfo(sub).name)||''):null;
+    case 'mol':return [...sub.a].length?molBlockFor(sub,(expInfo(sub).name)||''):null;
     case 'sdf':return sdfFor(sub);case 'smi':return smiFor(sub);
     default:return imageFor(ext,useSel&&sel.size>0,opt)}}
 const docBase=()=>(DOCNAME||ZHX('drawing','绘图')).replace(/\.[^.]*$/,'');
@@ -3047,7 +3049,7 @@ setInterval(recBeat,5000);
 if(window.zmNative&&window.zmNative.onSaveAndClose)window.zmNative.onSaveAndClose(async()=>{const ok=await saveCmd(false);if(ok){DIRTY=false;window.zmNative.closeNow()}});
 if(window.zmNative&&window.zmNative.onOpenPath)window.zmNative.onOpenPath(p=>{if(docEmpty()&&!DIRTY)openPath(p);else openWindow({open:p})});
 // what this window starts with: its own drawing after a reload, a drawing to recover or a file to open (new window), or an old single-window autosave
-function recStart(){const q=new URLSearchParams(location.search);let mine=recGet(WINID);try{localStorage.removeItem(CLOSEDK+WINID)}catch(e){}
+function recStart(){const q=new URLSearchParams(location.search);if(window.__odEmbed)return 'embed';let mine=recGet(WINID);try{localStorage.removeItem(CLOSEDK+WINID)}catch(e){}
   if(mine&&mine.doc&&!q.get('recover')&&!q.get('open')){D=mine.doc;DOCNAME=mine.name||'';DOCPATH=mine.path||'';DIRTY=!!mine.dirty;return 'mine'}
   const rid=q.get('recover');if(rid){const r=recGet(rid);if(r&&r.doc){D=r.doc;DOCNAME=r.name||'';DOCPATH=r.path||'';DIRTY=true;recDrop(rid);return 'recover'}}
   if(q.get('open'))return 'open';
@@ -3075,7 +3077,7 @@ async function copyAsObject(){if(!(window.zmNative&&window.zmNative.copyOle))ret
   last=JSON.stringify([D.atoms,D.bonds,D.arrows,D.texts,D.shapes]);setInterval(save,1500);window.__zmOleSave=async()=>{last='';busy=false;await save()};
   if(Z.onOleFinal)Z.onOleFinal(async()=>{try{await save()}catch(e){}Z.oleDone()})})();
 setTitle();recSave();if(START==='open'&&window.zmNative&&window.zmNative.readPath)openPath(new URLSearchParams(location.search).get('open'));
-if(!window.__zmOle)setTimeout(()=>recDialog(recOrphans()),800);
+if(!window.__zmOle&&!window.__odEmbed)setTimeout(()=>recDialog(recOrphans()),800);
 if(START==='first')$('#sample').textContent=LANG==='zh'?'示例绘图：可直接编辑，或在“文件”中新建。':'Sample drawing. Edit it, or start fresh from File, New drawing.';
 /* ========= w22: collapsible side panel, compound info (paste under structures), floating compound-info window with MS plot ========= */
 const CIF=[['name','Name','名称'],['formula','Formula','分子式'],['mw','Mol. weight','分子量'],['exact','Exact mass','精确质量'],['mh','[M+H]⁺','[M+H]⁺'],['mna','[M+Na]⁺','[M+Na]⁺'],['mmh','[M−H]⁻','[M−H]⁻'],['iso','MS isotope peaks','MS 同位素峰'],['ea','Elemental analysis','元素分析'],['logp','cLogP','cLogP'],['tpsa','tPSA','tPSA']];
@@ -3968,6 +3970,79 @@ HINTS_ZH.fconn='从一个框拖到另一个框即可连线；移动框时线会�
 try{buildRail();draw()}catch(e){console.error(e)}
 
 setTool('bond','1');loadRDKit();
+/* ========= Embedding: other web pages (an ELN, a data system) put OpenDraw in an <iframe> and talk to it with postMessage =========
+   index.html?embed=1[&smiles=...][&lang=en|zh][&origin=https://allowed.site]
+   parent -> editor: {type:'opendraw', id, cmd, args}; editor -> parent: {type:'opendraw:reply', id, ok, result | error}
+   events: {type:'opendraw:ready', version}, {type:'opendraw:change'} (after the drawing changes)
+   commands: setStructure {structure} | addStructure {structure} | getStructure {format} | getInfo | clear | fit | setLang {lang}
+   structure: SMILES (one per line), InChI, MOL V2000/V3000, CDXML, OpenDraw JSON, or {base64} for .cdx / OpenDraw PNG
+   formats: smiles mol sdf cdxml cdx(base64) od svg png(data URL) inchi inchikey. See embed/README.md. */
+{
+const EQ_=new URLSearchParams(location.search),ALLOW=/^(https?:\/\/[^/]+)$/.test(EQ_.get('origin')||'')?EQ_.get('origin'):'*';
+function odLoad(v,keep){const bak=JSON.stringify(D);try{odLoad0(v,keep)}catch(e){try{loadDoc(JSON.parse(bak))}catch(e2){}throw e}}
+function odLoad0(v,keep){
+  if(!keep)newDoc();
+  const n0=D.atoms.length;
+  if(v&&typeof v==='object'&&v.base64){const b=atob(v.base64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+    if(b.startsWith('VjCD0100')){if(!cdxmlImport(cdxToCDXML(u.buffer)))throw new Error('No structure in the .cdx data')}
+    else if(u[0]===137&&b.slice(1,4)==='PNG'){if(!restoreFromPNG(u.buffer,true))throw new Error('This picture has no OpenDraw structure data')}
+    else throw new Error('Unknown binary data')}
+  else{let t=String(v==null?'':v).trim();if(!t)throw new Error('No structure given');
+    if(/V3000/.test(t)&&RD){const m=RD.get_mol(t);if(!m||!m.is_valid())throw new Error('Could not read the MOL data');t=m.get_molblock();m.delete()}
+    if(/V2000/.test(t))importMP(parseMOL(t.split(/\$\$\$\$/)[0]));
+    else if(/<CDXML/i.test(t)){if(!cdxmlImport(t))throw new Error('No structure in the CDXML')}
+    else if(t.startsWith('{')){const d=JSON.parse(t);if(!d.atoms)throw new Error('Not an OpenDraw document');snap();loadDoc(d)}
+    else if(/^InChI=/.test(t)){const m=RD&&RD.get_mol(t);if(!m||!m.is_valid())throw new Error('Could not read the InChI');const smi=m.get_smiles();m.delete();addSMILES(smi)}
+    else{const lines=t.split(/\r?\n/).map(x=>x.trim().split(/\s+/)[0]).filter(Boolean);
+      for(const l of lines){let ok=false;if(RD){const m=RD.get_mol(l);ok=!!(m&&m.is_valid());if(m)m.delete()}if(!ok&&!parseSMILES(l))throw new Error('Not a valid SMILES: '+l.slice(0,80))}
+      for(const l of lines)addSMILES(l)}}
+  sel.clear();draw();try{fit()}catch(e){}
+  if(!keep&&!D.atoms.length&&!n0)throw new Error('No atoms found')}
+function odInfo(){const s=allSubset();if(!D.atoms.length)return null;const I=compInfo(s);if(!I)return null;const rd=I.rd;
+  return {name:I.name||null,formula:I.H.map(([e,n])=>e+(n>1?n:'')).join('')+(I.chg?chgStr(I.chg):''),molecularWeight:+I.mw.toFixed(2),exactMass:+I.ex.toFixed(4),
+    smiles:rd?rd.smiles:toSMILES(null),inchi:rd&&rd.inchi||null,inchikey:rd&&rd.key||null,components:compSubsets(s).length}}
+const b64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)};
+async function odGet(fmt){fmt=String(fmt||'smiles').toLowerCase();if(!D.atoms.length&&!['od','svg','png'].includes(fmt))return '';
+  if(fmt==='smiles'){const i=odInfo();return i?i.smiles:''}
+  if(fmt==='inchi'||fmt==='inchikey'){const i=odInfo();return i?(fmt==='inchi'?i.inchi:i.inchikey)||'':''}
+  if(fmt==='svg'){const ex=exportSVG(px100(),false);return ex?ex.svg:''}
+  if(fmt==='png'){const ex=exportSVG(px100()*300/96,false);if(!ex)return '';const bl=await pngBlob(ex);return 'data:image/png;base64,'+b64(await bl.arrayBuffer())}
+  if(fmt==='cdx'){const r=await buildExport('cdx',false);return r?b64(r):''}
+  if(fmt==='zmd')fmt='od';
+  if(!['mol','sdf','cdxml','od','smi'].includes(fmt))throw new Error('Unknown format: '+fmt);
+  const r=await buildExport(fmt,false);return r==null?'':r}
+let quiet=false,chT=0;
+const post=(m,o)=>{try{(o||window.parent).postMessage(m,ALLOW)}catch(e){}};
+let pend=false,down=false;
+function flush(){if(pend&&!down){pend=false;post({type:'opendraw:change'})}}
+function changed(){if(quiet||!window.__odEmbed)return;pend=true;clearTimeout(chT);chT=setTimeout(flush,300)}
+window.addEventListener('pointerdown',()=>{down=true},true);
+window.addEventListener('pointerup',()=>{down=false;clearTimeout(chT);chT=setTimeout(flush,50)},true);
+window.addEventListener('pointercancel',()=>{down=false},true);
+const snap0=snap;snap=function(){const r=snap0.apply(this,arguments);changed();return r};
+const undo0=typeof undo==='function'?undo:null;if(undo0)undo=function(){const r=undo0.apply(this,arguments);changed();return r};
+const redo0=typeof redo==='function'?redo:null;if(redo0)redo=function(){const r=redo0.apply(this,arguments);changed();return r};
+const CMDS={
+  setStructure:a=>{quiet=true;try{odLoad(a&&a.structure!==undefined?a.structure:a)}finally{quiet=false}return odInfo()},
+  addStructure:a=>{quiet=true;try{odLoad(a&&a.structure!==undefined?a.structure:a,true)}finally{quiet=false}return odInfo()},
+  getStructure:a=>odGet(a&&a.format||a),
+  getInfo:()=>odInfo(),
+  clear:()=>{quiet=true;try{newDoc()}finally{quiet=false}return true},
+  fit:()=>{fit();return true},
+  setLang:a=>{const l=(a&&a.lang||a)==='en'?'en':'zh';LANG=l;try{$('#lang').value=l}catch(e){}applyLang();draw();return l},
+};
+window.addEventListener('message',async ev=>{const m=ev.data;if(!m||m.type!=='opendraw'||!m.cmd)return;if(ALLOW!=='*'&&ev.origin!==ALLOW)return;
+  const reply=(o)=>{try{ev.source&&ev.source.postMessage({type:'opendraw:reply',id:m.id,...o},ev.origin==='null'||!ev.origin?'*':ev.origin)}catch(e){}};
+  const f=CMDS[m.cmd];if(!f)return reply({ok:false,error:'Unknown command: '+m.cmd});
+  try{if(!RD&&/Structure|Info/.test(m.cmd)){for(let i=0;i<100&&!RD;i++)await new Promise(r=>setTimeout(r,100))}reply({ok:true,result:await f(m.args)})}catch(e){reply({ok:false,error:String(e&&e.message||e)})}});
+window.OpenDrawEmbed={load:odLoad,info:odInfo,get:odGet};
+if(window.__odEmbed){
+  document.body.classList.add('embedded');
+  const l=EQ_.get('lang');if(l==='en'||l==='zh'){LANG=l;try{$('#lang').value=l}catch(e){}applyLang();draw()}
+  const first=EQ_.get('smiles')||EQ_.get('structure');
+  const ready=()=>{if(first)try{quiet=true;odLoad(first)}catch(e){console.warn(e)}finally{quiet=false}post({type:'opendraw:ready',version:(document.body.innerHTML.match(/OpenDraw<\/b>\s*(\d+\.\d+\.\d+)/)||[])[1]||''})};
+  let tries=0;(function wait(){if(RD||tries++>100)ready();else setTimeout(wait,100)})()}
+}
 window.ZM={iupacName,chemGraph,toCDXML,cdxToCDXML,RD:()=>RD,addFrag,addShapeTpl,TPLS,cdxmlImport,layout:(s)=>{const M=parseSMILES(s);kekulize(M);return {P:layoutMol(M),bd:M.bd}},get D(){return D},addSMILES:(s,at)=>{addSMILES(s,at);draw()},toSMILES:()=>toSMILES(null),toMOL:()=>toMOL(null),exportSVG,importText,draw,fit,_t:{get V(){return V},sel,svg,components,gA,structTableDialog,arrowCurvDlg,pngBlob,pngGetText,buildExport,cdxmlToCDX,saveAsCmd,saveAsWeb,exportCmd,saveCmd,sdfFor,smiFor,allSubset,openPath}};
 }
 </script>
