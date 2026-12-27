@@ -1,0 +1,58 @@
+# Builds all OpenDraw packages on GitHub's machines and publishes the GitHub release.
+# Start it by hand: Actions > Build and publish release > Run workflow. Nothing runs on its own.
+name: Build and publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: 'Create the release as a draft (check it, then publish it yourself)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Read version
+        id: v
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          test -f "docs/release-notes/v$VER.md" || { echo "Missing docs/release-notes/v$VER.md"; exit 1; }
+          if gh release view "v$VER" >/dev/null 2>&1; then echo "Release v$VER already exists"; exit 1; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Build packages
+        run: scripts/build-release.sh dist
+
+      - name: Publish release
+        run: |
+          VER=${{ steps.v.outputs.ver }}
+          gh release create "v$VER" \
+            --target "$GITHUB_SHA" \
+            --title "OpenDraw $VER" \
+            --notes-file "docs/release-notes/v$VER.md" \
+            ${{ inputs.draft && '--draft' || '--latest' }} \
+            dist/OpenDraw-Windows-x64-v$VER.zip \
+            dist/OpenDraw-Mac-AppleSilicon-v$VER.zip \
+            dist/OpenDraw-Mac-Intel-v$VER.zip \
+            dist/OpenDraw-Web-v$VER.zip \
+            dist/OpenDraw-CLI-v$VER.zip \
+            dist/SHA256SUMS-v$VER.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
