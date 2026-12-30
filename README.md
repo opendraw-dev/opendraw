@@ -20,6 +20,7 @@ OpenDraw 是一个免费、开源、可离线使用的化学结构绘图软件�
 - 化合物信息：在结构下方加分子式、分子量、精确质量、元素分析（中文或英文），并可显示质谱同位素峰图
 - 复制到 Word / Outlook：复制出去的图片里带有结构数据，可以贴回 OpenDraw 继续编辑；Windows 上还可以在 Word 里双击嵌入对象直接编辑（`ole/`）
 - NMR 预测（1H / 13C，基于 nmrshiftdb2 实验数据）和质谱图（多种离子、同位素精细结构），可点峰在结构上高亮
+- 名称转结构：英文 IUPAC / 系统名和不少常用名离线解析（基于 OPSIN）；CAS 号和商品名查 PubChem（需联网）
 - 识图：从截图或图片识别结构式，变成可编辑结构（离线，基于 MolScribe 模型）
 - CMC 设备模板（反应釜、冷凝器、离心机、制剂设备等），设备有接口，可用管线连接、旋转，用于简单的工艺流程图
 - 按结构到 ChemicalBook 搜索（需联网，CAS 号来自 PubChem）
@@ -86,6 +87,7 @@ OpenDraw is a free, open-source, offline chemical structure drawing app for ever
 - Compound info: formula, molecular weight, exact mass and elemental analysis under each structure (Chinese or English), plus a mass-spec isotope pattern
 - Copy into Word / Outlook: copied pictures carry the structure data, so they can be pasted back into OpenDraw for editing. On Windows, embedded objects in Word can be edited by double-clicking them (`ole/`)
 - NMR prediction (1H / 13C, from nmrshiftdb2 experimental data) and mass spectra (many ion types, fine isotope structure); click a peak to highlight its atoms
+- Name to structure: IUPAC / systematic names and many common names are read offline (OPSIN); CAS numbers and trade names use PubChem (online)
 - Structure from picture: recognise structures in screenshots or images as editable structures (offline, MolScribe model)
 - CMC equipment templates (reactors, condensers, centrifuges, formulation equipment, etc.) with ports, pipes and rotation, for simple process flow diagrams
 - Search ChemicalBook for a drawn structure (online; CAS numbers from PubChem)

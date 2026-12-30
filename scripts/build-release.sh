@@ -28,6 +28,7 @@ APP="$WORK/app"; mkdir -p "$APP"
 cp "$ROOT"/{index.html,main.js,preload.js,snip.html,nmrdb.js,nmrml.js,RDKit_minimal.js,rdkit-wasm.js} "$APP/"
 cp -r "$ROOT/ocr" "$APP/"
 cp "$ROOT/assets/icons/opendraw-256.png" "$APP/opendraw.png"
+cp -r "$ROOT/opsin" "$APP/"
 printf '{"name":"opendraw","productName":"OpenDraw","version":"%s","main":"main.js"}\n' "$VER" > "$APP/package.json"
 
 # ---- Windows ----
