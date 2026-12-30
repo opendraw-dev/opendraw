@@ -16,6 +16,7 @@ W="$WORK/OpenDraw-Web-v$VER"; mkdir -p "$W"
 for f in "${APPFILES[@]}" snip.html; do cp "$ROOT/$f" "$W/"; done
 cp -r "$ROOT/ocr" "$ROOT/embed" "$ROOT/assets" "$W/"
 cp "$ROOT/embed/README.md" "$W/README-embed.md"
+cp -r "$ROOT/opsin" "$W/"
 cp "$ROOT/docs/README-Web-zh.txt" "$W/README.txt"
 (cd "$WORK" && rm -f "$OUT/OpenDraw-Web-v$VER.zip" && zip -qr -X "$OUT/OpenDraw-Web-v$VER.zip" "OpenDraw-Web-v$VER")
 

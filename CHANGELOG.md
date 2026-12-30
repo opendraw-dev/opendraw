@@ -1,5 +1,10 @@
 # Changelog / 更新记录
 
+## 未发布 / Unreleased
+
+- 名称转结构：英文 IUPAC / 系统名和不少常用名改为离线解析（OPSIN 2.10.0，`opsin/`），支持 R/S、E/Z、盐和全角标点；离线读不出的名称、CAS 号和商品名再查 PubChem。
+- Name to structure: IUPAC / systematic names and many common names are read offline (OPSIN 2.10.0, `opsin/`), including R/S, E/Z, salts and full-width punctuation; other names, CAS numbers and trade names still use PubChem.
+
 ## 4.7.3 (2026-12-26)
 
 **中文**

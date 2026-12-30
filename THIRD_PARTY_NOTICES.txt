@@ -171,6 +171,17 @@ OpenDraw-CLI release zip contains them with their own licence files):
    @resvg/resvg-js (MPL-2.0), https://github.com/thx/resvg-js — unmodified
      binaries; source code is available at that address.
 
+-------------------------------------------------------------------------------
+8. OPSIN 2.10.0 (opsin/opsin.js, opsin/opsin-data.js)
+-------------------------------------------------------------------------------
+
+OPSIN, https://github.com/dan2097/opsin (MIT, Copyright 2017 Daniel Lowe),
+compiled to JavaScript with TeaVM 0.14.1 (Apache License 2.0); tables made with
+dk.brics.automaton 1.12-4 (BSD, Copyright (c) 2001-2026 Anders Moeller).
+The compiled files come from the separate project Nanamiwww/OpenDraw (MIT),
+https://github.com/Nanamiwww/OpenDraw, commit d4a0376. Full licence texts are
+in opsin/LICENSES.txt.
+
 Trademarks: CDX and CDXML are mentioned only as file formats for
 interoperability. All trademarks belong to their respective owners.
 OpenDraw is not affiliated with or endorsed by any commercial chemistry
