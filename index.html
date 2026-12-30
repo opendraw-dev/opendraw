@@ -3784,7 +3784,7 @@ function v3Render(){const w=$('#w3d');if(!w||!V3WIN)return;const Z=ZHX,p=v3Prefs
   if(V3.err)info+=`<div class="spwarn">${esc(V3.err)}</div>`;
   if(V3.stale)info+=`<div class="spwarn">${Z('The structure has changed. Press Compute to update the 3D view.','结构已修改，请点“计算”更新 3D 结构。')}</div>`;
   if(R){const c=R.conformers[V3.cur]||R.conformers[0],E0=R.conformers[0].E;
-    for(const wg of R.warnings||[]){if(wg.k==='frags')info+=`<div class="spnote">${Z(`${wg.n-1} smaller fragment(s) (salt, solvent) left out; the largest one is shown.`,`已忽略 ${wg.n-1} 个较小的组分（盐、溶剂），只计算最大的组分。`)}</div>`;if(wg.k==='uffParams')info+=`<div class="spwarn">${Z('UFF has no exact parameters for some atoms; the nearest type was used.','UFF 对部分原子没有精确参数，已使用最接近的类型。')}</div>`}
+    for(const wg of R.warnings||[]){if(wg.k==='frags')info+=`<div class="spnote">${Z(`${wg.n-1} smaller fragment(s) (salt, solvent) left out; the largest one is shown.`,`已忽略 ${wg.n-1} 个较小的组分（盐、溶剂），只计算最大的组分。`)}</div>`;if(wg.k==='undef')info+=`<div class="spwarn">${Z(`${wg.n} stereocentre(s) have no wedge in the drawing; the 3D model shows just one of the possible configurations.`,`有 ${wg.n} 个手性中心没有画楔形键，3D 只显示其中一种可能的构型。`)}</div>`;if(wg.k==='uffParams')info+=`<div class="spwarn">${Z('UFF has no exact parameters for some atoms; the nearest type was used.','UFF 对部分原子没有精确参数，已使用最接近的类型。')}</div>`}
     const eTxt=c.qm?(c.Hf!=null?`ΔH<sub>f</sub> = ${c.Hf.toFixed(3)} kcal/mol`:`E = ${c.Eh!=null?c.Eh.toFixed(6)+' E<sub>h</sub> ('+c.E.toFixed(2)+' kcal/mol)':c.E.toFixed(3)+' '+esc(c.unit||'kcal/mol')}`):`E = ${c.E.toFixed(3)} kcal/mol`;
     const parts=c.parts?' · '+[['bond',Z('bond','键伸缩')],['angle',Z('angle','键角')],['torsion',Z('torsion','扭转')],['inversion',Z('out-of-plane','面外')],['vdw','vdW']].map(([k,l])=>`${l} ${c.parts[k].toFixed(2)}`).join(', '):'';
     info+=`<div class="v3e"><b>${esc(c.label||R.label)}</b> ${eTxt}${c.iters!=null?` · ${Z('iterations','迭代')} ${c.iters}`:''}${c.converged===false?` · <span class="cf lo">${Z('not converged','未收敛')}</span>`:''}${c.dipole!=null?` · ${Z('dipole','偶极矩')} ${c.dipole.toFixed(2)} D`:''}${c.gap!=null?` · HOMO–LUMO ${c.gap.toFixed(2)} eV`:''}<span class="v3parts">${parts}</span></div>`;
@@ -3814,7 +3814,7 @@ function OD3D_mol(G,x,t){if(window.OD3D)return OD3D.molfile3D(G,Float64Array.fro
   const L=[t||'','  OpenDraw          3D','',`${String(G.n).padStart(3)}${String(G.bonds.length).padStart(3)}  0  0  0  0  0  0  0  0999 V2000`];const cc={3:1,2:2,1:3,'-1':5,'-2':6,'-3':7};
   for(let i=0;i<G.n;i++)L.push(`${x[3*i].toFixed(4).padStart(10)}${x[3*i+1].toFixed(4).padStart(10)}${x[3*i+2].toFixed(4).padStart(10)} ${OD3Dsym(G.Z[i]).padEnd(3)} 0${String(cc[G.chg[i]]||0).padStart(3)}  0  0  0  0  0  0  0  0  0  0`);
   for(const b of G.bonds)L.push(`${String(b.a+1).padStart(3)}${String(b.b+1).padStart(3)}${String(b.o||8).padStart(3)}  0`);L.push('M  END');return L.join('\n')+'\n'}
-function v3Pick(i){if(!V3.mm||!V3.res)return;V3.picks.push(i);if(V3.picks.length>=V3.mm){const c=V3.res.conformers[V3.cur],G=V3.res.graph,ids=V3.picks.slice(),x=c.x;
+function v3Pick(i){if(!V3.mm||!V3.res)return;const pi=V3.picks.indexOf(i);if(pi>=0){V3.picks.splice(pi,1);v3Draw();return}V3.picks.push(i);if(V3.picks.length>=V3.mm){const c=V3.res.conformers[V3.cur],G=V3.res.graph,ids=V3.picks.slice(),x=c.x;
     const P=k=>[x[3*k],x[3*k+1],x[3*k+2]],sub=(a,b)=>a.map((v,q)=>v-b[q]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.sqrt(dot(a,a));let val,u;
     if(ids.length===2){val=len(sub(P(ids[0]),P(ids[1])));u=' Å'}else if(ids.length===3){const a=sub(P(ids[0]),P(ids[1])),b=sub(P(ids[2]),P(ids[1]));val=Math.acos(Math.max(-1,Math.min(1,dot(a,b)/(len(a)*len(b)))))*180/Math.PI;u='°'}
     else{const b1=sub(P(ids[1]),P(ids[0])),b2=sub(P(ids[2]),P(ids[1])),b3=sub(P(ids[3]),P(ids[2]));const n1=cr(b1,b2),n2=cr(b2,b3);val=Math.atan2(len(b2)*dot(b1,n2),dot(n1,n2))*180/Math.PI;u='°'}
@@ -3824,7 +3824,7 @@ function v3FileText(fmt){const R=V3.res;if(!R)return null;const c=R.conformers[V
   if(fmt==='sdf')return R.conformers.map((k,i)=>OD3D.molfile3D(R.graph,Float64Array.from(k.x),nm+' conformer '+(i+1),k.E).replace(/\n$/,'')+`\n>  <ENERGY>\n${k.E.toFixed(4)}\n\n>  <METHOD>\n${k.label||R.label}\n\n$$$$\n`).join('');
   return OD3D_mol(R.graph,c.x,nm)}
 function v3Png(){return new Promise(res=>{const v=V3.viewer;if(!v)return res(null);v.render();res(v.pngURI())})}
-async function v3CopyPic(){const u=await v3Png();if(!u)return;const b=await (await fetch(u)).blob();
+async function v3CopyPic(){const u=await v3Png();if(!u)return;const bs=atob(u.split(',')[1]),by=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)by[i]=bs.charCodeAt(i);const b=new Blob([by],{type:'image/png'});
   if(window.zmNative&&window.zmNative.copyImage){const buf=new Uint8Array(await b.arrayBuffer());await window.zmNative.copyImage(buf,'');toast(ZHX('Picture copied','图片已复制'));return}
   try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast(ZHX('Picture copied','图片已复制'))}catch(e){fallbackCopy(Promise.resolve(b))}}
 async function v3PastePic(){const u=await v3Png();if(!u)return;const img=new Image();img.onload=()=>{const sc=v3Scope();const b=bbox(sc||undefined);const W=BL*8,Hh=W*img.height/Math.max(1,img.width);snap();
@@ -4210,7 +4210,8 @@ window.ZM={iupacName,chemGraph,toCDXML,cdxToCDXML,RD:()=>RD,addFrag,addShapeTpl,
 </script>
 <!-- ===== Structure recognition from pictures (OCSR). Model: MolScribe (MIT), run with ONNX Runtime Web (MIT). Files in ocr/ beside this page, loaded on first use. ===== -->
 <style>
-/* room for the 识图 button in the top toolbar at 1400 px */
+/* room for the 识图 and 3D buttons in the top toolbar at 1400 px */
+#tbar button.txt{padding:0 2.5px!important}
 #tbar #tFont{width:67px!important}#tbar #zsel{width:63px}#tbar #tSize{width:48px}#tbar #hLW{width:58px!important}
 #ocrBox{position:relative;min-height:220px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;background:var(--rail);overflow:hidden;touch-action:none;margin:8px 0}
 #ocrBox.over{border-color:var(--pru)}
