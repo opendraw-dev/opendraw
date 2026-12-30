@@ -1,6 +1,6 @@
 {
   "name": "opendraw-cli",
-  "version": "4.7.3",
+  "version": "4.8.0",
   "description": "OpenDraw command line, HTTP API and MCP server: names, formulas, masses, structure pictures and file conversion without a window",
   "license": "MIT",
   "bin": {

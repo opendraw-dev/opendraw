@@ -26,5 +26,8 @@ contextBridge.exposeInMainWorld('zmNative',{
   snipScreen:()=>ipcRenderer.invoke('snipScreen'),
   snipImage:()=>ipcRenderer.invoke('snipImage'),
   snipDone:(r)=>ipcRenderer.send('snipDone',r),
-  ocrFile:(name)=>ipcRenderer.invoke('ocrFile',name)
+  ocrFile:(name)=>ipcRenderer.invoke('ocrFile',name),
+  qmRun:(job)=>ipcRenderer.invoke('qmRun',job),
+  qmCancel:()=>ipcRenderer.invoke('qmCancel'),
+  qmStatus:()=>ipcRenderer.invoke('qmStatus')
 });

@@ -88,6 +88,11 @@ ipcMain.handle('oleRegister',async(e,machine)=>{if(!hasOle())return {code:'missi
   return new Promise(res=>cp.execFile('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-Command',ps],{windowsHide:true,timeout:120000},err=>res({code:err?(err.code||1):0})))});
 ipcMain.handle('oleSelfTest',async()=>{const s=await runOle(['--selftest'],180000);try{return JSON.parse(s.out)}catch(err){}
   try{const r=JSON.parse(s.out+'}');r.stoppedAfter45s=true;r.stoppedAfter3min=true;return r}catch(err){return {raw:s.out,code:s.code,err:s.err}}});
+// 3D window, desktop only: semi-empirical / GFN optimisation with the bundled xtb and MOPAC (resources/qm, see qm.js)
+const QM=require('./qm.js');
+ipcMain.handle('qmRun',(e,job)=>QM.runJob(job,process.resourcesPath));
+ipcMain.handle('qmCancel',()=>QM.cancel());
+ipcMain.handle('qmStatus',()=>QM.status(process.resourcesPath));
 ipcMain.handle('clipFormats',()=>{try{return clipboard.availableFormats()}catch(err){return []}});
 ipcMain.handle('readPNG',()=>{for(const f of ['PNG','public.png','image/png']){try{const b=clipboard.readBuffer(f);if(b&&b.length>8&&b[0]===0x89)return new Uint8Array(b)}catch(err){}}return null});
 // ---- 识图: hide OpenDraw, let the user drag over a screen area, return it as PNG (recognition runs in the page)

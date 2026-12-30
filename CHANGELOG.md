@@ -1,5 +1,37 @@
 # Changelog / 更新记录
 
+## 4.8.0 (2026-12-30)
+
+**中文**
+
+- 新增 3D 显示与能量最小化：主工具栏“3D”按钮（或 视图 > 3D 显示与能量最小化，Alt+3，右键菜单“3D 显示”）打开浮动 3D 窗口。
+  - 显示：球棍、棒状、线框、空间填充；显示 / 隐藏氢原子、原子标签；旋转、缩放、平移、自动旋转。
+  - 测量：依次点 2 / 3 / 4 个原子测键长、键角、二面角。
+  - 立体化学按 2D 楔形键生成；2D 结构修改后 3D 自动刷新。
+  - 能量计算方法：MMFF94、MMFF94s、MMFF94s+（OpenChemLib）、UFF（OpenDraw 自己实现，优化算法可选 L-BFGS / 共轭梯度 / 最速下降）——网页版和桌面版都能用；
+    桌面版另有 GFN-FF、GFN0-xTB、GFN1-xTB、GFN2-xTB（内置 xtb 6.8.0，优化器 ANCopt / L-BFGS / FIRE）和 PM7、PM6、PM6-D3H4、AM1、RM1、PM3、MNDO（内置 MOPAC 23.3.0，优化器 EF / BFGS / L-BFGS），
+    可选溶剂（水、甲醇、乙醇、乙腈、DMSO、氯仿、二氯甲烷、甲苯、THF、丙酮；xtb 用 ALPB，MOPAC 用 COSMO），给出偶极矩、HOMO / LUMO、原子电荷、生成热。
+  - 构象搜索：系统、随机、“可能构象”随机、自适应随机，可按 60° 步长；可设构象数上限和能量窗口；收敛精度粗略 / 普通 / 严格 / 极严格。
+  - 结果对比表：同一分子用不同方法计算，并排列出能量、用时、迭代次数和与第一次结果的 RMSD，可复制到 Excel。
+  - 导出：3D MOL、SDF（全部构象）、XYZ、PDB，PNG 图片，复制图片，把 3D 图贴到页面。
+  - 计算在后台线程运行，界面不卡；可随时停止。
+- 能量数值与 Chem3D 的 MM2 不能直接比较。MMFF94 和 UFF 能量已与 RDKit 逐一核对（22 个常见药物）。
+
+**English**
+
+- New 3D view and energy minimization: the "3D" toolbar button (also View > 3D view and energy minimization, Alt+3, or the context menu) opens a floating 3D window.
+  - Ball and stick, stick, wire and space-filling styles; hydrogens and atom labels on/off; rotate, zoom, pan, spin.
+  - Click 2, 3 or 4 atoms to measure distances, angles and dihedrals.
+  - Stereochemistry comes from the 2D wedges; the 3D model follows 2D edits.
+  - Methods: MMFF94, MMFF94s, MMFF94s+ (OpenChemLib) and UFF (OpenDraw's own code, with L-BFGS, conjugate gradient or steepest descent) on web and desktop;
+    desktop apps also bundle xtb 6.8.0 (GFN-FF, GFN0/1/2-xTB; ANCopt, L-BFGS, FIRE) and MOPAC 23.3.0 (PM7, PM6, PM6-D3H4, AM1, RM1, PM3, MNDO; EF, BFGS, L-BFGS),
+    with implicit solvents (ALPB for xtb, COSMO for MOPAC), dipole, HOMO/LUMO, charges and heat of formation.
+  - Conformer search (systematic, random, likely-random, adaptive, optional 60° steps) with a conformer cap, an energy window and four convergence levels.
+  - Comparison table of energies, times, iterations and RMSD across methods (copy to a spreadsheet).
+  - Export 3D MOL, multi-conformer SDF, XYZ, PDB, PNG, copy the picture or paste it onto the page.
+  - Calculations run in a background worker and can be stopped.
+- Energies are not comparable with MM2 values from other programs. MMFF94 and UFF energies were checked against RDKit on 22 common drugs.
+
 ## 4.7.3 (2026-12-26)
 
 **中文**

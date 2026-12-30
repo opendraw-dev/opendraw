@@ -1,4 +1,4 @@
-OpenDraw 化学绘图（网页版 v4.7.3）
+OpenDraw 化学绘图（网页版 v4.8.0）
 =================================
 
 这是 OpenDraw 的网页版，全部是静态文件，不需要安装，不需要后台程序，计算都在浏览器里完成。
@@ -7,10 +7,12 @@ OpenDraw 化学绘图（网页版 v4.7.3）
   解压后双击 index.html，用 Chrome 或 Edge 打开即可画图、命名、算分子量、预测 NMR。
   注意：直接双击打开时“识图”（从图片识别结构）用不了，因为浏览器不允许网页从本机读取模型文件；
   放到网页服务器上（见下）就可以用。
+  3D 显示与能量最小化（工具栏“3D”）在网页版可用 MMFF94 / MMFF94s / MMFF94s+ 和 UFF 力场；
+  半经验方法（GFN-xTB、PM7 等）需要 Windows 或 Mac 桌面版。
 
 放到网页服务器（团队共用、嵌入其他系统）
   1. 把整个文件夹复制到网页服务器（IIS、nginx、Apache 等）的一个目录，例如 /opendraw/。
-     index.html、RDKit_minimal.js、rdkit-wasm.js、nmrdb.js、nmrml.js 和 ocr 文件夹必须在同一个目录。
+     index.html、RDKit_minimal.js、rdkit-wasm.js、nmrdb.js、nmrml.js 以及 ocr、3d 文件夹必须在同一个目录。
   2. 服务器要能发送 .wasm（MIME 类型 application/wasm）、.mjs（text/javascript）和 .onnx（application/octet-stream）文件。
      IIS 默认没有这几个类型，需要在“MIME 类型”里添加。
   3. 浏览器打开 https://你的服务器/opendraw/ 即可使用。
@@ -25,5 +27,5 @@ OpenDraw 化学绘图（网页版 v4.7.3）
 
 不需要识图时可以删掉 ocr 文件夹（约 120 MB），其他功能不受影响。
 
-许可：OpenDraw 为 MIT 许可；RDKit、MolScribe、ONNX Runtime Web、nmrshiftdb2 数据等第三方部分见 THIRD_PARTY_NOTICES.txt。
+许可：OpenDraw 为 MIT 许可；RDKit、MolScribe、ONNX Runtime Web、nmrshiftdb2 数据、OpenChemLib、3Dmol.js 等第三方部分见 THIRD_PARTY_NOTICES.txt。
 源代码和更新：https://github.com/opendraw-dev/opendraw
