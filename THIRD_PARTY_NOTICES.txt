@@ -171,6 +171,41 @@ OpenDraw-CLI release zip contains them with their own licence files):
    @resvg/resvg-js (MPL-2.0), https://github.com/thx/resvg-js — unmodified
      binaries; source code is available at that address.
 
+-------------------------------------------------------------------------------
+8. 3D window (3d/)
+-------------------------------------------------------------------------------
+3d/od3d-all.js contains OpenChemLib 9.26.0 (openchemlib-js), with its
+   conformer library and MMFF94 parameter resources
+   https://github.com/cheminfo/openchemlib-js  —  BSD 3-Clause License,
+   Copyright (c) 2015-2017, cheminfo. Full text: 3d/LICENSE-OpenChemLib.txt
+3d/3Dmol-min.js  —  3Dmol.js 3.0.0, https://github.com/3dmol/3Dmol.js
+   BSD 3-Clause License, Copyright (c) 2014, University of Pittsburgh and
+   contributors; includes code from GLmol (MIT/LGPL-3), Three.js (MIT) and
+   jQuery (MIT). Full text: 3d/LICENSE-3Dmol.txt
+UFF force field (OpenDraw's own JavaScript code in 3d/src/od3d-core.src.js):
+   the parameter table (3d/build/uffp.json), atom typing rules and periodic
+   data (3d/build/pt.json) follow RDKit (BSD 3-Clause, see entry 1) and
+   Rappé et al., J. Am. Chem. Soc. 1992, 114, 10024.
+
+-------------------------------------------------------------------------------
+9. Semi-empirical programs in the Windows and Mac apps (resources/qm/)
+-------------------------------------------------------------------------------
+Not stored in this repository: scripts/fetch-qm.py downloads the conda-forge
+builds when the release is made. They run as separate programs; OpenDraw only
+writes their input files and reads their output (qm.js).
+   xtb 6.8.0, https://github.com/grimme-lab/xtb  —  GNU LGPL-3.0
+     (GFN-FF, GFN0/1/2-xTB). With tblite, dftd4, simple-dftd3, multicharge,
+     mctc-lib, toml-f (LGPL-3.0 / Apache-2.0 / MIT, see their files).
+   MOPAC 23.3.0, https://github.com/openmopac/mopac  —  Apache License 2.0
+   OpenBLAS / reference LAPACK (BSD 3-Clause), GCC runtime libraries
+     libgfortran, libgomp, libquadmath, libgcc (GPL-3.0 with the GCC Runtime
+     Library Exception), LLVM OpenMP (Apache-2.0 with LLVM exception, Mac),
+     mingw-w64 winpthreads (MIT/BSD, Windows).
+   The full licence of every package is in resources/qm/licenses/ (Windows)
+   or OpenDraw.app/Contents/Resources/qm/licenses/ (Mac), and PACKAGES.txt
+   there lists the exact versions. Source code: the addresses above and
+   https://github.com/conda-forge (feedstocks of the same names).
+
 Trademarks: CDX and CDXML are mentioned only as file formats for
 interoperability. All trademarks belong to their respective owners.
 OpenDraw is not affiliated with or endorsed by any commercial chemistry

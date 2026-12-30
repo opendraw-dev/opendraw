@@ -2,7 +2,8 @@
 # Builds every OpenDraw release package from this repository:
 #   OpenDraw-Windows-x64-v<ver>.zip, OpenDraw-Mac-AppleSilicon-v<ver>.zip, OpenDraw-Mac-Intel-v<ver>.zip,
 #   OpenDraw-Web-v<ver>.zip, OpenDraw-CLI-v<ver>.zip and SHA256SUMS-v<ver>.txt
-# Runs on Linux (also used by .github/workflows/release.yml). Needs: node + npm, dotnet SDK 8, curl, unzip, zip, python3.
+# Runs on Linux (also used by .github/workflows/release.yml). Needs: node + npm, dotnet SDK 8, curl, unzip, zip, python3 (+venv).
+# Also downloads micromamba and the conda-forge xtb / MOPAC packages (scripts/fetch-qm.py).
 # Downloads Electron (version from package.json) and rcodesign (ad-hoc Mac signing) from GitHub.
 # Usage: scripts/build-release.sh [outdir]
 set -euo pipefail
@@ -22,11 +23,16 @@ dl "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesi
 tar -xzf "$WORK/rcs.tgz" -C "$WORK"; RC="$WORK/apple-codesign-$RCV-x86_64-unknown-linux-musl/rcodesign"
 (mkdir -p "$WORK/node" && cd "$WORK/node" && npm init -y >/dev/null && npm i --no-audit --no-fund resedit@2 pe-library >/dev/null)
 dotnet build "$ROOT/ole/ZMOle.csproj" -c Release -nologo -v q -o "$WORK/ole" >/dev/null
+# xtb + MOPAC for the 3D window (conda-forge builds, pruned to what the two programs load)
+python3 -m venv "$WORK/py" && "$WORK/py/bin/pip" install -q pefile macholib
+for p in win-64 osx-arm64 osx-64; do QM_WORK="$WORK/conda" "$WORK/py/bin/python" "$ROOT/scripts/fetch-qm.py" "$p" "$WORK/qm-$p"; done
 
 # app files shared by the desktop builds
 APP="$WORK/app"; mkdir -p "$APP"
 cp "$ROOT"/{index.html,main.js,preload.js,snip.html,nmrdb.js,nmrml.js,RDKit_minimal.js,rdkit-wasm.js} "$APP/"
-cp -r "$ROOT/ocr" "$APP/"
+cp -r "$ROOT/ocr" "$ROOT/3d" "$APP/"
+rm -rf "$APP/3d/build" "$APP/3d/src"
+cp "$ROOT/qm.js" "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_NOTICES.txt" "$APP/"
 cp "$ROOT/assets/icons/opendraw-256.png" "$APP/opendraw.png"
 printf '{"name":"opendraw","productName":"OpenDraw","version":"%s","main":"main.js"}\n' "$VER" > "$APP/package.json"
 
@@ -36,6 +42,7 @@ unzip -q "$WORK/electron-win32-x64.zip" -d "$W"
 mv "$W/electron.exe" "$W/OpenDraw.exe"; rm -f "$W/resources/default_app.asar"
 cp -r "$APP" "$W/resources/app"
 cp "$WORK/ole/opendraw-ole.exe" "$WORK/ole/opendraw-ole.exe.config" "$W/resources/"
+cp -r "$WORK/qm-win-64" "$W/resources/qm"
 cp "$ROOT/scripts/set-exe-info.mjs" "$WORK/node/"
 node "$WORK/node/set-exe-info.mjs" "$W/OpenDraw.exe" "$ROOT/assets/icons/opendraw.ico" "$VER"
 sed 's/\r$//; s/$/\r/' "$ROOT/docs/INSTALL-Windows-zh.txt" > "$W/使用说明.txt"
@@ -71,6 +78,7 @@ PY
   rm -f "$C/Resources/default_app.asar" "$C/Resources/electron.icns"
   cp "$ROOT/assets/icons/opendraw.icns" "$C/Resources/opendraw.icns"
   cp -r "$APP" "$C/Resources/app"
+  if [ "$A" = arm64 ]; then cp -r "$WORK/qm-osx-arm64" "$C/Resources/qm"; else cp -r "$WORK/qm-osx-64" "$C/Resources/qm"; fi
   "$RC" sign "$M/OpenDraw.app" > "$WORK/sign-$A.log" 2>&1 || { cat "$WORK/sign-$A.log"; exit 1; }
   cp "$ROOT/docs/INSTALL-Mac-zh.txt" "$M/使用说明.txt"
 done
